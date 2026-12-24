@@ -68,14 +68,14 @@ SOFTWARE.
     #startOverlay {
       background: linear-gradient(to bottom,
         var(--background), color-mix(in srgb, var(--background) 83%, transparent) 18%,
-        transparent 32% 46%, color-mix(in srgb, var(--background) 91%, transparent) 64%,
+        transparent 30% 44%, color-mix(in srgb, var(--background) 92%, transparent) 62%,
         var(--background) 96%);
     }
     .intro-title {
-      padding-top: 4%;
-      font-size: clamp(32px, 9vw, 44px);
+      padding-top: 2%;
+      font-size: clamp(30px, 8.6vw, 44px);
       font-weight: 900;
-      line-height: 1.2;
+      line-height: 1.18;
       letter-spacing: .06em;
       text-indent: .06em;
       text-shadow: 0 3px 0 var(--background);
@@ -86,13 +86,13 @@ SOFTWARE.
       justify-content: center;
       gap: 12px;
       color: var(--primary);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: .12em;
     }
     .intro-subtitle::before, .intro-subtitle::after {
       content: "";
-      width: 32px;
+      width: 30px;
       height: 1px;
       background: currentColor;
     }
@@ -104,15 +104,15 @@ SOFTWARE.
     #heroSelectRow button {
       --accent: #38bdf8;
       position: relative;
-      padding: 8px 1px 7px;
+      padding: 7px 2px 6px;
       border: 1px solid color-mix(in srgb, var(--accent) 35%, #334155);
       border-radius: 11px;
       background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 18%, #0f172a), #0f172a 80%);
       color: #f8fafc;
       box-shadow: 0 3px 8px #02061740;
       transition: border-color .16s, background-color .16s, transform .16s;
-      font-size: clamp(12px, 3.6vw, 14px);
-      line-height: 1.4;
+      font-size: clamp(12px, 3.5vw, 14px);
+      line-height: 1.35;
     }
     #heroSelectRow button[data-hero-id="magma"] { --accent: #fbbf24; }
     #heroSelectRow button[data-hero-id="astral"] { --accent: #d8b4fe; }
@@ -126,21 +126,21 @@ SOFTWARE.
       position: absolute;
       right: -3px;
       top: -6px;
-      width: 16px;
-      line-height: 16px;
+      width: 17px;
+      line-height: 17px;
       border-radius: 50%;
       background: var(--accent);
       color: #0f172a;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 900;
     }
-    #heroSelectRow small { display: block; color: var(--accent); margin-top: 2px; font-size: 11px; }
-    #heroDescription { font-size: 12px; line-height: 1.45; font-weight: 700; text-wrap: balance; }
+    #heroSelectRow small { display: block; color: var(--accent); margin-top: 2px; font-size: 12px; }
+    #heroDescription { font-size: 12px; line-height: 1.42; font-weight: 700; text-wrap: balance; }
     #btnLockShop[aria-pressed="true"] { color: var(--primary-foreground); background: var(--primary); }
     #btnLockShop:disabled { opacity: .45; }
     .shop-actions { display: flex; gap: 6px; margin-left: auto; }
     .shop-actions button { min-height: 34px; }
-    .intro-guide { font-size: 12px; line-height: 1.55; color: var(--muted-foreground); }
+    .intro-guide { font-size: 12px; line-height: 1.48; color: var(--muted-foreground); }
     .intro-guide b { color: var(--primary); }
     #controlHint { right: 140px; }
     #controlHint > div, #btnDash, #eventBannerInner, #bossHud > div {
@@ -156,6 +156,7 @@ SOFTWARE.
       z-index: 20;
     }
     body:has(#workshopPanel:not(.hidden)) #actionGauges { display: none; }
+    body:has(#sanctuaryOverlay:not(.hidden)) #gameShell { min-height: 680px; }
     #workshopPanel button { scroll-margin-top: 92px; }
     #wsSelectedBar > div { flex-wrap: wrap; max-width: 100%; }
     #hudSynergies { display: flex; gap: 3px; align-items: center; }
@@ -177,12 +178,12 @@ SOFTWARE.
     }
     .synergy-pill {
       min-width: 0;
-      padding: 6px 2px;
-      line-height: 1.5;
+      padding: 5px 4px;
+      line-height: 1.42;
       font-size: 12px;
       font-weight: 700;
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       background: var(--background);
       color: var(--muted-foreground);
     }
@@ -203,16 +204,532 @@ SOFTWARE.
     }
     #wsUpgradeCards button .truncate, #wsShopCards button .truncate { white-space: normal; }
     #hudComboText { white-space: nowrap; }
+
+    /* =====================================================================
+       V4 Rarity System, Card Draft Modal, Meta Sanctuary & Slot Milestone UI
+       ===================================================================== */
+    @keyframes cardPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes legendarySheen {
+      0%, 18% {
+        transform: translateX(-135%) skewX(-18deg);
+      }
+      58%, 100% {
+        transform: translateX(235%) skewX(-18deg);
+      }
+    }
+    @keyframes legendaryBorderGlow {
+      0%, 100% {
+        box-shadow: inset 0 0 0 1px rgba(253, 224, 71, 0.42), 0 0 14px rgba(245, 158, 11, 0.30), 0 4px 10px rgba(0, 0, 0, 0.22);
+      }
+      50% {
+        box-shadow: inset 0 0 0 1px rgba(254, 240, 138, 0.72), 0 0 22px rgba(251, 191, 36, 0.48), 0 4px 12px rgba(0, 0, 0, 0.26);
+      }
+    }
+
+    /* Rarity Modifier Tokens & Surface Effects (works on .draft-card, #wsShopCards button, .sanctuary-card) */
+    .rarity-common {
+      --r-border: #94a3b8;
+      --r-accent: #cbd5e1;
+      --r-glow: rgba(148, 163, 184, 0.28);
+      --r-tint: rgba(148, 163, 184, 0.14);
+      --r-shadow: inset 0 1px 0 rgba(226, 232, 240, 0.16), 0 3px 10px rgba(15, 23, 42, 0.16);
+    }
+    .rarity-rare {
+      --r-border: #38bdf8;
+      --r-accent: #38bdf8;
+      --r-glow: rgba(56, 189, 248, 0.36);
+      --r-tint: rgba(56, 189, 248, 0.18);
+      --r-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.18), 0 4px 14px rgba(14, 165, 233, 0.20);
+    }
+    .rarity-epic {
+      --r-border: #c084fc;
+      --r-accent: #d8b4fe;
+      --r-glow: rgba(192, 132, 252, 0.42);
+      --r-tint: rgba(168, 85, 247, 0.22);
+      --r-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.24), 0 5px 16px rgba(147, 51, 234, 0.24);
+    }
+    .rarity-legendary {
+      --r-border: #f59e0b;
+      --r-accent: #fde047;
+      --r-glow: rgba(251, 191, 36, 0.50);
+      --r-tint: rgba(245, 158, 11, 0.25);
+      --r-shadow: inset 0 0 0 1px rgba(253, 224, 71, 0.46), 0 0 18px rgba(245, 158, 11, 0.34);
+    }
+
+    :is(.draft-card, .sanctuary-card, #wsShopCards > button):is(.rarity-common, .rarity-rare, .rarity-epic, .rarity-legendary) {
+      position: relative;
+      overflow: hidden;
+      border-width: 1.5px;
+      border-style: solid;
+      border-color: var(--r-border);
+      background-color: var(--card);
+      background-image: radial-gradient(135% 115% at 0% 0%, var(--r-tint), transparent 68%);
+      box-shadow: var(--r-shadow);
+    }
+    :is(.draft-card, .sanctuary-card, #wsShopCards > button).rarity-epic {
+      background-image:
+        radial-gradient(135% 115% at 0% 0%, rgba(192, 132, 252, 0.23), transparent 64%),
+        linear-gradient(130deg, rgba(168, 85, 247, 0.10) 0%, transparent 48%, rgba(192, 132, 252, 0.09) 100%);
+    }
+    :is(.draft-card, .sanctuary-card, #wsShopCards > button).rarity-legendary {
+      border-color: #fbbf24;
+      background-image:
+        radial-gradient(135% 120% at 0% 0%, rgba(251, 191, 36, 0.26), transparent 65%),
+        linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, transparent 52%, rgba(253, 224, 71, 0.10) 100%);
+      animation: legendaryBorderGlow 2.8s ease-in-out infinite;
+    }
+    :is(.draft-card, .sanctuary-card, #wsShopCards > button).rarity-legendary:not(:disabled)::after {
+      content: "";
+      position: absolute;
+      inset: -10% auto -10% 0;
+      width: 52%;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(254, 240, 138, 0.16) 35%,
+        rgba(255, 255, 255, 0.34) 50%,
+        rgba(251, 191, 36, 0.16) 65%,
+        transparent 100%);
+      transform: translateX(-135%) skewX(-18deg);
+      animation: legendarySheen 3.2s ease-in-out infinite;
+    }
+
+    /* Rarity Draft Modal (#blessingOverlay) */
+    .draft-modal-shell {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--card);
+      background-image: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 70%);
+      border: 1.5px solid color-mix(in srgb, var(--primary) 45%, var(--border));
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    .draft-header-accent {
+      height: 3px;
+      width: 76px;
+      margin: 0 auto 6px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #fbbf24);
+    }
+    .draft-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 14px;
+      border: 1.5px solid var(--r-border, var(--border));
+      background-color: var(--card);
+      color: var(--foreground);
+      text-align: left;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease, opacity .15s ease;
+    }
+    .draft-card:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      border-color: var(--r-accent, var(--primary));
+    }
+    .draft-card:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .draft-card:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+    #blessingCards > :is(.draft-card, button) {
+      animation: cardPopIn .26s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    #blessingCards > :is(.draft-card, button):nth-child(2) { animation-delay: 45ms; }
+    #blessingCards > :is(.draft-card, button):nth-child(3) { animation-delay: 90ms; }
+    #blessingCards > :is(.draft-card, button):nth-child(4) { animation-delay: 135ms; }
+    #blessingCards > button.rarity-legendary:not(:disabled) {
+      animation: cardPopIn .26s cubic-bezier(.22, 1, .36, 1) both, legendaryBorderGlow 2.8s ease-in-out .28s infinite;
+    }
+    #blessingCards > button.rarity-legendary:nth-child(2):not(:disabled) {
+      animation-delay: 45ms, 325ms;
+    }
+    #blessingCards > button.rarity-legendary:nth-child(3):not(:disabled) {
+      animation-delay: 90ms, 370ms;
+    }
+
+    /* Inner Card Anatomy */
+    .draft-card-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+    .draft-card-body {
+      flex: 1 1 0%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .weapon-icon-box {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid var(--r-border, var(--border));
+      background: radial-gradient(circle at 32% 28%, var(--r-glow, rgba(148, 163, 184, 0.28)), rgba(15, 23, 42, 0.94) 80%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 8px rgba(0, 0, 0, 0.28);
+      color: #f8fafc;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .weapon-icon-box img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+    }
+    .card-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .rarity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 800;
+      white-space: nowrap;
+      background: rgba(15, 23, 42, 0.86);
+      color: #e2e8f0;
+      border: 1px solid #94a3b8;
+    }
+    :is(.rarity-common .rarity-badge, .rarity-badge.rarity-common) {
+      background: rgba(15, 23, 42, 0.86);
+      color: #e2e8f0;
+      border-color: #94a3b8;
+    }
+    :is(.rarity-rare .rarity-badge, .rarity-badge.rarity-rare) {
+      background: rgba(8, 47, 73, 0.90);
+      color: #7dd3fc;
+      border-color: #38bdf8;
+    }
+    :is(.rarity-epic .rarity-badge, .rarity-badge.rarity-epic) {
+      background: rgba(59, 7, 100, 0.90);
+      color: #e9d5ff;
+      border-color: #c084fc;
+    }
+    :is(.rarity-legendary .rarity-badge, .rarity-badge.rarity-legendary) {
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.95), rgba(69, 26, 3, 0.95));
+      color: #fde047;
+      border-color: #fbbf24;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.32);
+    }
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 800;
+      white-space: nowrap;
+      background: color-mix(in srgb, var(--primary) 16%, var(--background));
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 46%, var(--border));
+    }
+    .synergy-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 700;
+      white-space: nowrap;
+      background: rgba(14, 165, 233, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.48);
+    }
+    .stat-delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--background) 88%, transparent);
+      color: var(--foreground);
+      border: 1px solid color-mix(in srgb, var(--r-border, var(--primary)) 45%, var(--border));
+    }
+    .draft-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2px;
+    }
+    #btnRerollDraft {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 11px;
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
+      background: color-mix(in srgb, var(--primary) 12%, var(--background));
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity .15s, transform .15s, border-color .15s;
+    }
+    #btnRerollDraft:hover:not(:disabled) {
+      border-color: var(--primary);
+      opacity: 0.94;
+    }
+    #btnRerollDraft:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    #btnRerollDraft:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Start Screen Sanctuary Button, End Screen Core Banner & Star Core Pill */
+    .core-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.92), rgba(69, 26, 3, 0.95));
+      color: #fde047;
+      border: 1px solid #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.26);
+      white-space: nowrap;
+    }
+    .sanctuary-entry-btn {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1.5px solid color-mix(in srgb, #fbbf24 58%, var(--border));
+      background:
+        radial-gradient(120% 140% at 0% 0%, rgba(245, 158, 11, 0.20), transparent 62%),
+        radial-gradient(120% 140% at 100% 100%, rgba(192, 132, 252, 0.16), transparent 62%),
+        color-mix(in srgb, var(--card) 94%, #0f172a);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+      transition: transform .15s, border-color .15s, opacity .15s;
+    }
+    .sanctuary-entry-btn:hover {
+      border-color: #fbbf24;
+      opacity: 0.96;
+    }
+    .sanctuary-entry-btn:active {
+      transform: scale(0.985);
+    }
+    .end-core-banner {
+      padding: 7px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(168, 85, 247, 0.14));
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .ws-milestone-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border));
+      background: color-mix(in srgb, var(--primary) 11%, var(--background));
+      color: var(--foreground);
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    /* Outer-Game Meta-Progression Hub: 【🏛️ 魔偶圣殿】 (#sanctuaryOverlay) */
+    #sanctuaryOverlay:not(.hidden) {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      background: rgba(5, 10, 20, 0.86);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: calc(8px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px))
+               calc(14px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px));
+    }
+    .sanctuary-sheet {
+      max-width: 460px;
+      margin: 0 auto;
+      border-radius: 18px;
+      border: 1.5px solid color-mix(in srgb, #fbbf24 42%, var(--border));
+      background-color: var(--card);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      overflow: clip;
+    }
+    .sanctuary-sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 13px;
+      background-color: color-mix(in srgb, var(--card) 95%, transparent);
+      background-image: linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(168, 85, 247, 0.10) 55%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    #btnCloseSanctuary {
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: border-color .15s, opacity .15s, transform .15s;
+    }
+    #btnCloseSanctuary:hover { border-color: var(--primary); }
+    #btnCloseSanctuary:active { transform: scale(0.96); }
+    .sanctuary-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sanctuary-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sanctuary-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sanctuary-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--foreground);
+    }
+    .sanctuary-section-hint {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+    .sanctuary-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 13px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--background);
+      color: var(--foreground);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.42;
+      transition: border-color .15s, transform .15s, box-shadow .15s, opacity .15s;
+    }
+    button.sanctuary-card:hover:not(:disabled), .sanctuary-card.can-afford:hover {
+      border-color: var(--r-border, var(--primary));
+    }
+    button.sanctuary-card:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    button.sanctuary-card:disabled {
+      opacity: 0.62;
+      cursor: not-allowed;
+    }
+    .slot-pips-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .slot-pip {
+      display: inline-block;
+      width: 14px;
+      height: 6px;
+      border-radius: 9999px;
+      background: color-mix(in srgb, var(--muted-foreground) 24%, var(--background));
+      border: 1px solid var(--border);
+      transition: background-color .15s, border-color .15s, box-shadow .15s;
+    }
+    .slot-pip:is(.is-filled, .filled, .active, .on) {
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+      border-color: #fbbf24;
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.45);
+    }
+
     @media (max-width: 410px) {
       #vitalsRow { gap: 4px; }
       #vitalsRow > div { gap: 5px; }
       #vitalsRow:has(.synergy-icon) .xp-meter { position: absolute; inset: auto 0 -3px; height: 3px; width: 100%; }
       #vitalsRow #hudSynergies { gap: 2px; }
       .synergy-icon { width: 17px; height: 17px; font-size: 12px; }
-      #startOverlay { padding: 12px; }
+      #startOverlay { padding: 10px 12px; }
       #btnDash { padding-inline: 10px; }
       #controlHint { right: 128px; }
       #wsUpgradeCards button { padding: 8px; }
+      .weapon-icon-box { width: 44px; height: 44px; }
+      .weapon-icon-box img { width: 36px; height: 36px; }
+      .sanctuary-body { padding: 10px; }
+      .sanctuary-card { padding: 9px; }
     }
     @media (max-width: 355px) {
       #vitalsRow .inline-flex { gap: 1px; }
@@ -221,7 +738,7 @@ SOFTWARE.
       #hudWaveName { display: none; }
       #controlHint { right: 122px; }
       #btnDash { padding-inline: 7px; }
-      .intro-guide { line-height: 1.55; }
+      .intro-guide { line-height: 1.45; }
     }
     body {
       -webkit-touch-callout: none;
@@ -240,7 +757,11 @@ SOFTWARE.
       color: var(--foreground);
     }
     #pauseOverlay { background: rgba(5, 12, 24, .8); color: white; gap: 16px; }
-    #blessingOverlay, #endOverlay { overflow-y: auto; }
+    #blessingOverlay, #endOverlay {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
     #blessingOverlay > div, #endOverlay > div { margin-block: auto; flex-shrink: 0; }
     body.is-workshop #tacticalHud { position: sticky; top: 0; z-index: 35; }
     body.is-workshop #actionGauges, body.is-workshop #hudSynergies { display: none; }
@@ -314,16 +835,17 @@ SOFTWARE.
         box-shadow: 0 -6px 10px var(--card);
       }
       #workshopPanel button { scroll-margin-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-      #startOverlay { padding: 12px; }
-      #startOverlay > div:last-child > * + * { margin-top: 7px; }
-      #startOverlay .intro-title { padding-top: 1%; }
+      #startOverlay { padding: 10px 12px; }
+      #startOverlay > div:last-child > * + * { margin-top: 6px; }
+      #startOverlay .intro-title { padding-top: 0; }
       #blessingOverlay, #endOverlay { padding: 8px; justify-content: flex-start; }
       #blessingOverlay > div, #endOverlay > div { padding: 10px; }
-      #blessingCards button { padding: 8px; gap: 8px; }
+      #blessingCards > :is(.draft-card, button) { padding: 8px 9px; }
     }
-    @media (max-height: 705px) {
+    @media (max-height: 720px) {
       #startOverlay > div:last-child > * + * { margin-top: 5px; }
       #startOverlay :is(#btnResumeSave, #btnStart) { padding-block: 9px; }
+      #startOverlay .sanctuary-entry-btn { min-height: 36px; padding-block: 6px; }
       #startOverlay:has(#btnResumeSave:not(.hidden)) .intro-guide { display: none; }
       #startOverlay:has(#btnResumeSave:not(.hidden)) .intro-subtitle { display: none; }
     }
@@ -355,7 +877,7 @@ SOFTWARE.
       <div id="hudRow" class="flex items-center justify-between gap-2 min-w-0">
         <div class="flex items-center gap-1.5 min-w-0">
           <span id="hudWaveBadge" class="px-2 py-0.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs whitespace-nowrap">第 1/5 波</span>
-          <span id="hudWaveName" class="font-bold text-xs sm:text-sm truncate">翠林初醒</span>
+          <span id="hudWaveName" class="font-bold text-xs sm:text-sm truncate">晨曦翠林</span>
         </div>
         <div id="hudControls" class="flex items-center gap-1.5 shrink-0 text-xs">
           <span id="hudTimer" class="px-2 py-0.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold tabular-nums">00:42</span>
@@ -442,10 +964,10 @@ SOFTWARE.
         </div>
       </div>
 
-      <!-- Floating Event / Star Evolution Toast Banner -->
+      <!-- Floating Event / Weapon Awakening Toast Banner -->
       <div id="eventBanner" class="hidden absolute top-16 inset-x-4 pointer-events-none z-10 flex justify-center">
         <div id="eventBannerInner" class="px-3.5 py-1.5 rounded-full bg-[var(--card)]/95 border-2 border-[var(--primary)] text-[var(--foreground)] font-bold text-xs shadow-lg text-center">
-          🌟 三合一神锻进化！
+          🌟 神兵进阶觉醒！
         </div>
       </div>
 
@@ -464,7 +986,7 @@ SOFTWARE.
 
       <!-- Start / Intro Modal Overlay -->
       <div id="startOverlay" class="absolute inset-0 flex flex-col items-center justify-between p-5 text-center z-20">
-        <div class="w-full space-y-1.5">
+        <div class="w-full space-y-1">
           <h1 class="intro-title">万刃魔偶</h1>
           <p class="intro-subtitle">奇幻森林大扫荡</p>
           <p id="bestScore" class="hidden"></p>
@@ -477,14 +999,18 @@ SOFTWARE.
             2. <b>手机离线打开</b>：右上角 <b>••• → 保存到手机</b>，再用 <b>Via / Firefox / Edge</b> 从本地文件打开。
           </div>
         </noscript>
-        <div class="w-full max-w-[350px] space-y-3">
-          <div id="heroSelectRow" class="grid grid-cols-3 gap-1.5" role="group" aria-label="选择出战英雄"></div>
+        <div class="w-full max-w-[350px] space-y-2.5">
+          <div id="heroSelectRow" role="group" aria-label="选择出战英雄"></div>
           <p id="heroDescription" aria-live="polite"></p>
           <div class="intro-guide">
             <p><b>拖动或 WASD</b> 移动，<b>松手或按空格</b> 冲锋</p>
-            <p>连斩蓄满狂热 · 同环三合一 · ★3 自动觉醒</p>
+            <p>连斩蓄满狂热 · 同款升阶 <b>Lv.5 终极觉醒</b></p>
           </div>
-          <button id="btnResumeSave" type="button" class="hidden w-full py-3 rounded-xl font-bold text-sm bg-[var(--primary)] text-[var(--primary-foreground)] shadow-md">▶️ 继续上次进度</button>
+          <button id="btnOpenSanctuary" type="button" class="sanctuary-entry-btn">
+            <span>🏛️ 魔偶圣殿 · 永久养成</span>
+            <span id="startCoreCount" class="core-pill">✨ 30</span>
+          </button>
+          <button id="btnResumeSave" type="button" class="hidden w-full py-2.5 rounded-xl font-bold text-sm bg-[var(--primary)] text-[var(--primary-foreground)] shadow-md">▶️ 继续上次进度</button>
           <button id="btnStart" type="button" class="w-full py-3 rounded-xl font-bold text-sm bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-[0.99] transition shadow-md">
             启动万刃魔偶引擎
           </button>
@@ -496,31 +1022,43 @@ SOFTWARE.
         <button id="btnResume" type="button" class="px-3 py-3 rounded-xl font-bold text-sm bg-[var(--primary)] text-[var(--primary-foreground)]">▶️ 继续战斗</button>
       </div>
 
-      <!-- Mid-Wave Level-Up / Golden Chest 3-Choice Combat Blessing Modal -->
-      <div id="blessingOverlay" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 backdrop-blur-sm bg-black/75 z-30">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 w-full max-w-[375px] space-y-3 shadow-xl">
+      <!-- Mid-Wave Rarity Card Draft Modal (3-Card Weapon / Blessing Choice + Reroll) -->
+      <div id="blessingOverlay" class="hidden absolute inset-0 flex flex-col items-center justify-center p-3 backdrop-blur-sm bg-black/75 z-30" role="dialog" aria-modal="true" aria-labelledby="blessingTitle">
+        <div class="draft-modal-shell rounded-2xl p-3 sm:p-4 w-full max-w-[375px] space-y-2.5">
           <div class="text-center space-y-0.5">
-            <div id="blessingTitle" class="text-sm sm:text-base font-extrabold">✨ 战地秘宝赐福（三选一）</div>
-            <div id="blessingSub" class="text-xs text-[var(--muted-foreground)]">选择一项战地秘技强化本局魔偶战力</div>
+            <div class="draft-header-accent" aria-hidden="true"></div>
+            <div id="blessingTitle" class="text-sm sm:text-base font-extrabold">✨ 战地神锻选卡（三选一）</div>
+            <div id="blessingSub" class="text-xs text-[var(--muted-foreground)]">获取新神兵、升阶已装武器或挑选秘宝赐福</div>
           </div>
           <div id="blessingCards" class="space-y-2"></div>
+          <div class="draft-footer-bar">
+            <button id="btnRerollDraft" type="button">🎲 重新发牌 (1)</button>
+          </div>
         </div>
       </div>
 
       <!-- Victory / Game Over Modal -->
-      <div id="endOverlay" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center backdrop-blur-sm bg-black/80 z-30">
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 max-w-[365px] w-full space-y-3.5 shadow-xl">
+      <div id="endOverlay" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center backdrop-blur-sm bg-black/80 z-30" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 max-w-[365px] w-full space-y-2.5 shadow-xl">
           <div id="endTitle" class="text-base sm:text-lg font-extrabold">🏆 荡平紫晶王庭！</div>
           <div id="endSub" class="text-xs text-[var(--muted-foreground)]">万刃魔偶战绩结算</div>
+          <div id="endCoreReward" class="end-core-banner">✨ 本局结算秘境星核 +0</div>
           <div id="endStats" class="grid grid-cols-2 gap-2 text-xs text-left bg-[var(--background)] border border-[var(--border)] rounded-xl p-3"></div>
-          <div class="flex flex-col sm:flex-row gap-2 pt-1">
-            <button id="btnContinueEndless" type="button" class="hidden flex-1 py-2.5 px-3 rounded-xl font-bold text-xs bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-95 transition">
+          <div class="space-y-2 pt-0.5">
+            <button id="btnContinueEndless" type="button" class="hidden w-full py-2.5 px-3 rounded-xl font-bold text-xs bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-95 transition">
               ♾️ 改装并进入无尽狂暴
             </button>
-            <button id="btnPlayAgain" type="button" class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 active:scale-95 transition">
-              🔄 再来一局
+            <button id="btnEndToSanctuary" type="button" class="sanctuary-entry-btn justify-center">
+              <span>🏛️ 前往圣殿永久强化</span>
             </button>
-            <button id="btnChangeHero" type="button" class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs border border-[var(--border)] bg-[var(--background)]">更换英雄</button>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btnPlayAgain" type="button" class="py-2.5 px-3 rounded-xl font-bold text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 active:scale-95 transition">
+                🔄 再来一局
+              </button>
+              <button id="btnChangeHero" type="button" class="py-2.5 px-3 rounded-xl font-bold text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 active:scale-95 transition">
+                更换英雄
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -529,14 +1067,15 @@ SOFTWARE.
     <!-- Between-Wave 【⚙️ 双环齿轮改装工坊】 Full Interactive View -->
     <div id="workshopPanel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-3 shadow-lg">
       <!-- Workshop Header -->
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
-        <div>
+      <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] pb-2.5">
+        <div class="min-w-0 flex-1">
           <div class="text-sm sm:text-base font-extrabold flex items-center gap-1.5">
             <span>⚙️ 双环齿轮改装工坊</span>
           </div>
-          <div class="text-xs text-[var(--muted-foreground)]">同环凑齐 3 把同星级同款武器，自动 <b>三合一进化 ★2 / ★3</b></div>
+          <div class="text-xs text-[var(--muted-foreground)]">同款神兵购入直升 <b>Lv.1 → Lv.5</b> · Lv.3 进阶 / Lv.5 终极觉醒</div>
+          <div id="wsStageMilestone" class="ws-milestone-pill">🔓 当前解锁：内环 2 槽 / 外环 0 槽 · 下一章开启外环</div>
         </div>
-        <span id="wsRewardBadge" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono font-bold text-[var(--primary)]">
+        <span id="wsRewardBadge" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono font-bold text-[var(--primary)] shrink-0">
           🎉 波次奖励已入账
         </span>
       </div>
@@ -550,7 +1089,7 @@ SOFTWARE.
           <div class="space-y-1">
             <div class="flex items-center justify-between">
               <span class="font-bold">↻ 内环刀阵（顺时针高频）</span>
-              <span id="wsInnerCount" class="font-mono text-[var(--muted-foreground)]">2 / 8 槽位</span>
+              <span id="wsInnerCount" class="font-mono text-[var(--muted-foreground)]">1 / 2 槽位</span>
             </div>
             <div id="wsInnerChips" class="flex flex-wrap gap-1.5 min-h-[28px]"></div>
           </div>
@@ -558,7 +1097,7 @@ SOFTWARE.
           <div class="space-y-1 pt-1 border-t border-[var(--border)]">
             <div class="flex items-center justify-between">
               <span class="font-bold">↺ 外环刀阵（逆时针大范围）</span>
-              <span id="wsOuterCount" class="font-mono text-[var(--muted-foreground)]">0 / 10 槽位</span>
+              <span id="wsOuterCount" class="font-mono text-[var(--muted-foreground)]">0 / 0 槽位</span>
             </div>
             <div id="wsOuterChips" class="flex flex-wrap gap-1.5 min-h-[28px]"></div>
           </div>
@@ -566,7 +1105,7 @@ SOFTWARE.
 
         <!-- Inline Action Bar when clicking an equipped weapon chip -->
         <div id="wsSelectedBar" class="hidden bg-[var(--card)] border border-[var(--primary)] rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span id="wsSelectedInfo" class="font-bold truncate">已选：精钢旋风锯 ★1</span>
+          <span id="wsSelectedInfo" class="font-bold truncate">已选：精钢旋风锯 Lv.1</span>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btnSwapRing" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold hover:opacity-90 active:scale-95 transition">⇄ 移至外环</button>
             <button id="btnSellWeapon" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] font-semibold hover:opacity-85 active:scale-95 transition">💰 出售</button>
@@ -618,6 +1157,51 @@ SOFTWARE.
       </div>
     </div>
 
+    <!-- Outer-Game Meta-Progression Hub: 【🏛️ 魔偶圣殿】 -->
+    <div id="sanctuaryOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="sanctuaryTitle">
+      <div class="sanctuary-sheet">
+        <div class="sanctuary-sticky-header">
+          <div class="min-w-0">
+            <h2 id="sanctuaryTitle" class="text-sm sm:text-base font-extrabold truncate">🏛️ 魔偶圣殿</h2>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">秘境星核永久强化 · 跨局继承</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="metaCoreCount" class="core-pill">✨ 30</span>
+            <button id="btnCloseSanctuary" type="button">✕ 返回</button>
+          </div>
+        </div>
+
+        <div class="sanctuary-body">
+          <!-- Section 1: Permanent Ring Slot Expansion -->
+          <section class="sanctuary-section" aria-label="刀环槽位永久扩建">
+            <div class="sanctuary-section-head">
+              <h3 class="sanctuary-section-title">🔓 刀环槽位永久扩建</h3>
+              <span class="sanctuary-section-hint">第 1 章即生效 · 单环上限 5 槽</span>
+            </div>
+            <div id="metaSlotCards" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </section>
+
+          <!-- Section 2: Permanent Sanctuary Talents -->
+          <section class="sanctuary-section" aria-label="圣殿永久天赋">
+            <div class="sanctuary-section-head">
+              <h3 class="sanctuary-section-title">⚒️ 圣殿永久天赋</h3>
+              <span class="sanctuary-section-hint">永久提升属性、高阶爆率与星核收益</span>
+            </div>
+            <div id="metaTalentCards" class="grid grid-cols-2 gap-2"></div>
+          </section>
+
+          <!-- Section 3: 8-Weapon Rarity Codex & Legendary Unlock -->
+          <section class="sanctuary-section" aria-label="八系神兵图鉴与传说解锁">
+            <div class="sanctuary-section-head">
+              <h3 class="sanctuary-section-title">🗡️ 八系神兵图鉴与传说解锁</h3>
+              <span class="sanctuary-section-hint">单槽同款最高升至 Lv.5 终极觉醒</span>
+            </div>
+            <div id="armoryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
     <!-- Collapsible Designer Game-Feel Sandbox Bar -->
     <details id="sandbox" class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2 text-xs">
       <summary class="font-semibold text-[var(--muted-foreground)] cursor-pointer select-none">
@@ -635,165 +1219,384 @@ SOFTWARE.
 
   <script>
 // === data.js ===
-// Shared Game Configuration & Balance Data (window.GameData)
+// Shared V4 Game Configuration & Balance Data (window.GameData)
 (function () {
+  const RARITIES = {
+    common: {
+      id: 'common',
+      name: '普通',
+      badge: '⚪ 普通',
+      color: '#cbd5e1',
+      border: '#94a3b8',
+      glow: 'rgba(148, 163, 184, 0.25)',
+      bgTint: 'rgba(148, 163, 184, 0.10)',
+      shopMult: 1.0
+    },
+    rare: {
+      id: 'rare',
+      name: '稀有',
+      badge: '🔵 稀有',
+      color: '#38bdf8',
+      border: '#0ea5e9',
+      glow: 'rgba(56, 189, 248, 0.34)',
+      bgTint: 'rgba(14, 165, 233, 0.13)',
+      shopMult: 1.25
+    },
+    epic: {
+      id: 'epic',
+      name: '史诗',
+      badge: '🟣 史诗',
+      color: '#c084fc',
+      border: '#a855f7',
+      glow: 'rgba(192, 132, 252, 0.40)',
+      bgTint: 'rgba(168, 85, 247, 0.15)',
+      shopMult: 1.55
+    },
+    legendary: {
+      id: 'legendary',
+      name: '传说',
+      badge: '👑 传说',
+      color: '#fde047',
+      border: '#f59e0b',
+      glow: 'rgba(245, 158, 11, 0.52)',
+      bgTint: 'rgba(245, 158, 11, 0.18)',
+      shopMult: 2.0
+    }
+  };
+
+  // Weapon Level Scaling (Lv.1 -> Lv.5 Max Awakening; maps visual tier: Lv1-2 => 1, Lv3-4 => 2, Lv5 => 3)
+  const LEVEL_CONFIG = {
+    1: { lv: 1, visualTier: 1, label: 'Lv.1', dmgMult: 1.0, sizeMult: 1.0, procMult: 1.0, cdMult: 1.0 },
+    2: { lv: 2, visualTier: 1, label: 'Lv.2', dmgMult: 1.38, sizeMult: 1.10, procMult: 1.18, cdMult: 0.93 },
+    3: { lv: 3, visualTier: 2, label: 'Lv.3 进阶', dmgMult: 1.92, sizeMult: 1.25, procMult: 1.45, cdMult: 0.86 },
+    4: { lv: 4, visualTier: 2, label: 'Lv.4', dmgMult: 2.65, sizeMult: 1.36, procMult: 1.75, cdMult: 0.80 },
+    5: { lv: 5, visualTier: 3, label: 'Lv.5 觉醒', dmgMult: 3.75, sizeMult: 1.54, procMult: 2.20, cdMult: 0.72 }
+  };
+
+  // Backward-compat alias for art_vfx.js sprite tiers (1, 2, 3)
+  const TIER_CONFIG = {
+    1: { star: '★1', dmgMult: 1.0, sizeMult: 1.0, procMult: 1.0, badgeColor: '#94a3b8' },
+    2: { star: '★2', dmgMult: 1.92, sizeMult: 1.26, procMult: 1.45, badgeColor: '#38bdf8' },
+    3: { star: '★3', dmgMult: 3.75, sizeMult: 1.54, procMult: 2.20, badgeColor: '#f59e0b' }
+  };
+
   const HEROES = {
     gale: {
-      id: 'gale', name: '疾风剑圣', icon: '⚙️', tag: '高频连斩',
-      desc: '转速+15%，冲锋连斩返能仅需4目标',
-      inner: ['saw', 'saw'], outer: [],
+      id: 'gale',
+      name: '疾风剑圣',
+      icon: '⚙️',
+      tag: '极速连斩',
+      desc: '转速+15%，冲锋4连斩即返能；初始携带 Lv.2 精钢旋风锯',
+      startInner: [{ id: 'saw', level: 2 }],
+      startOuter: [],
+      bonusOuterSlot: 0,
       palette: { shell: '#1e3a5f', rim: '#38bdf8', eye: '#7dd3fc', scarf: '#ef4444' }
     },
     magma: {
-      id: 'magma', name: '熔岩铁卫', icon: '🔥', tag: '爆裂重甲',
-      desc: '开局激活【爆裂伐木】，护甲+2，爆炸伤害+25%',
-      inner: ['flame', 'drill'], outer: [],
+      id: 'magma',
+      name: '熔岩铁卫',
+      icon: '🔥',
+      tag: '爆裂重甲',
+      desc: '开局双武激活【爆裂伐木】，木甲+2，爆炸与灼烧伤害+25%',
+      startInner: [{ id: 'flame', level: 1 }, { id: 'drill', level: 1 }],
+      startOuter: [],
+      bonusOuterSlot: 0,
       palette: { shell: '#3b1512', rim: '#f59e0b', eye: '#fde047', scarf: '#f97316' }
     },
     astral: {
-      id: 'astral', name: '星界魔导', icon: '⚡', tag: '双环雷冰',
-      desc: '开局双环激活【超导雷狱】，磁吸+40%，秘境门更快',
-      inner: ['thunder'], outer: ['frost'],
+      id: 'astral',
+      name: '星界魔导',
+      icon: '⚡',
+      tag: '双环先导',
+      desc: '额外+1外环先导槽！开局激活【超导雷狱】，磁吸+40%',
+      startInner: [{ id: 'thunder', level: 1 }],
+      startOuter: [{ id: 'frost', level: 1 }],
+      bonusOuterSlot: 1,
       palette: { shell: '#2b194d', rim: '#c084fc', eye: '#e9d5ff', scarf: '#38bdf8' }
     }
   };
 
+  // 8 Distinct Archetype Weapons across 4 Rarity Tiers (Each occupies 1 ring slot and upgrades Lv.1 -> Lv.5)
   const WEAPONS = {
     saw: {
       id: 'saw',
-      awakening: '冲锋发射巨型银色剑气',
+      rarity: 'common',
+      roleTag: '高频伐木',
       name: '精钢旋风锯',
       icon: '🪚',
-      desc: '高频均衡切割，稳定输出成片木林与怪潮',
+      desc: '近身超高频电锯切割，对树木额外造成 +40% 伐木伤害',
+      lv3Perk: '双联撕裂：命中叠加撕裂流血，命中冷却再降 15%',
+      awakening: '裂风飞锯：冲锋挥出银白巨型剑气，每切6次弹射回旋副锯',
       costWood: 16,
       costCrystal: 0,
-      baseDmg: 16,
+      baseDmg: 15,
       radiusSize: 14,
+      hitCdMult: 0.56,
+      knockback: 5,
+      woodMult: 1.4,
+      armorMult: 0.5,
       trailColor: '#e2e8f0',
       glowColor: '#94a3b8',
-      accentColor: '#f8fafc',
-      armorMult: 0.45
-    },
-    flame: {
-      id: 'flame',
-      awakening: '冲锋留下 3 处持续燃烧的火池',
-      name: '赤焰弯刀',
-      icon: '🔥',
-      desc: '附加灼烧并在击杀时引发烈焰爆燃连锁',
-      costWood: 22,
-      costCrystal: 0,
-      baseDmg: 20,
-      radiusSize: 16,
-      trailColor: '#fb923c',
-      glowColor: '#ef4444',
-      accentColor: '#fef08a',
-      armorMult: 0.55,
-      burnDps: 18
+      accentColor: '#f8fafc'
     },
     drill: {
       id: 'drill',
-      awakening: '击碎紫晶或金木，冲锋 +22%，额外掉落 1 份资源',
-      name: '破甲金刚钻',
+      rarity: 'common',
+      roleTag: '重击破盾',
+      name: '破甲重锤钻',
       icon: '🔩',
-      desc: '对紫晶矿、古树与Boss护盾造成 3× 破防暴击',
-      costWood: 22,
-      costCrystal: 2,
-      baseDmg: 19,
+      desc: '沉重破甲冲击，对紫晶矿、甲壳怪与首领护盾造成 3.2× 暴击',
+      lv3Perk: '震地重锤：碎晶或命中精英时震退并眩晕近敌 0.65 秒',
+      awakening: '地脉崩裂：击碎紫晶或金树返还25%冲锋并额外爆出+1资源',
+      costWood: 18,
+      costCrystal: 1,
+      baseDmg: 24,
       radiusSize: 15,
+      hitCdMult: 1.18,
+      knockback: 24,
+      woodMult: 1.15,
+      armorMult: 3.2,
       trailColor: '#facc15',
       glowColor: '#eab308',
-      accentColor: '#fef9c3',
-      armorMult: 3.0
+      accentColor: '#fef9c3'
+    },
+    flame: {
+      id: 'flame',
+      rarity: 'rare',
+      roleTag: '灼烧殉爆',
+      name: '赤焰斩马刀',
+      icon: '🔥',
+      desc: '宽幅烈焰斩击点燃敌群，燃烧目标阵亡时引发火环殉爆',
+      lv3Perk: '爆燃蔓延：殉爆范围扩大 35%，并将烈焰传染给周围目标',
+      awakening: '焚天业火：每次彗星冲锋沿途铺下 3 处持续灼烧的熔岩火海',
+      costWood: 22,
+      costCrystal: 2,
+      baseDmg: 21,
+      radiusSize: 17,
+      hitCdMult: 0.95,
+      knockback: 11,
+      woodMult: 1.2,
+      armorMult: 0.65,
+      burnDps: 22,
+      trailColor: '#fb923c',
+      glowColor: '#ef4444',
+      accentColor: '#fef08a'
     },
     frost: {
       id: 'frost',
-      awakening: '每 3.5 秒释放冰环，冻结周围敌人 2 秒',
-      name: '凛冬战斧',
+      rarity: 'rare',
+      roleTag: '冰控斩杀',
+      name: '凛冬冰魄斧',
       icon: '❄️',
-      desc: '减速目标45%，直接冰碎斩杀30%血以下敌人',
-      costWood: 20,
-      costCrystal: 4,
-      baseDmg: 22,
-      radiusSize: 17,
+      desc: '寒气重斧减速目标 45%，直接冰碎秒杀 28% 血以下普通魔物',
+      lv3Perk: '极寒刺骨：冰碎斩杀线提至 34%，冰冻目标所受全伤害 +20%',
+      awakening: '绝对零度：每 3.2 秒自动爆发凛冬冰环，冻结周围敌群 2 秒',
+      costWood: 22,
+      costCrystal: 3,
+      baseDmg: 23,
+      radiusSize: 18,
+      hitCdMult: 1.0,
+      knockback: 14,
+      woodMult: 1.0,
+      armorMult: 0.85,
+      chillDur: 2.0,
       trailColor: '#38bdf8',
       glowColor: '#0284c7',
-      accentColor: '#e0f2fe',
-      armorMult: 0.75,
-      chillDur: 1.8
+      accentColor: '#e0f2fe'
     },
     thunder: {
       id: 'thunder',
-      awakening: '每触发 4 次连锁闪电，落雷造成 120 点范围伤害',
-      name: '雷鸣手里剑',
+      rarity: 'epic',
+      roleTag: '连锁雷电',
+      name: '雷鸣御剑轮',
       icon: '⚡',
-      desc: '高频弹射连锁闪电，瞬间麻痹并清扫群怪',
-      costWood: 18,
+      desc: '命中唤出紫电弧光，在远近敌群间高速弹射 4 次清扫战场',
+      lv3Perk: '高压雷网：闪电弹射目标 +2，雷击伤害 +35% 并附加感电',
+      awakening: '九天落雷：每第 4 次雷击召唤贯通天地的雷柱轰炸高血目标',
+      costWood: 25,
       costCrystal: 5,
-      baseDmg: 18,
-      radiusSize: 15,
+      baseDmg: 20,
+      radiusSize: 16,
+      hitCdMult: 0.88,
+      knockback: 8,
+      woodMult: 1.0,
+      armorMult: 0.95,
+      chainCount: 4,
       trailColor: '#c084fc',
       glowColor: '#9333ea',
-      accentColor: '#f3e8ff',
-      armorMult: 0.85,
-      chainCount: 4
+      accentColor: '#f3e8ff'
     },
     vamp: {
       id: 'vamp',
-      awakening: '冲锋发射猩红剑气，每收割 24 个目标额外回复 1 点生命',
+      rarity: 'epic',
+      roleTag: '广域汲取',
       name: '猩红夺魂镰',
       icon: '🌙',
-      desc: '超大挥砍弧度，每收割16个目标回复护甲或生命',
-      costWood: 20,
+      desc: '超大扇面收割群怪，每收割 15 个目标自动修复 1 层木甲',
+      lv3Perk: '血月回响：收割需求降至 10，满甲时转化为临时血月金甲',
+      awakening: '永夜神镰：冲锋挥出巨型猩红剑气，每收割 20 目标回复 1❤️',
+      costWood: 26,
       costCrystal: 6,
-      baseDmg: 25,
-      radiusSize: 19,
+      baseDmg: 26,
+      radiusSize: 20,
+      hitCdMult: 0.96,
+      knockback: 13,
+      woodMult: 1.05,
+      armorMult: 0.85,
       trailColor: '#fb7185',
       glowColor: '#e11d48',
-      accentColor: '#ffe4e6',
-      armorMult: 0.8
+      accentColor: '#ffe4e6'
+    },
+    boomerang: {
+      id: 'boomerang',
+      rarity: 'legendary',
+      roleTag: '脱环回旋',
+      name: '苍穹回旋风轮',
+      icon: '🌀',
+      desc: '每隔 1.55 秒脱环飞射穿透整排树林与敌群，并牵引战利品飞回',
+      lv3Perk: '双生天风：每次交叉射出 2 枚回旋风轮，往返穿透伤害 +35%',
+      awakening: '万象天引：齐射 3 枚巨型青金神轮盘旋绞杀，强力聚拢掉落物',
+      costWood: 32,
+      costCrystal: 9,
+      baseDmg: 29,
+      radiusSize: 18,
+      hitCdMult: 0.85,
+      knockback: 12,
+      woodMult: 1.25,
+      armorMult: 1.25,
+      throwInterval: 1.55,
+      trailColor: '#2dd4bf',
+      glowColor: '#10b981',
+      accentColor: '#ccfbf1'
+    },
+    laser: {
+      id: 'laser',
+      rarity: 'legendary',
+      roleTag: '贯穿圣光',
+      metaUnlockCost: 25,
+      name: '曜阳圣光棱镜',
+      icon: '☀️',
+      desc: '浮游棱镜每 1.35 秒锁定强敌射出贯穿直线的 100% 破甲圣光束',
+      lv3Perk: '日冕聚焦：圣光束加宽 45% 且射程延长，命中首领额外爆闪',
+      awakening: '破晓歼星：每次齐射 3 道贯穿全屏的黄金歼星光束蒸发战线',
+      costWood: 34,
+      costCrystal: 10,
+      baseDmg: 32,
+      radiusSize: 16,
+      hitCdMult: 0.92,
+      knockback: 9,
+      woodMult: 1.1,
+      armorMult: 2.2,
+      beamInterval: 1.35,
+      trailColor: '#fde047',
+      glowColor: '#f59e0b',
+      accentColor: '#ffffff'
     }
   };
 
   const SYNERGIES = [
     {
-      key: 'steam', icon: '🔥❄️', name: '冰火融爆', recipe: '火焰 + 冰霜',
-      effect: '火击冰冻或冰击灼烧时引发 55 点范围伤害，削弱紫晶与首领护甲 3 秒。每个目标冷却 1.2 秒。'
+      key: 'steam', icon: '🔥❄️', name: '冰火融爆', recipe: '赤焰刀 + 冰魄斧',
+      effect: '火击冰冻或冰击灼烧引发蒸汽爆破（65 范围伤 + 削甲 3 秒）。'
     },
     {
-      key: 'conduct', icon: '⚡❄️', name: '超导雷狱', recipe: '雷电 + 冰霜或钻头',
-      effect: '闪电额外弹射 2 次，感电敌人受到的伤害提高 25%，持续 2.5 秒。'
+      key: 'conduct', icon: '⚡❄️', name: '超导雷狱', recipe: '御剑轮 + 冰魄斧/重锤钻',
+      effect: '闪电额外弹射 +2 次，感电目标所受伤害提高 25%。'
     },
     {
-      key: 'timber', icon: '🔩🔥', name: '爆裂伐木', recipe: '钻头 + 火焰',
-      effect: '伐倒树木时发射 3 枚追踪火木刺，每枚对附近敌人造成 42 点伤害。'
+      key: 'timber', icon: '🔩🔥', name: '爆裂伐木', recipe: '重锤钻 + 赤焰刀',
+      effect: '伐倒树木自动发射 3 枚追踪火木刺轰击附近魔物。'
     },
     {
       key: 'crimson', icon: '🌙🪚', name: '猩红风暴', recipe: '夺魂镰 + 旋风锯',
-      effect: '双环转速提高 20%，每 11 点收割回复木甲，满甲时可额外获得 1 层临时护甲。'
+      effect: '双环转速 +20%，夺魂镰收割计数加快并可叠超额护甲。'
+    },
+    {
+      key: 'sky_storm', icon: '🌀⚡', name: '天穹雷暴', recipe: '回旋风轮 + 御剑轮',
+      effect: '回旋风轮飞行途中自动向沿途敌群劈落连锁闪电！'
+    },
+    {
+      key: 'solar_flare', icon: '☀️🔥', name: '曜阳焚世', recipe: '圣光棱镜 + 赤焰刀',
+      effect: '贯穿圣光束引爆目标烈焰火环，对整条直线附加高额灼烧！'
     }
   ];
 
-  const TIER_CONFIG = {
-    1: { star: '★1', dmgMult: 1.0, sizeMult: 1.0, procMult: 1.0, badgeColor: '#94a3b8' },
-    2: { star: '★2', dmgMult: 2.35, sizeMult: 1.28, procMult: 1.5, badgeColor: '#38bdf8' },
-    3: { star: '★3', dmgMult: 5.5, sizeMult: 1.58, procMult: 2.2, badgeColor: '#f59e0b' }
-  };
+  // Stage-gated base slot unlocks (before Meta Sanctuary permanent slot upgrades; hard cap 5 Inner + 5 Outer)
+  const MAX_RING_CAP = 5;
+
+  // Outer-Game Meta Sanctuary Upgrades (Purchased with permanent Star Cores ✨)
+  const META_UPGRADES = [
+    {
+      id: 'inner_slot',
+      category: 'slot',
+      name: '内环核心扩槽',
+      icon: '⚙️',
+      desc: '永久增加 +1 内环可用武器槽（第1关即生效，上限5槽）',
+      costs: [20, 55],
+      maxLv: 2
+    },
+    {
+      id: 'outer_slot',
+      category: 'slot',
+      name: '外环先导扩槽',
+      icon: '🛸',
+      desc: '永久增加 +1 外环可用武器槽（Lv.1即可在第1关提前开启外环！）',
+      costs: [25, 65],
+      maxLv: 2
+    },
+    {
+      id: 'furnace',
+      category: 'talent',
+      name: '星辰动力炉',
+      icon: '❤️',
+      desc: '每级开局原木 +12，且第 1/3/5 级永久提升 +1 核心生命上限',
+      costs: [12, 22, 36, 52, 75],
+      maxLv: 5
+    },
+    {
+      id: 'fortune',
+      category: 'talent',
+      name: '神匠锻造运',
+      icon: '👑',
+      desc: '选卡与工坊刷出【史诗 / 传说】高阶武器的权重每级 +18%',
+      costs: [15, 28, 44, 64, 90],
+      maxLv: 5
+    },
+    {
+      id: 'overclock',
+      category: 'talent',
+      name: '超频发条芯',
+      icon: '⚡',
+      desc: '全局双环转速每级 +7%，彗星冲锋充能速度每级 +9%',
+      costs: [14, 26, 40, 58, 82],
+      maxLv: 5
+    },
+    {
+      id: 'bounty',
+      category: 'talent',
+      name: '秘境聚宝阵',
+      icon: '✨',
+      desc: '局内木材紫晶收益每级 +8%，结算【秘境星核】每级 +15%',
+      costs: [15, 28, 45, 65, 90],
+      maxLv: 5
+    }
+  ];
 
   const CHASSIS_UPGRADES = [
     {
       id: 'rpm',
       name: '涡轮发条增压',
       icon: '⚙️',
-      desc: '内外刀环旋转切割速度 +22%',
+      desc: '本局内外刀环旋转切割速度 +20%',
       baseWood: 18,
       baseCrystal: 0,
-      maxLv: 6
+      maxLv: 5
     },
     {
       id: 'dash',
       name: '彗星推进引擎',
       icon: '☄️',
-      desc: '冲锋斩充能上限/速度提升，冲锋伤害+30%',
+      desc: '冲锋斩充能上限/速度提升，冲锋伤害 +30%',
       baseWood: 20,
       baseCrystal: 3,
       maxLv: 5
@@ -802,7 +1605,7 @@ SOFTWARE.
       id: 'forestry',
       name: '丰饶秘境祝福',
       icon: '🌳',
-      desc: '黄金古树、紫晶与爆裂菇刷新+30%，掉落+20%',
+      desc: '黄金古树、紫晶与爆裂菇刷新 +30%，掉落 +20%',
       baseWood: 15,
       baseCrystal: 0,
       maxLv: 5
@@ -811,17 +1614,23 @@ SOFTWARE.
       id: 'magnet',
       name: '引力护盾核心',
       icon: '🧲',
-      desc: '拾取磁吸范围+35%，背部护甲木块上限+2',
+      desc: '拾取磁吸范围 +35%，背部护甲木块上限 +2',
       baseWood: 16,
       baseCrystal: 2,
       maxLv: 5
     }
   ];
 
+  // 5 Escalating Chapter Stages with clear slot progression, biome shifts & rarity drop ramps
   const WAVES = [
     {
       wave: 1,
-      name: '第一波 · 翠林初醒',
+      chapter: '第一章',
+      name: '第一章 · 晨曦翠林',
+      milestoneHint: '初始开启内环 2 槽 · 熟悉冲锋与武器升级',
+      baseInnerSlots: 2,
+      baseOuterSlots: 0,
+      rarityWeights: { common: 56, rare: 34, epic: 10, legendary: 0 },
       duration: 42,
       treeTarget: 38,
       crystalTarget: 9,
@@ -829,59 +1638,84 @@ SOFTWARE.
       spawnInterval: 1.15,
       maxEnemies: 34,
       enemyMix: { slime: 0.85, beetle: 0.15, boar: 0 },
-      skyTint: 'day'
+      skyTint: 'day',
+      coreReward: 12
     },
     {
       wave: 2,
-      name: '第二波 · 紫晶矿脉',
+      chapter: '第二章',
+      name: '第二章 · 鎏金晶谷',
+      milestoneHint: '🔓 外环刀槽开启 (内3+外1) · 传说神兵加入卡池！',
+      baseInnerSlots: 3,
+      baseOuterSlots: 1,
+      rarityWeights: { common: 38, rare: 38, epic: 18, legendary: 6 },
       duration: 48,
-      treeTarget: 56,
+      treeTarget: 54,
       crystalTarget: 22,
       shroomTarget: 9,
-      spawnInterval: 0.9,
+      spawnInterval: 0.88,
       maxEnemies: 46,
-      enemyMix: { slime: 0.55, beetle: 0.3, boar: 0.15 },
-      skyTint: 'golden'
+      enemyMix: { slime: 0.52, beetle: 0.33, boar: 0.15 },
+      skyTint: 'golden',
+      coreReward: 18
     },
     {
       wave: 3,
-      name: '第三波 · 千年树精长老 (BOSS)',
+      chapter: '第三章',
+      name: '第三章 · 古树祭坛 (首领)',
+      milestoneHint: '🔓 外环扩容 (内3+外2) · 击败树精必掉高阶神兵秘匣！',
+      baseInnerSlots: 3,
+      baseOuterSlots: 2,
+      rarityWeights: { common: 26, rare: 38, epic: 25, legendary: 11 },
       duration: 60,
       treeTarget: 54,
       crystalTarget: 20,
       shroomTarget: 10,
-      spawnInterval: 0.85,
+      spawnInterval: 0.84,
       maxEnemies: 50,
-      enemyMix: { slime: 0.5, beetle: 0.3, boar: 0.2 },
+      enemyMix: { slime: 0.48, beetle: 0.32, boar: 0.20 },
       bossType: 'treant_boss',
-      bossHp: 8200,
-      skyTint: 'dusk'
+      bossHp: 8500,
+      skyTint: 'dusk',
+      coreReward: 28
     },
     {
       wave: 4,
-      name: '第四波 · 狂暴兽潮',
+      chapter: '第四章',
+      name: '第四章 · 暗夜兽潮',
+      milestoneHint: '🔓 内环扩容 (内4+外2) · 冲击 Lv.5 终极神兵觉醒！',
+      baseInnerSlots: 4,
+      baseOuterSlots: 2,
+      rarityWeights: { common: 18, rare: 34, epic: 30, legendary: 18 },
       duration: 52,
       treeTarget: 60,
       crystalTarget: 26,
-      shroomTarget: 12,
-      spawnInterval: 0.62,
+      shroomTarget: 13,
+      spawnInterval: 0.60,
       maxEnemies: 64,
-      enemyMix: { slime: 0.4, beetle: 0.35, boar: 0.25 },
-      skyTint: 'dusk'
+      enemyMix: { slime: 0.38, beetle: 0.35, boar: 0.27 },
+      skyTint: 'dusk',
+      coreReward: 32
     },
     {
       wave: 5,
-      name: '终局波 · 紫晶魔偶帝王 (FINAL BOSS)',
+      chapter: '终章',
+      name: '终章 · 血月紫晶王庭 (帝王)',
+      milestoneHint: '🔓 终局刀阵 (内4+外3) · 决战紫晶魔偶帝王！',
+      baseInnerSlots: 4,
+      baseOuterSlots: 3,
+      rarityWeights: { common: 12, rare: 30, epic: 34, legendary: 24 },
       duration: 75,
       treeTarget: 62,
       crystalTarget: 28,
-      shroomTarget: 13,
-      spawnInterval: 0.58,
-      maxEnemies: 70,
-      enemyMix: { slime: 0.35, beetle: 0.35, boar: 0.3 },
+      shroomTarget: 14,
+      spawnInterval: 0.56,
+      maxEnemies: 72,
+      enemyMix: { slime: 0.33, beetle: 0.35, boar: 0.32 },
       bossType: 'crystal_king',
-      bossHp: 16000,
-      skyTint: 'bloodmoon'
+      bossHp: 17000,
+      skyTint: 'bloodmoon',
+      coreReward: 50
     }
   ];
 
@@ -889,10 +1723,14 @@ SOFTWARE.
     VIEW_W: 440,
     VIEW_H: 600,
     WORLD_HALF: 760,
+    MAX_RING_CAP,
+    RARITIES,
+    LEVEL_CONFIG,
+    TIER_CONFIG,
     HEROES,
     WEAPONS,
     SYNERGIES,
-    TIER_CONFIG,
+    META_UPGRADES,
     CHASSIS_UPGRADES,
     WAVES
   };
@@ -2769,6 +3607,370 @@ SOFTWARE.
           gain: 0.14
         });
       } catch (e) {}
+    },
+
+    cardReveal: function (rarity) {
+      try {
+        var r = rarity || 'common';
+        if (!canFire('cardReveal_' + r, 28)) return;
+        if (r === 'legendary') {
+          GameAudio.haptic('light');
+        }
+        if (!ensureReadyForSfx()) return;
+        var t = ctx.currentTime;
+
+        // Crisp papery card-draw flick
+        playNoise({
+          time: t,
+          pink: false,
+          filterType: 'bandpass',
+          freq: r === 'legendary' ? 3200 : 2400,
+          endFreq: r === 'legendary' ? 5200 : 3400,
+          Q: 2.2,
+          attack: 0.001,
+          dur: 0.045,
+          gain: 0.13
+        });
+
+        if (r === 'common') {
+          // Subtle crisp wooden/bell 2-note draw chime (E5 -> G5)
+          playTone({
+            time: t + 0.015,
+            type: 'triangle',
+            freq: 659.25,
+            attack: 0.003,
+            dur: 0.11,
+            gain: 0.13
+          });
+          playTone({
+            time: t + 0.06,
+            type: 'sine',
+            freq: 783.99,
+            attack: 0.003,
+            dur: 0.14,
+            gain: 0.12
+          });
+        } else if (r === 'rare') {
+          // Bright azure crystalline triad (C5 -> E5 -> G5)
+          var rareNotes = [523.25, 659.25, 783.99];
+          for (var i = 0; i < rareNotes.length; i++) {
+            var nt = t + 0.015 + i * 0.042;
+            playTone({
+              time: nt,
+              type: 'triangle',
+              freq: rareNotes[i],
+              attack: 0.003,
+              dur: 0.18,
+              gain: 0.14
+            });
+            playFM({
+              time: nt,
+              type: 'sine',
+              freq: rareNotes[i] * 2,
+              modFreq: rareNotes[i] * 4,
+              modIndex: 140,
+              endModIndex: 4,
+              attack: 0.002,
+              dur: 0.14,
+              gain: 0.075
+            });
+          }
+        } else if (r === 'epic') {
+          // Resonant arcane violet chord sweep (D5 -> F#5 -> A5 -> D6)
+          var epicNotes = [587.33, 739.99, 880.0, 1174.66];
+          playTone({
+            time: t + 0.02,
+            type: 'sine',
+            freq: 293.66,
+            attack: 0.008,
+            dur: 0.34,
+            gain: 0.14
+          });
+          for (var j = 0; j < epicNotes.length; j++) {
+            var et = t + 0.018 + j * 0.045;
+            playFM({
+              time: et,
+              type: 'sine',
+              freq: epicNotes[j],
+              modFreq: epicNotes[j] * 2.5,
+              modIndex: 210,
+              endModIndex: 6,
+              attack: 0.003,
+              dur: 0.24,
+              gain: 0.12
+            });
+            playTone({
+              time: et,
+              type: 'triangle',
+              freq: epicNotes[j],
+              attack: 0.004,
+              dur: 0.22,
+              gain: 0.09
+            });
+          }
+        } else {
+          // Legendary: Shimmering golden harp/bell fanfare + crystalline shimmer!
+          var harpNotes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
+          playTone({
+            time: t + 0.02,
+            type: 'triangle',
+            freq: 261.63,
+            attack: 0.01,
+            hold: 0.14,
+            dur: 0.56,
+            gain: 0.17
+          });
+          for (var k = 0; k < harpNotes.length; k++) {
+            var ht = t + 0.018 + k * 0.042;
+            var isTop = k === harpNotes.length - 1;
+            playFM({
+              time: ht,
+              type: 'sine',
+              freq: harpNotes[k],
+              modFreq: harpNotes[k] * 2.0,
+              modIndex: isTop ? 360 : 220,
+              endModIndex: 5,
+              attack: 0.002,
+              dur: isTop ? 0.54 : 0.32,
+              gain: isTop ? 0.16 : 0.115
+            });
+            playTone({
+              time: ht,
+              type: 'triangle',
+              freq: harpNotes[k],
+              attack: 0.003,
+              dur: isTop ? 0.48 : 0.24,
+              gain: 0.09
+            });
+          }
+          playNoise({
+            time: t + 0.18,
+            pink: false,
+            filterType: 'highpass',
+            freq: 5600,
+            attack: 0.006,
+            dur: 0.34,
+            gain: 0.11
+          });
+        }
+      } catch (e) {}
+    },
+
+    boomerangThrow: function () {
+      try {
+        if (!ensureReadyForSfx() || !canFire('boomerangThrow', 45)) return;
+        var t = ctx.currentTime;
+
+        // Airy slicing wind-whoosh (swept pink noise)
+        playNoise({
+          time: t,
+          pink: true,
+          filterType: 'bandpass',
+          freq: 620,
+          endFreq: 2350,
+          Q: 1.9,
+          attack: 0.008,
+          dur: 0.17,
+          gain: 0.24
+        });
+        playNoise({
+          time: t + 0.075,
+          pink: false,
+          filterType: 'bandpass',
+          freq: 2600,
+          endFreq: 880,
+          Q: 2.5,
+          attack: 0.004,
+          dur: 0.14,
+          gain: 0.14
+        });
+
+        // Rapid jade chakram blade spin pulses
+        playFM({
+          time: t + 0.01,
+          type: 'sine',
+          freq: 760,
+          endFreq: 1340,
+          modFreq: 1520,
+          modIndex: 240,
+          endModIndex: 18,
+          attack: 0.004,
+          dur: 0.10,
+          gain: 0.12
+        });
+        playFM({
+          time: t + 0.085,
+          type: 'sine',
+          freq: 920,
+          endFreq: 1560,
+          modFreq: 1840,
+          modIndex: 220,
+          endModIndex: 12,
+          attack: 0.004,
+          dur: 0.10,
+          gain: 0.10
+        });
+        playTone({
+          time: t,
+          type: 'triangle',
+          freq: 340,
+          midFreq: 680,
+          midTime: 0.07,
+          endFreq: 420,
+          attack: 0.005,
+          dur: 0.16,
+          gain: 0.13
+        });
+      } catch (e) {}
+    },
+
+    laserBeam: function () {
+      try {
+        if (!ensureReadyForSfx() || !canFire('laserBeam', 45)) return;
+        var t = ctx.currentTime;
+
+        // Crisp solar prism lock-on crystal snap
+        playFM({
+          time: t,
+          type: 'sine',
+          freq: 1960,
+          endFreq: 880,
+          modFreq: 3920,
+          modIndex: 420,
+          endModIndex: 16,
+          attack: 0.002,
+          dur: 0.13,
+          gain: 0.14
+        });
+
+        // Punchy arcane-solar sawtooth/sine harmonic laser sweep (strictly positive freqs)
+        playTone({
+          time: t,
+          type: 'sawtooth',
+          freq: 1480,
+          midFreq: 620,
+          midTime: 0.065,
+          endFreq: 260,
+          filterType: 'lowpass',
+          filterFreq: 4200,
+          filterEndFreq: 780,
+          filterQ: 2.4,
+          attack: 0.002,
+          dur: 0.21,
+          gain: 0.20
+        });
+        playTone({
+          time: t + 0.004,
+          type: 'sine',
+          freq: 980,
+          endFreq: 220,
+          attack: 0.002,
+          dur: 0.22,
+          gain: 0.18
+        });
+
+        // Weighty energy discharge sub-thump + solar sizzle
+        playTone({
+          time: t,
+          type: 'sine',
+          freq: 175,
+          endFreq: 56,
+          attack: 0.002,
+          dur: 0.13,
+          gain: 0.26
+        });
+        playNoise({
+          time: t,
+          pink: false,
+          filterType: 'highpass',
+          freq: 3400,
+          endFreq: 1800,
+          attack: 0.002,
+          dur: 0.14,
+          gain: 0.15
+        });
+      } catch (e) {}
+    },
+
+    metaUpgrade: function () {
+      try {
+        if (!canFire('metaUpgrade', 60)) return;
+        GameAudio.haptic('medium');
+        if (!ensureReadyForSfx()) return;
+        var t = ctx.currentTime;
+
+        // Warm sanctuary anvil strike + forge spark
+        playTone({
+          time: t,
+          type: 'triangle',
+          freq: 155,
+          endFreq: 58,
+          attack: 0.002,
+          dur: 0.16,
+          gain: 0.30
+        });
+        playFM({
+          time: t,
+          type: 'sine',
+          freq: 440,
+          endFreq: 438,
+          modFreq: 1188,
+          modIndex: 520,
+          endModIndex: 10,
+          attack: 0.002,
+          dur: 0.28,
+          gain: 0.18
+        });
+        playNoise({
+          time: t,
+          pink: false,
+          filterType: 'bandpass',
+          freq: 3600,
+          endFreq: 5400,
+          Q: 2.0,
+          attack: 0.001,
+          dur: 0.07,
+          gain: 0.14
+        });
+
+        // Rising starlight permanent-unlock chord (F4 -> A4 -> C5 -> E5 -> G5 -> C6)
+        var chord = [349.23, 440.0, 523.25, 659.25, 783.99, 1046.5];
+        for (var i = 0; i < chord.length; i++) {
+          var ct = t + 0.045 + i * 0.046;
+          var isPeak = i === chord.length - 1;
+          playTone({
+            time: ct,
+            type: 'triangle',
+            freq: chord[i],
+            attack: 0.006,
+            hold: isPeak ? 0.12 : 0.04,
+            dur: isPeak ? 0.56 : 0.36,
+            gain: isPeak ? 0.15 : 0.115
+          });
+          playFM({
+            time: ct,
+            type: 'sine',
+            freq: chord[i] * 2,
+            modFreq: chord[i] * 4,
+            modIndex: 180,
+            endModIndex: 4,
+            attack: 0.004,
+            dur: isPeak ? 0.48 : 0.26,
+            gain: 0.065
+          });
+        }
+
+        // Celestial starlight shimmer tail
+        playNoise({
+          time: t + 0.22,
+          pink: false,
+          filterType: 'highpass',
+          freq: 5200,
+          attack: 0.01,
+          dur: 0.34,
+          gain: 0.10
+        });
+      } catch (e) {}
     }
   };
 
@@ -2793,9 +3995,11 @@ SOFTWARE.
   const MAX_SLASHES = 64;
   const MAX_SHOCKWAVES = 48;
   const MAX_LIGHTNINGS = 36;
+  const MAX_LASERS = 24;
   const MAX_POPUPS = 72;
 
   const SpriteCache = Object.create(null);
+  const IconURLCache = Object.create(null);
   let artInitialized = false;
 
   const previewSizes = new WeakMap();
@@ -4024,6 +5228,278 @@ SOFTWARE.
         ctx.lineWidth = 1.4;
         ctx.strokeStyle = '#1f060d';
         ctx.stroke();
+      } else if (weaponId === 'boomerang') {
+        // 苍穹回旋风轮: Emerald-turquoise & gleaming gold 4-wing curved wind-chakram
+        const outerR = tier === 1 ? 25 : tier === 2 ? 27.5 : 30;
+        const innerRingR = tier === 1 ? 9.5 : tier === 2 ? 11.2 : 12.2;
+
+        // ★3 radiant turquoise-gold outer celestial aura
+        if (tier === 3) {
+          const cg = ctx.createRadialGradient(0, 0, 5, 0, 0, 34);
+          cg.addColorStop(0, 'rgba(253, 224, 71, 0.34)');
+          cg.addColorStop(0.55, 'rgba(45, 212, 191, 0.26)');
+          cg.addColorStop(1, 'rgba(45, 212, 191, 0)');
+          ctx.fillStyle = cg;
+          ctx.beginPath();
+          ctx.arc(0, 0, 34, 0, TAU);
+          ctx.fill();
+        }
+
+        // ★2 / ★3 secondary under-layer turquoise wind-fins
+        if (tier >= 2) {
+          for (let i = 0; i < 4; i++) {
+            ctx.save();
+            ctx.rotate((i / 4) * TAU + Math.PI / 4);
+            ctx.beginPath();
+            ctx.moveTo(innerRingR - 1, -3.5);
+            ctx.quadraticCurveTo(outerR * 0.62, -10, outerR * 0.86, 2.5);
+            ctx.quadraticCurveTo(outerR * 0.48, 3.8, innerRingR - 1, 3.2);
+            ctx.closePath();
+            const subGrad = ctx.createLinearGradient(innerRingR, -8, outerR * 0.86, 4);
+            subGrad.addColorStop(0, '#0f766e');
+            subGrad.addColorStop(0.55, tier === 3 ? '#fde047' : '#2dd4bf');
+            subGrad.addColorStop(1, '#ccfbf1');
+            ctx.fillStyle = subGrad;
+            ctx.fill();
+            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = '#042f2e';
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Primary 4 curved jade-steel & gilded wind-chakram wings
+        for (let i = 0; i < 4; i++) {
+          ctx.save();
+          ctx.rotate((i / 4) * TAU);
+
+          ctx.beginPath();
+          ctx.moveTo(innerRingR - 2, -5.2);
+          ctx.bezierCurveTo(
+            outerR * 0.45, -14.5,
+            outerR * 0.94, -8.5,
+            outerR, 6.2
+          );
+          ctx.bezierCurveTo(
+            outerR * 0.72, 1.2,
+            outerR * 0.42, 2.4,
+            innerRingR - 1, 4.4
+          );
+          ctx.closePath();
+
+          const bg = ctx.createLinearGradient(innerRingR * 0.5, -12, outerR, 6);
+          if (tier === 3) {
+            bg.addColorStop(0, '#0f766e');
+            bg.addColorStop(0.36, '#14b8a6');
+            bg.addColorStop(0.72, '#fde047');
+            bg.addColorStop(1, '#ffffff');
+          } else if (tier === 2) {
+            bg.addColorStop(0, '#115e59');
+            bg.addColorStop(0.42, '#2dd4bf');
+            bg.addColorStop(0.82, '#99f6e4');
+            bg.addColorStop(1, '#fef08a');
+          } else {
+            bg.addColorStop(0, '#134e4a');
+            bg.addColorStop(0.5, '#2dd4bf');
+            bg.addColorStop(0.88, '#99f6e4');
+            bg.addColorStop(1, '#ffffff');
+          }
+          ctx.fillStyle = bg;
+          ctx.fill();
+          ctx.lineWidth = 1.9;
+          ctx.strokeStyle = '#042f2e';
+          ctx.stroke();
+
+          // Leading wind-razor gleam
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = tier === 3 ? 2.1 : 1.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(outerR * 0.36, -9.2);
+          ctx.quadraticCurveTo(outerR * 0.78, -7.2, outerR - 1.2, 4.5);
+          ctx.stroke();
+
+          // Gold filigree vane accent on ★2 & ★3
+          if (tier >= 2) {
+            ctx.strokeStyle = tier === 3 ? '#f59e0b' : '#fde047';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(innerRingR + 1, -1.5);
+            ctx.quadraticCurveTo(outerR * 0.52, -5.5, outerR * 0.74, -0.5);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Gilded vortex hub ring
+        ctx.beginPath();
+        ctx.arc(0, 0, innerRingR, 0, TAU);
+        const hubGrad = ctx.createRadialGradient(-2, -2, 1, 0, 0, innerRingR);
+        hubGrad.addColorStop(0, '#fef08a');
+        hubGrad.addColorStop(0.55, '#eab308');
+        hubGrad.addColorStop(1, '#854d0e');
+        ctx.fillStyle = hubGrad;
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = '#042f2e';
+        ctx.stroke();
+
+        // Glowing jade vortex core
+        ctx.beginPath();
+        ctx.arc(0, 0, innerRingR * 0.56, 0, TAU);
+        ctx.fillStyle = tier === 3 ? '#ffffff' : '#5eead4';
+        ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = '#0f766e';
+        ctx.stroke();
+
+        if (tier === 3) {
+          glint(ctx, 0, 0, 7.5, '#ccfbf1');
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(-1.8, -1.8, 1.8, 0, TAU);
+          ctx.fill();
+        }
+      } else if (weaponId === 'laser') {
+        // 曜阳圣光棱镜: Floating ornate golden-white sun-crystal octahedron prism
+        // Ambient solar radiance
+        const sunAura = ctx.createRadialGradient(0, 0, 3, 0, 0, tier === 3 ? 34 : 28);
+        sunAura.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+        sunAura.addColorStop(0.45, 'rgba(253, 224, 71, 0.34)');
+        sunAura.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = sunAura;
+        ctx.beginPath();
+        ctx.arc(0, 0, tier === 3 ? 34 : 28, 0, TAU);
+        ctx.fill();
+
+        // ★3 Seraphim sun-crown solar rays behind astrolabe
+        if (tier === 3) {
+          for (let i = 0; i < 8; i++) {
+            const ang = (i / 8) * TAU;
+            const isMajor = i % 2 === 0;
+            const rInner = 15.5;
+            const rTip = isMajor ? 32 : 25.5;
+            const spread = isMajor ? 0.16 : 0.12;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(ang - spread) * rInner, Math.sin(ang - spread) * rInner);
+            ctx.lineTo(Math.cos(ang) * rTip, Math.sin(ang) * rTip);
+            ctx.lineTo(Math.cos(ang + spread) * rInner, Math.sin(ang + spread) * rInner);
+            ctx.closePath();
+            ctx.fillStyle = isMajor ? '#fde047' : '#fbbf24';
+            ctx.fill();
+            ctx.lineWidth = 1.2;
+            ctx.strokeStyle = '#78350f';
+            ctx.stroke();
+          }
+        }
+
+        // ★2 / ★3 Golden solar astrolabe halo ring
+        if (tier >= 2) {
+          const haloR = tier === 3 ? 21.5 : 19.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, haloR, 0, TAU);
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = 4.6;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, haloR, 0, TAU);
+          ctx.strokeStyle = tier === 3 ? '#fef08a' : '#facc15';
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+
+          // Cardinal astrolabe golden finial studs
+          for (let i = 0; i < 4; i++) {
+            const a = (i / 4) * TAU;
+            const sx = Math.cos(a) * haloR;
+            const sy = Math.sin(a) * haloR;
+            ctx.beginPath();
+            ctx.arc(sx, sy, tier === 3 ? 3.2 : 2.6, 0, TAU);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = '#b45309';
+            ctx.stroke();
+          }
+        }
+
+        // Floating golden-white sun-crystal octahedron prism (oriented forward +X)
+        const lenX = tier === 1 ? 22 : tier === 2 ? 23.5 : 25.5;
+        const widY = tier === 1 ? 14 : tier === 2 ? 15.2 : 16.5;
+
+        // Top-left lit facet
+        ctx.beginPath();
+        ctx.moveTo(0, -widY);
+        ctx.lineTo(lenX, 0);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+
+        // Top-right warm gold facet
+        ctx.beginPath();
+        ctx.moveTo(0, -widY);
+        ctx.lineTo(-lenX * 0.78, 0);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fillStyle = '#fef08a';
+        ctx.fill();
+
+        // Bottom-front solar amber facet
+        ctx.beginPath();
+        ctx.moveTo(0, widY);
+        ctx.lineTo(lenX, 0);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fillStyle = '#facc15';
+        ctx.fill();
+
+        // Bottom-rear deep burnished gold facet
+        ctx.beginPath();
+        ctx.moveTo(0, widY);
+        ctx.lineTo(-lenX * 0.78, 0);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fillStyle = '#d97706';
+        ctx.fill();
+
+        // Crisp dark-bronze outer crystal bevel
+        ctx.beginPath();
+        ctx.moveTo(lenX, 0);
+        ctx.lineTo(0, -widY);
+        ctx.lineTo(-lenX * 0.78, 0);
+        ctx.lineTo(0, widY);
+        ctx.closePath();
+        ctx.lineWidth = 2.0;
+        ctx.strokeStyle = '#451a03';
+        ctx.stroke();
+
+        // Facet ridge lines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-lenX * 0.74, 0);
+        ctx.lineTo(lenX - 1, 0);
+        ctx.moveTo(0, -widY + 1);
+        ctx.lineTo(0, widY - 1);
+        ctx.stroke();
+
+        // Blazing inner sun-diamond core
+        ctx.beginPath();
+        ctx.moveTo(lenX * 0.36, 0);
+        ctx.lineTo(0, -widY * 0.38);
+        ctx.lineTo(-lenX * 0.30, 0);
+        ctx.lineTo(0, widY * 0.38);
+        ctx.closePath();
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = '#f59e0b';
+        ctx.stroke();
+
+        // Specular solar glint
+        glint(ctx, lenX * 0.12, -widY * 0.12, tier === 3 ? 8.5 : 6.2, '#ffffff');
       }
 
       ctx.restore();
@@ -4060,6 +5536,21 @@ SOFTWARE.
         ctx.lineTo(0, -2.5);
         ctx.lineTo(4, 0);
         ctx.lineTo(0, 2.5);
+      } else if (id === 'boomerang') {
+        ctx.fillStyle = '#2dd4bf';
+        ctx.moveTo(-4.5, 2);
+        ctx.quadraticCurveTo(0, -4.2, 4.5, -1.2);
+        ctx.quadraticCurveTo(0.8, 0.2, -4.5, 2);
+      } else if (id === 'laser') {
+        ctx.fillStyle = '#fde047';
+        ctx.moveTo(0, -4.5);
+        ctx.lineTo(1.4, -1.4);
+        ctx.lineTo(4.5, 0);
+        ctx.lineTo(1.4, 1.4);
+        ctx.lineTo(0, 4.5);
+        ctx.lineTo(-1.4, 1.4);
+        ctx.lineTo(-4.5, 0);
+        ctx.lineTo(-1.4, -1.4);
       } else {
         ctx.fillStyle = id === 'drill' ? '#ffbe21' : '#c9e5ff';
         ctx.moveTo(-5, 0);
@@ -4069,7 +5560,7 @@ SOFTWARE.
       }
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.83)';
+      ctx.fillStyle = id === 'boomerang' ? '#fde047' : 'rgba(255,255,255,0.88)';
       ctx.fillRect(0, -0.5, 2, 1);
     });
   }
@@ -4183,7 +5674,7 @@ SOFTWARE.
       SpriteCache['meadow_' + sky] = [0, 1, 2, 3].map(k => buildMeadowDetail(SKY_PALETTES[sky], k));
     }
 
-    const weaponIds = ['saw', 'flame', 'drill', 'frost', 'thunder', 'vamp'];
+    const weaponIds = ['saw', 'flame', 'drill', 'frost', 'thunder', 'vamp', 'boomerang', 'laser'];
     for (let i = 0; i < weaponIds.length; i++) {
       const wid = weaponIds[i];
       SpriteCache['fleck_' + wid] = buildBladeFleck(wid);
@@ -5986,16 +7477,58 @@ SOFTWARE.
     ctx.restore();
   }
 
+  function getWeaponIconURL(weaponId, visualTier) {
+    initArt();
+    const wid = weaponId || 'saw';
+    const tier = clamp(Math.round(safeNum(visualTier, 1)), 1, 3);
+    const key = 'weapon_' + wid + '_' + tier;
+    if (Object.prototype.hasOwnProperty.call(IconURLCache, key)) {
+      return IconURLCache[key];
+    }
+    const sprite = SpriteCache[key] || SpriteCache.weapon_saw_1;
+    let url = '';
+    try {
+      if (sprite && sprite.canvas && typeof sprite.canvas.toDataURL === 'function') {
+        url = sprite.canvas.toDataURL('image/png') || '';
+      }
+    } catch (e) {
+      url = '';
+    }
+    IconURLCache[key] = url;
+    return url;
+  }
+
+  function resolveWeaponTier(wItem) {
+    if (!wItem) return 1;
+    const rawTier = safeNum(wItem.tier, 0);
+    if (rawTier > 0) return clamp(Math.round(rawTier), 1, 3);
+    const lv = safeNum(wItem.level, 1);
+    return clamp(lv >= 5 ? 3 : lv >= 3 ? 2 : 1, 1, 3);
+  }
+
+  function resolveWeaponSizeMult(wItem, tier) {
+    const LEVEL_CFG = (window.GameData && window.GameData.LEVEL_CONFIG) || {};
+    const TIER_CFG = (window.GameData && window.GameData.TIER_CONFIG) || {};
+    const lv =
+      wItem && typeof wItem.level === 'number' && Number.isFinite(wItem.level)
+        ? clamp(Math.round(wItem.level), 1, 5)
+        : 0;
+    if (lv && LEVEL_CFG[lv] && typeof LEVEL_CFG[lv].sizeMult === 'number') {
+      return LEVEL_CFG[lv].sizeMult;
+    }
+    const tInfo = TIER_CFG[tier] || { sizeMult: 1 };
+    return safeNum(tInfo.sizeMult, 1);
+  }
+
   // ---------- 7. drawPlayerAndRings (Hero, Flowing Scarf, Shield Logs, Dual Rings & Luminous Slash Ribbons!) ----------
   function drawWeaponRingLayer(ctx, px, py, radius, baseAngle, weapons, dir, t, feverActive, dashing) {
     if (!Array.isArray(weapons) || weapons.length === 0 || radius <= 4) return;
     const WEAPONS_CFG = (window.GameData && window.GameData.WEAPONS) || {};
-    const TIER_CFG = (window.GameData && window.GameData.TIER_CONFIG) || {};
 
     // Subtle glowing engraved rune orbit track
     ctx.save();
     ctx.beginPath();
-    ctx.arc(px, py, radius, 0, TAU);
+    ctx.arc(px, py, Math.max(0.01, radius), 0, TAU);
     ctx.strokeStyle = dashing
       ? 'rgba(250, 204, 21, 0.55)'
       : feverActive
@@ -6019,9 +7552,9 @@ SOFTWARE.
       const wItem = weapons[i];
       if (!wItem) continue;
       const wid = wItem.id || 'saw';
-      const tier = clamp(safeNum(wItem.tier, 1), 1, 3);
+      const tier = resolveWeaponTier(wItem);
+      const sizeMult = resolveWeaponSizeMult(wItem, tier);
       const wInfo = WEAPONS_CFG[wid] || WEAPONS_CFG.saw || {};
-      const tInfo = TIER_CFG[tier] || { sizeMult: 1 };
 
       const theta =
         typeof wItem.angle === 'number'
@@ -6040,9 +7573,10 @@ SOFTWARE.
         hotCol = '#ffffff';
       }
 
-      const bladeHalfW = (wid === 'vamp' ? 14 : 11) * safeNum(tInfo.sizeMult, 1) * (dashing ? 1.25 : 1);
+      const baseHalfW = wid === 'vamp' ? 14 : wid === 'boomerang' ? 12.5 : wid === 'laser' ? 11.5 : 11;
+      const bladeHalfW = baseHalfW * sizeMult * (dashing ? 1.25 : 1);
       const arcSpan = Math.min(TAU / n * 0.94,
-        (wid === 'vamp' ? 1.35 : 1.04) *
+        (wid === 'vamp' ? 1.35 : wid === 'boomerang' ? 1.18 : 1.04) *
         (1 + (tier - 1) * 0.18) *
         (feverActive || dashing ? 1.42 : 1));
 
@@ -6061,7 +7595,7 @@ SOFTWARE.
         tier >= 2 || feverActive || dashing
       );
       // Analytic paths avoid spawning persistent combat particles at high RPM.
-      const fleck = SpriteCache['fleck_' + wid];
+      const fleck = SpriteCache['fleck_' + wid] || SpriteCache.fleck_saw;
       const count = n > 5 ? 2 : 3;
       for (let j = 0; j < count; j++) {
         const age = (t * 1.92 + i * 0.38 + j / count) % 1;
@@ -6071,7 +7605,11 @@ SOFTWARE.
         ctx.save();
         ctx.globalAlpha = 0.87 * Math.abs(Math.sin(Math.PI * age));
         ctx.translate(px + Math.cos(a) * r, py + Math.sin(a) * r);
-        ctx.rotate(a + dir * Math.PI * 0.5 + (wid === 'vamp' || wid === 'frost' ? age * 5 : 0));
+        ctx.rotate(
+          a +
+            dir * Math.PI * 0.5 +
+            (wid === 'vamp' || wid === 'frost' || wid === 'boomerang' || wid === 'laser' ? age * 5 : 0)
+        );
         blitCentered(ctx, fleck, 0, 0, size);
         ctx.restore();
       }
@@ -6083,8 +7621,8 @@ SOFTWARE.
       const wItem = weapons[i];
       if (!wItem) continue;
       const wid = wItem.id || 'saw';
-      const tier = clamp(safeNum(wItem.tier, 1), 1, 3);
-      const tInfo = TIER_CFG[tier] || { sizeMult: 1 };
+      const tier = resolveWeaponTier(wItem);
+      const sizeMult = resolveWeaponSizeMult(wItem, tier);
       const theta =
         typeof wItem.angle === 'number'
           ? wItem.angle
@@ -6093,15 +7631,21 @@ SOFTWARE.
       const wx = px + Math.cos(theta) * radius;
       const wy = py + Math.sin(theta) * radius;
       const sprite = SpriteCache['weapon_' + wid + '_' + tier] || SpriteCache.weapon_saw_1;
-      const wScale = 0.66 * safeNum(tInfo.sizeMult, 1) * (dashing ? 1.18 : 1);
+      const wScale = 0.66 * sizeMult * (dashing ? 1.18 : 1);
 
       ctx.save();
       ctx.translate(wx, wy);
 
-      if (wid === 'saw' || wid === 'thunder') {
+      if (wid === 'saw' || wid === 'thunder' || wid === 'boomerang') {
         // High-RPM self-spinning rotary blades
-        ctx.rotate(theta + dir * t * (wid === 'saw' ? 15 : 12));
+        const spinRate = wid === 'saw' ? 15 : wid === 'boomerang' ? 14 : 12;
+        ctx.rotate(theta + dir * t * spinRate);
         blitCentered(ctx, sprite, 0, 0, wScale, wScale);
+      } else if (wid === 'laser') {
+        // Floating solar prism with gentle harmonic resonance
+        const hover = 1 + Math.sin(t * 7 + i * 1.3) * 0.05;
+        ctx.rotate(theta + Math.sin(t * 4.5 + i) * 0.14);
+        blitCentered(ctx, sprite, 0, 0, wScale * hover, wScale * hover);
       } else {
         // Directional blades aligned radially outward, flipped on CCW outer ring so cutting edge leads!
         ctx.rotate(theta);
@@ -6117,6 +7661,117 @@ SOFTWARE.
         ctx.arc(0, 0, 3.2, 0, TAU);
         ctx.fill();
       }
+      ctx.restore();
+    }
+  }
+
+  function drawBoomerangs(ctx, boomerangs, time) {
+    if (!Array.isArray(boomerangs) || boomerangs.length === 0) return;
+    initArt();
+    const t = safeNum(time, performance.now() * 0.001);
+
+    for (let i = 0; i < boomerangs.length; i++) {
+      const b = boomerangs[i];
+      if (!b) continue;
+      const bx = safeNum(b.x, 0);
+      const by = safeNum(b.y, 0);
+      const br = Math.max(8, safeNum(b.r, 18));
+      const ang =
+        typeof b.angle === 'number' && Number.isFinite(b.angle)
+          ? b.angle
+          : t * 18 + i * 1.7;
+      const tier = resolveWeaponTier(b);
+      const lv = safeNum(b.level, 1);
+      const vx = safeNum(b.vx, 0);
+      const vy = safeNum(b.vy, 0);
+      const spd = Math.hypot(vx, vy);
+
+      // 1. Soft airborne ground shadow
+      ctx.save();
+      ctx.fillStyle = 'rgba(4, 22, 20, 0.30)';
+      ctx.beginPath();
+      ctx.ellipse(bx, by + br * 0.56, Math.max(0.01, br * 0.72), Math.max(0.01, br * 0.34), 0, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+
+      // 2. Additive turquoise-gold cyclone ring & trailing wind ribbons
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      // Trailing wind-wake streak behind flight vector
+      if (spd > 20) {
+        const dirAng = Math.atan2(vy, vx);
+        const wakeLen = clamp(br * 2.4 + spd * 0.055, br * 2.0, br * 4.2);
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(dirAng);
+        const wg = ctx.createLinearGradient(br * 0.4, 0, -wakeLen, 0);
+        wg.addColorStop(0, tier === 3 ? 'rgba(253, 224, 71, 0.50)' : 'rgba(45, 212, 191, 0.48)');
+        wg.addColorStop(0.45, 'rgba(45, 212, 191, 0.22)');
+        wg.addColorStop(1, 'rgba(16, 185, 129, 0)');
+        ctx.fillStyle = wg;
+        ctx.beginPath();
+        ctx.moveTo(br * 0.35, -br * 0.62);
+        ctx.quadraticCurveTo(-wakeLen * 0.45, -br * 0.85, -wakeLen, 0);
+        ctx.quadraticCurveTo(-wakeLen * 0.45, br * 0.85, br * 0.35, br * 0.62);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Luminous emerald-gold cyclone halo
+      const haloR = Math.max(0.01, br * (tier === 3 ? 1.85 : 1.55));
+      const cg = ctx.createRadialGradient(bx, by, Math.max(0.01, br * 0.2), bx, by, haloR);
+      cg.addColorStop(0, tier === 3 ? 'rgba(254, 240, 138, 0.46)' : 'rgba(204, 251, 241, 0.40)');
+      cg.addColorStop(0.52, 'rgba(45, 212, 191, 0.30)');
+      cg.addColorStop(1, 'rgba(16, 185, 129, 0)');
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.arc(bx, by, haloR, 0, TAU);
+      ctx.fill();
+
+      // Spinning crescent cyclone wind ribbons around the chakram
+      const ribbonCount = tier >= 3 ? 3 : 2;
+      for (let k = 0; k < ribbonCount; k++) {
+        const ra = ang + (k / ribbonCount) * TAU;
+        const rr = Math.max(4, br * (0.94 + k * 0.12));
+        drawCrescentSlashRibbon(
+          ctx,
+          bx,
+          by,
+          rr,
+          ra,
+          1,
+          1.45,
+          Math.max(2.5, br * 0.22),
+          k === 0 && tier >= 2 ? '#fde047' : '#10b981',
+          '#2dd4bf',
+          '#ffffff',
+          tier >= 2
+        );
+      }
+
+      // Vacuum swirl indicator when returning or Lv.5 awakened
+      if (b.returning || lv >= 5) {
+        ctx.strokeStyle = lv >= 5 ? 'rgba(253, 224, 71, 0.62)' : 'rgba(153, 246, 228, 0.50)';
+        ctx.lineWidth = lv >= 5 ? 2.2 : 1.6;
+        ctx.setLineDash([7, 7]);
+        ctx.lineDashOffset = -t * 48;
+        ctx.beginPath();
+        ctx.arc(bx, by, Math.max(0.01, br * 1.38), 0, TAU);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+
+      // 3. Crisp 2x HD Boomerang Sprite spinning rapidly
+      const sprite = SpriteCache['weapon_boomerang_' + tier] || SpriteCache.weapon_boomerang_1 || SpriteCache.weapon_saw_1;
+      const scale = clamp((br / 23) * (tier === 3 ? 1.08 : 1.0), 0.56, 1.72);
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.rotate(ang);
+      blitCentered(ctx, sprite, 0, 0, scale, scale);
+      glint(ctx, 0, 0, Math.max(3, br * 0.28), tier === 3 ? '#fef08a' : '#ffffff');
       ctx.restore();
     }
   }
@@ -6821,8 +8476,8 @@ SOFTWARE.
   }
 
   // ---------- 9. drawChassisPreview (Between-Wave Gear Chassis Workshop Live Preview) ----------
-  const LINK_KEYS = ['steam', 'conduct', 'timber', 'crimson'];
-  const LINK_TINTS = ['#6defff', '#bb89ff', '#ffac36', '#ff416e'];
+  const LINK_KEYS = ['steam', 'conduct', 'timber', 'crimson', 'sky_storm', 'solar_flare'];
+  const LINK_TINTS = ['#6defff', '#bb89ff', '#ffac36', '#ff416e', '#2dd4bf', '#fde047'];
 
   // Each resonance bridges the two tracks, even if its weapons share a ring.
   function drawResonanceLinks(ctx, x, y, innerR, outerR, t, active) {
@@ -6836,10 +8491,10 @@ SOFTWARE.
       const color = LINK_TINTS[i];
       const phase = (t * 0.84 + 0.37 * i) % 1;
       const dy = outerR * 0.43;
-      const end = Math.sqrt(outerR * outerR - dy * dy);
+      const end = Math.sqrt(Math.max(1, outerR * outerR - dy * dy));
       const mid = (end + innerR) / 2;
       ctx.save();
-      ctx.rotate(t * 0.42 + (i + 0.32) * Math.PI / 2);
+      ctx.rotate(t * 0.42 + (i + 0.32) * (TAU / LINK_KEYS.length));
       ctx.beginPath();
       ctx.moveTo(innerR, 0);
       ctx.bezierCurveTo(mid, 0, mid, dy, end, dy);
@@ -6876,7 +8531,70 @@ SOFTWARE.
     ctx.restore();
   }
 
-  function drawChassisPreview(canvasEl, innerWeapons, outerWeapons, time, synergies, zoom = 1, heroId = 'gale') {
+  function drawSlotCapSockets(ctx, cx, cy, R, unlocked, maxSlots, equippedCount, isOuter, t) {
+    const cap = clamp(Math.round(safeNum(maxSlots, 5)), 1, 8);
+    const open = clamp(Math.round(safeNum(unlocked, 0)), 0, cap);
+    const used = clamp(Math.round(safeNum(equippedCount, 0)), 0, cap);
+    const accentHex = isOuter ? '#facc15' : '#38bdf8';
+    const baseAngle = isOuter ? -Math.PI * 0.5 + Math.PI / cap : -Math.PI * 0.5;
+    const pulse = 0.68 + Math.sin(t * 4.2 + (isOuter ? 1.5 : 0)) * 0.32;
+
+    ctx.save();
+    for (let s = 0; s < cap; s++) {
+      const a = baseAngle + (s / cap) * TAU;
+      const sx = cx + Math.cos(a) * R;
+      const sy = cy + Math.sin(a) * R;
+
+      if (s < open) {
+        const isEmptyOpen = s >= used;
+        // Soft glowing rune socket halo
+        const hg = ctx.createRadialGradient(sx, sy, 1, sx, sy, isEmptyOpen ? 10.5 : 8);
+        hg.addColorStop(0, rgba(accentHex, isEmptyOpen ? 0.42 * pulse : 0.24));
+        hg.addColorStop(1, rgba(accentHex, 0));
+        ctx.fillStyle = hg;
+        ctx.beginPath();
+        ctx.arc(sx, sy, isEmptyOpen ? 10.5 : 8, 0, TAU);
+        ctx.fill();
+
+        // Crisp glowing cyan/gold rune socket ring
+        ctx.beginPath();
+        ctx.arc(sx, sy, 5.8, 0, TAU);
+        ctx.fillStyle = isEmptyOpen ? rgba(accentHex, 0.16) : rgba(accentHex, 0.26);
+        ctx.fill();
+        ctx.lineWidth = isEmptyOpen ? 1.7 : 1.3;
+        ctx.strokeStyle = rgba(accentHex, isEmptyOpen ? 0.92 : 0.62);
+        ctx.stroke();
+
+        // Inner rune pip (pulsing open socket ready to equip)
+        ctx.beginPath();
+        ctx.arc(sx, sy, isEmptyOpen ? 2.1 : 1.5, 0, TAU);
+        ctx.fillStyle = isEmptyOpen ? '#ffffff' : accentHex;
+        ctx.fill();
+      } else {
+        // Subtle dim slate-locked socket pip
+        ctx.beginPath();
+        ctx.arc(sx, sy, 4.8, 0, TAU);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+        ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(100, 116, 139, 0.48)';
+        ctx.stroke();
+
+        // Minimal padlock/cross glyph inside locked pip
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.42)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(sx - 2, sy - 2);
+        ctx.lineTo(sx + 2, sy + 2);
+        ctx.moveTo(sx + 2, sy - 2);
+        ctx.lineTo(sx - 2, sy + 2);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawChassisPreview(canvasEl, innerWeapons, outerWeapons, time, synergies, zoom = 1, heroId = 'gale', slotCaps = null) {
     if (!canvasEl) return;
     initArt();
 
@@ -6943,17 +8661,53 @@ SOFTWARE.
     ctx.scale(fit, fit);
     ctx.translate(-cx, -cy);
 
+    const innerArr = Array.isArray(innerWeapons) ? innerWeapons : [];
+    const outerArr = Array.isArray(outerWeapons) ? outerWeapons : [];
+    const outerLockedCompletely = slotCaps && safeNum(slotCaps.outerUnlocked, 0) <= 0;
+
     // Orbit ring labels / guide rings even if empty
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.24)';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.arc(cx, cy, innerR, 0, TAU);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(250, 204, 21, 0.22)';
+    ctx.save();
+    ctx.strokeStyle = outerLockedCompletely
+      ? 'rgba(100, 116, 139, 0.22)'
+      : 'rgba(250, 204, 21, 0.24)';
+    if (outerLockedCompletely) ctx.setLineDash([5, 6]);
     ctx.beginPath();
     ctx.arc(cx, cy, outerR, 0, TAU);
     ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Slot-cap visualization pips on inner & outer blueprint tracks
+    if (slotCaps) {
+      drawSlotCapSockets(
+        ctx,
+        cx,
+        cy,
+        innerR,
+        slotCaps.innerUnlocked,
+        slotCaps.innerMax || 5,
+        innerArr.length,
+        false,
+        t
+      );
+      drawSlotCapSockets(
+        ctx,
+        cx,
+        cy,
+        outerR,
+        slotCaps.outerUnlocked,
+        slotCaps.outerMax || 5,
+        outerArr.length,
+        true,
+        t
+      );
+    }
 
     drawResonanceLinks(ctx, cx, cy, innerR, outerR, t, synergies);
 
@@ -6978,8 +8732,8 @@ SOFTWARE.
         ringScale: 1,
         innerAngle: t * 2.2,
         outerAngle: -t * 1.45,
-        innerWeapons: Array.isArray(innerWeapons) ? innerWeapons : [],
-        outerWeapons: Array.isArray(outerWeapons) ? outerWeapons : []
+        innerWeapons: innerArr,
+        outerWeapons: outerArr
       },
       t
     );
@@ -6998,6 +8752,7 @@ SOFTWARE.
       slashes: [],
       shockwaves: [],
       lightnings: [],
+      lasers: [],
       decals: [],
       popups: []
     };
@@ -7100,6 +8855,18 @@ SOFTWARE.
       ln.life -= dt;
       if (ln.life <= 0) {
         lns.splice(i, 1);
+      }
+    }
+
+    // 5b. Piercing solar laser beams
+    const lasers = vfxState.lasers;
+    if (Array.isArray(lasers)) {
+      for (let i = lasers.length - 1; i >= 0; i--) {
+        const ls = lasers[i];
+        ls.life -= dt;
+        if (ls.life <= 0) {
+          lasers.splice(i, 1);
+        }
       }
     }
 
@@ -7273,11 +9040,13 @@ SOFTWARE.
         ctx.restore();
       }
 
-      // 3. Additive Impact Slashes, Sparks & Chain Lightnings
+      // 3. Additive Impact Slashes, Sparks, Chain Lightnings & Piercing Solar Lasers
+      const lasers = Array.isArray(vfxState.lasers) ? vfxState.lasers : [];
       const hasAdditive =
         vfxState.slashes.length > 0 ||
         vfxState.sparks.length > 0 ||
-        vfxState.lightnings.length > 0;
+        vfxState.lightnings.length > 0 ||
+        lasers.length > 0;
 
       if (hasAdditive) {
         ctx.save();
@@ -7371,10 +9140,99 @@ SOFTWARE.
             ctx.fillStyle = rgba('#f5d0fe', 0.75 * a);
             for (let n = 0; n < ln.nodes.length; n++) {
               ctx.beginPath();
-              ctx.arc(ln.nodes[n].x, ln.nodes[n].y, 6.5 * a, 0, TAU);
+              ctx.arc(ln.nodes[n].x, ln.nodes[n].y, Math.max(0.01, 6.5 * a), 0, TAU);
               ctx.fill();
             }
           }
+        }
+
+        // Piercing Golden Solar Laser Beams
+        for (let i = 0; i < lasers.length; i++) {
+          const ls = lasers[i];
+          const a = clamp(ls.life / ls.maxLife, 0, 1);
+          const dx = ls.x2 - ls.x1;
+          const dy = ls.y2 - ls.y1;
+          const len = Math.hypot(dx, dy);
+          if (len < 1) continue;
+
+          const ang = Math.atan2(dy, dx);
+          const env = a > 0.78 ? 0.72 + ((1 - a) / 0.22) * 0.44 : Math.pow(a / 0.78, 0.72);
+          const halfCorona = Math.max(2, ls.width * (ls.awakened ? 1.28 : 1.05) * env);
+          const halfMid = Math.max(1.2, ls.width * 0.56 * env);
+          const halfCore = Math.max(0.8, ls.width * 0.24 * env);
+
+          ctx.save();
+          ctx.translate(ls.x1, ls.y1);
+          ctx.rotate(ang);
+
+          // 1. Golden-amber outer corona beam
+          const coronaGrad = ctx.createLinearGradient(0, -halfCorona, 0, halfCorona);
+          coronaGrad.addColorStop(0, 'rgba(245, 158, 11, 0)');
+          coronaGrad.addColorStop(0.28, rgba(ls.awakened ? '#fb923c' : '#f59e0b', 0.46 * a));
+          coronaGrad.addColorStop(0.5, rgba('#fde047', 0.74 * a));
+          coronaGrad.addColorStop(0.72, rgba(ls.awakened ? '#fb923c' : '#f59e0b', 0.46 * a));
+          coronaGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+          ctx.fillStyle = coronaGrad;
+          ctx.fillRect(0, -halfCorona, len, halfCorona * 2);
+
+          // 2. Radiant golden mid beam
+          ctx.fillStyle = rgba('#fef08a', 0.85 * a);
+          ctx.fillRect(0, -halfMid, len, halfMid * 2);
+
+          // 3. Pure white-hot core beam
+          ctx.fillStyle = rgba('#ffffff', 0.98 * a);
+          ctx.fillRect(0, -halfCore, len, halfCore * 2);
+
+          // 4. Pulsing solar energy wave rings along beam
+          if (len > 48) {
+            const prog = 1 - a;
+            ctx.strokeStyle = rgba('#fef9c3', 0.62 * a);
+            ctx.lineWidth = Math.max(1.2, 2.2 * a);
+            for (let k = 0; k < 3; k++) {
+              const dist = ((prog * 1.45 + k * 0.34) % 1) * len;
+              ctx.beginPath();
+              ctx.ellipse(
+                dist,
+                0,
+                Math.max(0.01, halfMid * 0.45),
+                Math.max(0.01, halfCorona * 0.82),
+                0,
+                0,
+                TAU
+              );
+              ctx.stroke();
+            }
+          }
+
+          // 5. Golden prism muzzle flare at (x1, y1)
+          const muzzleR = Math.max(0.01, ls.width * (ls.awakened ? 2.1 : 1.7) * env);
+          const mg = ctx.createRadialGradient(0, 0, 0.5, 0, 0, muzzleR);
+          mg.addColorStop(0, rgba('#ffffff', 0.95 * a));
+          mg.addColorStop(0.4, rgba('#fde047', 0.65 * a));
+          mg.addColorStop(1, 'rgba(245, 158, 11, 0)');
+          ctx.fillStyle = mg;
+          ctx.beginPath();
+          ctx.arc(0, 0, muzzleR, 0, TAU);
+          ctx.fill();
+          glint(ctx, 0, 0, muzzleR * 0.92, rgba('#ffffff', 0.92 * a));
+
+          // 6. Starburst impact flash at (x2, y2)
+          const endR = Math.max(0.01, ls.width * (ls.awakened ? 2.6 : 2.1) * env);
+          const eg = ctx.createRadialGradient(len, 0, 0.5, len, 0, endR);
+          eg.addColorStop(0, rgba('#ffffff', 0.98 * a));
+          eg.addColorStop(0.36, rgba('#fde047', 0.75 * a));
+          eg.addColorStop(0.7, rgba(ls.awakened ? '#fb923c' : '#f59e0b', 0.36 * a));
+          eg.addColorStop(1, 'rgba(245, 158, 11, 0)');
+          ctx.fillStyle = eg;
+          ctx.beginPath();
+          ctx.arc(len, 0, endR, 0, TAU);
+          ctx.fill();
+
+          ctx.translate(len, 0);
+          glint(ctx, 0, 0, endR * 1.15, rgba('#fde047', 0.92 * a));
+          ctx.rotate(Math.PI * 0.25);
+          glint(ctx, 0, 0, endR * 0.85, rgba('#ffffff', 0.96 * a));
+          ctx.restore();
         }
 
         ctx.restore();
@@ -8013,6 +9871,76 @@ SOFTWARE.
     }
   }
 
+  function emitSolarLaser(vfxState, x1, y1, x2, y2, width, isAwakened) {
+    if (!vfxState) return;
+    if (!Array.isArray(vfxState.lasers)) vfxState.lasers = [];
+    const sx = safeNum(x1, 0);
+    const sy = safeNum(y1, 0);
+    const ex = safeNum(x2, sx);
+    const ey = safeNum(y2, sy);
+    const w = clamp(safeNum(width, 14), 4, 48);
+    const awakened = Boolean(isAwakened);
+    const life = awakened ? 0.28 : 0.24;
+
+    pushCapped(
+      vfxState.lasers,
+      {
+        x1: sx,
+        y1: sy,
+        x2: ex,
+        y2: ey,
+        width: w,
+        awakened: awakened,
+        life: life,
+        maxLife: life
+      },
+      MAX_LASERS
+    );
+
+    // Endpoint solar impact shockwave & golden sparks
+    if (Array.isArray(vfxState.shockwaves)) {
+      pushCapped(
+        vfxState.shockwaves,
+        {
+          x: ex,
+          y: ey,
+          r: 4,
+          startR: 4,
+          maxR: awakened ? 54 : 38,
+          width: awakened ? 4.5 : 3.2,
+          fillAlpha: 0.18,
+          life: 0.24,
+          maxLife: 0.24,
+          color: awakened ? '#fb923c' : '#fde047'
+        },
+        MAX_SHOCKWAVES
+      );
+    }
+
+    if (Array.isArray(vfxState.sparks)) {
+      const count = awakened ? 9 : 6;
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * TAU + Math.random() * 0.45;
+        const spd = 70 + Math.random() * (awakened ? 145 : 105);
+        pushCapped(
+          vfxState.sparks,
+          {
+            x: ex,
+            y: ey,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            size: awakened ? 3.8 : 3.0,
+            life: 0.24 + Math.random() * 0.12,
+            maxLife: 0.36,
+            color: i % 2 === 0 ? '#ffffff' : '#fde047',
+            kind: 'streak'
+          },
+          MAX_SPARKS
+        );
+      }
+    }
+  }
+
   function addPopup(vfxState, x, y, text, color, scale, isCrit) {
     if (!vfxState || text === undefined || text === null) return;
     const sc = clamp(safeNum(scale, 1), 0.75, 2.6);
@@ -8043,9 +9971,11 @@ SOFTWARE.
   // ---------- Attach to Global Namespace Contract ----------
   window.GameArt = {
     init: initArt,
+    getWeaponIconURL: getWeaponIconURL,
     drawWorldBackground: drawWorldBackground,
     drawGroundZones: drawGroundZones,
     drawBladeWave: drawBladeWave,
+    drawBoomerangs: drawBoomerangs,
     drawDecals: drawDecals,
     drawGate: drawGate,
     drawDrop: drawDrop,
@@ -8067,6 +9997,7 @@ SOFTWARE.
     emitExplosion: emitExplosion,
     emitLightning: emitLightning,
     emitSkyThunder: emitSkyThunder,
+    emitSolarLaser: emitSolarLaser,
     emitDashTrail: emitDashTrail,
     emitMergeEvolution: emitMergeEvolution,
     addPopup: addPopup
@@ -8079,64 +10010,51 @@ SOFTWARE.
 (function () {
   'use strict';
 
-  const GD = window.GameData || {
-    VIEW_W: 440,
-    VIEW_H: 600,
-    WORLD_HALF: 760,
-    WEAPONS: {},
-    TIER_CONFIG: {
-      1: { star: '★1', dmgMult: 1, sizeMult: 1, procMult: 1, badgeColor: '#94a3b8' },
-      2: { star: '★2', dmgMult: 2.35, sizeMult: 1.28, procMult: 1.5, badgeColor: '#38bdf8' },
-      3: { star: '★3', dmgMult: 5.5, sizeMult: 1.58, procMult: 2.2, badgeColor: '#f59e0b' }
-    },
-    CHASSIS_UPGRADES: [],
-    WAVES: []
-  };
+  const GD = window.GameData;
 
   const VIEW_W = GD.VIEW_W || 440;
   const VIEW_H = GD.VIEW_H || 600;
   const WORLD_HALF = GD.WORLD_HALF || 760;
-  const MAX_INNER_SLOTS = 8;
-  const MAX_OUTER_SLOTS = 10;
+  const META_SAVE_KEY = 'turbo_saw_gyro_meta_v4';
 
   const BLESSINGS = [
     {
-      id: 'crit_wind',
+      id: 'crit_wind', rarity: 'epic',
       name: '暴击风刃',
       icon: '🌪️',
       color: '#38bdf8',
       desc: '武器暴击率 +18%，暴击造成 1.85× 伤害并卷起裂风斩'
     },
     {
-      id: 'fire_splash',
+      id: 'fire_splash', rarity: 'epic',
       name: '火焰溅射',
       icon: '🔥',
       color: '#fb923c',
       desc: '攻击附加烈焰灼烧，砍倒树木或击杀魔物迸发火环爆燃'
     },
     {
-      id: 'mag_storm',
+      id: 'mag_storm', rarity: 'epic',
       name: '磁暴牵引',
       icon: '⚡',
       color: '#c084fc',
       desc: '磁吸范围 +45%，每拾取 5 个资源自动降下雷霆轰击近敌'
     },
     {
-      id: 'thorn_armor',
+      id: 'thorn_armor', rarity: 'rare',
       name: '荆棘木甲',
       icon: '🛡️',
       color: '#22c55e',
       desc: '护甲木块上限 +2 并立刻补满，格挡时震退并重创周围敌群'
     },
     {
-      id: 'rapid_charge',
+      id: 'rapid_charge', rarity: 'rare',
       name: '极速充能',
       icon: '☄️',
       color: '#f59e0b',
       desc: '立刻回满冲锋，充能速度 +28%，冲锋连斩刷新阈值降至 4 目标'
     },
     {
-      id: 'giant_blade',
+      id: 'giant_blade', rarity: 'legendary',
       name: '巨神兵刃',
       icon: '⚔️',
       color: '#f43f5e',
@@ -8222,6 +10140,9 @@ SOFTWARE.
     const skyList = ['golden', 'dusk', 'bloodmoon', 'day'];
     return {
       wave: waveNum,
+      baseInnerSlots: 4, baseOuterSlots: 3, coreReward: 35,
+      rarityWeights: { common: 10, rare: 26, epic: 36, legendary: 28 },
+      milestoneHint: '♾️ 无尽深渊 · 高阶传说神兵爆率拉满！',
       name: `无尽第 ${waveNum} 波 · ${isBoss ? '魔神降世 (BOSS)' : '狂暴秘林'}`,
       duration: isBoss ? 68 : 50,
       treeTarget: Math.min(72, 60 + extra * 2),
@@ -8256,12 +10177,19 @@ SOFTWARE.
   };
 
   const validHero = id => typeof id === 'string' && Object.prototype.hasOwnProperty.call(GD.HEROES, id);
-  const startingWeapon = id => ({ id, tier: 1 });
+  const startingWeapon = ({ id, level = 1 }) => ({ id, level, tier: GD.LEVEL_CONFIG[level].visualTier });
+  let meta;
   let selectedHeroId = 'gale';
 
   function createFreshGame(heroId = 'gale') {
     const hero = GD.HEROES[validHero(heroId) ? heroId : 'gale'];
+    const furnace = meta.upgrades.furnace;
+    const maxHp = 5 + (furnace >= 5 ? 3 : furnace >= 3 ? 2 : furnace >= 1 ? 1 : 0);
     const g = {
+      heroId: hero.id,
+      earnedCores: 0, creditedCores: 0,
+      bountyCredit: { wood: 0, crystal: 0 },
+      draftReasons: [], draftRerollsLeft: 0,
       state: 'start', // 'start' | 'playing' | 'paused' | 'blessing' | 'wave_clearing' | 'workshop' | 'victory' | 'gameover'
       endless: false,
       waveNum: 1,
@@ -8273,7 +10201,7 @@ SOFTWARE.
       blessingQueue: 0,
       blessingReason: 'level',
 
-      wood: 0,
+      wood: 12 + furnace * 12,
       crystal: 0,
       woodCraftCounter: 0,
       forestryCredit: { wood: 0, crystal: 0 },
@@ -8281,7 +10209,9 @@ SOFTWARE.
       vampHarvestCount: 0,
       vampHealsProgress: 0,
       thunderProcs: 0,
-      frostTimer: 3.5,
+      frostTimer: 3.2,
+      sawHits: 0,
+      boomerangs: [], boomerangTimer: 0, laserTimer: 0,
 
       combo: 0,
       comboTimer: 0,
@@ -8314,8 +10244,8 @@ SOFTWARE.
         vx: 0,
         vy: 0,
         facingAngle: 0,
-        hp: 5,
-        maxHp: 5,
+        hp: maxHp,
+        maxHp,
         invuln: 0,
         dashing: false,
         dashTimer: 0,
@@ -8334,8 +10264,8 @@ SOFTWARE.
         ringScale: 1.0,
         innerAngle: 0,
         outerAngle: 0,
-        innerWeapons: hero.inner.map(startingWeapon),
-        outerWeapons: hero.outer.map(startingWeapon),
+        innerWeapons: hero.startInner.map(startingWeapon),
+        outerWeapons: hero.startOuter.map(startingWeapon),
         level: 1,
         xp: 0,
         nextXp: 16
@@ -8376,7 +10306,7 @@ SOFTWARE.
 
       bannerTimer: 0,
       stats: {
-        synergyProcs: { steam: 0, conduct: 0, timber: 0, crimson: 0 },
+        synergyProcs: Object.fromEntries(GD.SYNERGIES.map(({ key }) => [key, 0])),
         treesChopped: 0,
         crystalsShattered: 0,
         monstersSlain: 0,
@@ -8394,23 +10324,30 @@ SOFTWARE.
     return g;
   }
 
-  function refreshSynergies(g) {
-    const p = g.player;
-    const ids = new Set([...p.innerWeapons, ...p.outerWeapons].map(w => w.id));
-    const active = {
+  function activeSynergies(p, extraId) {
+    const ids = new Set([...p.innerWeapons, ...p.outerWeapons].map(weapon => weapon.id));
+    if (extraId) ids.add(extraId);
+    return {
       steam: ids.has('flame') && ids.has('frost'),
       conduct: ids.has('thunder') && (ids.has('frost') || ids.has('drill')),
       timber: ids.has('drill') && ids.has('flame'),
-      crimson: ids.has('vamp') && ids.has('saw')
+      crimson: ids.has('vamp') && ids.has('saw'),
+      sky_storm: ids.has('boomerang') && ids.has('thunder'),
+      solar_flare: ids.has('laser') && ids.has('flame')
     };
+  }
+
+  function refreshSynergies(g) {
+    const p = g.player;
+    const active = activeSynergies(p);
+    if (!active.crimson && !hasLv3Perk(g, 'vamp')) p.shieldBlocks = Math.min(p.shieldBlocks, p.maxShieldBlocks);
     if (p.synergies && Object.keys(active).every(k => active[k] === p.synergies[k])) return;
     p.synergies = active;
-    if (!active.crimson) p.shieldBlocks = Math.min(p.shieldBlocks, p.maxShieldBlocks);
     const hud = dom.hudSynergies;
     const shop = dom.wsSynergies;
     if (hud) hud.innerHTML = '';
     if (shop) shop.innerHTML = '';
-    const icons = { steam: '💨', conduct: '⚡', timber: '🪵', crimson: '🌙' };
+    const icons = { steam: '💨', conduct: '⚡', timber: '🪵', crimson: '🌙', sky_storm: '🌀', solar_flare: '☀️' };
     for (const { key, icon, name, recipe, effect } of GD.SYNERGIES) {
       if (shop) {
         const pill = document.createElement('button');
@@ -8453,7 +10390,7 @@ SOFTWARE.
 
     const newMaxShield = (p.heroId === 'magma' ? 6 : 4) + g.upgrades.magnet * 2 + g.blessings.thorn_armor * 2;
     p.maxShieldBlocks = newMaxShield;
-    p.shieldBlocks = Math.min(p.maxShieldBlocks + (p.synergies.crimson ? 1 : 0), p.shieldBlocks);
+    p.shieldBlocks = Math.min(p.maxShieldBlocks + (p.synergies.crimson || hasLv3Perk(g, 'vamp') ? 1 : 0), p.shieldBlocks);
   }
 
   function showBanner(g, text, duration) {
@@ -8463,91 +10400,52 @@ SOFTWARE.
     g.bannerTimer = duration || 2.4;
   }
 
-  // Auto 3-in-1 Star Merge on both Inner and Outer rings
-  function autoMergeRings(g) {
-    let anyMerged = false;
-    const rings = [
-      { arr: g.player.innerWeapons, label: '内环' },
-      { arr: g.player.outerWeapons, label: '外环' }
-    ];
+  function getSlotCaps(g) {
+    const hero = GD.HEROES[g.heroId] || GD.HEROES.gale;
+    const innerUnlocked = clamp((g.waveCfg.baseInnerSlots ?? 4) + meta.upgrades.inner_slot, 1, GD.MAX_RING_CAP);
+    const outerUnlocked = clamp((g.waveCfg.baseOuterSlots ?? 3) + meta.upgrades.outer_slot + (hero.bonusOuterSlot || 0), 0, GD.MAX_RING_CAP);
+    return { innerUnlocked, outerUnlocked, innerMax: GD.MAX_RING_CAP, outerMax: GD.MAX_RING_CAP };
+  }
 
-    for (let r = 0; r < rings.length; r++) {
-      const ringObj = rings[r];
-      const arr = ringObj.arr;
-      let mergedInLoop = true;
-
-      while (mergedInLoop) {
-        mergedInLoop = false;
-        const counts = {};
-        for (let i = 0; i < arr.length; i++) {
-          const w = arr[i];
-          if (w.tier >= 3) continue;
-          const key = w.id + '_' + w.tier;
-          counts[key] = (counts[key] || 0) + 1;
-          if (counts[key] >= 3) {
-            // Remove 3 instances of (w.id, w.tier) and push 1 (w.id, w.tier + 1)
-            let toRemove = 3;
-            const targetId = w.id;
-            const targetTier = w.tier;
-            for (let j = arr.length - 1; j >= 0 && toRemove > 0; j--) {
-              if (arr[j].id === targetId && arr[j].tier === targetTier) {
-                arr.splice(j, 1);
-                toRemove--;
-              }
-            }
-            const newTier = targetTier + 1;
-            arr.push({ id: targetId, tier: newTier });
-            g.stats.merges++;
-            anyMerged = true;
-            mergedInLoop = true;
-
-            const wCfg = GD.WEAPONS[targetId];
-            const wName = wCfg ? wCfg.name : targetId;
-            const wColor = wCfg ? wCfg.trailColor : '#f59e0b';
-            AudioBus.play('mergeStar', newTier);
-            VFXBus.mergeEvo(g.vfxState, g.player.x, g.player.y, newTier, wColor);
-            VFXBus.popup(
-              g.vfxState,
-              g.player.x,
-              g.player.y - 46,
-              `🌟 三合一进化 ★${newTier} ${wName}!`,
-              newTier === 3 ? '#f59e0b' : '#38bdf8',
-              1.35,
-              true
-            );
-            showBanner(g, `🌟 ${ringObj.label}三合一神锻进化：★${newTier} ${wName}！`, 2.8);
-            break;
-          }
-        }
-      }
+  function findEquippedWeapon(g, id) {
+    for (const ringName of ['inner', 'outer']) {
+      const ring = g.player[ringName + 'Weapons'];
+      const index = ring.findIndex(weapon => weapon.id === id);
+      if (index >= 0) return { weapon: ring[index], ringName, index };
     }
-    if (anyMerged) g.cam.zoom = 1.045;
+    return null;
+  }
+
+  function freeRing(g, preferredRing = 'inner') {
+    const caps = getSlotCaps(g);
+    return [preferredRing, preferredRing === 'inner' ? 'outer' : 'inner'].find(name =>
+      g.player[name + 'Weapons'].length < caps[name + 'Unlocked']);
+  }
+
+  function acquireOrUpgradeWeapon(g, id, preferredRing = 'inner') {
+    const player = g.player;
+    const config = GD.WEAPONS[id];
+    const equipped = findEquippedWeapon(g, id);
+    if (!equipped) {
+      const ring = freeRing(g, preferredRing);
+      if (!ring) return false;
+      player[ring + 'Weapons'].push(startingWeapon({ id }));
+      refreshSynergies(g);
+      return 'acquired';
+    }
+    const { weapon } = equipped;
+    if (weapon.level >= 5) return false;
+    weapon.level++;
+    weapon.tier = GD.LEVEL_CONFIG[weapon.level].visualTier;
+    g.stats.merges++;
+    g.cam.zoom = 1.045;
     refreshSynergies(g);
-    return anyMerged;
-  }
-
-  function countSameWeaponOnRing(ringArr, id, tier) {
-    let c = 0;
-    for (let i = 0; i < ringArr.length; i++) {
-      if (ringArr[i].id === id && ringArr[i].tier === tier) c++;
-    }
-    return c;
-  }
-
-  function canAddWeaponToRing(ringArr, maxSlots, id, tier) {
-    if (ringArr.length < maxSlots) return true;
-    // Even if slots are full, if there are already 2 matching weapons of tier < 3, adding a 3rd merges 3->1!
-    if (tier < 3 && countSameWeaponOnRing(ringArr, id, tier) >= 2) return true;
-    return false;
-  }
-
-  function addWeaponToRing(g, ringName, id, tier) {
-    const arr = ringName === 'inner' ? g.player.innerWeapons : g.player.outerWeapons;
-    const maxSlots = ringName === 'inner' ? MAX_INNER_SLOTS : MAX_OUTER_SLOTS;
-    if (!canAddWeaponToRing(arr, maxSlots, id, tier)) return false;
-    arr.push({ id, tier });
-    autoMergeRings(g);
-    return true;
+    AudioBus.play('mergeStar', weapon.tier);
+    VFXBus.mergeEvo(g.vfxState, player.x, player.y, weapon.tier, config.trailColor);
+    const milestone = weapon.level === 5 ? '👑 Lv.5 终极觉醒' : weapon.level === 3 ? 'Lv.3 进阶' : 'Lv.' + weapon.level;
+    VFXBus.popup(g.vfxState, player.x, player.y - 40, milestone, config.trailColor, 1.2, true);
+    showBanner(g, config.name + ' · ' + milestone, 2.4);
+    return 'upgraded';
   }
 
   // Ecological Spawning & Wave Setup
@@ -8561,8 +10459,9 @@ SOFTWARE.
     g.gateTimer = (waveNum === 1 ? 6.5 : 9.0) * (g.player.heroId === 'astral' ? 0.75 : 1);
     g.harvestZone = null;
     g.harvestSpawned = g.goblinSpawned = false;
-    g.bladeWaves.length = g.firePools.length = 0;
-    g.frostTimer = 3.5;
+    g.bladeWaves.length = g.firePools.length = g.boomerangs.length = 0;
+    g.frostTimer = 3.2;
+    g.boomerangTimer = g.laserTimer = 0;
     g.chestTimer = 11.0;
     g.spawnTimer = 0.6;
     g.gates = [];
@@ -8715,108 +10614,7 @@ SOFTWARE.
     const p = g.player;
     const harvestWood = g.waveNum === 1 ? 6 : 35;
     const harvestCrystal = g.waveNum === 1 ? 1 : 8;
-    const equipped = [...p.innerWeapons, ...p.outerWeapons];
-    const forgeTier = equipped.some(w => w.tier === 1) ? 1 : equipped.some(w => w.tier === 2) ? 2 : 0;
     const pool = [
-      {
-        label: p.innerWeapons.length ? '内环武器 ×2' : '内环旋风锯 +2',
-        sub: '复制至空槽 · 自动升星',
-        color: '#38bdf8',
-        icon: '⚔️',
-        apply(gm) {
-          const snapshot = gm.player.innerWeapons.map((w) => ({ id: w.id, tier: w.tier }));
-          if (snapshot.length === 0) {
-            addWeaponToRing(gm, 'inner', 'saw', 1);
-            addWeaponToRing(gm, 'inner', 'saw', 1);
-          } else {
-            // Sort so mergeable / higher tier weapons duplicate first
-            snapshot.sort((a, b) => b.tier - a.tier);
-            let added = 0;
-            for (let i = 0; i < snapshot.length; i++) {
-              if (addWeaponToRing(gm, 'inner', snapshot[i].id, snapshot[i].tier)) {
-                added++;
-              } else if (addWeaponToRing(gm, 'outer', snapshot[i].id, snapshot[i].tier)) {
-                added++;
-              }
-            }
-            if (added === 0) {
-              // Ring full of ★3s -> award bonus resources
-              gm.wood += 30;
-              gm.crystal += 8;
-              showBanner(gm, '双环已满，改领 30🪵 和 8💎', 2.4);
-              return;
-            }
-            showBanner(gm, `🚪 秘境倍增：复制了 ${added} 把武器！`, 2.4);
-            return;
-          }
-          showBanner(gm, '🚪 秘境倍增：内环加装 2 把旋风锯！', 2.4);
-        }
-      },
-      {
-        label: '外环增装 +2',
-        sub: '外环加装2把强力神兵',
-        color: '#a855f7',
-        icon: '🌀',
-        apply(gm) {
-          const choices = ['flame', 'drill', 'frost', 'thunder', 'vamp', 'saw'];
-          // Bias toward completing pairs already on outer ring!
-          let pickId = pickRandom(choices);
-          if (gm.player.outerWeapons.length > 0 && Math.random() < 0.65) {
-            pickId = pickRandom(gm.player.outerWeapons).id;
-          }
-          let added = 0;
-          for (let k = 0; k < 2; k++) {
-            const wId = k === 0 ? pickId : (Math.random() < 0.6 ? pickId : pickRandom(choices));
-            if (addWeaponToRing(gm, 'outer', wId, 1) || addWeaponToRing(gm, 'inner', wId, 1)) added++;
-          }
-          if (added < 2) gm.wood += (2 - added) * 15;
-          showBanner(gm, `🚪 秘境武装：加装 ${added} 把武器${added < 2 ? '，空槽不足补发 ' + (2 - added) * 15 + '🪵' : ''}！`, 2.4);
-        }
-      },
-      {
-        label: forgeTier ? `神锻: ★${forgeTier}升★${forgeTier + 1}` : '神锻: ★2破甲钻',
-        sub: forgeTier ? '随机武器直接突破升星' : '已满星，额外获得金刚钻',
-        color: '#f59e0b',
-        icon: '🔨',
-        apply(gm) {
-          const tier1s = [];
-          const tier2s = [];
-          gm.player.innerWeapons.forEach((w) => {
-            if (w.tier === 1) tier1s.push(w);
-            else if (w.tier === 2) tier2s.push(w);
-          });
-          gm.player.outerWeapons.forEach((w) => {
-            if (w.tier === 1) tier1s.push(w);
-            else if (w.tier === 2) tier2s.push(w);
-          });
-
-          if (tier1s.length > 0) {
-            const target = pickRandom(tier1s);
-            target.tier = 2;
-            gm.cam.zoom = 1.045;
-            AudioBus.play('mergeStar', 2);
-            VFXBus.mergeEvo(gm.vfxState, gm.player.x, gm.player.y, 2, '#38bdf8');
-            autoMergeRings(gm);
-            showBanner(gm, `🔨 神锻突破：${GD.WEAPONS[target.id].name} 直升 ★2！`, 2.5);
-          } else if (tier2s.length > 0) {
-            const target = pickRandom(tier2s);
-            target.tier = 3;
-            gm.cam.zoom = 1.045;
-            AudioBus.play('mergeStar', 3);
-            VFXBus.mergeEvo(gm.vfxState, gm.player.x, gm.player.y, 3, '#f59e0b');
-            showBanner(gm, `🔨 传说神锻：${GD.WEAPONS[target.id].name} 直升 ★3！`, 2.6);
-          } else {
-            if (!addWeaponToRing(gm, 'outer', 'drill', 2) && !addWeaponToRing(gm, 'inner', 'drill', 2)) {
-              gm.wood += 30;
-              gm.crystal += 8;
-              showBanner(gm, '双环已满，改领 30🪵 和 8💎', 2.4);
-              return;
-            }
-            AudioBus.play('mergeStar', 2);
-            showBanner(gm, '🔨 神锻赐予：直装 ★2 破甲金刚钻！', 2.5);
-          }
-        }
-      },
       {
         label: `丰收: +${harvestWood}🪵 +${harvestCrystal}💎`,
         sub: '改装资材 + 补满木甲',
@@ -8842,19 +10640,21 @@ SOFTWARE.
       }
     ];
 
-    // Bonus option if outer ring is still empty or crystal count is high
-    if (p.outerWeapons.length < MAX_OUTER_SLOTS) {
+    const upgrades = [...p.innerWeapons, ...p.outerWeapons].filter(weapon => weapon.level < 5);
+    if (upgrades.length) {
+      const target = pickRandom(upgrades);
       pool.push({
-        label: '直装: ★2破甲钻',
-        sub: '专克紫晶矿与首领护盾',
-        color: '#eab308',
-        icon: '🔩',
+        label: '神锻: ' + GD.WEAPONS[target.id].name, sub: '原位升级 +1', color: '#f59e0b', icon: '🔨',
+        apply: gm => acquireOrUpgradeWeapon(gm, target.id)
+      });
+    }
+    for (const id of ['saw', 'drill']) {
+      if (findEquippedWeapon(g, id) || !freeRing(g)) continue;
+      const config = GD.WEAPONS[id];
+      pool.push({
+        label: '直装: ' + config.name, sub: config.roleTag, color: config.trailColor, icon: config.icon,
         apply(gm) {
-          if (!addWeaponToRing(gm, 'outer', 'drill', 2)) {
-            addWeaponToRing(gm, 'inner', 'drill', 2);
-          }
-          AudioBus.play('mergeStar', 2);
-          showBanner(gm, '🔩 秘境武装：获得 ★2 破甲金刚钻！', 2.4);
+          if (acquireOrUpgradeWeapon(gm, id, 'outer') === 'acquired') showBanner(gm, '获得 ' + config.name, 2.4);
         }
       });
     }
@@ -9092,6 +10892,11 @@ SOFTWARE.
 
   // Drops & Magnetic Vacuum
   function spawnDrop(g, x, y, kind, val) {
+    if (kind === 'wood' || kind === 'crystal') {
+      g.bountyCredit[kind] += val * meta.upgrades.bounty * 8;
+      val += Math.floor(g.bountyCredit[kind] / 100);
+      g.bountyCredit[kind] %= 100;
+    }
     const ang = randRange(0, Math.PI * 2);
     const spd = randRange(42, 115);
     g.drops.push({
@@ -9135,8 +10940,11 @@ SOFTWARE.
   }
 
   function hasAwakening(g, id) {
-    const matches = w => w.id === id && w.tier === 3;
-    return g.player.innerWeapons.some(matches) || g.player.outerWeapons.some(matches);
+    return findEquippedWeapon(g, id)?.weapon.level >= 5;
+  }
+
+  function hasLv3Perk(g, id) {
+    return findEquippedWeapon(g, id)?.weapon.level >= 3;
   }
 
   function launchBladeWave(g, angle, speed, r, dmg, color = '#fde047', glow = '#f97316') {
@@ -9197,11 +11005,147 @@ SOFTWARE.
     }
   }
 
+  function nearestTarget(g, origin, enemiesOnly = false, range = Infinity) {
+    let nearest = null;
+    for (const targets of enemiesOnly ? [g.enemies] : [g.enemies, g.props]) {
+      for (const target of targets) {
+        if (!isAlive(target)) continue;
+        const distance = Math.hypot(target.x - origin.x, target.y - origin.y);
+        if (distance < range) {
+          range = distance;
+          nearest = target;
+        }
+      }
+    }
+    return nearest;
+  }
+
+  function pierceTargets(g, hits, damage, ignite = false) {
+    for (const enemy of g.enemies) {
+      if (!isAlive(enemy)) continue;
+      enemy.shieldOrbs?.forEach((orb, index) => {
+        if (isAlive(orb) && hits(orb)) damageBossShieldOrb(g, enemy, index, damage, null, true);
+      });
+      if (!hits(enemy)) continue;
+      if (ignite) {
+        enemy.burning = Math.max(enemy.burning, 2.6);
+        enemy.burnDps = Math.max(enemy.burnDps, damage * 0.4);
+      }
+      damageEnemy(g, enemy, damage, { isTruePierce: true });
+    }
+    for (const prop of g.props) {
+      if (isAlive(prop) && hits(prop)) damageProp(g, prop, damage, { isTruePierce: true });
+    }
+  }
+
+  function updateBoomerangs(g, dt) {
+    const player = g.player;
+    const weapon = findEquippedWeapon(g, 'boomerang')?.weapon;
+    if (weapon && (g.boomerangTimer -= dt) <= 0) {
+      const config = GD.WEAPONS.boomerang;
+      const level = weapon.level;
+      const scaling = GD.LEVEL_CONFIG[level];
+      const target = nearestTarget(g, player);
+      const aim = target ? Math.atan2(target.y - player.y, target.x - player.x) : player.facingAngle;
+      const offsets = level >= 5 ? [-0.32, 0, 0.32] : level >= 3 ? [-0.32, 0.32] : [0];
+      for (const offset of offsets) {
+        const angle = aim + offset;
+        g.boomerangs.push({
+          x: player.x, y: player.y, vx: 360 * Math.cos(angle), vy: 360 * Math.sin(angle), angle,
+          r: config.radiusSize * scaling.sizeMult, level, tier: weapon.tier, life: 0, returning: false, hitIds: new Set(),
+          dmg: config.baseDmg * scaling.dmgMult * (level >= 3 ? 1.35 : 1)
+        });
+      }
+      AudioBus.play('boomerangThrow');
+      g.boomerangTimer = (config.throwInterval || 1.55) * scaling.cdMult;
+    }
+    for (let index = g.boomerangs.length - 1; index >= 0; index--) {
+      const disc = g.boomerangs[index];
+      disc.life += dt;
+      if (!disc.returning && disc.life >= 0.48) {
+        disc.returning = true;
+        disc.hitIds.clear();
+      }
+      const dx = player.x - disc.x, dy = player.y - disc.y;
+      const distance = Math.hypot(dx, dy);
+      if (disc.life > 1.4 || (disc.returning && distance < 24)) {
+        g.boomerangs.splice(index, 1);
+        continue;
+      }
+      if (disc.returning) {
+        const curve = Math.max(0, 1 - (disc.life - 0.48) / 0.36) * 1.22;
+        const heading = Math.atan2(dy, dx) + curve;
+        disc.vx = Math.cos(heading) * 430;
+        disc.vy = Math.sin(heading) * 430;
+      }
+      disc.x += disc.vx * dt;
+      disc.y += disc.vy * dt;
+      disc.angle += dt * 18;
+      pierceTargets(g, target => waveHits(disc, target), disc.dmg);
+      for (const drop of g.drops) {
+        if (Math.hypot(drop.x - disc.x, drop.y - disc.y) <= (disc.level >= 5 ? 135 : 90)) drop.magnetized = true;
+      }
+      if (player.synergies.sky_storm && !disc.zapped && nearestTarget(g, disc, true, 148)) {
+        disc.zapped = true;
+        triggerChainLightning(g, disc.x, disc.y, disc.dmg * 0.7, 1, null, true);
+        synergyProc(g, 'sky_storm');
+      }
+    }
+  }
+
+  function updateLaser(g, dt) {
+    const weapon = findEquippedWeapon(g, 'laser')?.weapon;
+    if (!weapon || (g.laserTimer -= dt) > 0) return;
+    const player = g.player;
+    const config = GD.WEAPONS.laser;
+    const scaling = GD.LEVEL_CONFIG[weapon.level];
+    const range = weapon.level >= 3 ? 385 : 310;
+    const width = weapon.level >= 3 ? 19 : 13;
+    const awakened = weapon.level >= 5;
+    const length = awakened ? 430 : range;
+    let best = null, priority = 0;
+    function consider(target, rank) {
+      if (!isAlive(target) || rank < priority || (rank === priority && target.hp <= best.hp)) return;
+      if (Math.hypot(target.x - player.x, target.y - player.y) > range) return;
+      best = target;
+      priority = rank;
+    }
+    for (const enemy of g.enemies) {
+      if (!isAlive(enemy)) continue;
+      consider(enemy, enemy.isBoss ? 5 : 3);
+      enemy.shieldOrbs?.forEach(orb => consider(orb, 4));
+    }
+    for (const prop of g.props) {
+      if (prop.type === 'crystal') consider(prop, 2);
+      else if (prop.type === 'oak' || prop.type === 'goldtree') consider(prop, 1);
+    }
+    if (!best) return;
+    const { x, y } = best;
+    const aim = Math.atan2(y - player.y, x - player.x);
+    const damage = config.baseDmg * scaling.dmgMult * 1.35;
+    const ignite = player.synergies.solar_flare;
+    g.laserTimer = (config.beamInterval || 1.35) * scaling.cdMult;
+    AudioBus.play('laserBeam');
+    for (const offset of awakened ? [-0.22, 0, 0.22] : [0]) {
+      const ux = Math.cos(aim + offset), uy = Math.sin(aim + offset);
+      GameVFX.emitSolarLaser(g.vfxState, player.x, player.y, player.x + ux * length, player.y + uy * length, width, awakened);
+      pierceTargets(g, target => {
+        const dx = target.x - player.x, dy = target.y - player.y;
+        const along = clamp(dx * ux + dy * uy, 0, length);
+        return Math.hypot(dx - along * ux, dy - along * uy) <= target.r + width * 0.7;
+      }, damage, ignite);
+    }
+    if (ignite) {
+      triggerFireBurst(g, x, y, damage * 0.55);
+      synergyProc(g, 'solar_flare');
+    }
+  }
+
   function updateAwakenings(g, dt) {
     const p = g.player;
-    if (!hasAwakening(g, 'frost')) g.frostTimer = 3.5;
+    if (!hasAwakening(g, 'frost')) g.frostTimer = 3.2;
     else if ((g.frostTimer -= dt) <= 0) {
-      g.frostTimer += 3.5;
+      g.frostTimer += 3.2;
       VFXBus.explosion(g.vfxState, p.x, p.y, 128, '#7dd3fc');
       VFXBus.popup(g.vfxState, p.x, p.y - 48, '❄ 凛冬冰环', '#bae6fd', 1.1, false);
       for (const e of g.enemies) {
@@ -9408,7 +11352,7 @@ SOFTWARE.
 
   function triggerFireBurst(g, x, y, baseDmg) {
     baseDmg *= explosionMultiplier(g);
-    const r = 70;
+    const r = hasLv3Perk(g, 'flame') ? 70 * 1.35 : 70;
     VFXBus.explosion(g.vfxState, x, y, r, '#ef4444');
     for (let i = g.enemies.length - 1; i >= 0; i--) {
       const e = g.enemies[i];
@@ -9428,9 +11372,9 @@ SOFTWARE.
     }
   }
 
-  function triggerChainLightning(g, startX, startY, dmg, chainCount, excludeUid) {
+  function triggerChainLightning(g, startX, startY, dmg, chainCount, excludeUid, single = false) {
     const conduct = g.player.synergies.conduct;
-    if (conduct) chainCount += 2;
+    if (conduct && !single) chainCount += 2;
     const hitSet = new Set();
     if (excludeUid) hitSet.add(excludeUid);
     const points = [{ x: startX, y: startY }];
@@ -9477,7 +11421,7 @@ SOFTWARE.
       if (bestIsEnemy) {
         best.stunTimer = Math.max(best.stunTimer, 0.16);
         damageEnemy(g, best, dmg, { isTruePierce: true, isCrit: false, weaponCfg: null, skipLightning: true });
-        if (conduct && isAlive(best)) best.shocked = 2.5;
+        if ((conduct || hasLv3Perk(g, 'thunder')) && isAlive(best)) best.shocked = 2.5;
       } else {
         damageProp(g, best, dmg, { isTruePierce: true, fromWeapon: null, hitX: cx, hitY: cy, skipLightning: true });
       }
@@ -9569,11 +11513,10 @@ SOFTWARE.
     }
   }
 
-  function recordVampHarvest(g, vampTier) {
-    const step = vampTier >= 3 ? 3 : vampTier === 2 ? 2 : 1;
-    g.vampHarvestCount += step;
+  function recordVampHarvest(g, level) {
     const p = g.player;
-    if (vampTier === 3 && ++g.vampHealsProgress >= 24) {
+    g.vampHarvestCount++;
+    if (level >= 5 && ++g.vampHealsProgress >= 20) {
       g.vampHealsProgress = 0;
       if (p.hp < p.maxHp) {
         p.hp++;
@@ -9581,29 +11524,31 @@ SOFTWARE.
         VFXBus.popup(g.vfxState, p.x, p.y - 54, '猩红觉醒 +1❤️', '#fb7185', 1.15, true);
       }
     }
-    const threshold = p.synergies.crimson ? 11 : 16;
+    const threshold = (level >= 3 ? 10 : 15) - (p.synergies.crimson ? 3 : 0);
     if (g.vampHarvestCount >= threshold) {
       g.vampHarvestCount -= threshold;
       if (p.synergies.crimson) synergyProc(g, 'crimson');
-      if (p.shieldBlocks < p.maxShieldBlocks + (p.synergies.crimson ? 1 : 0)) {
+      if (p.shieldBlocks < p.maxShieldBlocks + (p.synergies.crimson || level >= 3 ? 1 : 0)) {
         p.shieldBlocks++;
         const label = p.shieldBlocks > p.maxShieldBlocks ? '🌙 临时护甲 +1!' : '🌙 夺魂回甲 +1!';
         VFXBus.popup(g.vfxState, p.x, p.y - 34, label, '#fb7185', 1.1, false);
-      } else if (p.hp < p.maxHp) {
-        p.hp++;
-        AudioBus.play('pickup', 'heart');
-        VFXBus.popup(g.vfxState, p.x, p.y - 34, '🌙 夺魂回血 +1❤️!', '#fb7185', 1.15, true);
       }
     }
   }
 
-  function hasVampWeapon(g) {
-    let bestTier = 0;
-    const all = g.player.innerWeapons.concat(g.player.outerWeapons);
-    for (let i = 0; i < all.length; i++) {
-      if (all[i].id === 'vamp' && all[i].tier > bestTier) bestTier = all[i].tier;
+  function harvestWithVamp(g) {
+    const level = findEquippedWeapon(g, 'vamp')?.weapon.level;
+    if (level) recordVampHarvest(g, level);
+  }
+
+  function drillShock(g, origin) {
+    if (!hasLv3Perk(g, 'drill')) return;
+    VFXBus.explosion(g.vfxState, origin.x, origin.y, 75, '#facc15');
+    for (const enemy of g.enemies) {
+      if (!enemy.isBoss && isAlive(enemy) && Math.hypot(enemy.x - origin.x, enemy.y - origin.y) <= 75) {
+        enemy.stunTimer = Math.max(enemy.stunTimer, 0.65);
+      }
     }
-    return bestTier;
   }
 
   // Each forestry level grants one bonus drop per five base drops.
@@ -9645,8 +11590,8 @@ SOFTWARE.
       // Comet Dash shatters Purple Crystals instantly!
       dmg = Math.max(dmg, pr.hp + 10);
       isCrit = true;
-    } else if ((pr.type === 'oak' || pr.type === 'goldtree') && wCfg && wCfg.id === 'saw') {
-      dmg *= 1.22;
+    } else if (pr.type === 'oak' || pr.type === 'goldtree') {
+      dmg *= wCfg?.woodMult ?? 1;
     }
 
     dmg = Math.max(1, Math.round(dmg));
@@ -9657,14 +11602,14 @@ SOFTWARE.
     pr.tiltVel += pushSign * 7.5;
 
     if (wCfg && wCfg.id === 'flame') {
-      pr.burning = Math.max(pr.burning, 2.4);
-      pr.burnDps = Math.max(pr.burnDps, wCfg.burnDps || 18);
+      pr.burning = Math.max(pr.burning, 2.4 * (opts.lvCfg?.procMult || 1));
+      pr.burnDps = Math.max(pr.burnDps, (wCfg.burnDps || 18) * (opts.lvCfg?.dmgMult || 1));
     } else if (g.blessings.fire_splash > 0) {
       pr.burning = Math.max(pr.burning, 2.0);
       pr.burnDps = Math.max(pr.burnDps, 14 * g.blessings.fire_splash);
     }
     if (wCfg && wCfg.id === 'frost') {
-      pr.frozen = Math.max(pr.frozen, 1.8);
+      pr.frozen = Math.max(pr.frozen, wCfg.chillDur * (opts.lvCfg?.procMult || 1));
     }
 
     registerDashHitTarget(g, pr.uid);
@@ -9674,7 +11619,8 @@ SOFTWARE.
     const destroyed = pr.hp <= 0;
     if (destroyed) pr.dead = true;
     const drillBonus = destroyed && (pr.type === 'crystal' || pr.type === 'goldtree') && hasAwakening(g, 'drill');
-    if (drillBonus) accelerateDashCharge(g, 0.22);
+    if (drillBonus) accelerateDashCharge(g, 0.25);
+    if (destroyed && pr.type === 'crystal') drillShock(g, pr);
 
     if (pr.type === 'crystal') {
       VFXBus.crystalHit(g.vfxState, pr.x, pr.y, destroyed);
@@ -9702,8 +11648,7 @@ SOFTWARE.
         for (let k = 0; k < (g.waveNum === 1 ? 3 : 6); k++) spawnDrop(g, pr.x, pr.y, 'wood', 1);
         for (let k = 0; k < (g.waveNum === 1 ? 1 : 3); k++) spawnDrop(g, pr.x, pr.y, 'crystal', 1);
         if (g.player.hp < g.player.maxHp) spawnDrop(g, pr.x, pr.y, 'heart', 1);
-        g.blessingQueue++;
-        g.blessingReason = 'chest';
+        queueDraft(g, 'chest');
         VFXBus.popup(g.vfxState, pr.x, pr.y - 28, '🎁 秘宝开启!', '#facc15', 1.3, true);
       } else {
         AudioBus.play('chopWood', 1.15);
@@ -9729,8 +11674,7 @@ SOFTWARE.
     }
 
     if (destroyed) {
-      const vampTier = hasVampWeapon(g);
-      if (vampTier > 0) recordVampHarvest(g, vampTier);
+      harvestWithVamp(g);
 
       if (!opts?.skipSplash && (pr.burning > 0 || (wCfg && wCfg.id === 'flame') || g.blessings.fire_splash > 0)) {
         triggerFireBurst(g, pr.x, pr.y, 26 + g.blessings.fire_splash * 14);
@@ -9739,17 +11683,17 @@ SOFTWARE.
     if (melt) steamBurst(g, pr);
   }
 
-  function damageBossShieldOrb(g, boss, orbIndex, rawDmg, wCfg) {
+  function damageBossShieldOrb(g, boss, orbIndex, rawDmg, wCfg, isTruePierce = false) {
     if (!isAlive(boss) || !isAlive(boss.shieldOrbs?.[orbIndex])) return;
     const orb = boss.shieldOrbs[orbIndex];
 
     let dmg = rawDmg;
-    if (g.player.dashing) {
+    if (!isTruePierce && g.player.dashing) {
       // Comet Cyclone Dash shatters Boss shield orbs instantly!
       dmg = orb.hp + 20;
     } else if (wCfg && wCfg.armorMult >= 2.0) {
       dmg *= wCfg.armorMult;
-    } else if (!g.player.feverActive) {
+    } else if (!isTruePierce && !g.player.feverActive) {
       dmg *= wCfg ? Math.max(0.6, wCfg.armorMult) : 0.75;
     }
 
@@ -9788,30 +11732,33 @@ SOFTWARE.
     if (!isAlive(e)) return;
     const wCfg = opts && opts.weaponCfg ? opts.weaponCfg : null;
     const melt = primesSteam(g, e, wCfg);
-    const tierCfg = opts && opts.tierCfg ? opts.tierCfg : GD.TIER_CONFIG[1];
+    const lvCfg = opts?.lvCfg || GD.LEVEL_CONFIG[findEquippedWeapon(g, wCfg?.id)?.weapon.level || 1];
     const isPierce = Boolean((opts && opts.isTruePierce) || g.player.dashing || g.player.feverActive);
 
     let dmg = rawDmg * (e.shocked > 0 ? 1.25 : 1);
+    if (e.frozen > 0 && hasLv3Perk(g, 'frost')) dmg *= 1.2;
+    if (wCfg?.id === 'saw' && lvCfg.lv >= 3) dmg *= 1.15;
+    if (wCfg?.id === 'drill' && (e.isElite || e.isArmored || e.type === 'boar')) drillShock(g, e);
     let isCrit = Boolean(opts && opts.isCrit);
 
     if (e.isBoss && e.shieldOrbs?.some(isAlive) && !isPierce && !(e.armorShred > 0)) {
       dmg *= wCfg && wCfg.id === 'drill' ? 1.35 : 0.45;
     } else if (e.isArmored && !isPierce && !(e.armorShred > 0)) {
       const am = wCfg ? wCfg.armorMult : 0.75;
-      dmg *= am >= 1 ? am : Math.max(0.55, am);
+      dmg *= am;
       if (am >= 2.0) isCrit = true;
     }
 
     if (wCfg && wCfg.id === 'flame') {
-      e.burning = Math.max(e.burning, 2.6 * tierCfg.procMult);
-      e.burnDps = Math.max(e.burnDps, (wCfg.burnDps || 18) * tierCfg.dmgMult);
+      e.burning = Math.max(e.burning, 2.6 * lvCfg.procMult);
+      e.burnDps = Math.max(e.burnDps, (wCfg.burnDps || 18) * lvCfg.dmgMult);
     } else if (g.blessings.fire_splash > 0) {
       e.burning = Math.max(e.burning, 2.2);
       e.burnDps = Math.max(e.burnDps, 16 * g.blessings.fire_splash);
     }
 
     if (wCfg && wCfg.id === 'frost') {
-      e.frozen = Math.max(e.frozen, (wCfg.chillDur || 1.8) * tierCfg.procMult);
+      e.frozen = Math.max(e.frozen, (wCfg.chillDur || 1.8) * lvCfg.procMult);
     }
 
     dmg = Math.max(1, Math.round(dmg));
@@ -9825,8 +11772,7 @@ SOFTWARE.
     e.hp -= dmg;
     e.flash = 0.1;
 
-    // Frost 30% HP Ice-Shatter Execute on normal enemies!
-    if (!e.isBoss && e.hp > 0 && wCfg && wCfg.id === 'frost' && e.hp / e.maxHp <= 0.3) {
+    if (!e.isBoss && e.hp > 0 && wCfg?.id === 'frost' && e.hp / e.maxHp <= (lvCfg.lv >= 3 ? 0.34 : 0.28)) {
       e.hp = 0;
       VFXBus.popup(g.vfxState, e.x, e.y - e.r - 6, '❄️ 冰碎斩杀!', '#38bdf8', 1.15, true);
     }
@@ -9836,7 +11782,7 @@ SOFTWARE.
       const dx = e.x - g.player.x;
       const dy = e.y - g.player.y;
       const d = Math.hypot(dx, dy) || 1;
-      const kb = g.player.dashing ? 28 : 11;
+      const kb = g.player.dashing ? 28 : (wCfg?.knockback ?? 11);
       e.x = clamp(e.x + (dx / d) * kb, -WORLD_HALF + 28, WORLD_HALF - 28);
       e.y = clamp(e.y + (dy / d) * kb, -WORLD_HALF + 28, WORLD_HALF - 28);
     }
@@ -9858,19 +11804,18 @@ SOFTWARE.
 
     // Thunder chain lightning proc
     if (!opts?.skipLightning && wCfg && wCfg.id === 'thunder') {
-      if (g.player.synergies.conduct && !killed) e.shocked = 2.5;
+      if ((g.player.synergies.conduct || lvCfg.lv >= 3) && !killed) e.shocked = 2.5;
       const cdKey = 'th_' + (opts.slotKey || '0');
       if (!g.hitCooldowns.has(cdKey)) {
-        g.hitCooldowns.set(cdKey, 0.24);
-        const chains = (wCfg.chainCount || 4) + ((opts.tier || 1) - 1) * 2;
-        triggerChainLightning(g, e.x, e.y, Math.round(dmg * 0.7), chains, e.uid);
+        g.hitCooldowns.set(cdKey, 0.24 * lvCfg.cdMult);
+        const chains = (wCfg.chainCount || 4) + (lvCfg.lv >= 3 ? 2 : 0);
+        triggerChainLightning(g, e.x, e.y, Math.round(dmg * 0.7 * (lvCfg.lv >= 3 ? 1.35 : 1)), chains, e.uid);
       }
     }
 
     if (killed) {
       g.stats.monstersSlain++;
-      const vampTier = hasVampWeapon(g);
-      if (vampTier > 0) recordVampHarvest(g, vampTier);
+      harvestWithVamp(g);
 
       if (!opts?.skipSplash && (e.burning > 0 || (wCfg && wCfg.id === 'flame') || g.blessings.fire_splash > 0)) {
         triggerFireBurst(g, e.x, e.y, 28 + g.blessings.fire_splash * 15);
@@ -9878,6 +11823,7 @@ SOFTWARE.
 
       if (e.isBoss) {
         g.bossDefeatedThisWave = true;
+        queueDraft(g, 'boss');
         g.slowMoTimer = 0.28;
         if (!g.waveCfg.bossType) AudioBus.play('waveClear');
         VFXBus.explosion(g.vfxState, e.x, e.y, 135, '#facc15');
@@ -10013,8 +11959,11 @@ SOFTWARE.
 
     // Open queued 3-Choice Combat Blessing if ready
     if (g.blessingQueue > 0 && !g.player.dashing) {
-      g.blessingQueue--;
       openBlessingModal(g);
+      return;
+    }
+    if (g.bossDefeatedThisWave && g.waveCfg.bossType) {
+      beginWaveClearSequence(g);
       return;
     }
 
@@ -10045,7 +11994,7 @@ SOFTWARE.
     if (g.dashCharges < g.maxDashCharges) {
       const baseRechargeTime = Math.max(2.6, 4.5 - g.upgrades.dash * 0.36);
       const blessingRate = 1 + g.blessings.rapid_charge * 0.28;
-      g.dashCharges = Math.min(g.maxDashCharges, g.dashCharges + (dt / baseRechargeTime) * blessingRate);
+      g.dashCharges = Math.min(g.maxDashCharges, g.dashCharges + (dt / baseRechargeTime) * blessingRate * (1 + meta.upgrades.overclock * 0.09));
     }
 
     // Tick per-target hit cooldowns
@@ -10144,7 +12093,7 @@ SOFTWARE.
     const rpmUpgradeMult = (1 + g.upgrades.rpm * 0.22) * (p.heroId === 'gale' ? 1.15 : 1);
     const feverRpmMult = p.feverActive ? 1.75 : 1.0;
     const dashRpmMult = p.dashing ? 2.2 : 1.0;
-    const totalRpmMult = rpmUpgradeMult * feverRpmMult * dashRpmMult * (p.synergies.crimson ? 1.2 : 1);
+    const totalRpmMult = rpmUpgradeMult * (1 + meta.upgrades.overclock * 0.07) * feverRpmMult * dashRpmMult * (p.synergies.crimson ? 1.2 : 1);
 
     p.innerAngle = (p.innerAngle + 5.3 * totalRpmMult * dt) % (Math.PI * 2);
     p.outerAngle = (p.outerAngle - 3.85 * totalRpmMult * dt) % (Math.PI * 2);
@@ -10152,6 +12101,8 @@ SOFTWARE.
     updateEncounters(g, dt);
     updateAwakenings(g, dt);
     updateBladeWaves(g, dt);
+    updateBoomerangs(g, dt);
+    updateLaser(g, dt);
     evaluateWeaponCollisions(g, totalRpmMult);
 
     // 4. Twin Multiplier Gate Checks
@@ -10274,6 +12225,7 @@ SOFTWARE.
 
   function updatePlayerSpinOnly(g, dt) {
     const p = g.player;
+    dt *= 1 + meta.upgrades.overclock * 0.07;
     if (p.synergies.crimson) dt *= 1.2;
     p.innerAngle = (p.innerAngle + 6.5 * dt) % (Math.PI * 2);
     p.outerAngle = (p.outerAngle - 4.8 * dt) % (Math.PI * 2);
@@ -10291,18 +12243,28 @@ SOFTWARE.
     const critChance = g.blessings.crit_wind * 0.18;
 
     const bladeInstances = [];
+    function registerHit(blade, key) {
+      const saw = blade.wCfg.id === 'saw';
+      const cooldown = hitCooldownDur * blade.wCfg.hitCdMult * blade.lvCfg.cdMult;
+      g.hitCooldowns.set(key, cooldown * (saw && blade.lvCfg.lv >= 3 ? 0.85 : 1));
+      if (saw && blade.lvCfg.lv === 5 && ++g.sawHits % 6 === 0) {
+        const target = nearestTarget(g, p, true);
+        const angle = target ? Math.atan2(target.y - p.y, target.x - p.x) : p.facingAngle;
+        launchBladeWave(g, angle, 480, 16, blade.dmg * 0.75, '#f8fafc', '#94a3b8');
+      }
+    }
 
     function collectRingBlades(weapons, radius, baseAngle, prefix) {
       const n = weapons.length;
       for (let i = 0; i < n; i++) {
         const w = weapons[i];
         const wCfg = GD.WEAPONS[w.id] || GD.WEAPONS.saw;
-        const tCfg = GD.TIER_CONFIG[w.tier] || GD.TIER_CONFIG[1];
+        const lvCfg = GD.LEVEL_CONFIG[w.level || 1];
         const ang = baseAngle + (i / n) * Math.PI * 2;
         const wx = p.x + Math.cos(ang) * radius;
         const wy = p.y + Math.sin(ang) * radius;
-        const hitR = wCfg.radiusSize * tCfg.sizeMult * giantSizeMult * (p.dashing ? 1.48 : 1.12);
-        const dmg = wCfg.baseDmg * tCfg.dmgMult * feverDmgMult * dashDmgMult * giantDmgMult;
+        const hitR = wCfg.radiusSize * lvCfg.sizeMult * giantSizeMult * (p.dashing ? 1.48 : 1.12);
+        const dmg = wCfg.baseDmg * lvCfg.dmgMult * feverDmgMult * dashDmgMult * giantDmgMult;
         bladeInstances.push({
           slotKey: prefix + i,
           wx,
@@ -10310,8 +12272,7 @@ SOFTWARE.
           hitR,
           dmg,
           wCfg,
-          tCfg,
-          tier: w.tier
+          lvCfg
         });
       }
     }
@@ -10323,18 +12284,17 @@ SOFTWARE.
 
     // During Comet Cyclone Dash, also add a blazing cyclone core hitbox so nothing slips inside the expanded ring!
     if (p.dashing) {
-      const leadW = p.innerWeapons[0] || p.outerWeapons[0] || { id: 'saw', tier: 1 };
+      const leadW = p.innerWeapons[0] || p.outerWeapons[0] || startingWeapon({ id: 'saw' });
       const wCfg = GD.WEAPONS[leadW.id] || GD.WEAPONS.saw;
-      const tCfg = GD.TIER_CONFIG[leadW.tier] || GD.TIER_CONFIG[1];
+      const lvCfg = GD.LEVEL_CONFIG[leadW.level || 1];
       bladeInstances.push({
         slotKey: 'cometCore',
         wx: p.x,
         wy: p.y,
         hitR: rInner * 0.82,
-        dmg: wCfg.baseDmg * tCfg.dmgMult * feverDmgMult * dashDmgMult * giantDmgMult * 1.15,
+        dmg: wCfg.baseDmg * lvCfg.dmgMult * feverDmgMult * dashDmgMult * giantDmgMult * 1.15,
         wCfg,
-        tCfg,
-        tier: leadW.tier
+        lvCfg
       });
     }
 
@@ -10354,12 +12314,12 @@ SOFTWARE.
         if (dx * dx + dy * dy <= sumR * sumR) {
           const cdKey = b.slotKey + '_p_' + pr.uid;
           if (g.hitCooldowns.has(cdKey)) continue;
-          g.hitCooldowns.set(cdKey, hitCooldownDur);
+          registerHit(b, cdKey);
 
           const isCrit = critChance > 0 && Math.random() < critChance;
           const finalDmg = isCrit ? b.dmg * 1.85 : b.dmg;
           damageProp(g, pr, finalDmg, {
-            fromWeapon: b.wCfg,
+            fromWeapon: b.wCfg, lvCfg: b.lvCfg,
             isCrit,
             hitX: b.wx,
             hitY: b.wy
@@ -10387,7 +12347,7 @@ SOFTWARE.
             if (dx * dx + dy * dy <= sumR * sumR) {
               const cdKey = b.slotKey + '_o_' + orb.uid;
               if (g.hitCooldowns.has(cdKey)) continue;
-              g.hitCooldowns.set(cdKey, hitCooldownDur);
+              registerHit(b, cdKey);
               damageBossShieldOrb(g, e, oi, b.dmg, b.wCfg);
               break;
             }
@@ -10403,14 +12363,13 @@ SOFTWARE.
         if (dx * dx + dy * dy <= sumR * sumR) {
           const cdKey = b.slotKey + '_e_' + e.uid;
           if (g.hitCooldowns.has(cdKey)) continue;
-          g.hitCooldowns.set(cdKey, hitCooldownDur);
+          registerHit(b, cdKey);
 
           const isCrit = critChance > 0 && Math.random() < critChance;
           const finalDmg = isCrit ? b.dmg * 1.85 : b.dmg;
           damageEnemy(g, e, finalDmg, {
             weaponCfg: b.wCfg,
-            tierCfg: b.tCfg,
-            tier: b.tier,
+            lvCfg: b.lvCfg,
             slotKey: b.slotKey,
             isCrit
           });
@@ -10532,18 +12491,13 @@ SOFTWARE.
   function rewardGoblin(g, e) {
     for (let i = 0; i < 18; i++) spawnDrop(g, e.x, e.y, 'wood', 1);
     for (let i = 0; i < 5; i++) spawnDrop(g, e.x, e.y, 'crystal', 1);
-    const options = [];
-    for (const id of Object.keys(GD.WEAPONS)) {
-      if (canAddWeaponToRing(g.player.innerWeapons, MAX_INNER_SLOTS, id, 1)) options.push({ ring: 'inner', id });
-      if (canAddWeaponToRing(g.player.outerWeapons, MAX_OUTER_SLOTS, id, 1)) options.push({ ring: 'outer', id });
-    }
-    if (options.length) {
-      const { ring, id } = pickRandom(options);
-      addWeaponToRing(g, ring, id, 1);
-      VFXBus.popup(g.vfxState, e.x, e.y - 28, '★1 ' + GD.WEAPONS[id].name, '#fde047', 1.2, true);
-    }
+    const options = weaponOptions(g).filter(option => option.kind === 'weapon_upgrade' || option.ring);
+    const loot = weightedPick(g, options);
+    if (loot) {
+      acquireOrUpgradeWeapon(g, loot.id);
+      VFXBus.popup(g.vfxState, e.x, e.y - 28, '💰 ' + loot.name, '#fde047', 1.2, true);
+    } else showBanner(g, '💰 缴获 18🪵 + 5💎', 2.6);
     VFXBus.explosion(g.vfxState, e.x, e.y, 76, '#facc15');
-    showBanner(g, options.length ? '💰 截获黄金哥布林！缴获神兵!' : '💰 双环已满！缴获 18🪵 + 5💎', 2.6);
   }
 
   function updateEnemies(g, dt) {
@@ -10562,7 +12516,7 @@ SOFTWARE.
       // Burn DoT
       if (e.burning > 0) {
         e.burning -= dt;
-        e.hp -= (e.burnDps || 18) * dt * (e.shocked > 0 ? 1.25 : 1);
+        e.hp -= (e.burnDps || 18) * dt * (e.shocked > 0 ? 1.25 : 1) * (e.frozen > 0 && hasLv3Perk(g, 'frost') ? 1.2 : 1);
         if (e.hp <= 0) {
           e.hp = 1;
           damageEnemy(g, e, 5, { isTruePierce: true });
@@ -10817,8 +12771,7 @@ SOFTWARE.
         AudioBus.play('levelUp');
         VFXBus.mergeEvo(g.vfxState, p.x, p.y, 2, '#38bdf8');
         VFXBus.popup(g.vfxState, p.x, p.y - 42, `✨ 升级 Lv.${p.level}!`, '#facc15', 1.3, true);
-        g.blessingQueue++;
-        g.blessingReason = 'level';
+        queueDraft(g, 'level');
       }
     }
 
@@ -10834,7 +12787,12 @@ SOFTWARE.
 
   // Wave Clear Celebration & Between-Wave Workshop
   function beginWaveClearSequence(g) {
-    if (g.state === 'wave_clearing' || g.state === 'workshop') return;
+    if (g.state !== 'playing') return;
+    if (g.blessingQueue) {
+      g.player.dashing = false;
+      openBlessingModal(g);
+      return;
+    }
     g.state = 'wave_clearing';
     g.clearTimer = 1.25;
     input.pointerDown = false;
@@ -10852,7 +12810,7 @@ SOFTWARE.
     g.gates = [];
     g.splinters.length = 0;
 
-    g.bladeWaves.length = g.firePools.length = 0;
+    g.bladeWaves.length = g.firePools.length = g.boomerangs.length = 0;
     g.harvestZone = null;
 
     // Sweep all drops across the entire forest into the hero!
@@ -10868,59 +12826,129 @@ SOFTWARE.
     g.player.shieldBlocks = Math.min(g.player.maxShieldBlocks, g.player.shieldBlocks + 2);
     g.dashCharges = g.maxDashCharges;
 
+    creditCores(g, g.waveCfg.coreReward || 20);
+    saveProgress(g);
     AudioBus.play('waveClear');
     VFXBus.popup(g.vfxState, g.player.x, g.player.y - 44, `🎉 第 ${g.waveNum} 波肃清!`, '#facc15', 1.4, true);
     showBanner(g, `🎉 第 ${g.waveNum} 波通关！奖励 +${bonusWood}🪵 +${bonusCrystal}💎！`, 2.5);
   }
 
-  // Mid-Wave 3-Choice Combat Blessing UI
-  function openBlessingModal(g) {
+  function queueDraft(g, reason) {
+    if (reason === 'boss') g.draftReasons.unshift(reason);
+    else g.draftReasons.push(reason);
+    g.blessingReason = g.draftReasons[0];
+    g.blessingQueue = g.draftReasons.length;
+  }
+
+  function weaponOptions(g) {
+    const ring = freeRing(g);
+    const options = [];
+    for (const config of Object.values(GD.WEAPONS)) {
+      const equipped = findEquippedWeapon(g, config.id);
+      if (equipped?.weapon.level >= 5) continue;
+      if (!equipped && config.metaUnlockCost && !meta.unlockedWeapons[config.id] && !g.sandbox) continue;
+      options.push({ ...config, kind: equipped ? 'weapon_upgrade' : 'weapon_new',
+        level: equipped?.weapon.level || 0, ring: equipped?.ringName || ring });
+    }
+    return options;
+  }
+
+  const highRarity = option => option.rarity === 'epic' || option.rarity === 'legendary';
+
+  function weightedPick(g, options) {
+    const weights = g.waveCfg.rarityWeights;
+    const available = [...new Set(options.map(option => option.rarity))];
+    const weight = rarity => {
+      const base = g.sandbox && rarity === 'legendary' ? Math.max(10, weights[rarity]) : weights[rarity];
+      return base * (highRarity({ rarity }) ? 1 + meta.upgrades.fortune * 0.18 : 1);
+    };
+    let roll = Math.random() * available.reduce((sum, rarity) => sum + weight(rarity), 0);
+    for (const rarity of available) {
+      roll -= weight(rarity);
+      if (roll < 0) return pickRandom(options.filter(option => option.rarity === rarity));
+    }
+    return null;
+  }
+
+  function weaponIcon(config, tier) {
+    const url = GameArt.getWeaponIconURL(config.id, tier);
+    return `<span class="weapon-icon-box">${url ? '<img src="' + url + '" alt="">' : config.icon}</span>`;
+  }
+
+  function rarityBadge(rarity) {
+    return `<span class="rarity-badge">${GD.RARITIES[rarity].badge}</span>`;
+  }
+
+  function draftContent(g, option) {
+    const { id, rarity, name, kind } = option;
+    const passive = kind === 'blessing';
+    const level = passive ? g.blessings[id] : option.level;
+    const next = level + 1;
+    let tag = '战技 · Lv.' + next;
+    let desc = option.desc;
+    let stat = level ? `Lv.${level} → Lv.${next}` : '首次获得';
+    let hint = '';
+    let icon = `<span class="weapon-icon-box">${option.icon}</span>`;
+    if (!passive) {
+      icon = weaponIcon(option, GD.LEVEL_CONFIG[next].visualTier);
+      const power = rank => Math.round(option.baseDmg * GD.LEVEL_CONFIG[rank].dmgMult);
+      stat = level ? `威力 ${power(level)} → ${power(next)}` : '威力 ' + power(next);
+      if (level) {
+        tag = `⬆️ Lv.${level} → Lv.${next}`;
+        if (next === 3) desc = 'Lv.3 进阶 · ' + option.lv3Perk;
+        if (next === 5) desc = '👑 Lv.5 觉醒 · ' + option.awakening;
+      } else {
+        tag = '🆕 新获取 · 装入' + (option.ring === 'inner' ? '内环' : '外环');
+        const projected = activeSynergies(g.player, id);
+        const synergy = GD.SYNERGIES.find(({ key }) => projected[key] && !g.player.synergies[key]);
+        if (synergy) hint = `<span class="synergy-hint-pill">${synergy.name}</span>`;
+      }
+    }
+    return `<span class="draft-card-inner">${icon}<span class="min-w-0 flex-1">
+      <span class="card-tag-row">${rarityBadge(rarity)}<span class="level-pill">${tag}</span>${hint}</span>
+      <b>${name}</b> <span class="stat-delta-pill">${stat}</span><span class="block text-xs">${desc}</span></span></span>`;
+  }
+
+  function openBlessingModal(g, reroll = false) {
+    if (!reroll) {
+      g.blessingReason = g.draftReasons.shift() || g.blessingReason;
+      g.blessingQueue = g.draftReasons.length;
+      g.draftRerollsLeft = meta.upgrades.fortune >= 3 ? 2 : 1;
+    }
     g.state = 'blessing';
-    input.pointerDown = false;
-
-    if (dom.blessingTitle) {
-      dom.blessingTitle.textContent =
-        g.blessingReason === 'chest' ? '🎁 黄金秘宝箱赐福（三选一）' : `✨ 魔偶升级 Lv.${g.player.level}（战技三选一）`;
-    }
-    if (dom.blessingSub) {
-      dom.blessingSub.textContent = '战地秘技可无限叠加，与双环神兵产生连锁共鸣';
-    }
-
-    // Pick 3 distinct blessings
-    const pool = BLESSINGS.slice();
-    const picks = [];
-    while (picks.length < 3 && pool.length > 0) {
-      const idx = Math.floor(Math.random() * pool.length);
-      picks.push(pool.splice(idx, 1)[0]);
-    }
-
+    clearControls();
+    const boss = g.blessingReason === 'boss';
+    dom.blessingTitle.textContent = boss ? '👑 首领秘匣' : g.blessingReason === 'chest' ? '🎁 黄金秘宝箱' : '✨ 魔偶升级 Lv.' + g.player.level;
+    dom.blessingSub.textContent = boss ? '必出史诗或传说 · 三选一' : '同款神兵原位升级 · 战技可叠加';
+    dom.btnRerollDraft.textContent = `🎲 重新发牌 (${g.draftRerollsLeft})`;
+    dom.btnRerollDraft.disabled = !g.draftRerollsLeft;
+    const pool = weaponOptions(g).filter(option => option.ring);
+    pool.push(...BLESSINGS.map(blessing => ({ ...blessing, kind: 'blessing' })));
+    const rarities = Object.keys(GD.RARITIES);
+    let best = 0;
     dom.blessingCards.innerHTML = '';
-    picks.forEach((b) => {
-      const curLv = g.blessings[b.id] || 0;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className =
-        'w-full text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] active:scale-[0.99] transition flex items-start gap-3';
-      btn.innerHTML = `
-        <div class="text-xl shrink-0 pt-0.5">${b.icon}</div>
-        <div class="min-w-0 flex-1 space-y-0.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-xs sm:text-sm text-[var(--foreground)]">${b.name}</span>
-            <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono text-xs font-bold text-[var(--primary)]">Lv.${curLv} → ${curLv + 1}</span>
-          </div>
-          <div class="text-xs text-[var(--muted-foreground)] leading-snug">${b.desc}</div>
-        </div>
-      `;
-      btn.addEventListener('click', () => {
-        applyBlessing(g, b);
+    for (let index = 0; index < 3; index++) {
+      const option = weightedPick(g, boss && !index ? pool.filter(highRarity) : pool);
+      pool.splice(pool.indexOf(option), 1);
+      best = Math.max(best, rarities.indexOf(option.rarity));
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'draft-card rarity-' + option.rarity;
+      button.dataset.id = option.id;
+      button.dataset.kind = option.kind;
+      button.innerHTML = draftContent(g, option);
+      button.addEventListener('click', () => {
+        if (g.state !== 'blessing') return;
+        if (option.kind === 'blessing') applyBlessing(g, option);
+        else acquireOrUpgradeWeapon(g, option.id, option.ring);
         dom.blessingOverlay.classList.add('hidden');
         g.state = 'playing';
         g.player.invuln = Math.max(g.player.invuln, 0.7);
         updateHUD(g);
       });
-      dom.blessingCards.appendChild(btn);
-    });
-
+      dom.blessingCards.appendChild(button);
+    }
+    AudioBus.play('cardReveal', rarities[best]);
     dom.blessingOverlay.classList.remove('hidden');
   }
 
@@ -10942,30 +12970,14 @@ SOFTWARE.
 
   // Between-Wave 【⚙️ 双环齿轮改装工坊】 Logic & UI
   function rollWorkshopOffers(g) {
-    const allIds = Object.keys(GD.WEAPONS);
-    const earlyIds = ['saw', 'flame', 'drill', 'frost', 'thunder', 'vamp'];
+    const pool = weaponOptions(g);
     const offers = [];
-
-    for (let i = 0; i < 4; i++) {
-      let id;
-      if (g.waveNum === 1 && !g.workshop.shopOffers.length) {
-        // The opening rack teaches both same-ring forging and cross-ring combos.
-        id = i === 3 ? pickRandom(['thunder', 'frost', 'vamp']) : ['saw', 'flame', 'drill'][i];
-      } else {
-        id = pickRandom(allIds.length > 0 ? allIds : earlyIds);
-      }
-      const wCfg = GD.WEAPONS[id];
-      const isRareStar2 = g.waveNum >= 4 && i === 3 && Math.random() < 0.35;
-      const tier = isRareStar2 ? 2 : 1;
-      const costMult = tier === 2 ? 2.6 : 1;
-      offers.push({
-        slotIdx: i,
-        id,
-        tier,
-        sold: false,
-        costWood: Math.round(wCfg.costWood * costMult),
-        costCrystal: Math.round(wCfg.costCrystal * costMult)
-      });
+    while (offers.length < 4 && pool.length) {
+      const upgrades = pool.filter(option => option.level);
+      const option = (!offers.length && upgrades.length ? weightedPick(g, upgrades) || pickRandom(upgrades) : weightedPick(g, pool));
+      if (!option) break;
+      pool.splice(pool.indexOf(option), 1);
+      offers.push({ id: option.id, sold: false, ...weaponCost(option.id, option.level) });
     }
     g.workshop.shopOffers = offers;
     g.workshop.locked = false;
@@ -10980,11 +12992,8 @@ SOFTWARE.
     setWorkshopLayout(true);
 
     if (!restored) {
-      if (g.player.innerWeapons.length >= MAX_INNER_SLOTS && g.player.outerWeapons.length < MAX_OUTER_SLOTS) {
-        g.workshop.targetRing = 'outer';
-      }
+      g.workshop.targetRing = freeRing(g) || 'inner';
       if (!g.workshop.locked) rollWorkshopOffers(g);
-      autoMergeRings(g);
     }
 
     dom.startOverlay.classList.add('hidden');
@@ -11015,13 +13024,20 @@ SOFTWARE.
     updateHUD(g);
   }
 
-  function getWeaponRefund(id, tier) {
-    const wCfg = GD.WEAPONS[id] || { costWood: 16, costCrystal: 0 };
-    const starFactor = tier === 3 ? 9 : tier === 2 ? 3 : 1;
-    return {
-      wood: Math.max(4, Math.round(wCfg.costWood * starFactor * 0.6)),
-      crystal: Math.round(wCfg.costCrystal * starFactor * 0.6)
-    };
+  function weaponCost(id, level) {
+    const config = GD.WEAPONS[id];
+    const factor = level >= 2 ? 1 + level * 0.32 : 1;
+    return { costWood: Math.round(config.costWood * factor), costCrystal: Math.round(config.costCrystal * factor) };
+  }
+
+  function getWeaponRefund(id, level) {
+    let wood = 0, crystal = 0;
+    for (let rank = 0; rank < level; rank++) {
+      const cost = weaponCost(id, rank);
+      wood += cost.costWood;
+      crystal += cost.costCrystal;
+    }
+    return { wood: Math.round(wood * 0.6), crystal: Math.round(crystal * 0.6) };
   }
 
   function getUpgradeCost(upg, lv) {
@@ -11032,10 +13048,13 @@ SOFTWARE.
   }
 
   function renderWorkshopDOM(g) {
-    // Every completed shop action refreshes this view, including a forge or reroll.
-    saveProgress(g);
     const p = g.player;
     const ws = g.workshop;
+    const caps = getSlotCaps(g);
+    if (!caps.outerUnlocked) ws.targetRing = 'inner';
+    dom.btnTargetOuter.disabled = !caps.outerUnlocked;
+    const preview = ws.advanceOnExit ? getWaveConfig(g.waveNum + 1).milestoneHint : '圣殿可永久扩至 5+5 槽';
+    dom.wsStageMilestone.textContent = `🔓 内环 ${p.innerWeapons.length}/${caps.innerUnlocked} · 外环 ${p.outerWeapons.length}/${caps.outerUnlocked}｜${preview}`;
 
     // 1. Target ring buttons
     const isInner = ws.targetRing === 'inner';
@@ -11046,8 +13065,8 @@ SOFTWARE.
       ? 'px-2.5 py-1 rounded-lg font-bold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition'
       : 'px-2.5 py-1 rounded-lg font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 transition';
 
-    dom.btnTargetInner.textContent = `↻ 内环 (${p.innerWeapons.length}/${MAX_INNER_SLOTS})`;
-    dom.btnTargetOuter.textContent = `↺ 外环 (${p.outerWeapons.length}/${MAX_OUTER_SLOTS})`;
+    dom.btnTargetInner.textContent = `↻ 内环 (${p.innerWeapons.length}/${caps.innerUnlocked})`;
+    dom.btnTargetOuter.textContent = !caps.outerUnlocked ? '🔒 外环 · 第2章或圣殿开启' : `↺ 外环 (${p.outerWeapons.length}/${caps.outerUnlocked})`;
     dom.btnRerollShop.textContent = `🎲 刷新商店 (${ws.rerollCost}🪵)`;
     dom.btnLockShop.textContent = ws.locked ? '🔒 已锁定' : '🔒 锁定';
     dom.btnLockShop.setAttribute('aria-pressed', String(ws.locked));
@@ -11056,21 +13075,21 @@ SOFTWARE.
     dom.btnRerollShop.style.opacity = g.wood < ws.rerollCost ? '0.5' : '1';
 
     // 2. Equipped Ring Chips
-    dom.wsInnerCount.textContent = `${p.innerWeapons.length} / ${MAX_INNER_SLOTS} 槽位`;
-    dom.wsOuterCount.textContent = `${p.outerWeapons.length} / ${MAX_OUTER_SLOTS} 槽位`;
+    dom.wsInnerCount.textContent = `${p.innerWeapons.length} / ${caps.innerUnlocked} 槽位`;
+    dom.wsOuterCount.textContent = `${p.outerWeapons.length} / ${caps.outerUnlocked} 槽位`;
 
     function buildChips(container, arr, ringName) {
       container.innerHTML = '';
       if (arr.length === 0) {
         const empty = document.createElement('span');
         empty.className = 'text-xs text-[var(--muted-foreground)] py-1';
-        empty.textContent = ringName === 'inner' ? '暂无内环武器' : '暂无外环武器（切换“安装至: ↺外环”即可挂载）';
+        empty.textContent = ringName === 'inner' ? '暂无内环武器' : caps.outerUnlocked ? '暂无外环武器' : '🔒 第2章或圣殿开启';
         container.appendChild(empty);
         return;
       }
       arr.forEach((w, idx) => {
         const wCfg = GD.WEAPONS[w.id] || GD.WEAPONS.saw;
-        const tCfg = GD.TIER_CONFIG[w.tier] || GD.TIER_CONFIG[1];
+        const tCfg = GD.RARITIES[wCfg.rarity];
         const isSelected = ws.selectedSlot && ws.selectedSlot.ring === ringName && ws.selectedSlot.index === idx;
         const chip = document.createElement('button');
         chip.type = 'button';
@@ -11080,8 +13099,8 @@ SOFTWARE.
             : 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]'
         }`;
         chip.innerHTML = `<span>${wCfg.icon}</span><span>${wCfg.name}</span><span class="font-mono" style="color:${
-          isSelected ? 'inherit' : tCfg.badgeColor
-        }">${tCfg.star}</span>`;
+          isSelected ? 'inherit' : tCfg.color
+        }">Lv.${w.level}</span>`;
         chip.addEventListener('click', () => {
           if (isSelected) ws.selectedSlot = null;
           else ws.selectedSlot = { ring: ringName, index: idx };
@@ -11103,16 +13122,12 @@ SOFTWARE.
         dom.wsSelectedBar.classList.add('hidden');
       } else {
         const wCfg = GD.WEAPONS[w.id];
-        const tCfg = GD.TIER_CONFIG[w.tier];
         const dstRing = ws.selectedSlot.ring === 'inner' ? 'outer' : 'inner';
-        const dstArr = dstRing === 'inner' ? p.innerWeapons : p.outerWeapons;
-        const dstMax = dstRing === 'inner' ? MAX_INNER_SLOTS : MAX_OUTER_SLOTS;
-        const canSwap = canAddWeaponToRing(dstArr, dstMax, w.id, w.tier);
-        const refund = getWeaponRefund(w.id, w.tier);
+        const canSwap = p[dstRing + 'Weapons'].length < caps[dstRing + 'Unlocked'];
+        const refund = getWeaponRefund(w.id, w.level);
         const totalWeapons = p.innerWeapons.length + p.outerWeapons.length;
-
-          const status = w.tier === 3 ? '已觉醒' : '★3 觉醒';
-          dom.wsSelectedInfo.textContent = `${wCfg.icon} ${wCfg.name} ${tCfg.star} · ${status}　${wCfg.awakening}`;
+        const status = w.level === 5 ? '👑 已觉醒' : w.level >= 3 ? 'Lv.5 觉醒' : 'Lv.3 进阶';
+        dom.wsSelectedInfo.textContent = `${wCfg.icon} ${wCfg.name} Lv.${w.level} · ${status}　${w.level >= 3 ? wCfg.awakening : wCfg.lv3Perk}`;
         dom.btnSwapRing.textContent = dstRing === 'outer' ? '⇄ 移至外环' : '⇄ 移至内环';
         dom.btnSwapRing.disabled = !canSwap;
         dom.btnSwapRing.style.opacity = canSwap ? '1' : '0.45';
@@ -11127,83 +13142,40 @@ SOFTWARE.
       dom.wsSelectedBar.classList.add('hidden');
     }
 
-    // 3. 4 Weapon Shop Cards
-    const targetArr = ws.targetRing === 'inner' ? p.innerWeapons : p.outerWeapons;
-    const targetMax = ws.targetRing === 'inner' ? MAX_INNER_SLOTS : MAX_OUTER_SLOTS;
-
     dom.wsShopCards.innerHTML = '';
-    ws.shopOffers.forEach((offer) => {
-      const wCfg = GD.WEAPONS[offer.id];
-      const tCfg = GD.TIER_CONFIG[offer.tier];
-      const sameOnTarget = countSameWeaponOnRing(targetArr, offer.id, offer.tier);
-      const willMerge = offer.tier < 3 && sameOnTarget >= 2;
-      const hasPairProgress = offer.tier < 3 && sameOnTarget === 1;
-      const canFit = canAddWeaponToRing(targetArr, targetMax, offer.id, offer.tier);
-      const canAfford = g.wood >= offer.costWood && g.crystal >= offer.costCrystal;
-      const buyable = !offer.sold && canFit && canAfford;
-
+    for (const offer of ws.shopOffers) {
+      const config = GD.WEAPONS[offer.id];
+      const level = findEquippedWeapon(g, offer.id)?.weapon.level || 0;
+      const full = !level && !freeRing(g, ws.targetRing);
+      if (!offer.sold && level < 5) Object.assign(offer, weaponCost(offer.id, level));
+      const { costWood, costCrystal } = offer;
       const card = document.createElement('button');
       card.type = 'button';
-      card.disabled = !buyable;
-      card.className = `p-2.5 rounded-xl border text-left transition flex flex-col justify-between gap-1.5 ${
-        offer.sold
-          ? 'border-[var(--border)] bg-[var(--background)] opacity-45'
-          : willMerge && canAfford
-          ? 'border-2 border-[var(--primary)] bg-[var(--background)] hover:opacity-95 active:scale-[0.99]'
-          : buyable
-          ? 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] active:scale-[0.99]'
-          : 'border-[var(--border)] bg-[var(--background)] opacity-60'
-      }`;
-
-      const costHtml =
-        offer.costCrystal > 0
-          ? `<span>🪵${offer.costWood}</span> <span>💎${offer.costCrystal}</span>`
-          : `<span>🪵${offer.costWood}</span>`;
-
-      let mergeTag = '';
-      if (!offer.sold) {
-        if (willMerge) {
-          mergeTag = `<div class="px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs text-center">✨ 买下立即三合一升 ★${offer.tier + 1}！</div>`;
-        } else if (hasPairProgress) {
-          mergeTag = `<div class="text-xs font-semibold text-[var(--primary)]">已有 1/3 把同款 · 再凑2把升星</div>`;
-        } else if (!canFit) {
-          mergeTag = `<div class="text-xs font-semibold text-[var(--muted-foreground)]">当前环槽位已满（可切换另一环）</div>`;
-        }
-      }
-
-      card.innerHTML = `
-        <div class="space-y-1 w-full">
-          <div class="flex items-center justify-between gap-1.5">
-            <span class="font-bold text-xs text-[var(--foreground)] truncate">${wCfg.icon} ${wCfg.name} <span class="font-mono" style="color:${tCfg.badgeColor}">${tCfg.star}</span></span>
-            <span class="px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] font-mono font-bold text-xs shrink-0">${
-              offer.sold ? '已购入' : costHtml
-            }</span>
-          </div>
-          <div class="text-xs text-[var(--muted-foreground)] leading-snug">${wCfg.desc}</div>
-        </div>
-        ${mergeTag}
-      `;
-
+      card.dataset.id = offer.id;
+      card.className = 'sanctuary-card rarity-' + config.rarity;
+      card.disabled = offer.sold || full || level >= 5 || g.wood < costWood || g.crystal < costCrystal;
+      const badge = offer.sold ? '✓ 已购买' : full ? '🔒 槽位已满' : level >= 5 ? '已满级' : level ? '⬆️ 升至 Lv.' + (level + 1) : '🆕 新装';
+      const desc = level === 2 ? config.lv3Perk : level === 4 ? config.awakening : config.roleTag;
+      card.innerHTML = `<span class="card-tag-row">${weaponIcon(config, GD.LEVEL_CONFIG[Math.min(5, level + 1)].visualTier)}${rarityBadge(config.rarity)}</span>
+        <b>${config.name}</b><span class="level-pill">${badge}</span><span class="text-xs">${desc}</span>
+        <span class="stat-delta-pill">${costWood}🪵 · ${costCrystal}💎</span>`;
+      if (card.disabled) card.style.opacity = offer.sold ? '0.45' : '0.72';
       card.addEventListener('click', () => {
-        if (!buyable) return;
-        g.wood -= offer.costWood;
-        g.crystal -= offer.costCrystal;
+        if (g.state !== 'workshop' || card.disabled || offer.sold || g.wood < costWood || g.crystal < costCrystal) return;
+        if (!acquireOrUpgradeWeapon(g, offer.id, ws.targetRing)) return;
+        g.wood -= costWood;
+        g.crystal -= costCrystal;
         offer.sold = true;
         ws.locked = false;
         ws.selectedSlot = null;
+        ws.targetRing = freeRing(g, ws.targetRing) || ws.targetRing;
         AudioBus.play('shopBuy');
-        addWeaponToRing(g, ws.targetRing, offer.id, offer.tier);
-
-        // Smart auto-switch target ring if inner becomes full
-        if (ws.targetRing === 'inner' && p.innerWeapons.length >= MAX_INNER_SLOTS && p.outerWeapons.length < MAX_OUTER_SLOTS) {
-          ws.targetRing = 'outer';
-        }
         renderWorkshopDOM(g);
         updateHUD(g);
       });
-
       dom.wsShopCards.appendChild(card);
-    });
+    }
+    saveProgress(g);
 
     // 4. 4 Chassis Upgrade Cards
     dom.wsUpgradeCards.innerHTML = '';
@@ -11261,6 +13233,7 @@ SOFTWARE.
 
     if (g.workshop.advanceOnExit) {
       setupWaveField(g, g.waveNum + 1, false);
+      showBanner(g, g.waveCfg.milestoneHint, 3.2);
     } else {
       g.player.invuln = 0.8;
     }
@@ -11274,7 +13247,10 @@ SOFTWARE.
 
   // Victory / Game Over Modal
   function openEndModal(g, isVictory) {
+    if (g.state === 'gameover') return;
     g.state = isVictory ? 'victory' : 'gameover';
+    if (!isVictory) creditCores(g, Math.max(4, g.waveNum * 3 + Math.floor(g.stats.monstersSlain / 12)));
+    else saveMeta();
     saveProgress(g);
     input.pointerDown = false;
     AudioBus.setBgmMode('idle');
@@ -11282,7 +13258,7 @@ SOFTWARE.
     dom.endTitle.textContent = isVictory ? '🏆 传奇通关：荡平紫晶魔偶王庭！' : '💥 发条核心过载 · 本局战绩';
     dom.endSub.textContent = isVictory
       ? '你已击败终局帝王！可进入工坊继续神锻挑战无尽狂暴模式'
-      : `止步于 第 ${g.waveNum} 波 · 下次试试凑齐★3神兵与彗星连斩`;
+      : `止步于 第 ${g.waveNum} 波 · 下次试试Lv.5 觉醒神兵与彗星连斩`;
 
     const totalWeapons = g.player.innerWeapons.length + g.player.outerWeapons.length;
     dom.endStats.innerHTML = `
@@ -11290,7 +13266,7 @@ SOFTWARE.
       <div>💎 击碎紫晶: <b class="font-mono">${g.stats.crystalsShattered}</b></div>
       <div>👾 讨伐魔物: <b class="font-mono">${g.stats.monstersSlain}</b></div>
       <div>🔥 最高连斩: <b class="font-mono">${g.stats.maxCombo}</b></div>
-      <div>🌟 三合一升星: <b class="font-mono">${g.stats.merges} 次</b></div>
+      <div>🌟 神兵升级: <b class="font-mono">${g.stats.merges} 次</b></div>
       <div>⚔️ 挂载神兵: <b class="font-mono">${totalWeapons} 把</b></div>
     `;
 
@@ -11385,7 +13361,7 @@ SOFTWARE.
       if (chassisCanvas && window.GameArt && GameArt.drawChassisPreview) {
         GameArt.drawChassisPreview(
           chassisCanvas, g.player.innerWeapons, g.player.outerWeapons,
-          time, g.player.synergies, Math.max(1, g.cam.zoom), g.player.heroId
+          time, g.player.synergies, Math.max(1, g.cam.zoom), g.heroId, getSlotCaps(g)
         );
       }
       return;
@@ -11516,6 +13492,7 @@ SOFTWARE.
     }
 
     // 6. Foreground VFX (2.5D Debris, Slashes, Shockwaves, Lightning, Floating Comic Text)
+    if (g.boomerangs.length && GameArt.drawBoomerangs) GameArt.drawBoomerangs(ctx, g.boomerangs, time);
     for (const wave of g.bladeWaves) window.GameArt?.drawBladeWave?.(ctx, wave, time);
     if (g.splinters.length) {
       ctx.save();
@@ -11595,37 +13572,118 @@ SOFTWARE.
 
   // Checkpoints contain run progress only. A resumed wave gets a fresh battlefield,
   // so collecting drops or clearing a wave cannot pay out the same reward twice.
-  const SAVE_KEY = 'turbo_saw_gyro_save_v2';
-  const runCounters = ['wood', 'crystal', 'woodCraftCounter', 'magPickupCounter', 'vampHarvestCount', 'blessingQueue'];
+  const SAVE_KEY = 'turbo_saw_gyro_save_v4';
+  const runCounters = ['wood', 'crystal', 'woodCraftCounter', 'magPickupCounter', 'vampHarvestCount', 'blessingQueue', 'earnedCores', 'creditedCores', 'sawHits'];
+
+  function loadMeta() {
+    const data = { starCores: 30, totalRuns: 0, unlockedWeapons: { laser: false }, upgrades: {} };
+    let saved;
+    try { saved = JSON.parse(window.localStorage.getItem(META_SAVE_KEY)); } catch (_) {}
+    for (const key of ['starCores', 'totalRuns']) if (isCount(saved?.[key])) data[key] = saved[key];
+    data.unlockedWeapons.laser = saved?.unlockedWeapons?.laser === true;
+    for (const { id, maxLv } of GD.META_UPGRADES) {
+      const level = saved?.upgrades?.[id];
+      data.upgrades[id] = isCount(level) ? Math.min(maxLv, level) : 0;
+    }
+    return data;
+  }
+
+  function saveMeta() {
+    dom.startCoreCount.textContent = dom.metaCoreCount.textContent = '✨ ' + meta.starCores;
+    if (game && ['gameover', 'victory'].includes(game.state)) {
+      dom.endCoreReward.textContent = `✨ 本局获得秘境星核 +${game.earnedCores} · 当前持有 ${meta.starCores}✨`;
+    }
+    try { window.localStorage.setItem(META_SAVE_KEY, JSON.stringify(meta)); } catch (_) {}
+  }
+
+  function creditCores(g, amount) {
+    g.earnedCores += Math.round(amount * (1 + meta.upgrades.bounty * 0.15));
+    meta.starCores += g.earnedCores - g.creditedCores;
+    g.creditedCores = g.earnedCores;
+    saveMeta();
+  }
+
+  function renderSanctuary() {
+    for (const container of [dom.metaSlotCards, dom.metaTalentCards, dom.armoryGrid]) container.innerHTML = '';
+    function purchase(card, cost, label, apply) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'meta-buy-btn';
+      button.textContent = label;
+      button.disabled = !cost || cost > meta.starCores;
+      button.addEventListener('click', () => {
+        if (button.disabled || cost > meta.starCores) return;
+        button.disabled = true;
+        meta.starCores -= cost;
+        apply();
+        saveMeta();
+        AudioBus.init();
+        AudioBus.play('metaUpgrade');
+        renderSanctuary();
+      });
+      card.appendChild(button);
+    }
+    for (const upgrade of GD.META_UPGRADES) {
+      const { id, category, costs, maxLv, name, icon, desc } = upgrade;
+      const level = meta.upgrades[id];
+      const cost = costs[level];
+      const card = document.createElement('div');
+      card.className = 'sanctuary-card';
+      card.dataset.id = id;
+      const pips = costs.map((_, index) => `<span class="slot-pip${index < level ? ' is-filled' : ''}"></span>`).join('');
+      card.innerHTML = `<b>${icon} ${name} · ${level}/${maxLv}</b><div class="slot-pips-row">${pips}</div><p>${desc}</p>`;
+      purchase(card, cost, cost ? `强化 · ${cost}✨` : '✓ 已满级', () => meta.upgrades[id]++);
+      (category === 'slot' ? dom.metaSlotCards : dom.metaTalentCards).appendChild(card);
+    }
+    for (const config of Object.values(GD.WEAPONS)) {
+      const { id, rarity, name, roleTag, lv3Perk, awakening, metaUnlockCost } = config;
+      const card = document.createElement('div');
+      card.className = 'sanctuary-card rarity-' + rarity;
+      card.dataset.id = id;
+      card.innerHTML = `${weaponIcon(config, 3)}<b>${name}</b><div class="card-tag-row">${rarityBadge(rarity)} ${roleTag}</div>
+        <p>Lv.3 · ${lv3Perk}</p><p>👑 Lv.5 · ${awakening}</p>`;
+      if (metaUnlockCost) {
+        const cost = meta.unlockedWeapons[id] ? 0 : metaUnlockCost;
+        purchase(card, cost, cost ? `🔓 消耗 ${cost}✨ 永久解锁入池` : '✓ 已解锁入池', () => { meta.unlockedWeapons[id] = true; });
+      }
+      dom.armoryGrid.appendChild(card);
+    }
+  }
   const statCounters = ['treesChopped', 'crystalsShattered', 'monstersSlain', 'maxCombo', 'merges', 'dashesLaunched'];
   const isCount = n => Number.isSafeInteger(n) && n >= 0;
   const hasCounts = (obj, keys) => obj && keys.every(key => isCount(obj[key]));
   const validWeapon = w => w && typeof w.id === 'string' &&
-    Object.prototype.hasOwnProperty.call(GD.WEAPONS, w.id) && [1, 2, 3].includes(w.tier);
+    Object.prototype.hasOwnProperty.call(GD.WEAPONS, w.id) && isCount(w.level) && w.level >= 1 && w.level <= 5 &&
+    w.tier === GD.LEVEL_CONFIG[w.level].visualTier;
   const validRing = (ring, max) => Array.isArray(ring) && ring.length <= max && ring.every(validWeapon);
 
   function validCheckpoint(c) {
-    if (!c || !['playing', 'workshop', 'victory'].includes(c.state) ||
+    if (!c || !['playing', 'workshop', 'victory', 'wave_clearing'].includes(c.state) ||
         !isCount(c.waveNum) || c.waveNum < 1 || typeof c.endless !== 'boolean' ||
         !hasCounts(c, runCounters) || !hasCounts(c.forestryCredit, ['wood', 'crystal']) ||
-        !hasCounts(c.stats, statCounters) || !hasCounts(c.stats.synergyProcs, ['steam', 'conduct', 'timber', 'crimson']) ||
+        !hasCounts(c.stats, statCounters) || !hasCounts(c.stats.synergyProcs, GD.SYNERGIES.map(({ key }) => key)) ||
         !hasCounts(c.blessings, BLESSINGS.map(b => b.id)) ||
         !GD.CHASSIS_UPGRADES.every(u => isCount(c.upgrades?.[u.id]) && c.upgrades[u.id] <= u.maxLv)) return false;
-    if (c.heroId !== undefined && !validHero(c.heroId)) return false;
-    if (c.vampHealsProgress !== undefined && (!isCount(c.vampHealsProgress) || c.vampHealsProgress >= 24)) return false;
+    if (!validHero(c.heroId) || c.earnedCores !== c.creditedCores || !hasCounts(c.bountyCredit, ['wood', 'crystal']) ||
+        !Array.isArray(c.draftReasons) || c.draftReasons.length !== c.blessingQueue ||
+        !c.draftReasons.every(reason => ['level', 'boss', 'chest'].includes(reason))) return false;
+    if (c.vampHealsProgress !== undefined && (!isCount(c.vampHealsProgress) || c.vampHealsProgress >= 20)) return false;
     if (c.thunderProcs !== undefined && !isCount(c.thunderProcs)) return false;
     const p = c.player;
+    const caps = getSlotCaps({ heroId: c.heroId, waveCfg: getWaveConfig(c.waveNum) });
     if (!hasCounts(p, ['hp', 'maxHp', 'level', 'xp', 'nextXp', 'shieldBlocks']) ||
         !p.hp || p.hp > p.maxHp || !p.level || !p.nextXp ||
-        !validRing(p.innerWeapons, MAX_INNER_SLOTS) || !validRing(p.outerWeapons, MAX_OUTER_SLOTS) ||
-        !(p.innerWeapons.length + p.outerWeapons.length)) return false;
+        !validRing(p.innerWeapons, caps.innerUnlocked) || !validRing(p.outerWeapons, caps.outerUnlocked) ||
+        !(p.innerWeapons.length + p.outerWeapons.length) ||
+        new Set([...p.innerWeapons, ...p.outerWeapons].map(weapon => weapon.id)).size !== p.innerWeapons.length + p.outerWeapons.length) return false;
     if (c.state !== 'workshop' && c.workshop === undefined) return true;
     const ws = c.workshop;
     return ws && ['inner', 'outer'].includes(ws.targetRing) && typeof ws.advanceOnExit === 'boolean' &&
       (ws.locked === undefined || typeof ws.locked === 'boolean') &&
       (!c.pendingWaveReward || hasCounts(c.pendingWaveReward, ['wood', 'crystal'])) &&
-      Array.isArray(ws.shopOffers) && ws.shopOffers.length === 4 &&
-      ws.shopOffers.every(o => validWeapon(o) && typeof o.sold === 'boolean' && hasCounts(o, ['costWood', 'costCrystal']));
+      Array.isArray(ws.shopOffers) && ws.shopOffers.length <= 4 &&
+      new Set(ws.shopOffers.map(offer => offer?.id)).size === ws.shopOffers.length &&
+      ws.shopOffers.every(o => o && Object.prototype.hasOwnProperty.call(GD.WEAPONS, o.id) && typeof o.sold === 'boolean' && hasCounts(o, ['costWood', 'costCrystal']));
   }
 
   function loadProgress() {
@@ -11653,7 +13711,8 @@ SOFTWARE.
       const { advanceOnExit, targetRing, shopOffers, locked } = g.workshop;
       data.checkpoint = state === 'gameover' ? null : {
         state, waveNum, endless, upgrades, blessings, stats, forestryCredit, pendingWaveReward,
-        heroId: g.player.heroId, vampHealsProgress: g.vampHealsProgress, thunderProcs: g.thunderProcs,
+        bountyCredit: g.bountyCredit, draftReasons: g.draftReasons, sandbox: !!g.sandbox,
+        heroId: g.heroId, vampHealsProgress: g.vampHealsProgress, thunderProcs: g.thunderProcs,
         player: { hp, maxHp, shieldBlocks, level, xp, nextXp, innerWeapons, outerWeapons },
         workshop: state === 'workshop' || locked ? { advanceOnExit, targetRing, shopOffers, locked } : undefined
       };
@@ -11683,6 +13742,9 @@ SOFTWARE.
     const { checkpoint: c } = loadProgress();
     if (!c) return showProgress();
     const g = createFreshGame(c.heroId);
+    g.sandbox = c.sandbox === true;
+    g.bountyCredit = c.bountyCredit;
+    g.draftReasons = c.draftReasons;
     g.vampHealsProgress = c.vampHealsProgress || 0;
     g.thunderProcs = c.thunderProcs || 0;
     if (c.workshop) {
@@ -11701,7 +13763,11 @@ SOFTWARE.
     g.props = [];
     setupWaveField(g, c.waveNum, c.waveNum === 1);
     enterBattle(g);
-    if (c.state === 'workshop') {
+    if (c.state === 'wave_clearing') {
+      g.pendingWaveReward = c.pendingWaveReward;
+      if (g.waveNum === 5 && !g.endless) openEndModal(g, true);
+      else openWorkshop(g, true);
+    } else if (c.state === 'workshop') {
       g.pendingWaveReward = c.pendingWaveReward;
       openWorkshop(g, c.workshop.advanceOnExit, true);
     } else if (c.state === 'victory') {
@@ -11755,6 +13821,8 @@ SOFTWARE.
 
   function startNewRun() {
     if (game && game.state !== 'start') saveProgress(game, true);
+    meta.totalRuns++;
+    saveMeta();
     enterBattle(createFreshGame(selectedHeroId));
     saveProgress(game);
   }
@@ -11841,6 +13909,19 @@ SOFTWARE.
   }
 
   function bindEvents() {
+    for (const entry of [dom.btnOpenSanctuary, dom.btnEndToSanctuary]) {
+      entry.addEventListener('click', () => {
+        renderSanctuary();
+        dom.sanctuaryOverlay.classList.remove('hidden');
+        dom.sanctuaryOverlay.scrollTop = 0;
+      });
+    }
+    dom.btnCloseSanctuary.addEventListener('click', () => dom.sanctuaryOverlay.classList.add('hidden'));
+    dom.btnRerollDraft.addEventListener('click', () => {
+      if (game?.state !== 'blessing' || !game.draftRerollsLeft) return;
+      game.draftRerollsLeft--;
+      openBlessingModal(game, true);
+    });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) pauseBattle();
     });
@@ -12047,15 +14128,13 @@ SOFTWARE.
       const srcArr = sel.ring === 'inner' ? game.player.innerWeapons : game.player.outerWeapons;
       const dstRing = sel.ring === 'inner' ? 'outer' : 'inner';
       const dstArr = dstRing === 'inner' ? game.player.innerWeapons : game.player.outerWeapons;
-      const dstMax = dstRing === 'inner' ? MAX_INNER_SLOTS : MAX_OUTER_SLOTS;
       const item = srcArr[sel.index];
-      if (!item || !canAddWeaponToRing(dstArr, dstMax, item.id, item.tier)) return;
+      if (!item || dstArr.length >= getSlotCaps(game)[dstRing + 'Unlocked']) return;
 
       srcArr.splice(sel.index, 1);
       dstArr.push(item);
       game.workshop.selectedSlot = null;
       AudioBus.play('shopBuy');
-      autoMergeRings(game);
       renderWorkshopDOM(game);
     });
 
@@ -12069,7 +14148,7 @@ SOFTWARE.
       const item = srcArr[sel.index];
       if (!item) return;
 
-      const refund = getWeaponRefund(item.id, item.tier);
+      const refund = getWeaponRefund(item.id, item.level);
       game.wood += refund.wood;
       game.crystal += refund.crystal;
       srcArr.splice(sel.index, 1);
@@ -12110,6 +14189,7 @@ SOFTWARE.
       if (!game || game.state === 'start' || game.state === 'gameover' || game.state === 'victory') {
         startNewRun();
       }
+      game.sandbox = true;
       game.wood += 100;
       game.crystal += 30;
       if (game.state === 'workshop') {
@@ -12240,6 +14320,12 @@ SOFTWARE.
       GameArt.init();
     }
 
+    for (const id of ['startCoreCount', 'metaCoreCount', 'btnOpenSanctuary', 'btnEndToSanctuary', 'btnCloseSanctuary',
+      'sanctuaryOverlay', 'metaSlotCards', 'metaTalentCards', 'armoryGrid', 'endCoreReward', 'btnRerollDraft', 'wsStageMilestone']) {
+      dom[id] = document.getElementById(id);
+    }
+    meta = loadMeta();
+    saveMeta();
     initHeroCards();
     bindEvents();
     showProgress();
