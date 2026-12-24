@@ -1,13 +1,13 @@
 ﻿// Scope cache names so installing a second copy under another folder is safe.
 const prefix = 'turbo-saw-gyro:' + self.registration.scope + ':';
-const cacheName = prefix + '5461e8b940cd8405';
+const cacheName = prefix + '8e5871d7c99c8d64';
 const assets = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']
   .map(name => new URL(name, self.registration.scope).href);
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache =>
     cache.addAll(assets.map(url => new Request(url, { cache: 'reload' })))
-  ));
+  ).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {

@@ -68,7 +68,7 @@ SOFTWARE.
     #startOverlay {
       background: linear-gradient(to bottom,
         var(--background), color-mix(in srgb, var(--background) 83%, transparent) 18%,
-        transparent 39% 55%, color-mix(in srgb, var(--background) 91%, transparent) 69%,
+        transparent 32% 46%, color-mix(in srgb, var(--background) 91%, transparent) 64%,
         var(--background) 96%);
     }
     .intro-title {
@@ -96,7 +96,51 @@ SOFTWARE.
       height: 1px;
       background: currentColor;
     }
-    .intro-guide { font-size: 12px; line-height: 1.7; }
+    #heroSelectRow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    #heroSelectRow button {
+      --accent: #38bdf8;
+      position: relative;
+      padding: 8px 1px 7px;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, #334155);
+      border-radius: 11px;
+      background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 18%, #0f172a), #0f172a 80%);
+      color: #f8fafc;
+      box-shadow: 0 3px 8px #02061740;
+      transition: border-color .16s, background-color .16s, transform .16s;
+      font-size: clamp(12px, 3.6vw, 14px);
+      line-height: 1.4;
+    }
+    #heroSelectRow button[data-hero-id="magma"] { --accent: #fbbf24; }
+    #heroSelectRow button[data-hero-id="astral"] { --accent: #d8b4fe; }
+    #heroSelectRow button[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent), 0 0 13px color-mix(in srgb, var(--accent) 40%, transparent);
+      transform: translateY(-2px);
+    }
+    #heroSelectRow button[aria-pressed="true"]::after {
+      content: "✓";
+      position: absolute;
+      right: -3px;
+      top: -6px;
+      width: 16px;
+      line-height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    #heroSelectRow small { display: block; color: var(--accent); margin-top: 2px; font-size: 11px; }
+    #heroDescription { font-size: 12px; line-height: 1.45; font-weight: 700; text-wrap: balance; }
+    #btnLockShop[aria-pressed="true"] { color: var(--primary-foreground); background: var(--primary); }
+    #btnLockShop:disabled { opacity: .45; }
+    .shop-actions { display: flex; gap: 6px; margin-left: auto; }
+    .shop-actions button { min-height: 34px; }
+    .intro-guide { font-size: 12px; line-height: 1.55; color: var(--muted-foreground); }
     .intro-guide b { color: var(--primary); }
     #controlHint { right: 140px; }
     #controlHint > div, #btnDash, #eventBannerInner, #bossHud > div {
@@ -277,6 +321,12 @@ SOFTWARE.
       #blessingOverlay > div, #endOverlay > div { padding: 10px; }
       #blessingCards button { padding: 8px; gap: 8px; }
     }
+    @media (max-height: 705px) {
+      #startOverlay > div:last-child > * + * { margin-top: 5px; }
+      #startOverlay :is(#btnResumeSave, #btnStart) { padding-block: 9px; }
+      #startOverlay:has(#btnResumeSave:not(.hidden)) .intro-guide { display: none; }
+      #startOverlay:has(#btnResumeSave:not(.hidden)) .intro-subtitle { display: none; }
+    }
     @media (max-height: 525px) and (pointer: coarse) {
       html.phone-page .intro-guide, html.phone-page .intro-subtitle { display: none; }
       html.phone-page .intro-title { font-size: 24px; }
@@ -428,10 +478,11 @@ SOFTWARE.
           </div>
         </noscript>
         <div class="w-full max-w-[350px] space-y-3">
+          <div id="heroSelectRow" class="grid grid-cols-3 gap-1.5" role="group" aria-label="选择出战英雄"></div>
+          <p id="heroDescription" aria-live="polite"></p>
           <div class="intro-guide">
-            <p><b>拖动或 WASD</b> 移动，<b>松手或按空格</b> 冲锋吸取掉落</p>
-            <p>穿过双选门强化刀环，连斩蓄满触发 <b>7.5 秒狂热</b></p>
-            <p>同环集齐三把同款同星武器升星，混搭触发共鸣</p>
+            <p><b>拖动或 WASD</b> 移动，<b>松手或按空格</b> 冲锋</p>
+            <p>连斩蓄满狂热 · 同环三合一 · ★3 自动觉醒</p>
           </div>
           <button id="btnResumeSave" type="button" class="hidden w-full py-3 rounded-xl font-bold text-sm bg-[var(--primary)] text-[var(--primary-foreground)] shadow-md">▶️ 继续上次进度</button>
           <button id="btnStart" type="button" class="w-full py-3 rounded-xl font-bold text-sm bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-[0.99] transition shadow-md">
@@ -469,6 +520,7 @@ SOFTWARE.
             <button id="btnPlayAgain" type="button" class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 active:scale-95 transition">
               🔄 再来一局
             </button>
+            <button id="btnChangeHero" type="button" class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs border border-[var(--border)] bg-[var(--background)]">更换英雄</button>
           </div>
         </div>
       </div>
@@ -540,9 +592,12 @@ SOFTWARE.
             <button id="btnTargetInner" type="button" class="px-2.5 py-1 rounded-lg font-bold border border-[var(--border)] transition">↻ 内环</button>
             <button id="btnTargetOuter" type="button" class="px-2.5 py-1 rounded-lg font-bold border border-[var(--border)] transition">↺ 外环</button>
           </div>
-          <button id="btnRerollShop" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] font-bold hover:opacity-85 active:scale-95 transition">
-            🎲 刷新商店 (5🪵)
-          </button>
+          <div class="shop-actions">
+            <button id="btnLockShop" type="button" aria-pressed="false" title="下次保留本组商品，购买或刷新后解锁" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] font-bold">🔒 锁定</button>
+            <button id="btnRerollShop" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] font-bold hover:opacity-85 active:scale-95 transition">
+              🎲 刷新商店 (5🪵)
+            </button>
+          </div>
         </div>
 
         <!-- 4 Weapon Shop Cards -->
@@ -582,9 +637,31 @@ SOFTWARE.
 // === data.js ===
 // Shared Game Configuration & Balance Data (window.GameData)
 (function () {
+  const HEROES = {
+    gale: {
+      id: 'gale', name: '疾风剑圣', icon: '⚙️', tag: '高频连斩',
+      desc: '转速+15%，冲锋连斩返能仅需4目标',
+      inner: ['saw', 'saw'], outer: [],
+      palette: { shell: '#1e3a5f', rim: '#38bdf8', eye: '#7dd3fc', scarf: '#ef4444' }
+    },
+    magma: {
+      id: 'magma', name: '熔岩铁卫', icon: '🔥', tag: '爆裂重甲',
+      desc: '开局激活【爆裂伐木】，护甲+2，爆炸伤害+25%',
+      inner: ['flame', 'drill'], outer: [],
+      palette: { shell: '#3b1512', rim: '#f59e0b', eye: '#fde047', scarf: '#f97316' }
+    },
+    astral: {
+      id: 'astral', name: '星界魔导', icon: '⚡', tag: '双环雷冰',
+      desc: '开局双环激活【超导雷狱】，磁吸+40%，秘境门更快',
+      inner: ['thunder'], outer: ['frost'],
+      palette: { shell: '#2b194d', rim: '#c084fc', eye: '#e9d5ff', scarf: '#38bdf8' }
+    }
+  };
+
   const WEAPONS = {
     saw: {
       id: 'saw',
+      awakening: '冲锋发射巨型银色剑气',
       name: '精钢旋风锯',
       icon: '🪚',
       desc: '高频均衡切割，稳定输出成片木林与怪潮',
@@ -599,6 +676,7 @@ SOFTWARE.
     },
     flame: {
       id: 'flame',
+      awakening: '冲锋留下 3 处持续燃烧的火池',
       name: '赤焰弯刀',
       icon: '🔥',
       desc: '附加灼烧并在击杀时引发烈焰爆燃连锁',
@@ -614,6 +692,7 @@ SOFTWARE.
     },
     drill: {
       id: 'drill',
+      awakening: '击碎紫晶或金木，冲锋 +22%，额外掉落 1 份资源',
       name: '破甲金刚钻',
       icon: '🔩',
       desc: '对紫晶矿、古树与Boss护盾造成 3× 破防暴击',
@@ -628,6 +707,7 @@ SOFTWARE.
     },
     frost: {
       id: 'frost',
+      awakening: '每 3.5 秒释放冰环，冻结周围敌人 2 秒',
       name: '凛冬战斧',
       icon: '❄️',
       desc: '减速目标45%，直接冰碎斩杀30%血以下敌人',
@@ -643,6 +723,7 @@ SOFTWARE.
     },
     thunder: {
       id: 'thunder',
+      awakening: '每触发 4 次连锁闪电，落雷造成 120 点范围伤害',
       name: '雷鸣手里剑',
       icon: '⚡',
       desc: '高频弹射连锁闪电，瞬间麻痹并清扫群怪',
@@ -658,6 +739,7 @@ SOFTWARE.
     },
     vamp: {
       id: 'vamp',
+      awakening: '冲锋发射猩红剑气，每收割 24 个目标额外回复 1 点生命',
       name: '猩红夺魂镰',
       icon: '🌙',
       desc: '超大挥砍弧度，每收割16个目标回复护甲或生命',
@@ -807,6 +889,7 @@ SOFTWARE.
     VIEW_W: 440,
     VIEW_H: 600,
     WORLD_HALF: 760,
+    HEROES,
     WEAPONS,
     SYNERGIES,
     TIER_CONFIG,
@@ -1958,6 +2041,41 @@ SOFTWARE.
           });
         }
       } catch (e) {}
+    },
+
+    // Event effects share the self-cleaning SFX bus and its master limiter.
+    bladeWave: function () {
+      if (!ensureReadyForSfx() || !canFire('bladeWave', 75)) return;
+      var t = ctx.currentTime;
+      // A short steel transient above a receding air pressure sweep.
+      playNoise({ time: t, freq: 6100, endFreq: 440, Q: 1.25, attack: 0.009, dur: 0.24, gain: 0.34 });
+      playFM({ time: t, freq: 2270, endFreq: 810, modFreq: 3413, modIndex: 850,
+        endModIndex: 9, attack: 0.002, dur: 0.19, gain: 0.095 });
+      playTone({ time: t + 0.014, type: 'triangle', freq: 235, endFreq: 47,
+        attack: 0.005, dur: 0.15, gain: 0.2 });
+    },
+
+    totemComplete: function () {
+      if (!ensureReadyForSfx() || !canFire('totemComplete', 180)) return;
+      var t = ctx.currentTime;
+      // Reservoir vent, then one resonant glass impact.
+      playNoise({ time: t, pink: true, freq: 410, endFreq: 5700, Q: 1.6,
+        attack: 0.06, dur: 0.34, gain: 0.24 });
+      playFM({ time: t + 0.05, freq: 1180, endFreq: 1224, modFreq: 3175, modIndex: 765,
+        endModIndex: 3, attack: 0.003, dur: 0.66, gain: 0.125 });
+    },
+
+    goblinAlert: function () {
+      if (!ensureReadyForSfx() || !canFire('goblinAlert', 200)) return;
+      var t = ctx.currentTime;
+      // Imp squeak and loose change rattling against the sack buckle.
+      playTone({ time: t, type: 'triangle', freq: 470, midFreq: 1140, midTime: 0.055,
+        endFreq: 605, attack: 0.017, dur: 0.185, gain: 0.145 });
+      for (var i = 0; i < 3; i++) {
+        playFM({ time: t + 0.065 + i * i * 0.027, freq: 2490 + i * 127,
+          modFreq: 3927, modIndex: 1470, endModIndex: 63, attack: 0.002,
+          dur: 0.13, gain: 0.068 - i * 0.012 });
+      }
     },
 
     dashLaunch: function () {
@@ -3956,6 +4074,90 @@ SOFTWARE.
     });
   }
 
+  function glint(ctx, x, y, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y - r);
+    ctx.quadraticCurveTo(x + r * 0.15, y - r * 0.15, x + r * 0.82, y);
+    ctx.quadraticCurveTo(x + r * 0.15, y + r * 0.15, x, y + r);
+    ctx.quadraticCurveTo(x - r * 0.15, y + r * 0.15, x - r * 0.82, y);
+    ctx.quadraticCurveTo(x - r * 0.15, y - r * 0.15, x, y - r);
+    ctx.fill();
+  }
+
+  // Bake the bevels, moss and bioluminescence once per lighting palette.
+  function buildMeadowDetail(pal, kind) {
+    return makeOffscreen(80, 56, function (ctx) {
+      ctx.translate(40, 28);
+      function oval(x, y, rx, ry, color, angle = 0) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.ellipse(x, y, rx, ry, angle, 0, TAU);
+        ctx.fill();
+      }
+      function stone(x, y, w, h) {
+        for (let k = 2; k >= 0; k--) {
+          roundRectPath(ctx, x - w / 2, y - h / 2 + k * 2, w, h, h * 0.35);
+          ctx.fillStyle = k === 2 ? 'rgba(4,15,17,.24)' : k ? pal.stoneSide : pal.stoneTop;
+          ctx.fill();
+        }
+        roundRectPath(ctx, x - w / 2 + 2, y - h / 2 + 1, w * 0.7, 2, 1);
+        ctx.fillStyle = 'rgba(235,255,227,.21)';
+        ctx.fill();
+      }
+      if (kind === 0) {
+        stone(-21, 6, 18, 11);
+        stone(-2, -5, 23, 13);
+        stone(18, -12, 13, 8);
+        stone(13, 6, 17, 9);
+        stone(29, 0, 10, 6);
+      } else if (kind === 1) {
+        ctx.rotate(-0.17);
+        stone(0, 0, 36, 23);
+        ctx.beginPath();
+        ctx.moveTo(0, 8); ctx.lineTo(0, -8);
+        ctx.lineTo(7, -2); ctx.lineTo(0, 3); ctx.lineTo(-7, -2); ctx.lineTo(-3, -5);
+        ctx.lineWidth = 3.6; ctx.strokeStyle = pal.stoneSide; ctx.stroke();
+        ctx.lineWidth = 1.35; ctx.strokeStyle = pal.grass2; ctx.stroke();
+        for (let i = 0; i < 8; i++) {
+          const x = (i % 4 * 3.8 - 17) * (i < 4 ? 1 : -1);
+          const y = (i < 4 ? -8 : 10) + Math.sin(i * 4) * 2;
+          oval(x, y, 4, 3, pal.grass1);
+          oval(x - 1, y - 1, 2, 1, pal.grass2);
+        }
+      } else if (kind === 2) {
+        for (let i = 0; i < 9; i++) {
+          const a = i * TAU / 9;
+          const x = Math.cos(a) * (21 + Math.sin(i * 5) * 4), y = Math.sin(a) * 12;
+          const s = 0.8 + hash2i(i, 0, 17) * 0.55;
+          const halo = ctx.createRadialGradient(x, y - 4, 0, x, y - 4, 11);
+          halo.addColorStop(0, 'rgba(134,255,234,.52)');
+          halo.addColorStop(1, 'rgba(52,211,241,0)');
+          oval(x, y - 4, 11, 11, halo);
+          oval(x, y + 1, 4, 1.8, 'rgba(4,18,24,.33)');
+          oval(x, y - s, s, 3 * s, '#c1ead1');
+          oval(x, y - 4 * s, 3.6 * s, 2.6 * s, '#48c4bb');
+          oval(x - s, y - 5 * s, 1.6 * s, s, '#defff2');
+        }
+      } else {
+        for (let k = -1; k <= 1; k++) {
+          ctx.save();
+          ctx.translate(k * 11, Math.abs(k) * 7);
+          ctx.rotate(k * 0.6);
+          if (k) ctx.scale(0.66, 0.66);
+          oval(0, 3, 8, 5, 'rgba(6,34,16,.19)');
+          for (let j = 0; j < 3; j++) {
+            oval(-1.6, -4, 2.6, 3.8, pal.grass1, -0.48);
+            oval(1.6, -4, 2.6, 3.8, pal.grass1, 0.48);
+            oval(0.8, -3.2, 0.65, 2.8, pal.grass2, 0.28);
+            ctx.rotate(TAU / 3);
+          }
+          ctx.restore();
+        }
+      }
+    });
+  }
+
   function initArt() {
     if (artInitialized) return;
     artInitialized = true;
@@ -3977,6 +4179,9 @@ SOFTWARE.
     SpriteCache.boomshroom = buildBoomshroomSprite();
     SpriteCache.chest = buildChestSprite();
     SpriteCache.scorch = buildScorchSprite();
+    for (const sky of Object.keys(SKY_PALETTES)) {
+      SpriteCache['meadow_' + sky] = [0, 1, 2, 3].map(k => buildMeadowDetail(SKY_PALETTES[sky], k));
+    }
 
     const weaponIds = ['saw', 'flame', 'drill', 'frost', 'thunder', 'vamp'];
     for (let i = 0; i < weaponIds.length; i++) {
@@ -4077,6 +4282,7 @@ SOFTWARE.
     initArt();
     const t = safeNum(time, performance.now() * 0.001);
     const pal = SKY_PALETTES[skyTint] || SKY_PALETTES.day;
+    const details = SpriteCache['meadow_' + skyTint] || SpriteCache.meadow_day;
     const WORLD_HALF = (window.GameData && window.GameData.WORLD_HALF) || 760;
 
     withWorldSpace(ctx, cam, viewW, viewH, function (cx, cy, vw, vh) {
@@ -4086,9 +4292,10 @@ SOFTWARE.
       const minY = cy - vh * 0.5 - pad;
       const maxY = cy + vh * 0.5 + pad;
 
-      // Outer forest abyss fill
-      ctx.fillStyle = pal.abyss;
-      ctx.fillRect(minX, minY, maxX - minX, maxY - minY);
+      if (minX < -WORLD_HALF || minY < -WORLD_HALF || maxX > WORLD_HALF || maxY > WORLD_HALF) {
+        ctx.fillStyle = pal.abyss;
+        ctx.fillRect(minX, minY, maxX - minX, maxY - minY);
+      }
 
       // Clipped arena meadow floor
       const ix0 = Math.max(-WORLD_HALF, minX);
@@ -4097,17 +4304,21 @@ SOFTWARE.
       const iy1 = Math.min(WORLD_HALF, maxY);
 
       if (ix1 > ix0 && iy1 > iy0) {
-        ctx.fillStyle = pal.meadowBase;
-        ctx.fillRect(ix0, iy0, ix1 - ix0, iy1 - iy0);
-
-        // Soft sunlit clearing radial glow around center (0, 0)
-        if (Math.abs(cx) < 760 && Math.abs(cy) < 820) {
-          const cg = ctx.createRadialGradient(0, 0, 30, 0, 0, 560);
-          cg.addColorStop(0, pal.meadowCenter);
-          cg.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = cg;
-          ctx.fillRect(ix0, iy0, ix1 - ix0, iy1 - iy0);
+        // One opaque texel per four world units is enough for the soft clearing.
+        const baseKey = 'clearing_' + pal.meadowBase;
+        if (!SpriteCache[baseKey]) {
+          SpriteCache[baseKey] = makeOffscreen(WORLD_HALF / 4, WORLD_HALF / 4, (c, size) => {
+            c.fillStyle = pal.meadowBase;
+            c.fillRect(0, 0, size, size);
+            const mid = size / 2;
+            const light = c.createRadialGradient(mid, mid, 30 / 8, mid, mid, 560 / 8);
+            light.addColorStop(0, pal.meadowCenter);
+            light.addColorStop(1, 'rgba(0,0,0,0)');
+            c.fillStyle = light;
+            c.fillRect(0, 0, size, size);
+          });
         }
+        blitCentered(ctx, SpriteCache[baseKey], 0, 0, 8);
 
         // Ancient carved mossy sanctuary compass circle at arena origin (0,0)
         if (minX < 155 && maxX > -155 && minY < 155 && maxY > -155) {
@@ -4176,26 +4387,12 @@ SOFTWARE.
               ctx.fill();
             }
 
-            // Weathered mossy flagstone cobbles
-            if (h2 < 0.27 && Math.abs(bx) < WORLD_HALF - 44 && Math.abs(by) < WORLD_HALF - 44) {
-              const sx = bx + (h0 - 0.5) * 34;
-              const sy = by + (h1 - 0.5) * 34;
-              ctx.fillStyle = 'rgba(0,0,0,0.18)';
-              roundRectPath(ctx, sx - 13, sy - 7 + 2, 26, 15, 6);
-              ctx.fill();
-
-              ctx.fillStyle = pal.stoneTop;
-              roundRectPath(ctx, sx - 13, sy - 7, 26, 14, 6);
-              ctx.fill();
-
-              ctx.fillStyle = 'rgba(255,255,255,0.08)';
-              roundRectPath(ctx, sx - 11, sy - 6, 20, 5, 3);
-              ctx.fill();
-
-              // Companion smaller pebble stone
-              ctx.fillStyle = pal.stoneSide;
-              roundRectPath(ctx, sx + 12, sy + 3, 13, 9, 4);
-              ctx.fill();
+            if (h2 < 0.68 && Math.abs(bx) < WORLD_HALF - 56 && Math.abs(by) < WORLD_HALF - 56) {
+              const kind = h2 < 0.16 ? 0 : h2 < 0.27 ? 1 : h2 < 0.35 ? 2 : 3;
+              const sx = bx + (h0 - 0.5) * 38;
+              const sy = by + (h1 - 0.5) * 42;
+              blitCentered(ctx, details[kind], sx, sy, 0.76 + hash2i(gx, gy, 48) * 0.34);
+              if (kind === 2) glint(ctx, sx + 8, sy - 8, 2 + 1.6 * Math.sin(t * 3 + gx), '#aeffe4');
             }
           }
         }
@@ -4470,6 +4667,154 @@ SOFTWARE.
       }
       ctx.restore();
     });
+  }
+
+  // Ground effects use gameplay radii in world space so the bright rim is the hit boundary.
+  function buildFirePool() {
+    return makeOffscreen(96, 96, function (ctx) {
+      ctx.translate(48, 48);
+      const lava = ctx.createRadialGradient(0, 0, 0, 0, 0, 48);
+      lava.addColorStop(0, 'rgba(128,24,6,.55)');
+      lava.addColorStop(0.54, 'rgba(205,38,5,.7)');
+      lava.addColorStop(0.74, 'rgba(255,91,9,.86)');
+      lava.addColorStop(0.79, '#ffca4e');
+      lava.addColorStop(0.82, 'rgba(255,95,0,.48)');
+      lava.addColorStop(1, 'rgba(255,68,0,0)');
+      ctx.fillStyle = lava; ctx.fillRect(-48, -48, 96, 96);
+      for (let i = 0; i < 13; i++) {
+        ctx.rotate(TAU / 13);
+        const r = 12 + 13 * hash2i(i, 0, 53);
+        ctx.beginPath();
+        ctx.moveTo(36, -6); ctx.lineTo(r, -2); ctx.lineTo(r + 3, 4);
+        ctx.lineTo(33, 7); ctx.closePath();
+        ctx.fillStyle = 'rgba(94,18,9,.45)'; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(36, -6); ctx.lineTo(r, -2); ctx.lineTo(r + 2, 3);
+        ctx.lineWidth = 1.2; ctx.strokeStyle = '#ff9b27'; ctx.stroke();
+      }
+    });
+  }
+
+  function drawGroundZones(ctx, g, time) {
+    if (!g) return;
+    const t = safeNum(time, 0);
+    if (g.firePools && g.firePools.length) {
+      if (!SpriteCache.firePool) SpriteCache.firePool = buildFirePool();
+      for (const pool of g.firePools) {
+        if (pool.life <= 0) continue;
+        ctx.save();
+        ctx.translate(pool.x, pool.y);
+        const scale = pool.r / 38;
+        ctx.scale(scale, scale);
+        ctx.globalAlpha *= clamp(pool.life * 3, 0, 1);
+        blitCentered(ctx, SpriteCache.firePool, 0, 0);
+        ctx.globalCompositeOperation = 'lighter';
+        const phase = t + Math.abs(pool.x * 0.034 + pool.y * 0.04);
+        for (let i = 0; i < 11; i++) {
+          const u = (phase * 1.6 + i * 0.618) % 1;
+          const a = i * 2.4 + phase * 0.4;
+          const r = 9 + (i * 13 % 27);
+          const x = Math.cos(a) * r, y = Math.sin(a) * r;
+          const size = Math.sin(Math.PI * u);
+          ctx.beginPath();
+          ctx.ellipse(x, y - u * 18, 1.7 * size, 4 * size, Math.sin(a) * 0.5, 0, TAU);
+          ctx.fillStyle = i % 3 ? '#e75408' : '#ffb42b'; ctx.fill();
+          if (i % 3 === 0) {
+            ctx.beginPath(); ctx.ellipse(x, y, 3 + 4 * u, 1 + 2 * u, 0, 0, Math.PI * 1.45);
+            ctx.lineWidth = 1.8 * size + 0.01; ctx.strokeStyle = '#cf5009'; ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+    }
+    const z = g.harvestZone;
+    if (!z || z.completed || z.ttl <= 0) return;
+    const r = z.r, p = clamp(z.progress, 0, 1);
+    const pulse = 0.5 + Math.sin(t * (z.ttl < 3 ? 10 : 3.5)) * 0.5;
+    ctx.save();
+    ctx.translate(z.x, z.y);
+    const aura = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 1.12);
+    aura.addColorStop(0, 'rgba(24,221,201,.26)');
+    aura.addColorStop(0.68, 'rgba(4,65,82,.42)');
+    aura.addColorStop(0.89, 'rgba(32,239,200,.48)');
+    aura.addColorStop(1, 'rgba(45,212,191,0)');
+    ctx.fillStyle = aura;
+    ctx.fillRect(-r * 1.12, -r * 1.12, r * 2.24, r * 2.24);
+    ctx.save();
+    ctx.rotate(t * 0.32);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(155,255,243,.58)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(0, 0, r - 21, 0, TAU); ctx.stroke();
+    for (let i = 0; i < 2; i++) {
+      ctx.rotate(Math.PI / 4);
+      const d = (r - 21) * Math.SQRT1_2;
+      ctx.strokeRect(-d, -d, 2 * d, 2 * d);
+    }
+    ctx.strokeStyle = '#a7ffed'; ctx.lineWidth = 1.8;
+    for (let i = 0; i < 16; i++) {
+      ctx.rotate(TAU / 16);
+      const y = 13 - r;
+      if (i % 4 === 0) {
+        glint(ctx, 0, y, 7 + pulse * 2, '#ffffce');
+      } else {
+        ctx.beginPath(); ctx.moveTo(0, y - 5); ctx.lineTo(0, y + 5);
+        ctx.moveTo(-4, y - 3); ctx.lineTo(0, y + 1);
+        ctx.lineTo(4, y + (i % 2 ? -3 : 4)); ctx.stroke();
+      }
+    }
+    ctx.restore();
+    ctx.lineWidth = 6; ctx.strokeStyle = '#154249';
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.stroke();
+    ctx.lineWidth = 2; ctx.strokeStyle = z.ttl < 3 ? '#ffa86b' : '#79ffeb'; ctx.stroke();
+    if (p > 0) {
+      const end = TAU * (p - 0.25);
+      ctx.beginPath(); ctx.arc(0, 0, r, -Math.PI / 2, end);
+      ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.strokeStyle = '#ffe367'; ctx.stroke();
+      glint(ctx, r * Math.cos(end), r * Math.sin(end), 9 + pulse * 3, '#fff');
+    }
+    glint(ctx, 0, -9, 17 + pulse * 4, '#fef3a4');
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = 'bold 13px system-ui, "Microsoft YaHei", sans-serif';
+    ctx.fillStyle = '#092c39'; roundRectPath(ctx, -42, 14, 84, 21, 10); ctx.fill();
+    ctx.fillStyle = z.ttl < 3 ? '#fed7aa' : '#eeffec';
+    ctx.fillText('聚灵阵 ' + Math.ceil(z.ttl) + 's', 0, 24);
+    ctx.restore();
+  }
+
+  function drawBladeWave(ctx, wave, time) {
+    if (!wave || wave.life <= 0) return;
+    const t = safeNum(time, 0);
+    const scale = wave.r / 26;
+    const color = wave.color || '#fde047', glow = wave.glow || '#f97316';
+    ctx.save();
+    ctx.translate(wave.x, wave.y);
+    ctx.rotate(wave.angle);
+    ctx.scale(scale, scale);
+    ctx.globalCompositeOperation = 'lighter';
+    const alpha = ctx.globalAlpha * clamp(wave.life / Math.max(0.01, wave.maxLife) * 4, 0, 1);
+    const wake = ctx.createLinearGradient(-38, 0, 14, 0);
+    wake.addColorStop(0, rgba(glow, 0)); wake.addColorStop(0.7, rgba(glow, 0.38));
+    wake.addColorStop(1, rgba(color, 0.76));
+    ctx.globalAlpha = alpha; ctx.fillStyle = wake;
+    ctx.beginPath(); ctx.moveTo(-35, -30);
+    ctx.bezierCurveTo(30, -25, 30, 25, -35, 30);
+    ctx.quadraticCurveTo(0, 0, -35, -30); ctx.fill();
+    // Nested tapered crescents share their tips, including the razor-thin hot edge.
+    ctx.beginPath(); ctx.moveTo(-14, -30);
+    ctx.bezierCurveTo(19, -19, 19, 19, -14, 30);
+    ctx.bezierCurveTo(8, 16, 8, -16, -14, -30);
+    ctx.fillStyle = color; ctx.globalAlpha = alpha * 0.78; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-14, -30);
+    ctx.bezierCurveTo(19, -19, 19, 19, -14, 30);
+    ctx.bezierCurveTo(16, 17, 16, -17, -14, -30);
+    ctx.fillStyle = '#fff'; ctx.globalAlpha = alpha; ctx.fill();
+    for (let i = 0; i < 9; i++) {
+      const u = (t * 3.8 + i * 0.618 + Math.abs(wave.angle)) % 1;
+      const y = (i - 4) * 6.2, x = 1 - y * y * 0.022 - u * 28;
+      ctx.globalAlpha = alpha * (1 - u);
+      ctx.fillStyle = i % 3 === 0 ? '#fff' : color;
+      ctx.fillRect(x, y + Math.sin(i + t * 12), 2 + 8 * u, 1.4);
+    }
+    ctx.restore();
   }
 
   // ---------- 3. drawGate (Twin Multiplier Laser Portals) ----------
@@ -5006,6 +5351,74 @@ SOFTWARE.
   }
 
   // ---------- 6. drawEnemy (Slime, Beetle, Boar, Treant Boss, Crystal King) ----------
+  function drawLootGoblin(ctx, t, flash, frozen) {
+    const stride = frozen ? 0 : Math.sin(t * 14);
+    const hop = Math.abs(stride);
+    ctx.lineJoin = 'round';
+    function paint(color, outline = '#452109', width = 1.9) {
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+    // Spinning coins describe the escape direction even in a crowded pack.
+    for (let i = 0; i < 4; i++) {
+      const u = (t * 1.8 + i * 0.25) % 1;
+      const x = -14 - 24 * u, y = -8 - 11 * Math.sin(u * Math.PI) + 17 * u;
+      ctx.beginPath();
+      ctx.ellipse(x, y, 0.6 + 2 * Math.abs(Math.sin(u * 10)), 3.4, -0.4, 0, TAU);
+      paint('#ffe663', '#b45309', 1);
+      glint(ctx, x + 2, y - 2, (1 - u) * 4.5, '#fffde1');
+    }
+    ctx.translate(0, -hop * 6);
+    for (let i = -1; i <= 1; i += 2) {
+      ctx.beginPath();
+      ctx.ellipse(2 + i * (4 + stride * 5), 11 - i * stride * 2, 5, 3.3, i * stride * 0.35, 0, TAU);
+      paint('#85461d');
+    }
+    // Ruby silk loot sack, cinched neck and a protruding faceted emerald.
+    ctx.save();
+    ctx.translate(-12, -1 + 2 * stride);
+    ctx.rotate(-0.35);
+    ctx.beginPath();
+    ctx.moveTo(-4, -8); ctx.lineTo(-8, -16); ctx.lineTo(6, -15); ctx.lineTo(3, -8);
+    ctx.bezierCurveTo(15, 3, 9, 11, 0, 11);
+    ctx.bezierCurveTo(-14, 11, -13, 0, -4, -8);
+    paint('#b93450');
+    ctx.fillStyle = '#ffce53'; ctx.fillRect(-5, -10, 10, 3);
+    ctx.beginPath();
+    ctx.moveTo(-9, -1); ctx.lineTo(-5, -5); ctx.lineTo(0, -4);
+    ctx.lineTo(3, 0); ctx.lineTo(-4, 7); ctx.closePath();
+    paint('#22e5c0', '#ffdf67', 1.5);
+    glint(ctx, -5, -2, 4 + Math.sin(t * 11), '#efffff');
+    ctx.restore();
+    // Swept pointed hood with an amber hem and mint ears.
+    const hood = ctx.createLinearGradient(0, -20, 0, 9);
+    hood.addColorStop(0, '#fff7b4'); hood.addColorStop(0.5, '#ffd326'); hood.addColorStop(1, '#e37c0e');
+    ctx.beginPath();
+    ctx.moveTo(-10, -17); ctx.quadraticCurveTo(7, -25, 15, -9);
+    ctx.quadraticCurveTo(22, 7, 7, 10);
+    ctx.quadraticCurveTo(-13, 13, -7, -6); ctx.closePath();
+    paint(flash ? '#fff' : frozen ? '#a5f3fc' : hood);
+    ctx.beginPath();
+    ctx.ellipse(6, -1, 10.6, 7.8, -0.15, 0, TAU);
+    paint('#15372d', '#fff1a5', 1.5);
+    for (let i = -1; i <= 1; i += 2) {
+      ctx.beginPath();
+      ctx.moveTo(5 + i * 9, -4); ctx.lineTo(5 + i * 17, -9);
+      ctx.quadraticCurveTo(5 + i * 15, -1, 5 + i * 10, 1);
+      paint('#8bd56a', '#365232', 1.3);
+      ctx.beginPath();
+      ctx.ellipse(7 + i * 4, -2, 1.6, 2.5, i * 0.32, 0, TAU);
+      ctx.fillStyle = '#fff373'; ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.moveTo(5, 2); ctx.lineTo(11, 1); ctx.lineTo(8, 4); ctx.closePath();
+    ctx.fillStyle = '#fff'; ctx.fill();
+    glint(ctx, 3, -14, 5 + Math.sin(t * 10), '#fff');
+  }
+
   function drawEnemy(ctx, enemy, time) {
     if (!enemy) return;
     const t = safeNum(time, performance.now() * 0.001);
@@ -5105,7 +5518,10 @@ SOFTWARE.
     const hitFlash = safeNum(enemy.flash, enemy.flash ? 1 : 0) > 0;
     const isFrozen = Boolean(enemy.frozen && (enemy.frozen === true || enemy.frozen > 0));
 
-    if (type === 'slime') {
+    if (type === 'loot_goblin') {
+      ctx.scale(facingX * er / 16, er / 16);
+      drawLootGoblin(ctx, t, hitFlash, isFrozen);
+    } else if (type === 'slime') {
       // Bouncy glossy translucent jelly slime
       const hopPhase = t * 6.8 + seed;
       const bounce = Math.sin(hopPhase);
@@ -5558,7 +5974,7 @@ SOFTWARE.
     } else if (hpRatio < 0.99 && (type === 'boar' || type === 'beetle' || maxHp >= 45)) {
       const bw = Math.max(26, er * 1.7);
       const bx = ex - bw * 0.5;
-      const by = ey - er - 11;
+      const by = ey - er - (type === 'loot_goblin' ? 18 : 11);
       roundRectPath(ctx, bx, by, bw, 5, 2.5);
       ctx.fillStyle = 'rgba(9, 13, 22, 0.80)';
       ctx.fill();
@@ -5873,7 +6289,12 @@ SOFTWARE.
     ctx.ellipse(px, py + 15, 17, 8.5, 0, 0, TAU);
     ctx.fill();
 
-    // 4. Animated Flowing Crimson-Gold Scarf trailing behind movement!
+    const heroes = window.GameData && window.GameData.HEROES;
+    const hero = heroes && heroes[player.heroId || 'gale'];
+    const palette = hero && hero.palette || { shell: '#1e3a5f', rim: '#38bdf8', eye: '#7dd3fc', scarf: '#ef4444' };
+    const astral = player.heroId === 'astral', magma = player.heroId === 'magma';
+
+    // 4. Forked silk pennant, cut from the same cloth as the collar.
     const trailAngle = speed > 8 ? Math.atan2(-vy, -vx) : facing + Math.PI;
     const scarfLen = clamp(22 + speed * 0.08 + (dashing ? 18 : 0), 22, 48);
     ctx.save();
@@ -5892,14 +6313,22 @@ SOFTWARE.
     ctx.closePath();
 
     const scarfGrad = ctx.createLinearGradient(0, 0, scarfLen, 0);
-    scarfGrad.addColorStop(0, feverActive ? '#f59e0b' : '#dc2626');
-    scarfGrad.addColorStop(0.7, feverActive ? '#ef4444' : '#991b1b');
-    scarfGrad.addColorStop(1, '#facc15');
+    scarfGrad.addColorStop(0, astral ? '#312e81' : magma ? '#9f1239' : '#881337');
+    scarfGrad.addColorStop(0.72, palette.scarf);
+    scarfGrad.addColorStop(1, astral ? '#cffafe' : magma ? '#fef08a' : '#fca55d');
     ctx.fillStyle = scarfGrad;
     ctx.fill();
     ctx.lineWidth = 1.8;
-    ctx.strokeStyle = '#280707';
+    ctx.strokeStyle = astral ? '#141437' : '#280707';
     ctx.stroke();
+    if (astral || magma) {
+      glint(ctx, scarfLen * 0.76, wave1 * 0.36 + wave2 * 0.56, 3.6, '#fffbeb');
+      for (let i = 0; i < 3; i++) {
+        const u = (t * 1.9 + i / 3) % 1;
+        glint(ctx, scarfLen + 14 * u, wave2 * (1 - u) + Math.cos(i * 3 + t * 5) * 7,
+          3.4 * (1 - u), astral ? '#a5f3fc' : '#fbbf24');
+      }
+    }
     ctx.restore();
 
     // 5. Arcane Clockwork Spinner Hero Chassis & Expressive Face
@@ -5907,7 +6336,13 @@ SOFTWARE.
     const bob = Math.sin(t * 9) * (speed > 10 ? 1.8 : 0.9);
     ctx.translate(px, py + bob);
 
-    // Lower spinning bronze sawtooth gear skirt
+    if (astral) {
+      for (let i = 0; i < 3; i++) {
+        const a = t * 2.8 + i * TAU / 3;
+        glint(ctx, Math.cos(a) * 23, Math.sin(a) * 19, 3.5 + Math.sin(a), i ? '#e9d5ff' : '#67e8f9');
+      }
+    }
+    // Lower spinning sawtooth gear skirt
     ctx.save();
     ctx.translate(0, 7);
     ctx.scale(1, 0.58);
@@ -5921,7 +6356,7 @@ SOFTWARE.
       else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
     }
     ctx.closePath();
-    ctx.fillStyle = '#b45309';
+    ctx.fillStyle = astral ? '#cbd5e1' : magma ? '#be4515' : '#26789e';
     ctx.fill();
     ctx.lineWidth = 2;
     ctx.strokeStyle = '#1c1917';
@@ -5932,26 +6367,51 @@ SOFTWARE.
     ctx.beginPath();
     ctx.arc(0, -1, 15.5, 0, TAU);
     const bodyGrad = ctx.createRadialGradient(-5, -7, 2, 0, -1, 16);
-    bodyGrad.addColorStop(0, '#334155');
-    bodyGrad.addColorStop(0.65, '#0f172a');
+    bodyGrad.addColorStop(0, astral ? '#825cc3' : magma ? '#9e4924' : '#3e739d');
+    bodyGrad.addColorStop(0.65, palette.shell);
     bodyGrad.addColorStop(1, '#020617');
     ctx.fillStyle = bodyGrad;
     ctx.fill();
     ctx.lineWidth = 2.6;
-    ctx.strokeStyle = feverActive || dashing ? '#fde047' : '#d97706';
+    ctx.strokeStyle = feverActive || dashing ? '#fde047' : palette.rim;
     ctx.stroke();
 
-    // Crimson collar scarf wrap
+    // Silhouettes remain distinct under the golden FEVER treatment.
+    for (let side = -1; side <= 1; side += 2) {
+      ctx.save();
+      ctx.scale(side, 1);
+      ctx.beginPath();
+      ctx.moveTo(11, -7);
+      if (magma) {
+        ctx.lineTo(15, -11); ctx.lineTo(18, -18); ctx.lineTo(20, -7);
+        ctx.lineTo(16, 1); ctx.lineTo(12, -1);
+      } else if (astral) {
+        ctx.lineTo(17, -15); ctx.lineTo(16, -4); ctx.lineTo(12, 0);
+      } else {
+        ctx.lineTo(22, -11); ctx.lineTo(18, -5); ctx.lineTo(21, -5); ctx.lineTo(13, 0);
+      }
+      ctx.closePath();
+      ctx.fillStyle = palette.rim;
+      ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#111827'; ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(12, -6); ctx.lineTo(magma ? 17 : 16, magma ? -11 : -8);
+      ctx.strokeStyle = astral ? '#f5f3ff' : magma ? '#fef3c7' : '#e0f2fe';
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (astral) glint(ctx, 0, -11, 4.5, '#f5f3ff');
+
+    // Collar scarf wrap
     ctx.beginPath();
     ctx.ellipse(0, 7.5, 13.5, 4.8, 0, 0, Math.PI);
-    ctx.fillStyle = '#dc2626';
+    ctx.fillStyle = palette.scarf;
     ctx.fill();
     ctx.lineWidth = 1.6;
-    ctx.strokeStyle = '#280707';
+    ctx.strokeStyle = astral ? '#20143f' : '#280707';
     ctx.stroke();
 
     // Glowing arcane chest core gem
-    ctx.fillStyle = feverActive || dashing ? '#fef08a' : '#38bdf8';
+    ctx.fillStyle = feverActive || dashing ? '#fef08a' : palette.rim;
     ctx.beginPath();
     ctx.arc(0, 8.5, 3.2, 0, TAU);
     ctx.fill();
@@ -5964,7 +6424,7 @@ SOFTWARE.
     ctx.fillStyle = '#050811';
     ctx.fill();
 
-    const eyeCol = feverActive || dashing ? '#fef08a' : '#38bdf8';
+    const eyeCol = feverActive || dashing ? '#fef08a' : palette.eye;
     ctx.fillStyle = eyeCol;
     ctx.strokeStyle = eyeCol;
 
@@ -5997,7 +6457,7 @@ SOFTWARE.
 
     // Little spinning golden clockwork crown key on top of helmet
     const keySpin = Math.cos(t * (feverActive ? 14 : 6));
-    ctx.strokeStyle = '#facc15';
+    ctx.strokeStyle = astral ? '#e2e8f0' : '#facc15';
     ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(0, -16);
@@ -6093,6 +6553,24 @@ SOFTWARE.
     ctx.restore();
   }
 
+  // Cache soft full-screen gradients. Only their opacity changes during play.
+  function edgeLight(ctx, key, w, h, inner, outer, stops, opacity) {
+    let layer = SpriteCache[key];
+    if (!layer || layer.w !== w / 4 || layer.h !== h / 4) {
+      layer = SpriteCache[key] = makeOffscreen(w / 4, h / 4, (c, width, height) => {
+        const x = width / 2, y = height / 2;
+        const fill = c.createRadialGradient(x, y, inner / 4, x, y, outer / 4);
+        for (const [position, color] of stops) fill.addColorStop(position, color);
+        c.fillStyle = fill;
+        c.fillRect(0, 0, width, height);
+      });
+    }
+    const alpha = ctx.globalAlpha;
+    ctx.globalAlpha = alpha * opacity;
+    ctx.drawImage(layer.canvas, 0, 0, w, h);
+    ctx.globalAlpha = alpha;
+  }
+
   function drawScreenOverlay(ctx, viewW, viewH, stateSummary, time) {
     initArt();
     const W = Math.max(1, safeNum(viewW, (window.GameData && window.GameData.VIEW_W) || 440));
@@ -6106,31 +6584,21 @@ SOFTWARE.
     drawForestLight(ctx, W, H, sky, t);
 
     // 1. Subtle Atmospheric Edge Vignette
-    const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.34, W * 0.5, H * 0.5, Math.max(W, H) * 0.74);
-    vig.addColorStop(0, 'rgba(0,0,0,0)');
-    vig.addColorStop(1, pal.vignette);
-    ctx.fillStyle = vig;
-    ctx.fillRect(0, 0, W, H);
+    edgeLight(ctx, 'vignette_' + sky, W, H, Math.min(W, H) * 0.34, Math.max(W, H) * 0.74,
+      [[0, 'rgba(0,0,0,0)'], [1, pal.vignette]], 1);
 
     // Low-HP crimson heartbeat edge warning
     if (st.lowHp || (typeof st.hp === 'number' && st.hp <= 1 && st.hp > 0)) {
       const pulse = 0.16 + Math.abs(Math.sin(t * 5.5)) * 0.18;
-      const hurtG = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.28, W * 0.5, H * 0.5, H * 0.68);
-      hurtG.addColorStop(0, 'rgba(239, 68, 68, 0)');
-      hurtG.addColorStop(1, 'rgba(239, 68, 68, ' + pulse.toFixed(3) + ')');
-      ctx.fillStyle = hurtG;
-      ctx.fillRect(0, 0, W, H);
+      edgeLight(ctx, 'hurtEdge', W, H, W * 0.28, H * 0.68,
+        [[0, 'rgba(239,68,68,0)'], [1, '#ef4444']], pulse);
     }
 
     // 2. FEVER Golden Screen-Edge Flames & Border Glow!
     if (st.feverActive) {
       const fp = 0.22 + Math.sin(t * 10) * 0.07;
-      const fg = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.32, W * 0.5, H * 0.5, Math.max(W, H) * 0.68);
-      fg.addColorStop(0, 'rgba(250, 204, 21, 0)');
-      fg.addColorStop(0.75, 'rgba(249, 115, 22, ' + (fp * 0.45).toFixed(3) + ')');
-      fg.addColorStop(1, 'rgba(250, 204, 21, ' + fp.toFixed(3) + ')');
-      ctx.fillStyle = fg;
-      ctx.fillRect(0, 0, W, H);
+      edgeLight(ctx, 'feverEdge', W, H, Math.min(W, H) * 0.32, Math.max(W, H) * 0.68,
+        [[0, 'rgba(250,204,21,0)'], [0.75, 'rgba(249,115,22,0.45)'], [1, '#facc15']], fp);
 
       // Stylized rising flame tongues along bottom & top corners
       ctx.fillStyle = 'rgba(251, 191, 36, 0.32)';
@@ -6199,12 +6667,19 @@ SOFTWARE.
     if (Array.isArray(st.enemies)) {
       for (let i = 0; i < st.enemies.length; i++) {
         const e = st.enemies[i];
+        if (e && e.type === 'loot_goblin' && e.hp > 0) {
+          pois.push({ x: e.x, y: e.y, color: '#ffcf3c', text: '💰 哥布林' });
+        }
         if (e && (e.type === 'treant_boss' || e.type === 'crystal_king' || e.isBoss) && e.hp > 0) {
           bossVisible = true;
           if (e === st.boss) continue;
           pois.push({ x: e.x, y: e.y, color: '#ef4444', text: '👑 BOSS' });
         }
       }
+    }
+    const zone = st.harvestZone;
+    if (zone && !zone.completed && zone.ttl > 0) {
+      pois.push({ x: zone.x, y: zone.y, color: '#5eead4', text: '🌟 聚灵阵' });
     }
     const chestSrc = st.chests || st.props;
     if (Array.isArray(chestSrc)) {
@@ -6216,6 +6691,7 @@ SOFTWARE.
       }
     }
 
+    const badges = [];
     for (let i = 0; i < pois.length; i++) {
       const p = pois[i];
       const sx = (p.x - camX) * zoom + W * 0.5;
@@ -6233,8 +6709,18 @@ SOFTWARE.
       const distance = Math.max(0, Math.min(
         (W * 0.5 - tw * 0.5 - 18) / ax, (H * 0.5 - safeY - 26) / ay
       ));
-      const ix = W * 0.5 + dx * distance;
-      const iy = H * 0.5 + dy * distance;
+      let ix = W * 0.5 + dx * distance;
+      let iy = H * 0.5 + dy * distance;
+      // Slide along the nearest edge when several objectives share a bearing.
+      const sideEdge = ax * distance >= W * 0.5 - tw * 0.5 - 18.01;
+      const origin = sideEdge ? iy : ix;
+      for (let n = 1; n <= badges.length * 2; n++) {
+        if (!badges.some(b => Math.abs(b.x - ix) < (b.w + tw) / 2 + 4 && Math.abs(b.y - iy) < 28)) break;
+        const shift = Math.ceil(n / 2) * (n % 2 ? 1 : -1);
+        if (sideEdge) iy = clamp(origin + shift * 29, bossVisible ? 110 : 34, H - 110);
+        else ix = clamp(origin + shift * (tw + 7), tw / 2 + 18, W - tw / 2 - 18);
+      }
+      badges.push({ x: ix, y: iy, w: tw });
       const offset = Math.min(tw * 0.5 / ax, 12 / ay) + 12;
       const tipX = ix + dx * offset;
       const tipY = iy + dy * offset;
@@ -6390,7 +6876,7 @@ SOFTWARE.
     ctx.restore();
   }
 
-  function drawChassisPreview(canvasEl, innerWeapons, outerWeapons, time, synergies, zoom = 1) {
+  function drawChassisPreview(canvasEl, innerWeapons, outerWeapons, time, synergies, zoom = 1, heroId = 'gale') {
     if (!canvasEl) return;
     initArt();
 
@@ -6477,6 +6963,7 @@ SOFTWARE.
       {
         x: cx,
         y: cy,
+        heroId,
         vx: 0,
         vy: 0,
         facingAngle: Math.sin(t * 0.9) * 0.35,
@@ -6647,6 +7134,38 @@ SOFTWARE.
     drawDecals(ctx, vfxState, cam, viewW, viewH);
   }
 
+  // Reuse outlined glyphs across hits and scale the bitmap for the spring animation.
+  const popupSprites = new Map();
+  function popupSprite(ctx, pp, size) {
+    const key = [size, pp.isCrit, pp.color, pp.text].join('|');
+    const cached = popupSprites.get(key);
+    if (cached) return cached;
+    const font = '900 ' + size + 'px system-ui, -apple-system, "Microsoft YaHei", sans-serif';
+    ctx.font = font;
+    const width = Math.ceil(ctx.measureText(pp.text).width) + 14;
+    const sprite = makeOffscreen(width, size * 2 + 10, (c, w, h) => {
+      c.font = font;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.lineJoin = 'round';
+      c.lineWidth = pp.isCrit ? 4.4 : 3.5;
+      c.strokeStyle = '#090d16';
+      c.strokeText(pp.text, w / 2, h / 2 + 1.5);
+      c.strokeText(pp.text, w / 2, h / 2);
+      if (pp.isCrit) {
+        const gold = c.createLinearGradient(0, (h - size) / 2, 0, (h + size) / 2);
+        gold.addColorStop(0, '#ffffff');
+        gold.addColorStop(0.45, '#fef08a');
+        gold.addColorStop(1, pp.color);
+        c.fillStyle = gold;
+      } else c.fillStyle = pp.color;
+      c.fillText(pp.text, w / 2, h / 2);
+    });
+    if (popupSprites.size >= 48) popupSprites.delete(popupSprites.keys().next().value);
+    popupSprites.set(key, sprite);
+    return sprite;
+  }
+
   function drawFront(ctx, vfxState, cam, viewW, viewH) {
     if (!vfxState) return;
 
@@ -6813,10 +7332,28 @@ SOFTWARE.
           const pts = ln.segments;
           if (!pts || pts.length < 2) continue;
           const a = clamp(ln.life / ln.maxLife, 0, 1);
+          if (ln.pillar) {
+            const base = pts[pts.length - 1];
+            ctx.save();
+            ctx.translate(base.x, base.y);
+            ctx.globalAlpha = a;
+            const w = 12 + a * 24;
+            const glow = ctx.createLinearGradient(-w, 0, w, 0);
+            glow.addColorStop(0, 'rgba(84,46,220,0)');
+            glow.addColorStop(0.38, 'rgba(113,87,243,.52)');
+            glow.addColorStop(0.5, 'rgba(150,241,255,.92)');
+            glow.addColorStop(0.62, 'rgba(113,87,243,.52)');
+            glow.addColorStop(1, 'rgba(84,46,220,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(-w, -340, w * 2, 340);
+            ctx.scale(1, 0.58);
+            glint(ctx, 0, 0, w * 2.5, '#a5f3fc');
+            ctx.restore();
+          }
 
           // Wide electric outer glow
           ctx.strokeStyle = rgba(ln.color, 0.45 * a);
-          ctx.lineWidth = 7.5 * a;
+          ctx.lineWidth = (ln.pillar ? 19 : 7.5) * a;
           ctx.lineCap = 'round';
           ctx.lineJoin = 'round';
           ctx.beginPath();
@@ -6826,7 +7363,7 @@ SOFTWARE.
 
           // White-hot jagged core bolt
           ctx.strokeStyle = rgba('#ffffff', 0.95 * a);
-          ctx.lineWidth = 2.4 * a;
+          ctx.lineWidth = (ln.pillar ? 6 : 2.4) * a;
           ctx.stroke();
 
           // Node arc bursts
@@ -6847,10 +7384,6 @@ SOFTWARE.
       const popups = vfxState.popups;
       if (popups.length > 0) {
         ctx.save();
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.lineJoin = 'round';
-
         for (let i = 0; i < popups.length; i++) {
           const pp = popups[i];
           if (pp.x < minX - 40 || pp.x > maxX + 40 || pp.y < minY - 30 || pp.y > maxY + 30) continue;
@@ -6867,27 +7400,9 @@ SOFTWARE.
           }
 
           const fade = clamp((pp.life / pp.maxLife) * 2.4, 0, 1);
-          const fontPx = Math.max(12, Math.round(pp.baseSize * pp.scale * popMult));
-
+          const size = Math.max(12, Math.round(pp.baseSize * pp.scale));
           ctx.globalAlpha = fade;
-          ctx.font = '900 ' + fontPx + 'px system-ui, -apple-system, "Microsoft YaHei", sans-serif';
-
-          // Drop shadow + thick obsidian comic stroke
-          ctx.lineWidth = pp.isCrit ? 4.4 : 3.5;
-          ctx.strokeStyle = '#090d16';
-          ctx.strokeText(pp.text, pp.x, pp.y + 1.5);
-          ctx.strokeText(pp.text, pp.x, pp.y);
-
-          if (pp.isCrit) {
-            const tg = ctx.createLinearGradient(pp.x, pp.y - fontPx * 0.5, pp.x, pp.y + fontPx * 0.5);
-            tg.addColorStop(0, '#ffffff');
-            tg.addColorStop(0.45, '#fef08a');
-            tg.addColorStop(1, pp.color || '#f97316');
-            ctx.fillStyle = tg;
-          } else {
-            ctx.fillStyle = pp.color || '#ffffff';
-          }
-          ctx.fillText(pp.text, pp.x, pp.y);
+          blitCentered(ctx, popupSprite(ctx, pp, size), pp.x, pp.y, Math.max(12 / size, popMult));
         }
         ctx.restore();
       }
@@ -7256,7 +7771,28 @@ SOFTWARE.
     }
   }
 
-  function emitLightning(vfxState, pointsArray, color) {
+  function emitSkyThunder(vfxState, x, y) {
+    if (!vfxState || !Number.isFinite(x) || !Number.isFinite(y)) return;
+    addDecal(vfxState, { kind: 'scorch', x, y, r: 48, age: 0, maxAge: 8, alpha: 0.86 });
+    pushCapped(vfxState.shockwaves, {
+      x, y, r: 8, startR: 8, maxR: 78, width: 6, color: '#a5f3fc',
+      fillAlpha: 0.28, life: 0.38, maxLife: 0.38
+    }, MAX_SHOCKWAVES);
+    emitLightning(vfxState, [[x, y - 340], [x, y]], '#93c5fd', true);
+    for (let side = -1; side <= 1; side += 2) {
+      emitLightning(vfxState, [[x, y - 245], [x + side * 27, y - 145], [x, y - 82],
+        [x + side * 38, y - 28], [x + side * 60, y]], '#c084fc');
+    }
+    for (let i = 0; i < 14; i++) {
+      const a = i * TAU / 14, speed = 180 + Math.random() * 260;
+      pushCapped(vfxState.sparks, {
+        kind: 'streak', x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed - 65,
+        size: 3.2, color: i % 2 ? '#d8b4fe' : '#a5f3fc', life: 0.34, maxLife: 0.34
+      }, MAX_SPARKS);
+    }
+  }
+
+  function emitLightning(vfxState, pointsArray, color, pillar = false) {
     if (!vfxState || !Array.isArray(pointsArray) || pointsArray.length < 2) return;
     const col = color || '#c084fc';
 
@@ -7302,8 +7838,9 @@ SOFTWARE.
         segments: segments,
         nodes: nodes,
         color: col,
-        life: 0.2,
-        maxLife: 0.2
+        pillar,
+        life: pillar ? 0.31 : 0.2,
+        maxLife: pillar ? 0.31 : 0.2
       },
       MAX_LIGHTNINGS
     );
@@ -7507,6 +8044,8 @@ SOFTWARE.
   window.GameArt = {
     init: initArt,
     drawWorldBackground: drawWorldBackground,
+    drawGroundZones: drawGroundZones,
+    drawBladeWave: drawBladeWave,
     drawDecals: drawDecals,
     drawGate: drawGate,
     drawDrop: drawDrop,
@@ -7527,6 +8066,7 @@ SOFTWARE.
     emitMonsterHit: emitMonsterHit,
     emitExplosion: emitExplosion,
     emitLightning: emitLightning,
+    emitSkyThunder: emitSkyThunder,
     emitDashTrail: emitDashTrail,
     emitMergeEvolution: emitMergeEvolution,
     addPopup: addPopup
@@ -7697,6 +8237,7 @@ SOFTWARE.
 
   // Main DOM bindings & Engine state
   let canvas, ctx, chassisCanvas;
+  let arenaCssWidth = VIEW_W;
   let dom = {};
   let game = null;
   let lastTs = 0;
@@ -7714,7 +8255,12 @@ SOFTWARE.
     downAt: 0
   };
 
-  function createFreshGame() {
+  const validHero = id => typeof id === 'string' && Object.prototype.hasOwnProperty.call(GD.HEROES, id);
+  const startingWeapon = id => ({ id, tier: 1 });
+  let selectedHeroId = 'gale';
+
+  function createFreshGame(heroId = 'gale') {
+    const hero = GD.HEROES[validHero(heroId) ? heroId : 'gale'];
     const g = {
       state: 'start', // 'start' | 'playing' | 'paused' | 'blessing' | 'wave_clearing' | 'workshop' | 'victory' | 'gameover'
       endless: false,
@@ -7733,6 +8279,9 @@ SOFTWARE.
       forestryCredit: { wood: 0, crystal: 0 },
       magPickupCounter: 0,
       vampHarvestCount: 0,
+      vampHealsProgress: 0,
+      thunderProcs: 0,
+      frostTimer: 3.5,
 
       combo: 0,
       comboTimer: 0,
@@ -7759,6 +8308,7 @@ SOFTWARE.
       },
 
       player: {
+        heroId: hero.id,
         x: 0,
         y: 0,
         vx: 0,
@@ -7777,18 +8327,15 @@ SOFTWARE.
         dashHitIds: new Set(),
         dashRefunded: false,
         feverActive: false,
-        shieldBlocks: 2,
-        maxShieldBlocks: 4,
+        shieldBlocks: hero.id === 'magma' ? 4 : 2,
+        maxShieldBlocks: hero.id === 'magma' ? 6 : 4,
         innerR: 50,
         outerR: 84,
         ringScale: 1.0,
         innerAngle: 0,
         outerAngle: 0,
-        innerWeapons: [
-          { id: 'saw', tier: 1 },
-          { id: 'saw', tier: 1 }
-        ],
-        outerWeapons: [],
+        innerWeapons: hero.inner.map(startingWeapon),
+        outerWeapons: hero.outer.map(startingWeapon),
         level: 1,
         xp: 0,
         nextXp: 16
@@ -7798,6 +8345,11 @@ SOFTWARE.
       hitStopTimer: 0,
       slowMoTimer: 0,
       splinters: [],
+      bladeWaves: [],
+      firePools: [],
+      harvestZone: null,
+      harvestSpawned: false,
+      goblinSpawned: false,
       shake: 0,
 
       props: [],
@@ -7817,6 +8369,7 @@ SOFTWARE.
       workshop: {
         targetRing: 'inner',
         shopOffers: [],
+        locked: false,
         rerollCost: 5,
         selectedSlot: null // { ring: 'inner'|'outer', index: number }
       },
@@ -7898,7 +8451,7 @@ SOFTWARE.
     g.maxDashCharges = newMaxDash;
     g.dashCharges = Math.min(g.maxDashCharges, g.dashCharges);
 
-    const newMaxShield = 4 + g.upgrades.magnet * 2 + g.blessings.thorn_armor * 2;
+    const newMaxShield = (p.heroId === 'magma' ? 6 : 4) + g.upgrades.magnet * 2 + g.blessings.thorn_armor * 2;
     p.maxShieldBlocks = newMaxShield;
     p.shieldBlocks = Math.min(p.maxShieldBlocks + (p.synergies.crimson ? 1 : 0), p.shieldBlocks);
   }
@@ -8005,7 +8558,11 @@ SOFTWARE.
     g.waveElapsed = 0;
     g.bossSpawnedThisWave = false;
     g.bossDefeatedThisWave = false;
-    g.gateTimer = waveNum === 1 ? 6.5 : 9.0;
+    g.gateTimer = (waveNum === 1 ? 6.5 : 9.0) * (g.player.heroId === 'astral' ? 0.75 : 1);
+    g.harvestZone = null;
+    g.harvestSpawned = g.goblinSpawned = false;
+    g.bladeWaves.length = g.firePools.length = 0;
+    g.frostTimer = 3.5;
     g.chestTimer = 11.0;
     g.spawnTimer = 0.6;
     g.gates = [];
@@ -8397,7 +8954,11 @@ SOFTWARE.
     let isArmored = false;
     let shieldOrbs = null;
 
-    if (type === 'beetle') {
+    if (type === 'loot_goblin') {
+      r = 16;
+      hp = 115 * waveScale;
+      speed = 112;
+    } else if (type === 'beetle') {
       r = 16;
       hp = 60 * waveScale;
       speed = 54;
@@ -8480,6 +9041,14 @@ SOFTWARE.
       animSeed: Math.random() * 100
     };
 
+    if (type === 'loot_goblin') {
+      enemy.ttl = 12.5;
+      enemy.dropTimer = 1.6;
+      enemy.bounceTimer = 0;
+      g.goblinSpawned = true;
+      AudioBus.play('goblinAlert');
+      showBanner(g, '💰 黄金哥布林出没！追击夺取神兵', 2.4);
+    }
     g.enemies.push(enemy);
 
     if (isBoss) {
@@ -8565,11 +9134,112 @@ SOFTWARE.
     return giantMult * feverMult;
   }
 
+  function hasAwakening(g, id) {
+    const matches = w => w.id === id && w.tier === 3;
+    return g.player.innerWeapons.some(matches) || g.player.outerWeapons.some(matches);
+  }
+
+  function launchBladeWave(g, angle, speed, r, dmg, color = '#fde047', glow = '#f97316') {
+    g.bladeWaves.push({
+      x: g.player.x, y: g.player.y, vx: speed * Math.cos(angle), vy: speed * Math.sin(angle),
+      angle, r, dmg, color, glow, life: 0.68, maxLife: 0.68, hitIds: new Set()
+    });
+  }
+
+  function launchDashSkills(g, angle) {
+    const p = g.player;
+    const before = g.bladeWaves.length;
+    if (p.feverActive) {
+      for (const offset of [-0.28, 0, 0.28]) launchBladeWave(g, angle + offset, 460, 24, 64);
+    }
+    if (hasAwakening(g, 'saw')) launchBladeWave(g, angle, 540, 42, 132, '#f8fafc', '#38bdf8');
+    if (hasAwakening(g, 'vamp')) launchBladeWave(g, angle, 510, 38, 124, '#fb7185', '#be123c');
+    if (g.bladeWaves.length > before) AudioBus.play('bladeWave');
+    if (hasAwakening(g, 'flame')) {
+      for (const distance of [40, 122.5, 205]) {
+        g.firePools.push({
+          x: clamp(p.x + p.dashDirX * distance, -WORLD_HALF + 28, WORLD_HALF - 28),
+          y: clamp(p.y + p.dashDirY * distance, -WORLD_HALF + 28, WORLD_HALF - 28),
+          r: 38, life: 3.2, maxLife: 3.2, tickTimer: 0
+        });
+      }
+    }
+  }
+
+  function waveHits(w, target) {
+    if (!isAlive(target) || w.hitIds.has(target.uid)) return false;
+    const dx = target.x - w.x, dy = target.y - w.y;
+    if (dx * dx + dy * dy > (w.r + target.r) ** 2) return false;
+    w.hitIds.add(target.uid);
+    return true;
+  }
+
+  function updateBladeWaves(g, dt) {
+    // Damage can ignite FEVER. Newly emitted waves start on the following frame.
+    for (let i = g.bladeWaves.length - 1; i >= 0; i--) {
+      const w = g.bladeWaves[i];
+      w.x += w.vx * dt;
+      w.y += w.vy * dt;
+      w.life -= dt;
+      for (const pr of g.props) {
+        if (waveHits(w, pr)) damageProp(g, pr, w.dmg, { isTruePierce: true });
+      }
+      for (const e of g.enemies) {
+        if (!isAlive(e)) continue;
+        if (e.shieldOrbs) {
+          for (let k = 0; k < e.shieldOrbs.length; k++) {
+            if (waveHits(w, e.shieldOrbs[k])) damageBossShieldOrb(g, e, k, w.dmg);
+          }
+        }
+        if (waveHits(w, e)) damageEnemy(g, e, w.dmg, { isTruePierce: true });
+      }
+      if (w.life <= 0) g.bladeWaves.splice(i, 1);
+    }
+  }
+
+  function updateAwakenings(g, dt) {
+    const p = g.player;
+    if (!hasAwakening(g, 'frost')) g.frostTimer = 3.5;
+    else if ((g.frostTimer -= dt) <= 0) {
+      g.frostTimer += 3.5;
+      VFXBus.explosion(g.vfxState, p.x, p.y, 128, '#7dd3fc');
+      VFXBus.popup(g.vfxState, p.x, p.y - 48, '❄ 凛冬冰环', '#bae6fd', 1.1, false);
+      for (const e of g.enemies) {
+        if (!isAlive(e) || Math.hypot(e.x - p.x, e.y - p.y) > 128 + e.r) continue;
+        e.frozen = Math.max(e.frozen, 2);
+        e.stunTimer = Math.max(e.stunTimer, 2);
+        damageEnemy(g, e, 45, { isTruePierce: true });
+      }
+    }
+
+    for (let i = g.firePools.length - 1; i >= 0; i--) {
+      const pool = g.firePools[i];
+      pool.tickTimer -= Math.min(pool.life, dt);
+      // Sixteen equal ticks avoid frame-dependent rounding or repeated knockback.
+      while (pool.tickTimer < -1e-8) {
+        pool.tickTimer += 0.2;
+        for (const e of g.enemies) {
+          if (!isAlive(e) || Math.hypot(e.x - pool.x, e.y - pool.y) > pool.r + e.r) continue;
+          if (e.hp <= 8.4) damageEnemy(g, e, 9, { isTruePierce: true });
+          else {
+            e.hp -= 8.4;
+            e.flash = Math.max(e.flash, 0.07);
+          }
+        }
+      }
+      pool.life -= dt;
+      if (pool.life <= 0) g.firePools.splice(i, 1);
+    }
+  }
+
   function activateFever(g) {
     g.feverGauge = 100;
     g.feverTimer = 7.5;
     if (!g.player.feverActive) {
       g.player.feverActive = true;
+      g.hitStopTimer = 0.04;
+      AudioBus.play('bladeWave');
+      for (let i = 0; i < 8; i++) launchBladeWave(g, i * Math.PI / 4, 410, 26, 88);
       AudioBus.play('feverStart');
       AudioBus.setBgmMode('fever');
       VFXBus.mergeEvo(g.vfxState, g.player.x, g.player.y, 3, '#f59e0b');
@@ -8661,6 +9331,7 @@ SOFTWARE.
     p.dashHitIds.clear();
     p.dashRefunded = false;
 
+    launchDashSkills(g, ang);
     AudioBus.play('dashLaunch');
     VFXBus.dashTrail(g.vfxState, p.x, p.y, ang, p.outerR * 1.4);
     g.shake = Math.max(g.shake, 6);
@@ -8671,7 +9342,7 @@ SOFTWARE.
     const p = g.player;
     if (!p.dashing || !targetUid) return;
     p.dashHitIds.add(targetUid);
-    const refundThreshold = g.blessings.rapid_charge > 0 ? 4 : 5;
+    const refundThreshold = p.heroId === 'gale' || g.blessings.rapid_charge > 0 ? 4 : 5;
     if (!p.dashRefunded && p.dashHitIds.size >= refundThreshold) {
       p.dashRefunded = true;
       g.dashCharges = Math.min(g.maxDashCharges, g.dashCharges + 0.6);
@@ -8683,11 +9354,11 @@ SOFTWARE.
 
   // Boom-Shroom Explosion & Flame Splash
   function detonateBoomShroom(g, shroom) {
-    g.hitStopTimer = 0.03;
+    g.hitStopTimer = Math.max(g.hitStopTimer, 0.03);
     const sx = shroom.x;
     const sy = shroom.y;
     const blastR = 118;
-    const blastDmg = 160;
+    const blastDmg = 160 * explosionMultiplier(g);
 
     AudioBus.play('boomShroom');
     VFXBus.explosion(g.vfxState, sx, sy, blastR, '#fb923c');
@@ -8731,7 +9402,12 @@ SOFTWARE.
     }
   }
 
+  function explosionMultiplier(g) {
+    return g.player.heroId === 'magma' ? 1.25 : 1;
+  }
+
   function triggerFireBurst(g, x, y, baseDmg) {
+    baseDmg *= explosionMultiplier(g);
     const r = 70;
     VFXBus.explosion(g.vfxState, x, y, r, '#ef4444');
     for (let i = g.enemies.length - 1; i >= 0; i--) {
@@ -8810,6 +9486,15 @@ SOFTWARE.
     if (points.length >= 2) {
       VFXBus.lightning(g.vfxState, points, '#c084fc');
       if (conduct) synergyProc(g, 'conduct');
+      if (hasAwakening(g, 'thunder') && ++g.thunderProcs % 4 === 0) {
+        const { x, y } = points[1];
+        window.GameVFX?.emitSkyThunder?.(g.vfxState, x, y);
+        for (const e of g.enemies) {
+          if (!isAlive(e) || Math.hypot(e.x - x, e.y - y) > 78 + e.r) continue;
+          damageEnemy(g, e, 120, { isTruePierce: true });
+          e.shocked = 2.5;
+        }
+      }
     }
   }
 
@@ -8828,12 +9513,12 @@ SOFTWARE.
     for (const e of g.enemies) {
       if (!isAlive(e) || Math.hypot(e.x - x, e.y - y) > 86 + e.r) continue;
       if (e.isBoss) e.armorShred = 3;
-      damageEnemy(g, e, 55, burst);
+      damageEnemy(g, e, 55 * explosionMultiplier(g), burst);
     }
     for (const pr of g.props) {
       if (!isAlive(pr) || Math.hypot(pr.x - x, pr.y - y) > 86 + pr.r) continue;
       if (pr.type === 'crystal') pr.armorShred = 3;
-      damageProp(g, pr, 55, burst);
+      damageProp(g, pr, 55 * explosionMultiplier(g), burst);
     }
   }
 
@@ -8888,6 +9573,14 @@ SOFTWARE.
     const step = vampTier >= 3 ? 3 : vampTier === 2 ? 2 : 1;
     g.vampHarvestCount += step;
     const p = g.player;
+    if (vampTier === 3 && ++g.vampHealsProgress >= 24) {
+      g.vampHealsProgress = 0;
+      if (p.hp < p.maxHp) {
+        p.hp++;
+        AudioBus.play('pickup', 'heart');
+        VFXBus.popup(g.vfxState, p.x, p.y - 54, '猩红觉醒 +1❤️', '#fb7185', 1.15, true);
+      }
+    }
     const threshold = p.synergies.crimson ? 11 : 16;
     if (g.vampHarvestCount >= threshold) {
       g.vampHarvestCount -= threshold;
@@ -8980,14 +9673,16 @@ SOFTWARE.
 
     const destroyed = pr.hp <= 0;
     if (destroyed) pr.dead = true;
+    const drillBonus = destroyed && (pr.type === 'crystal' || pr.type === 'goldtree') && hasAwakening(g, 'drill');
+    if (drillBonus) accelerateDashCharge(g, 0.22);
 
     if (pr.type === 'crystal') {
       VFXBus.crystalHit(g.vfxState, pr.x, pr.y, destroyed);
       if (destroyed) {
         AudioBus.play('shatterCrystal');
         g.stats.crystalsShattered++;
-        g.hitStopTimer = 0.03;
-        const count = forestryYield(g, 'crystal', g.waveNum === 1 ? 1 : Math.round(randRange(1, 1.8)));
+        g.hitStopTimer = Math.max(g.hitStopTimer, 0.03);
+        const count = forestryYield(g, 'crystal', g.waveNum === 1 ? 1 : Math.round(randRange(1, 1.8))) + (drillBonus ? 1 : 0);
         for (let k = 0; k < count; k++) spawnDrop(g, pr.x, pr.y, 'crystal', 1);
         VFXBus.popup(g.vfxState, pr.x, pr.y - 20, `💎 +${count}`, '#e879f9', 1.15, true);
       } else {
@@ -9022,7 +9717,7 @@ SOFTWARE.
         g.stats.treesChopped++;
         if (g.player.synergies.timber) launchSplinters(g, pr);
         const baseLogs = isGold ? 2 : 1;
-        const logCount = forestryYield(g, 'wood', baseLogs);
+        const logCount = forestryYield(g, 'wood', baseLogs) + (drillBonus ? 1 : 0);
         for (let k = 0; k < logCount; k++) spawnDrop(g, pr.x, pr.y, 'wood', 1);
         if (isGold) {
           if (g.waveNum > 1) spawnDrop(g, pr.x, pr.y, 'crystal', 1);
@@ -9067,7 +9762,7 @@ SOFTWARE.
       const ox = orb.x;
       const oy = orb.y;
       orb.dead = true;
-      g.hitStopTimer = 0.03;
+      g.hitStopTimer = Math.max(g.hitStopTimer, 0.03);
 
       // Stun boss for 1.2s, deal chunk bonus damage, interrupt charge, burst gems!
       boss.stunTimer = 1.2;
@@ -9198,6 +9893,7 @@ SOFTWARE.
           AudioBus.setBgmMode('battle');
         }
       } else {
+        if (e.type === 'loot_goblin') rewardGoblin(g, e);
         const xpVal = e.type === 'boar' ? 3 : e.type === 'beetle' ? 2 : 1;
         spawnDrop(g, e.x, e.y, 'xp', xpVal);
         if (g.waveNum > 1 && e.type === 'beetle' && Math.random() < 0.25) {
@@ -9445,7 +10141,7 @@ SOFTWARE.
     g.cam.y += (p.y - g.cam.y) * Math.min(1, dt * 10);
 
     // 3. Spin Dual Counter-Rotating Rings & Weapon Collisions
-    const rpmUpgradeMult = 1 + g.upgrades.rpm * 0.22;
+    const rpmUpgradeMult = (1 + g.upgrades.rpm * 0.22) * (p.heroId === 'gale' ? 1.15 : 1);
     const feverRpmMult = p.feverActive ? 1.75 : 1.0;
     const dashRpmMult = p.dashing ? 2.2 : 1.0;
     const totalRpmMult = rpmUpgradeMult * feverRpmMult * dashRpmMult * (p.synergies.crimson ? 1.2 : 1);
@@ -9453,6 +10149,9 @@ SOFTWARE.
     p.innerAngle = (p.innerAngle + 5.3 * totalRpmMult * dt) % (Math.PI * 2);
     p.outerAngle = (p.outerAngle - 3.85 * totalRpmMult * dt) % (Math.PI * 2);
 
+    updateEncounters(g, dt);
+    updateAwakenings(g, dt);
+    updateBladeWaves(g, dt);
     evaluateWeaponCollisions(g, totalRpmMult);
 
     // 4. Twin Multiplier Gate Checks
@@ -9531,7 +10230,7 @@ SOFTWARE.
 
     g.gateTimer -= dt;
     if (g.gateTimer <= 0) {
-      g.gateTimer = 12.0;
+      g.gateTimer = p.heroId === 'astral' ? 9 : 12;
       spawnTwinGates(g);
     }
 
@@ -9721,6 +10420,132 @@ SOFTWARE.
     }
   }
 
+  function spawnHarvestZone(g) {
+    const p = g.player;
+    const startAngle = randRange(0, 2 * Math.PI);
+    let best = null, bestClearance = -Infinity;
+    // A full turn at each radius guarantees candidate sites even from a corner.
+    for (let i = 0; i < 72; i++) {
+      const angle = startAngle + i * Math.PI / 12;
+      const distance = [245, 185, 305][Math.floor(i / 24)];
+      const x = p.x + distance * Math.cos(angle), y = p.y + distance * Math.sin(angle);
+      if (Math.max(Math.abs(x), Math.abs(y)) > WORLD_HALF - 114) continue;
+      let clearance = Infinity;
+      for (const pr of g.props) {
+        if (isAlive(pr)) clearance = Math.min(clearance, Math.hypot(x - pr.x, y - pr.y) - pr.r);
+      }
+      for (const gt of g.gates) clearance = Math.min(clearance, Math.hypot(x - gt.x, y - gt.y) - 45);
+      if (clearance > bestClearance) {
+        best = { x, y };
+        bestClearance = clearance;
+        if (clearance >= 105) break;
+      }
+    }
+    g.harvestSpawned = true;
+    g.harvestZone = { ...best, r: 90, progress: 0, ttl: 13, completed: false };
+    showBanner(g, '🌟 聚灵阵开启！站入蓄能，冲锋加速', 2.3);
+  }
+
+  function completeHarvestZone(g, zone) {
+    const p = g.player;
+    zone.progress = 1;
+    zone.completed = true;
+    AudioBus.play('totemComplete');
+    accelerateDashCharge(g, 1);
+    p.shieldBlocks = Math.min(p.maxShieldBlocks + (p.synergies.crimson ? 1 : 0), p.shieldBlocks + 1);
+    if (p.feverActive) {
+      g.feverTimer = Math.min(7.5, g.feverTimer + 7.5 * 0.38);
+      g.feverGauge = g.feverTimer / 7.5 * 100;
+    } else {
+      g.feverGauge = Math.min(100, g.feverGauge + 38);
+      if (g.feverGauge >= 100) activateFever(g);
+    }
+    for (let i = 0; i < 5; i++) {
+      const angle = i * Math.PI * 0.4 - Math.PI / 2;
+      const sprout = makeProp(g, i % 2 ? 'goldtree' : 'crystal',
+        zone.x + Math.cos(angle) * 78, zone.y + Math.sin(angle) * 78);
+      sprout.hp = sprout.maxHp = 18;
+      g.props.push(sprout);
+    }
+    VFXBus.explosion(g.vfxState, zone.x, zone.y, zone.r, '#67e8f9');
+    showBanner(g, '🌟 聚灵成功！冲锋 +1 · 狂热 +38 · 护甲 +1', 2.3);
+  }
+
+  function updateEncounters(g, dt) {
+    if (!g.harvestSpawned && g.waveElapsed >= 14) spawnHarvestZone(g);
+    if (!g.goblinSpawned && g.waveElapsed >= (g.waveNum === 1 ? 24 : 8)) spawnEnemy(g, 'loot_goblin');
+    const zone = g.harvestZone;
+    if (!zone || zone.completed) return;
+    zone.ttl -= dt;
+    if (zone.ttl <= 0) {
+      g.harvestZone = null;
+      return;
+    }
+    const p = g.player;
+    if (Math.hypot(p.x - zone.x, p.y - zone.y) > zone.r + 16) return;
+    zone.progress += dt / 2.3;
+    if (p.dashing && zone.lastDash !== g.stats.dashesLaunched) {
+      zone.lastDash = g.stats.dashesLaunched;
+      zone.progress += 0.5;
+    }
+    if (zone.progress >= 1 - 1e-8) completeHarvestZone(g, zone);
+  }
+
+  function updateGoblin(g, e, dt) {
+    e.ttl -= dt;
+    if (e.ttl <= 0) {
+      e.dead = true;
+      VFXBus.monsterHit(g.vfxState, e.x, e.y, '#cbd5e1', true);
+      return;
+    }
+    e.dropTimer -= dt;
+    if (e.dropTimer <= 0) {
+      e.dropTimer += 1.6;
+      spawnDrop(g, e.x, e.y, 'wood', 1);
+    }
+    if (e.stunTimer > 0) {
+      e.stunTimer -= dt;
+      return;
+    }
+    const edge = WORLD_HALF - 28;
+    e.bounceTimer -= dt;
+    if (e.bounceTimer <= 0) {
+      const away = Math.atan2(e.y - g.player.y, e.x - g.player.x);
+      const turn = 0.92 + 0.44 * Math.sin(e.animSeed + e.ttl * 3);
+      const angle = away + (e.uid % 2 ? turn : -turn);
+      e.vx = Math.cos(angle) * e.speed;
+      e.vy = Math.sin(angle) * e.speed;
+    }
+    const step = dt * (e.frozen > 0 ? 0.55 : 1);
+    e.x += e.vx * step;
+    e.y += e.vy * step;
+    // Keep the new heading long enough to escape both axes of a corner.
+    if (Math.abs(e.x) >= edge || Math.abs(e.y) >= edge) {
+      if (Math.abs(e.x) >= edge) e.vx = -Math.sign(e.x) * Math.max(48, Math.abs(e.vx));
+      if (Math.abs(e.y) >= edge) e.vy = -Math.sign(e.y) * Math.max(48, Math.abs(e.vy));
+      e.x = clamp(e.x, -edge, edge);
+      e.y = clamp(e.y, -edge, edge);
+      e.bounceTimer = 1.05;
+    }
+  }
+
+  function rewardGoblin(g, e) {
+    for (let i = 0; i < 18; i++) spawnDrop(g, e.x, e.y, 'wood', 1);
+    for (let i = 0; i < 5; i++) spawnDrop(g, e.x, e.y, 'crystal', 1);
+    const options = [];
+    for (const id of Object.keys(GD.WEAPONS)) {
+      if (canAddWeaponToRing(g.player.innerWeapons, MAX_INNER_SLOTS, id, 1)) options.push({ ring: 'inner', id });
+      if (canAddWeaponToRing(g.player.outerWeapons, MAX_OUTER_SLOTS, id, 1)) options.push({ ring: 'outer', id });
+    }
+    if (options.length) {
+      const { ring, id } = pickRandom(options);
+      addWeaponToRing(g, ring, id, 1);
+      VFXBus.popup(g.vfxState, e.x, e.y - 28, '★1 ' + GD.WEAPONS[id].name, '#fde047', 1.2, true);
+    }
+    VFXBus.explosion(g.vfxState, e.x, e.y, 76, '#facc15');
+    showBanner(g, options.length ? '💰 截获黄金哥布林！缴获神兵!' : '💰 双环已满！缴获 18🪵 + 5💎', 2.6);
+  }
+
   function updateEnemies(g, dt) {
     const p = g.player;
 
@@ -9743,6 +10568,11 @@ SOFTWARE.
           damageEnemy(g, e, 5, { isTruePierce: true });
           continue;
         }
+      }
+
+      if (e.type === 'loot_goblin') {
+        updateGoblin(g, e, dt);
+        continue;
       }
 
       // Update Boss orbiting shield orbs
@@ -9911,7 +10741,7 @@ SOFTWARE.
 
   function updateDrops(g, dt) {
     const p = g.player;
-    const magnetRadius = 96 * (1 + g.upgrades.magnet * 0.35) * (1 + g.blessings.mag_storm * 0.45);
+    const magnetRadius = 96 * (p.heroId === 'astral' ? 1.4 : 1) * (1 + g.upgrades.magnet * 0.35) * (1 + g.blessings.mag_storm * 0.45);
 
     for (let i = g.drops.length - 1; i >= 0; i--) {
       const d = g.drops[i];
@@ -10021,6 +10851,9 @@ SOFTWARE.
     g.enemies = [];
     g.gates = [];
     g.splinters.length = 0;
+
+    g.bladeWaves.length = g.firePools.length = 0;
+    g.harvestZone = null;
 
     // Sweep all drops across the entire forest into the hero!
     triggerFullMapVacuum(g);
@@ -10135,6 +10968,7 @@ SOFTWARE.
       });
     }
     g.workshop.shopOffers = offers;
+    g.workshop.locked = false;
   }
 
   function openWorkshop(g, advanceWaveOnExit, restored = false) {
@@ -10149,7 +10983,7 @@ SOFTWARE.
       if (g.player.innerWeapons.length >= MAX_INNER_SLOTS && g.player.outerWeapons.length < MAX_OUTER_SLOTS) {
         g.workshop.targetRing = 'outer';
       }
-      rollWorkshopOffers(g);
+      if (!g.workshop.locked) rollWorkshopOffers(g);
       autoMergeRings(g);
     }
 
@@ -10215,6 +11049,9 @@ SOFTWARE.
     dom.btnTargetInner.textContent = `↻ 内环 (${p.innerWeapons.length}/${MAX_INNER_SLOTS})`;
     dom.btnTargetOuter.textContent = `↺ 外环 (${p.outerWeapons.length}/${MAX_OUTER_SLOTS})`;
     dom.btnRerollShop.textContent = `🎲 刷新商店 (${ws.rerollCost}🪵)`;
+    dom.btnLockShop.textContent = ws.locked ? '🔒 已锁定' : '🔒 锁定';
+    dom.btnLockShop.setAttribute('aria-pressed', String(ws.locked));
+    dom.btnLockShop.disabled = ws.shopOffers.every(offer => offer.sold);
     dom.btnRerollShop.disabled = g.wood < ws.rerollCost;
     dom.btnRerollShop.style.opacity = g.wood < ws.rerollCost ? '0.5' : '1';
 
@@ -10274,7 +11111,8 @@ SOFTWARE.
         const refund = getWeaponRefund(w.id, w.tier);
         const totalWeapons = p.innerWeapons.length + p.outerWeapons.length;
 
-        dom.wsSelectedInfo.textContent = `${wCfg.icon} ${wCfg.name} ${tCfg.star}`;
+          const status = w.tier === 3 ? '已觉醒' : '★3 觉醒';
+          dom.wsSelectedInfo.textContent = `${wCfg.icon} ${wCfg.name} ${tCfg.star} · ${status}　${wCfg.awakening}`;
         dom.btnSwapRing.textContent = dstRing === 'outer' ? '⇄ 移至外环' : '⇄ 移至内环';
         dom.btnSwapRing.disabled = !canSwap;
         dom.btnSwapRing.style.opacity = canSwap ? '1' : '0.45';
@@ -10351,6 +11189,7 @@ SOFTWARE.
         g.wood -= offer.costWood;
         g.crystal -= offer.costCrystal;
         offer.sold = true;
+        ws.locked = false;
         ws.selectedSlot = null;
         AudioBus.play('shopBuy');
         addWeaponToRing(g, ws.targetRing, offer.id, offer.tier);
@@ -10546,7 +11385,7 @@ SOFTWARE.
       if (chassisCanvas && window.GameArt && GameArt.drawChassisPreview) {
         GameArt.drawChassisPreview(
           chassisCanvas, g.player.innerWeapons, g.player.outerWeapons,
-          time, g.player.synergies, Math.max(1, g.cam.zoom)
+          time, g.player.synergies, Math.max(1, g.cam.zoom), g.player.heroId
         );
       }
       return;
@@ -10556,7 +11395,7 @@ SOFTWARE.
     const shakeY = g.shake > 0 ? (Math.random() - 0.5) * g.shake : 0;
     const activeCam = {
       x: g.cam.x - shakeX,
-      y: g.cam.y - shakeY,
+      y: g.cam.y - shakeY + (g.state === 'start' ? 58 : 0),
       zoom: g.cam.zoom,
       inWorldSpace: true,
       w: VIEW_W,
@@ -10567,7 +11406,10 @@ SOFTWARE.
     g.player.maxDashCharges = g.maxDashCharges;
     g.player.combo = g.combo;
 
-    const dpr = clamp(window.devicePixelRatio || 1, 1, 2);
+    // Match the displayed physical pixels without forcing a layout read each frame.
+    // Multiples of 22×30 keep both axes at the same scale when the panel shrinks.
+    const physicalWidth = arenaCssWidth * (window.devicePixelRatio || 1);
+    const dpr = clamp(Math.ceil(physicalWidth * 20 / VIEW_W) / 20, 1, 2);
     const width = Math.round(VIEW_W * dpr);
     const height = Math.round(VIEW_H * dpr);
     if (canvas.width !== width || canvas.height !== height) {
@@ -10597,6 +11439,8 @@ SOFTWARE.
     } else if (window.GameArt && GameArt.drawDecals) {
       GameArt.drawDecals(ctx, g.vfxState, activeCam, VIEW_W, VIEW_H);
     }
+
+    window.GameArt?.drawGroundZones?.(ctx, g, time);
 
     // 3. Boss Radial Slam Ground Danger Ring
     for (let i = 0; i < g.enemies.length; i++) {
@@ -10672,6 +11516,7 @@ SOFTWARE.
     }
 
     // 6. Foreground VFX (2.5D Debris, Slashes, Shockwaves, Lightning, Floating Comic Text)
+    for (const wave of g.bladeWaves) window.GameArt?.drawBladeWave?.(ctx, wave, time);
     if (g.splinters.length) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
@@ -10723,6 +11568,7 @@ SOFTWARE.
         maxDashCharges: g.maxDashCharges,
         dashReady: g.dashCharges >= 1 && joyDist > 16,
         gates: g.gates,
+        harvestZone: g.harvestZone,
         enemies: g.enemies,
         chests,
         pointerDown: joyActive,
@@ -10765,26 +11611,31 @@ SOFTWARE.
         !hasCounts(c.stats, statCounters) || !hasCounts(c.stats.synergyProcs, ['steam', 'conduct', 'timber', 'crimson']) ||
         !hasCounts(c.blessings, BLESSINGS.map(b => b.id)) ||
         !GD.CHASSIS_UPGRADES.every(u => isCount(c.upgrades?.[u.id]) && c.upgrades[u.id] <= u.maxLv)) return false;
+    if (c.heroId !== undefined && !validHero(c.heroId)) return false;
+    if (c.vampHealsProgress !== undefined && (!isCount(c.vampHealsProgress) || c.vampHealsProgress >= 24)) return false;
+    if (c.thunderProcs !== undefined && !isCount(c.thunderProcs)) return false;
     const p = c.player;
     if (!hasCounts(p, ['hp', 'maxHp', 'level', 'xp', 'nextXp', 'shieldBlocks']) ||
         !p.hp || p.hp > p.maxHp || !p.level || !p.nextXp ||
         !validRing(p.innerWeapons, MAX_INNER_SLOTS) || !validRing(p.outerWeapons, MAX_OUTER_SLOTS) ||
         !(p.innerWeapons.length + p.outerWeapons.length)) return false;
-    if (c.state !== 'workshop') return true;
+    if (c.state !== 'workshop' && c.workshop === undefined) return true;
     const ws = c.workshop;
     return ws && ['inner', 'outer'].includes(ws.targetRing) && typeof ws.advanceOnExit === 'boolean' &&
+      (ws.locked === undefined || typeof ws.locked === 'boolean') &&
       (!c.pendingWaveReward || hasCounts(c.pendingWaveReward, ['wood', 'crystal'])) &&
       Array.isArray(ws.shopOffers) && ws.shopOffers.length === 4 &&
       ws.shopOffers.every(o => validWeapon(o) && typeof o.sold === 'boolean' && hasCounts(o, ['costWood', 'costCrystal']));
   }
 
   function loadProgress() {
-    const data = { bestWave: 0, bestKills: 0, bestCombo: 0, checkpoint: null };
+    const data = { bestWave: 0, bestKills: 0, bestCombo: 0, checkpoint: null, selectedHeroId: 'gale' };
     try {
       const raw = JSON.parse(window.localStorage.getItem(SAVE_KEY));
       for (const key of ['bestWave', 'bestKills', 'bestCombo']) {
         if (isCount(raw?.[key])) data[key] = raw[key];
       }
+      if (validHero(raw?.selectedHeroId)) data.selectedHeroId = raw.selectedHeroId;
       if (validCheckpoint(raw?.checkpoint)) data.checkpoint = raw.checkpoint;
     } catch (_) { /* A restricted WebView or malformed save must not block launch. */ }
     return data;
@@ -10792,20 +11643,26 @@ SOFTWARE.
 
   function saveProgress(g, scoresOnly = false) {
     const data = loadProgress();
+    data.selectedHeroId = selectedHeroId;
     data.bestWave = Math.max(data.bestWave, g.waveNum);
     data.bestKills = Math.max(data.bestKills, g.stats.monstersSlain);
     data.bestCombo = Math.max(data.bestCombo, g.stats.maxCombo);
     if (!scoresOnly) {
       const { state, waveNum, endless, upgrades, blessings, stats, forestryCredit, pendingWaveReward } = g;
       const { hp, maxHp, shieldBlocks, level, xp, nextXp, innerWeapons, outerWeapons } = g.player;
-      const { advanceOnExit, targetRing, shopOffers } = g.workshop;
+      const { advanceOnExit, targetRing, shopOffers, locked } = g.workshop;
       data.checkpoint = state === 'gameover' ? null : {
         state, waveNum, endless, upgrades, blessings, stats, forestryCredit, pendingWaveReward,
+        heroId: g.player.heroId, vampHealsProgress: g.vampHealsProgress, thunderProcs: g.thunderProcs,
         player: { hp, maxHp, shieldBlocks, level, xp, nextXp, innerWeapons, outerWeapons },
-        workshop: state === 'workshop' ? { advanceOnExit, targetRing, shopOffers } : undefined
+        workshop: state === 'workshop' || locked ? { advanceOnExit, targetRing, shopOffers, locked } : undefined
       };
       if (data.checkpoint) for (const key of runCounters) data.checkpoint[key] = g[key];
     }
+    writeProgress(data);
+  }
+
+  function writeProgress(data) {
     try {
       window.localStorage.setItem(SAVE_KEY, JSON.stringify(data));
     } catch (_) { /* Continue in memory if the storage quota is unavailable. */ }
@@ -10816,13 +11673,24 @@ SOFTWARE.
     dom.bestScore.classList.toggle('hidden', !bestWave);
     dom.bestScore.textContent = `🏆 历史最高：第 ${bestWave} 波 · ${bestCombo} 连斩`;
     dom.btnResumeSave.classList.toggle('hidden', !checkpoint);
-    if (checkpoint) dom.btnResumeSave.textContent = `▶️ 继续上次进度（第 ${checkpoint.waveNum} 波）`;
+    if (checkpoint) {
+      const hero = GD.HEROES[checkpoint.heroId || 'gale'];
+      dom.btnResumeSave.textContent = `▶ 继续上次进度 · ${hero.name} · 第 ${checkpoint.waveNum} 波`;
+    }
   }
 
   function resumeSave() {
     const { checkpoint: c } = loadProgress();
     if (!c) return showProgress();
-    const g = createFreshGame();
+    const g = createFreshGame(c.heroId);
+    g.vampHealsProgress = c.vampHealsProgress || 0;
+    g.thunderProcs = c.thunderProcs || 0;
+    if (c.workshop) {
+      g.workshop.locked = c.workshop.locked === true;
+      g.workshop.shopOffers = c.workshop.shopOffers;
+      g.workshop.targetRing = c.workshop.targetRing;
+      g.workshop.advanceOnExit = c.workshop.advanceOnExit;
+    }
     for (const key of [...runCounters, 'endless', 'upgrades', 'blessings', 'stats', 'forestryCredit']) g[key] = c[key];
     for (const key of ['hp', 'maxHp', 'shieldBlocks', 'level', 'xp', 'nextXp', 'innerWeapons', 'outerWeapons']) {
       g.player[key] = c.player[key];
@@ -10835,8 +11703,6 @@ SOFTWARE.
     enterBattle(g);
     if (c.state === 'workshop') {
       g.pendingWaveReward = c.pendingWaveReward;
-      g.workshop.targetRing = c.workshop.targetRing;
-      g.workshop.shopOffers = c.workshop.shopOffers;
       openWorkshop(g, c.workshop.advanceOnExit, true);
     } else if (c.state === 'victory') {
       g.pendingWaveReward = c.pendingWaveReward;
@@ -10889,7 +11755,7 @@ SOFTWARE.
 
   function startNewRun() {
     if (game && game.state !== 'start') saveProgress(game, true);
-    enterBattle(createFreshGame());
+    enterBattle(createFreshGame(selectedHeroId));
     saveProgress(game);
   }
 
@@ -10938,6 +11804,40 @@ SOFTWARE.
         dom.btnSfx.style.opacity = sfxOn ? '1' : '0.55';
       }
     }
+  }
+
+  function chooseHero(id, persist = true) {
+    if (!validHero(id) || (game && game.state !== 'start')) return;
+    selectedHeroId = id;
+    if (!game || game.player.heroId !== id) {
+      game = createFreshGame(id);
+      game.player.invuln = 0;
+    }
+    for (const card of dom.heroSelectRow.children) {
+      card.setAttribute('aria-pressed', String(card.dataset.heroId === id));
+    }
+    const hero = GD.HEROES[id];
+    dom.heroDescription.textContent = hero.desc;
+    dom.btnStart.textContent = '出战 · ' + hero.name;
+    updateHUD(game);
+    if (persist) {
+      const data = loadProgress();
+      data.selectedHeroId = id;
+      writeProgress(data);
+    }
+  }
+
+  function initHeroCards() {
+    for (const hero of Object.values(GD.HEROES)) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.dataset.heroId = hero.id;
+      card.setAttribute('aria-label', hero.name + '，' + hero.desc);
+      card.innerHTML = `<b>${hero.icon} ${hero.name}</b><small>${hero.tag}</small>`;
+      card.addEventListener('click', () => chooseHero(hero.id));
+      dom.heroSelectRow.appendChild(card);
+    }
+    chooseHero(loadProgress().selectedHeroId, false);
   }
 
   function bindEvents() {
@@ -11064,6 +11964,15 @@ SOFTWARE.
     dom.btnStart.addEventListener('click', startNewRun);
     dom.btnRestart.addEventListener('click', startNewRun);
     dom.btnPlayAgain.addEventListener('click', startNewRun);
+    dom.btnChangeHero.addEventListener('click', () => {
+      clearControls();
+      dom.endOverlay.classList.add('hidden');
+      dom.eventBanner.classList.add('hidden');
+      dom.startOverlay.classList.remove('hidden');
+      game = null;
+      chooseHero(selectedHeroId, false);
+      showProgress();
+    });
 
     dom.btnContinueEndless.addEventListener('click', () => {
       if (!game) return;
@@ -11114,6 +12023,12 @@ SOFTWARE.
     dom.btnTargetOuter.addEventListener('click', () => {
       if (!game) return;
       game.workshop.targetRing = 'outer';
+      renderWorkshopDOM(game);
+    });
+
+    dom.btnLockShop.addEventListener('click', () => {
+      if (game?.state !== 'workshop' || dom.btnLockShop.disabled) return;
+      game.workshop.locked = !game.workshop.locked;
       renderWorkshopDOM(game);
     });
 
@@ -11235,6 +12150,11 @@ SOFTWARE.
     chassisCanvas = document.getElementById('chassisCanvas');
     if (!canvas) return;
     ctx = canvas.getContext('2d');
+    if (window.ResizeObserver) {
+      new ResizeObserver(([entry]) => {
+        if (entry.contentRect.width > 0) arenaCssWidth = entry.contentRect.width;
+      }).observe(canvas);
+    }
 
     dom = {
       btnResume: document.getElementById('btnResume'),
@@ -11277,6 +12197,9 @@ SOFTWARE.
 
       startOverlay: document.getElementById('startOverlay'),
       btnStart: document.getElementById('btnStart'),
+      heroSelectRow: document.getElementById('heroSelectRow'),
+      heroDescription: document.getElementById('heroDescription'),
+      btnChangeHero: document.getElementById('btnChangeHero'),
       blessingOverlay: document.getElementById('blessingOverlay'),
       blessingTitle: document.getElementById('blessingTitle'),
       blessingSub: document.getElementById('blessingSub'),
@@ -11302,6 +12225,7 @@ SOFTWARE.
       btnTargetInner: document.getElementById('btnTargetInner'),
       btnTargetOuter: document.getElementById('btnTargetOuter'),
       btnRerollShop: document.getElementById('btnRerollShop'),
+      btnLockShop: document.getElementById('btnLockShop'),
       wsShopCards: document.getElementById('wsShopCards'),
       wsUpgradeCards: document.getElementById('wsUpgradeCards'),
       btnNextWave: document.getElementById('btnNextWave'),
@@ -11316,8 +12240,7 @@ SOFTWARE.
       GameArt.init();
     }
 
-    game = createFreshGame();
-    game.player.invuln = 0;
+    initHeroCards();
     bindEvents();
     showProgress();
     syncAudioButtons();
