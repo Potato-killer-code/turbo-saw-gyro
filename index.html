@@ -1567,7 +1567,17 @@ SOFTWARE.
   <link rel="manifest" href="./manifest.webmanifest">
   <script>
     if (window.isSecureContext && 'serviceWorker' in navigator && location.protocol !== 'file:') {
-      navigator.serviceWorker.register('./sw.js').catch(function (e) {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (hadController && !refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        reg.update().catch(function () {});
+      }).catch(function (e) {
         console.warn('无法启用离线缓存', e);
       });
     }
