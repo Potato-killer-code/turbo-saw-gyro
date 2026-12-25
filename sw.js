@@ -1,6 +1,6 @@
 ﻿// Scope cache names so installing a second copy under another folder is safe.
 const prefix = 'turbo-saw-gyro:' + self.registration.scope + ':';
-const cacheName = prefix + '8f2f43e2d5e081f5';
+const cacheName = prefix + '67ea5a427f819f4a';
 const assets = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']
   .map(name => new URL(name, self.registration.scope).href);
 

@@ -58,18 +58,38 @@ SOFTWARE.
   </style>
   <style>
     /* =====================================================================
-       V5 Dark-Fantasy Clockwork RPG UI Theme
-       (Inherits semantic host color tokens directly without overriding host defaults)
+       V5.5 Commercial Mobile ARPG Forged Brass & Obsidian UI Craft System
+       (Scoped to body / #gameShell / #sanctuaryOverlay — zero host root overrides)
        ===================================================================== */
+    body {
+      background-color: #080e18;
+      background-image:
+        radial-gradient(120% 60% at 50% 0%, rgba(245, 158, 11, 0.09) 0%, rgba(15, 28, 48, 0.65) 45%, #060b13 100%);
+      color: #f8fafc;
+    }
+    #gameShell, #sanctuaryOverlay {
+      --gf-obsidian: #0a111d;
+      --gf-plate: #121e31;
+      --gf-plate-hi: #1b2c46;
+      --gf-brass-dark: #6b4718;
+      --gf-brass: #b88335;
+      --gf-brass-hi: #fde68a;
+      --gf-gold: #f59e0b;
+      color: #f8fafc;
+    }
     #gameCanvas { aspect-ratio: 440 / 600; }
-    #chassisCanvas { aspect-ratio: 400 / 176; }
+    #chassisCanvas {
+      aspect-ratio: 400 / 176;
+      border: 1.5px solid rgba(217, 119, 6, 0.48);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75), 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
     button, summary { touch-action: manipulation; }
     button:focus-visible, summary:focus-visible {
-      outline: 2px solid var(--primary);
+      outline: 2px solid #fbbf24;
       outline-offset: 2px;
     }
 
-    /* Inline SVG & GameArt procedural icon primitives */
+    /* Inline SVG & GameArt die-cut sprite primitives */
     .ui-svg {
       display: inline-block;
       width: 16px;
@@ -96,49 +116,68 @@ SOFTWARE.
       vertical-align: middle;
       user-select: none;
       -webkit-user-drag: none;
+      filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.68));
     }
     .art-icon-fallback {
       display: inline-block;
       width: 14px;
       height: 14px;
       border-radius: 4px;
-      border: 1px solid var(--primary);
-      background: color-mix(in srgb, var(--primary) 28%, transparent);
+      border: 1px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.28);
     }
 
-    /* Forged Clockwork Panel Surfaces */
+    /* Forged Brass-Riveted Obsidian Game Plates */
     #tacticalHud {
       position: relative;
-      background-color: var(--card);
+      background-color: #111c2e;
       background-image:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, transparent 40%, rgba(0, 0, 0, 0.16) 100%),
-        radial-gradient(120% 90% at 15% 0%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 62%);
-      border-color: color-mix(in srgb, var(--primary) 26%, var(--border));
+        radial-gradient(circle at 8px 8px, #fde68a 0 1.2px, #78350f 1.3px 2.6px, transparent 2.8px),
+        radial-gradient(circle at calc(100% - 8px) 8px, #fde68a 0 1.2px, #78350f 1.3px 2.6px, transparent 2.8px),
+        radial-gradient(circle at 8px calc(100% - 8px), #fde68a 0 1.2px, #78350f 1.3px 2.6px, transparent 2.8px),
+        radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #fde68a 0 1.2px, #78350f 1.3px 2.6px, transparent 2.8px),
+        linear-gradient(180deg, rgba(254, 240, 138, 0.08) 0%, rgba(18, 30, 49, 0.96) 28%, #0b1322 100%);
+      border: 2px solid #9a6e2f;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        0 6px 18px rgba(0, 0, 0, 0.34);
+        0 0 0 1px #04070d,
+        inset 0 1.5px 0 rgba(255, 247, 214, 0.26),
+        inset 0 -3px 0 rgba(3, 7, 15, 0.85),
+        0 8px 20px rgba(0, 0, 0, 0.52);
     }
     #arenaPanel {
-      border-color: color-mix(in srgb, var(--primary) 32%, var(--border));
+      border: 2px solid #9a6e2f;
+      background-color: #09111e;
       box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.48),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+        0 0 0 1px #04070d,
+        0 14px 32px rgba(0, 0, 0, 0.62),
+        inset 0 0 0 1px rgba(254, 240, 138, 0.14);
     }
     #arenaPanel:has(#startOverlay:not(.hidden)) :is(#btnDash, #controlHint) { display: none; }
 
-    /* Top HUD Row 1 Controls */
+    /* Top HUD Row 1: War-Banner Shield, Pocket-Watch Timer & 3D Cast-Iron Keys */
     #hudWaveBadge {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #0f172a;
-      border: 1px solid #fde68a;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 1px 4px rgba(0, 0, 0, 0.35);
-      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 52%, #b45309 100%);
+      color: #1c0a02;
+      border: 1.5px solid #fffbeb;
+      border-radius: 8px 11px 8px 11px;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+        0 2.5px 0 #5c2408,
+        0 4px 8px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.03em;
+    }
+    #hudWaveName {
+      color: #fde68a;
+      text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.85);
     }
     #hudTimer {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
-      border-color: color-mix(in srgb, var(--primary) 34%, var(--border));
-      color: #f8fafc;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(180deg, #050912 0%, #0e1829 100%);
+      border: 1.5px solid #8a642f;
+      border-radius: 9px;
+      color: #fef3c7;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(254, 240, 138, 0.18);
+      text-shadow: 0 0 8px rgba(251, 191, 36, 0.35);
     }
     .hud-icon-btn {
       position: relative;
@@ -149,25 +188,29 @@ SOFTWARE.
       min-height: 29px;
       padding: 4px 6px;
       border-radius: 9px;
-      border: 1px solid color-mix(in srgb, var(--border) 88%, #94a3b8);
-      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 82%, #334155), var(--background));
-      color: var(--foreground);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.32);
-      transition: border-color .15s, opacity .15s, transform .12s, background-color .15s;
+      border: 1.5px solid #64748b;
+      background: linear-gradient(180deg, #283852 0%, #141f33 65%, #0c1424 100%);
+      color: #f8fafc;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+        0 2.5px 0 #050912,
+        0 4px 8px rgba(0, 0, 0, 0.42);
+      transition: border-color .14s, transform .1s, box-shadow .1s, background .14s;
     }
     .hud-icon-btn:hover {
-      border-color: var(--primary);
+      border-color: #fbbf24;
     }
     .hud-icon-btn:active {
-      transform: scale(0.93);
+      transform: translateY(2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0.5px 0 #050912;
     }
     .hud-icon-btn .mute-slash {
       display: none;
     }
     .hud-icon-btn.is-muted {
-      opacity: 0.62;
-      border-color: rgba(239, 68, 68, 0.58);
-      background: linear-gradient(180deg, rgba(69, 10, 10, 0.55), var(--background));
+      opacity: 0.78;
+      border-color: #dc2626;
+      background: linear-gradient(180deg, #451218 0%, #1f090d 100%);
       color: #94a3b8;
     }
     .hud-icon-btn.is-muted .mute-slash {
@@ -177,33 +220,103 @@ SOFTWARE.
       opacity: 0.16;
     }
     #btnFullscreen[aria-pressed="true"] {
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: #fbbf24;
+      color: #fde047;
     }
     #btnRestart {
       min-height: 29px;
-      padding: 4px 7px;
+      padding: 4px 8px;
       display: inline-flex;
       align-items: center;
       gap: 3px;
       border-radius: 9px;
-      border: 1px solid color-mix(in srgb, var(--border) 88%, #94a3b8);
-      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 82%, #334155), var(--background));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.32);
+      border: 1.5px solid #8a642f;
+      background: linear-gradient(180deg, #3b2a18 0%, #1e1610 100%);
+      color: #fde68a;
+      box-shadow:
+        inset 0 1.5px 0 rgba(254, 240, 138, 0.24),
+        0 2.5px 0 #090604,
+        0 4px 8px rgba(0, 0, 0, 0.42);
     }
-    #btnRestart:hover { border-color: var(--primary); }
+    #btnRestart:hover { border-color: #fbbf24; }
+    #btnRestart:active {
+      transform: translateY(2px);
+      box-shadow: 0 0.5px 0 #090604;
+    }
 
-    /* Dual Action Gauges */
+    /* Row 2: Supercell/Habby-Style Overlapping Medallion Resource Capsules */
+    #vitalsRow {
+      border-top: 1px solid rgba(217, 119, 6, 0.26);
+    }
+    .res-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+      padding: 0 8px 0 3px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #050a13 0%, #0d1728 100%);
+      border: 1.5px solid rgba(184, 131, 53, 0.52);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      text-shadow: 0 1.5px 0 #020617;
+    }
+    .res-capsule .ico-inline {
+      transform: scale(1.16);
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.78));
+    }
+    .res-capsule.is-hp { border-color: rgba(239, 68, 68, 0.55); }
+    .res-capsule.is-shield { border-color: rgba(148, 163, 184, 0.55); }
+    .res-capsule.is-crystal { border-color: rgba(192, 132, 252, 0.55); }
+    .lv-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #3b260e, #1a1005);
+      border: 1px solid #d97706;
+      color: #fde047;
+      font-weight: 900;
+      text-shadow: 0 1px 0 #000;
+    }
+    .xp-meter {
+      position: relative;
+      background: #040811;
+      border: 1.5px solid #64748b;
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.85);
+    }
+    .xp-meter::after, #hudDashPips > div::after, .fever-tube::after, .boss-hp-tube::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 52% 0;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.04));
+      pointer-events: none;
+    }
+
+    /* Row 3: Cast-Iron & Glossy Glass Energy Gauges */
     .gauge-card {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72), color-mix(in srgb, var(--background) 96%, #020617));
-      border: 1px solid color-mix(in srgb, var(--border) 85%, #475569);
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.42);
+      position: relative;
+      background: linear-gradient(180deg, #16243a 0%, #0a1220 100%);
+      border: 1.5px solid #52637a;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.6),
+        0 2px 5px rgba(0, 0, 0, 0.32);
     }
     .gauge-card-dash {
-      border-color: color-mix(in srgb, #f59e0b 32%, var(--border));
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, #241c14 0%, #0c1220 100%);
     }
     .gauge-card-fever {
-      border-color: color-mix(in srgb, #ef4444 30%, var(--border));
+      border-color: rgba(239, 68, 68, 0.52);
+      background: linear-gradient(180deg, #271318 0%, #0c1220 100%);
+    }
+    #hudDashPips > div, .fever-tube {
+      position: relative;
+      background: #040811;
+      border: 1px solid rgba(148, 163, 184, 0.38);
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.9);
     }
     #hudFeverBar {
       background: linear-gradient(90deg, #f59e0b 0%, #fb923c 50%, #ef4444 100%);
@@ -301,10 +414,11 @@ SOFTWARE.
       width: 20px;
       padding: 0;
       justify-content: center;
-      border-style: dashed;
-      border-color: rgba(148, 163, 184, 0.38);
-      background: rgba(15, 23, 42, 0.42);
-      color: rgba(148, 163, 184, 0.48);
+      border-style: solid;
+      border-color: rgba(148, 163, 184, 0.32);
+      background:
+        radial-gradient(circle at 50% 50%, #020617 0 2.5px, rgba(148, 163, 184, 0.25) 2.7px 4px, rgba(8, 15, 28, 0.88) 4.5px);
+      box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.85);
     }
     .loadout-slot.is-flight, .loadout-chip.is-flight {
       border-style: dashed;
@@ -335,172 +449,196 @@ SOFTWARE.
     body:has(#sanctuaryOverlay:not(.hidden)) #gameShell { min-height: 680px; }
 
     /* =====================================================================
-       Start Overlay & Metallic Fantasy Title
+       Start Overlay: Heraldic Crest Logo, Ribbon Scroll & Tarot Hero Plaques
        ===================================================================== */
     #startOverlay {
       background: linear-gradient(to bottom,
-        color-mix(in srgb, var(--background) 98%, #020617) 0%,
-        color-mix(in srgb, var(--background) 82%, transparent) 19%,
-        transparent 31% 43%,
-        color-mix(in srgb, var(--background) 90%, transparent) 61%,
-        color-mix(in srgb, var(--background) 99%, #020617) 96%);
+        rgba(6, 11, 20, 0.96) 0%,
+        rgba(9, 16, 29, 0.78) 20%,
+        rgba(8, 15, 26, 0.14) 31% 42%,
+        rgba(9, 16, 28, 0.91) 58%,
+        rgba(6, 10, 19, 0.99) 96%);
+    }
+    .logo-heraldic-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .logo-crest-svg {
+      width: 168px;
+      height: 30px;
+      margin-bottom: -6px;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.8));
     }
     .intro-title {
-      padding-top: 2%;
       font-size: clamp(32px, 8.8vw, 46px);
       font-weight: 900;
-      line-height: 1.16;
-      letter-spacing: .08em;
-      text-indent: .08em;
+      line-height: 1.12;
+      letter-spacing: .10em;
+      text-indent: .10em;
       color: #fef3c7;
-      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 38%, #f59e0b 78%, #b45309 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #fef08a 34%, #f59e0b 72%, #b45309 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 0 rgba(15, 23, 42, 0.96)) drop-shadow(0 6px 18px rgba(245, 158, 11, 0.34));
+      filter:
+        drop-shadow(0 2.5px 0 #3b1404)
+        drop-shadow(0 5px 0 #120601)
+        drop-shadow(0 8px 18px rgba(245, 158, 11, 0.45));
     }
     .intro-subtitle {
-      display: flex;
+      position: relative;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      color: #fbbf24;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      gap: 8px;
+      padding: 3px 20px;
+      margin-top: 2px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(69, 10, 10, 0.4) 0%, #5c1610 18%, #7c2015 50%, #5c1610 82%, rgba(69, 10, 10, 0.4) 100%);
+      border-top: 1.5px solid #fbbf24;
+      border-bottom: 1.5px solid #b45309;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .20em;
+      text-indent: .20em;
+      text-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.9);
     }
     .intro-subtitle::before, .intro-subtitle::after {
       content: "";
-      width: 32px;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, #f59e0b);
-    }
-    .intro-subtitle::after {
-      background: linear-gradient(90deg, #f59e0b, transparent);
-    }
-    .intro-crest-line {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 1px;
-    }
-    .intro-crest-diamond {
       width: 6px;
       height: 6px;
       transform: rotate(45deg);
-      background: #fbbf24;
-      box-shadow: 0 0 8px rgba(251, 191, 36, 0.72);
+      background: #fde047;
+      border: 1px solid #451a03;
+      flex-shrink: 0;
     }
+    .intro-crest-line { display: none; }
     #bestScore {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       font-size: 12px;
       font-weight: 800;
       color: #fde68a;
-      padding: 2px 10px;
+      padding: 3px 12px;
       border-radius: 9999px;
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid #d97706;
+      background: linear-gradient(180deg, rgba(41, 24, 10, 0.92), rgba(15, 23, 42, 0.95));
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.25), 0 3px 8px rgba(0, 0, 0, 0.5);
     }
     #bestScore.hidden { display: none; }
 
-    /* Hero Select Cards with Avatar Box & Starter Weapon Previews */
+    /* Arch-Topped Collectible Tarot Hero Pedestals */
     #heroSelectRow {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
+      gap: 8px;
     }
     #heroSelectRow button {
       --accent: #38bdf8;
+      --accent-dark: #0c4a6e;
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      padding: 7px 4px 6px;
-      border: 1.5px solid color-mix(in srgb, var(--accent) 34%, #334155);
-      border-radius: 13px;
+      padding: 8px 4px 7px;
+      border: 2px solid color-mix(in srgb, var(--accent) 42%, #475569);
+      border-radius: 26px 26px 13px 13px;
       background:
-        radial-gradient(110% 80% at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%),
-        linear-gradient(165deg, #131f33 0%, #0b1220 100%);
+        radial-gradient(100% 70% at 50% 18%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 68%),
+        linear-gradient(180deg, #1a2942 0%, #0d1626 68%, #070d18 100%);
       color: #f8fafc;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 4px 10px rgba(2, 6, 23, 0.45);
-      transition: border-color .16s, background-color .16s, transform .16s, box-shadow .16s;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.18),
+        0 3.5px 0 #040811,
+        0 6px 14px rgba(0, 0, 0, 0.55);
+      transition: border-color .16s, transform .14s, box-shadow .16s;
       font-size: clamp(12px, 3.4vw, 13px);
-      line-height: 1.3;
+      line-height: 1.25;
       text-align: center;
     }
-    #heroSelectRow button[data-hero-id="magma"] { --accent: #fbbf24; }
-    #heroSelectRow button[data-hero-id="astral"] { --accent: #d8b4fe; }
+    #heroSelectRow button[data-hero-id="magma"] { --accent: #fbbf24; --accent-dark: #78350f; }
+    #heroSelectRow button[data-hero-id="astral"] { --accent: #d8b4fe; --accent-dark: #4c1d95; }
     #heroSelectRow button:hover {
-      border-color: color-mix(in srgb, var(--accent) 72%, #fff);
+      border-color: color-mix(in srgb, var(--accent) 82%, #ffffff);
     }
     #heroSelectRow button[aria-pressed="true"] {
       border-color: var(--accent);
+      background:
+        radial-gradient(110% 78% at 50% 16%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 70%),
+        linear-gradient(180deg, #223556 0%, #101b2e 68%, #09101d 100%);
       box-shadow:
-        inset 0 0 0 1px var(--accent),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25),
-        0 0 16px color-mix(in srgb, var(--accent) 44%, transparent);
-      transform: translateY(-2px);
+        inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+        0 3.5px 0 var(--accent-dark),
+        0 0 18px color-mix(in srgb, var(--accent) 48%, transparent),
+        0 8px 18px rgba(0, 0, 0, 0.62);
+      transform: translateY(-3px);
     }
-    /* Pure CSS geometric checkmark badge (Zero Unicode symbol) */
+    /* Golden diamond crown seal on selected hero */
     #heroSelectRow button[aria-pressed="true"]::after {
       content: "";
       position: absolute;
-      right: -3px;
-      top: -6px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      border: 1.5px solid #0f172a;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-      background-image: linear-gradient(transparent, transparent);
+      right: 0px;
+      top: -5px;
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, #fffbeb, var(--accent));
+      border: 1.5px solid #090d16;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
     }
     #heroSelectRow button[aria-pressed="true"]::before {
       content: "";
       position: absolute;
-      right: 3px;
-      top: -2px;
+      right: 7px;
+      top: -1px;
       width: 5px;
       height: 9px;
       z-index: 2;
-      border-right: 2.2px solid #0f172a;
-      border-bottom: 2.2px solid #0f172a;
-      transform: rotate(42deg);
+      border-right: 2.3px solid #090d16;
+      border-bottom: 2.3px solid #090d16;
+      transform: rotate(40deg);
     }
     .hero-avatar-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
-      border: 1.5px solid color-mix(in srgb, var(--accent) 62%, #475569);
-      background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 32%, transparent), rgba(15, 23, 42, 0.94) 82%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 2px 6px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
+      border: 2px solid color-mix(in srgb, var(--accent) 78%, #fde68a);
+      background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 36%, #1e293b), #060b14 85%);
+      box-shadow:
+        inset 0 1.5px 3px rgba(255, 255, 255, 0.25),
+        0 0 12px color-mix(in srgb, var(--accent) 28%, transparent),
+        0 3px 6px rgba(0, 0, 0, 0.6);
+      overflow: visible;
     }
     .hero-avatar-box img, .hero-avatar-box .art-icon {
-      width: 36px;
-      height: 36px;
+      width: 48px;
+      height: 48px;
       object-fit: contain;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.72));
     }
     .hero-weapon-preview {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      min-height: 20px;
+      gap: 4px;
+      min-height: 21px;
       margin-top: 2px;
-      padding: 1px 4px;
+      padding: 2px 7px;
       border-radius: 9999px;
-      background: rgba(2, 6, 23, 0.64);
-      border: 1px solid color-mix(in srgb, var(--accent) 26%, rgba(148, 163, 184, 0.22));
+      background: #050912;
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, #334155);
+      box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.85);
     }
     .hero-weapon-preview img, .hero-weapon-preview .art-icon {
       width: 16px;
@@ -508,68 +646,159 @@ SOFTWARE.
       object-fit: contain;
     }
     #heroSelectRow small {
-      display: block;
+      display: inline-block;
+      padding: 0 6px;
+      border-radius: 9999px;
+      background: rgba(2, 6, 23, 0.68);
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
       color: var(--accent);
-      margin-top: 1px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
     }
     #heroDescription {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(184, 131, 53, 0.48);
+      background: linear-gradient(180deg, rgba(20, 30, 48, 0.92), rgba(8, 13, 24, 0.96));
+      box-shadow: inset 0 1.5px 4px rgba(0, 0, 0, 0.65);
       font-size: 12px;
-      line-height: 1.44;
+      line-height: 1.42;
       font-weight: 700;
       text-wrap: balance;
-      color: var(--foreground);
-      text-shadow: 0 1px 4px var(--background);
+      color: #fef3c7;
     }
-    .intro-guide { font-size: 12px; line-height: 1.48; color: var(--muted-foreground); }
-    .intro-guide b { color: var(--primary); }
+    .intro-guide { font-size: 12px; line-height: 1.45; color: #cbd5e1; }
+    .intro-guide b { color: #fde047; }
 
-    /* Arena Floating Overlays */
-    #controlHint { right: 140px; }
-    #controlHint > div, #btnDash, #eventBannerInner, #bossHud > div {
-      background-color: color-mix(in srgb, var(--card) 94%, transparent);
+    /* =====================================================================
+       ARPG Circular Battle Skill Wheel (#btnDash) & Winged Arena Plaques
+       ===================================================================== */
+    #controlHint { right: 92px; }
+    #controlHint > div {
+      background: linear-gradient(180deg, rgba(18, 29, 48, 0.92), rgba(8, 13, 24, 0.95));
+      border: 1.5px solid rgba(184, 131, 53, 0.52);
+      color: #cbd5e1;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.10);
     }
+    #controlHint b { color: #fde047; }
     #bossHud > div {
-      border-color: rgba(244, 63, 94, 0.55);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(46, 11, 20, 0.94), rgba(15, 9, 18, 0.96));
+      border: 2px solid #e11d48;
+      box-shadow: 0 0 0 1px #090306, 0 8px 22px rgba(0, 0, 0, 0.68), inset 0 1.5px 0 rgba(254, 205, 211, 0.25);
     }
     #bossHud.hidden + #eventBanner { top: 10px; }
     #eventBannerInner {
-      border-color: #fbbf24;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.36), 0 6px 18px rgba(0, 0, 0, 0.48);
+      background: linear-gradient(90deg, #1c1208 0%, #3b220c 50%, #1c1208 100%);
+      border: 2px solid #fbbf24;
+      color: #fef3c7;
+      box-shadow: 0 0 0 1px #090502, 0 0 20px rgba(245, 158, 11, 0.45), 0 8px 20px rgba(0, 0, 0, 0.65);
+    }
+    @keyframes dashWheelPulse {
+      0%, 100% { box-shadow: 0 0 0 2px #090d16, 0 4px 0 #5c2408, 0 0 14px rgba(251, 191, 36, 0.36), inset 0 2px 4px rgba(255, 251, 235, 0.38); }
+      50% { box-shadow: 0 0 0 2px #090d16, 0 4px 0 #5c2408, 0 0 24px rgba(251, 191, 36, 0.68), inset 0 2px 6px rgba(255, 251, 235, 0.55); }
     }
     #btnDash {
-      border-color: #fbbf24;
+      width: 68px;
+      height: 68px;
+      min-height: 68px;
+      padding: 4px;
+      border-radius: 50%;
+      border: 2.5px solid #fde047;
       color: #fef3c7;
-      background: linear-gradient(155deg, rgba(120, 53, 15, 0.94), rgba(15, 23, 42, 0.95));
-      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.25), 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 14px rgba(245, 158, 11, 0.24);
+      flex-direction: column;
+      justify-content: center;
+      gap: 1px;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(56, 189, 248, 0.32) 0%, rgba(180, 83, 9, 0.85) 55%, #1e1108 92%);
+      animation: dashWheelPulse 2.2s ease-in-out infinite;
     }
-    #btnStart {
-      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 65%, #d97706 100%);
-      color: #0f172a;
-      border: 1.5px solid #fef08a;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px rgba(245, 158, 11, 0.35);
+    #btnDash:active {
+      transform: translateY(3px) scale(0.95);
+    }
+    #btnDash .ico-inline img, #btnDash .ico-inline .ui-svg {
+      width: 26px;
+      height: 26px;
+    }
+    #btnDash .dash-wheel-label {
+      font-size: 12px;
+      line-height: 1.05;
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 1.5px 2px #000, 0 0 6px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+    }
+    #btnDashBadge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 5px;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 65%, #b45309 100%);
+      color: #1c0901;
+      border: 1.5px solid #090d16;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      font-weight: 900;
+    }
+
+    /* Chunky 3D Beveled Primary Battle CTAs */
+    @keyframes ctaSheen {
+      0%, 24% { transform: translateX(-150%) skewX(-20deg); }
+      62%, 100% { transform: translateX(260%) skewX(-20deg); }
+    }
+    :is(#btnStart, #btnResumeSave, #btnNextWave, #btnResume, #btnContinueEndless) {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fef08a 0%, #fbbf24 38%, #ea580c 100%);
+      color: #1c0901;
+      border: 2px solid #fffbeb;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.72),
+        inset 0 -2px 0 rgba(120, 53, 15, 0.45),
+        0 4px 0 #5c2206,
+        0 8px 18px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42);
       letter-spacing: 0.04em;
+      transition: transform .1s, box-shadow .1s, filter .15s;
+    }
+    :is(#btnStart, #btnNextWave)::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: translateX(-150%) skewX(-20deg);
+      animation: ctaSheen 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    :is(#btnStart, #btnResumeSave, #btnNextWave, #btnResume, #btnContinueEndless):hover {
+      filter: brightness(1.05);
+    }
+    :is(#btnStart, #btnResumeSave, #btnNextWave, #btnResume, #btnContinueEndless):active {
+      transform: translateY(3px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 1px 0 #5c2206,
+        0 3px 8px rgba(0, 0, 0, 0.45);
     }
     #btnResumeSave:not(.hidden) + #btnStart {
-      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 85%, #334155), var(--card));
-      border: 1px solid var(--border);
-      color: var(--foreground);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      background: linear-gradient(180deg, #293954 0%, #162238 100%);
+      border: 1.5px solid #8a642f;
+      color: #fde68a;
+      text-shadow: 0 1.5px 2px #000;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.16), 0 3.5px 0 #070c16, 0 6px 14px rgba(0, 0, 0, 0.5);
     }
-    #btnResumeSave {
-      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
-      color: #0f172a;
-      border: 1.5px solid #fef08a;
-    }
-    #pauseOverlay { background: rgba(5, 12, 24, .82); color: white; gap: 16px; }
-    #btnResume { padding-inline: 24px; }
+    #btnResumeSave:not(.hidden) + #btnStart::after { display: none; }
+    #pauseOverlay { background: rgba(5, 10, 20, .86); color: #fef3c7; gap: 16px; }
+    #btnResume { padding-inline: 26px; }
     #pauseTitle {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
     }
     #blessingOverlay, #endOverlay {
       overflow-y: auto;
@@ -577,12 +806,6 @@ SOFTWARE.
       overscroll-behavior: contain;
     }
     #blessingOverlay > div, #endOverlay > div { margin-block: auto; flex-shrink: 0; }
-    #btnNextWave {
-      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 65%, #d97706 100%);
-      color: #0f172a;
-      border: 1.5px solid #fef08a;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 6px 18px rgba(245, 158, 11, 0.34);
-    }
     .btn-cta-inline {
       display: inline-flex;
       align-items: center;
@@ -590,27 +813,83 @@ SOFTWARE.
       gap: 6px;
     }
 
-    /* Workshop Controls & Synergies */
+    /* =====================================================================
+       Dwarven Blacksmith Workshop, Physical Ring Sockets & Shield Synergies
+       ===================================================================== */
     #workshopPanel {
-      background-color: var(--card);
+      background-color: #111c2e;
       background-image:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, transparent 18%),
-        radial-gradient(110% 50% at 50% 0%, color-mix(in srgb, var(--primary) 11%, transparent), transparent 65%);
-      border-color: color-mix(in srgb, var(--primary) 34%, var(--border));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 32px rgba(0, 0, 0, 0.44);
+        radial-gradient(circle at 10px 10px, #fde68a 0 1.4px, #78350f 1.5px 3px, transparent 3.2px),
+        radial-gradient(circle at calc(100% - 10px) 10px, #fde68a 0 1.4px, #78350f 1.5px 3px, transparent 3.2px),
+        linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, #111c2e 16%, #0b1322 100%);
+      border: 2px solid #a17232;
+      box-shadow:
+        0 0 0 1px #04070d,
+        inset 0 1.5px 0 rgba(254, 240, 138, 0.22),
+        0 16px 38px rgba(0, 0, 0, 0.62);
     }
     #workshopPanel button { scroll-margin-top: 92px; }
+    #wsSelectedBar {
+      background: linear-gradient(180deg, #1e2d47 0%, #101a2c 100%);
+      border: 1.5px solid #fbbf24;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 14px rgba(0, 0, 0, 0.48);
+    }
     #wsSelectedBar > div { flex-wrap: wrap; max-width: 100%; }
+    #btnSwapRing, #btnSellWeapon, #btnLockShop, #btnRerollShop, #btnTargetInner, #btnTargetOuter, #btnPlayAgain, #btnChangeHero {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 2.5px 0 #050912;
+      transition: transform .1s, box-shadow .1s, border-color .14s;
+    }
+    :is(#btnSwapRing, #btnSellWeapon, #btnLockShop, #btnRerollShop, #btnTargetInner, #btnTargetOuter, #btnPlayAgain, #btnChangeHero):active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 0.5px 0 #050912;
+    }
     #btnLockShop[aria-pressed="true"] {
-      color: #0f172a;
-      border-color: #fde68a;
-      background: linear-gradient(180deg, #fbbf24, #f59e0b);
+      color: #1c0901;
+      border-color: #fef08a;
+      background: linear-gradient(180deg, #fde047, #f59e0b);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2.5px 0 #78350f;
     }
     #btnLockShop:disabled { opacity: .45; }
-    #btnTargetInner[aria-pressed="true"], #btnTargetOuter[aria-pressed="true"] {
-      border-color: var(--primary);
-      background: color-mix(in srgb, var(--primary) 18%, var(--background));
-      color: var(--primary);
+    .ws-weapon-chip {
+      padding: 5px 9px;
+      border-radius: 10px;
+      border: 1.5px solid #475569;
+      background: linear-gradient(180deg, #1b2a44 0%, #0e1729 100%);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2.5px 0 #050911;
+      transition: transform .1s, border-color .14s, box-shadow .14s;
+    }
+    .ws-weapon-chip:hover { border-color: #fbbf24; }
+    .ws-weapon-chip.is-selected {
+      border-color: #fef08a;
+      background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+      color: #1c0901;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), 0 2.5px 0 #451a03, 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+    .ws-empty-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(148, 163, 184, 0.34);
+      background: rgba(5, 10, 19, 0.72);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.75);
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .ws-empty-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #020617;
+      border: 1.5px solid #475569;
     }
     .shop-actions { display: flex; gap: 6px; margin-left: auto; }
     .shop-actions button { min-height: 34px; display: inline-flex; align-items: center; gap: 4px; }
@@ -618,6 +897,7 @@ SOFTWARE.
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      color: #fde68a;
     }
     .btn-ws-inline {
       display: inline-flex;
@@ -630,56 +910,62 @@ SOFTWARE.
     .synergy-icon {
       display: grid;
       place-items: center;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       font-size: 12px;
-      border-radius: 50%;
-      background: var(--background);
-      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 54%, var(--border));
+      border-radius: 7px;
+      background: linear-gradient(180deg, #1e293b, #090f1c);
+      border: 1px solid #d97706;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
       overflow: hidden;
     }
-    .synergy-icon img, .synergy-icon .art-icon { width: 16px; height: 16px; object-fit: contain; }
+    .synergy-icon img, .synergy-icon .art-icon { width: 18px; height: 18px; object-fit: contain; }
     #wsSynergies {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
+      gap: 7px;
     }
     .synergy-pill {
       position: relative;
       min-width: 0;
-      padding: 6px 6px;
-      line-height: 1.42;
+      padding: 7px 8px;
+      line-height: 1.35;
       font-size: 12px;
-      font-weight: 700;
-      border: 1px solid var(--border);
+      font-weight: 800;
+      border: 1.5px solid #334155;
       border-radius: 12px;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.7), var(--background));
-      color: var(--muted-foreground);
+      background: linear-gradient(180deg, #162236 0%, #0b1220 100%);
+      color: #94a3b8;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2px;
-      transition: border-color .15s, color .15s, background-color .15s;
+      gap: 7px;
+      text-align: left;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2.5px 0 #040811;
+      transition: border-color .15s, color .15s, transform .1s;
     }
-    .synergy-pill small { display: block; font-size: 12px; font-weight: 400; }
-    .synergy-pill:hover { border-color: var(--primary); color: var(--foreground); }
+    .synergy-pill small { display: block; font-size: 12px; font-weight: 600; color: #64748b; }
+    .synergy-pill:hover { border-color: #fbbf24; color: #f8fafc; }
     .synergy-pill.is-active {
-      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 18%, var(--background)), var(--background));
-      border-color: var(--primary);
-      color: var(--foreground);
-      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.16), 0 2px 10px color-mix(in srgb, var(--primary) 22%, transparent);
+      background:
+        radial-gradient(120% 100% at 0% 50%, rgba(245, 158, 11, 0.24), transparent 70%),
+        linear-gradient(180deg, #271e12 0%, #111827 100%);
+      border-color: #fbbf24;
+      color: #fef3c7;
+      box-shadow:
+        inset 0 1px 0 rgba(254, 240, 138, 0.30),
+        0 2.5px 0 #5c2408,
+        0 0 14px rgba(245, 158, 11, 0.25);
     }
-    .synergy-pill.is-active small { color: var(--primary); font-weight: 700; }
-    /* Pure CSS geometric check badge (zero Unicode check symbol) */
+    .synergy-pill.is-active small { color: #fbbf24; font-weight: 700; }
     .synergy-pill.is-active::before {
       content: "";
       position: absolute;
-      top: 6px;
-      right: 7px;
+      top: 7px;
+      right: 8px;
       width: 5px;
       height: 9px;
-      border-right: 2px solid var(--primary);
-      border-bottom: 2px solid var(--primary);
+      border-right: 2.2px solid #fde047;
+      border-bottom: 2.2px solid #fde047;
       transform: rotate(42deg);
     }
     #synergyDetail { line-height: 1.5; }
@@ -741,12 +1027,19 @@ SOFTWARE.
     :is(.draft-card, .sanctuary-card, #wsShopCards > button):is(.rarity-common, .rarity-rare, .rarity-epic, .rarity-legendary) {
       position: relative;
       overflow: hidden;
-      border-width: 1.5px;
+      border-width: 2px;
       border-style: solid;
       border-color: var(--r-border);
-      background-color: var(--card);
-      background-image: radial-gradient(135% 115% at 0% 0%, var(--r-tint), transparent 68%);
-      box-shadow: var(--r-shadow);
+      background-color: #111c2e;
+      background-image:
+        radial-gradient(circle at 7px 7px, var(--r-accent) 0 1.2px, transparent 1.4px),
+        radial-gradient(circle at calc(100% - 7px) 7px, var(--r-accent) 0 1.2px, transparent 1.4px),
+        radial-gradient(135% 115% at 0% 0%, var(--r-tint), transparent 65%),
+        linear-gradient(180deg, #17253d 0%, #0c1424 100%);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.18),
+        0 3.5px 0 #040811,
+        var(--r-shadow);
     }
     :is(.draft-card, .sanctuary-card, #wsShopCards > button).rarity-epic {
       background-image:
@@ -777,27 +1070,99 @@ SOFTWARE.
       animation: legendarySheen 3.2s ease-in-out infinite;
     }
 
-    /* Rarity Draft Modal (#blessingOverlay) */
+    /* Rarity Draft Altar Modal (#blessingOverlay) */
     .draft-modal-shell {
       position: relative;
       overflow: hidden;
-      background-color: var(--card);
+      background-color: #101a2c;
       background-image:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 22%),
-        radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 70%);
-      border: 1.5px solid color-mix(in srgb, #fbbf24 55%, var(--border));
+        radial-gradient(circle at 10px 10px, #fde68a 0 1.4px, #78350f 1.5px 3px, transparent 3.2px),
+        radial-gradient(circle at calc(100% - 10px) 10px, #fde68a 0 1.4px, #78350f 1.5px 3px, transparent 3.2px),
+        radial-gradient(120% 70% at 50% 0%, rgba(245, 158, 11, 0.24), transparent 68%),
+        linear-gradient(180deg, #18263f 0%, #0a111e 100%);
+      border: 2px solid #d97706;
       box-shadow:
-        inset 0 1px 0 rgba(254, 240, 138, 0.18),
-        inset 0 0 0 1px rgba(15, 23, 42, 0.6),
-        0 20px 44px rgba(0, 0, 0, 0.64);
+        0 0 0 1px #04070d,
+        inset 0 1.5px 0 rgba(254, 240, 138, 0.32),
+        0 24px 52px rgba(0, 0, 0, 0.78);
     }
     .draft-header-accent {
-      height: 3px;
-      width: 88px;
-      margin: 0 auto 6px;
+      position: relative;
+      height: 4px;
+      width: 128px;
+      margin: 0 auto 7px;
       border-radius: 9999px;
-      background: linear-gradient(90deg, #38bdf8, #c084fc, #fbbf24);
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.38);
+      background: linear-gradient(90deg, transparent, #38bdf8 20%, #fde047 50%, #c084fc 80%, transparent);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+    }
+    .draft-pedestal-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .weapon-icon-box {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid var(--r-border, #94a3b8);
+      background:
+        repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.05) 0deg 15deg, transparent 15deg 30deg),
+        radial-gradient(circle at 50% 42%, var(--r-glow, rgba(148, 163, 184, 0.35)), #060b14 82%);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+        0 3px 0 #040811,
+        0 4px 10px rgba(0, 0, 0, 0.48);
+      color: #f8fafc;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .weapon-icon-box img, .weapon-icon-box .art-icon {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.72));
+    }
+    .card-lv-gems {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 5px;
+      border-radius: 9999px;
+      background: #050912;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    .lv-gem {
+      width: 6px;
+      height: 6px;
+      border-radius: 1.5px;
+      transform: rotate(45deg);
+      background: rgba(148, 163, 184, 0.22);
+      border: 1px solid rgba(148, 163, 184, 0.42);
+    }
+    .lv-gem.is-owned {
+      background: #f59e0b;
+      border-color: #fef08a;
+      box-shadow: 0 0 5px rgba(245, 158, 11, 0.65);
+    }
+    .lv-gem.is-next {
+      background: #38bdf8;
+      border-color: #ffffff;
+      box-shadow: 0 0 7px #38bdf8;
+    }
+    .draft-perk-tray {
+      margin-top: 2px;
+      padding: 5px 8px;
+      border-radius: 9px;
+      background: rgba(5, 10, 19, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      box-shadow: inset 0 1.5px 4px rgba(0, 0, 0, 0.65);
     }
     #blessingTitle {
       display: inline-flex;
@@ -1024,66 +1389,180 @@ SOFTWARE.
     }
     #btnRerollDraft {
       width: 100%;
-      min-height: 38px;
-      padding: 7px 14px;
-      border-radius: 11px;
-      border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border));
-      background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 18%, var(--card)), var(--background));
-      color: var(--foreground);
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #a855f7;
+      background: linear-gradient(180deg, #581c87 0%, #2e1065 100%);
+      color: #f3e8ff;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: opacity .15s, transform .15s, border-color .15s;
+      box-shadow: inset 0 1.5px 0 rgba(243, 232, 255, 0.32), 0 3.5px 0 #170636, 0 6px 14px rgba(0, 0, 0, 0.48);
+      transition: opacity .15s, transform .1s, border-color .15s, box-shadow .1s;
     }
-    #btnRerollDraft:hover:not(:disabled) { border-color: var(--primary); opacity: 0.94; }
-    #btnRerollDraft:active:not(:disabled) { transform: scale(0.98); }
+    #btnRerollDraft:hover:not(:disabled) { border-color: #e9d5ff; }
+    #btnRerollDraft:active:not(:disabled) {
+      transform: translateY(2.5px);
+      box-shadow: 0 1px 0 #170636;
+    }
     #btnRerollDraft:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Start Screen Sanctuary Button, End Screen Core Banner & Star Core Pill */
+    /* Blacksmith Shop 3D Price Bar, Chassis Module Power Bar & End Stat Medals */
+    .shop-price-bar {
+      width: 100%;
+      margin-top: 3px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 900;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #b45309 100%);
+      color: #1c0901;
+      border: 1.5px solid #fffbeb;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.65), 0 2.5px 0 #5c2206;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    button:disabled .shop-price-bar {
+      background: linear-gradient(180deg, #273449 0%, #131c2b 100%);
+      color: #fca5a5;
+      border-color: #475569;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+      text-shadow: none;
+    }
+    .shop-price-bar.is-sold {
+      background: linear-gradient(180deg, #064e3b 0%, #022c22 100%);
+      color: #a7f3d0;
+      border-color: #10b981;
+    }
+    .chassis-module-card {
+      padding: 9px 10px;
+      border-radius: 13px;
+      border: 1.5px solid #475569;
+      background: linear-gradient(180deg, #17253c 0%, #0c1424 100%);
+      color: #f8fafc;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.12), 0 3px 0 #040811;
+      transition: transform .1s, border-color .14s;
+    }
+    .chassis-module-card:hover:not(:disabled) { border-color: #fbbf24; }
+    .chassis-module-card:active:not(:disabled) { transform: translateY(2px); }
+    .module-lv-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      padding: 2px;
+      border-radius: 5px;
+      background: #040811;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .module-lv-seg {
+      height: 5px;
+      border-radius: 2px;
+      background: rgba(148, 163, 184, 0.18);
+    }
+    .module-lv-seg.is-on {
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+      box-shadow: 0 0 5px rgba(251, 191, 36, 0.65);
+    }
+    .meta-buy-btn {
+      width: 100%;
+      min-height: 33px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1.5px solid #fbbf24;
+      background: linear-gradient(180deg, #b45309 0%, #6b2f06 100%);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.35), 0 2.5px 0 #2e1202;
+      transition: transform .1s, filter .14s;
+    }
+    .meta-buy-btn:hover:not(:disabled) { filter: brightness(1.1); }
+    .meta-buy-btn:active:not(:disabled) { transform: translateY(2px); }
+    .meta-buy-btn:disabled {
+      opacity: 0.48;
+      border-color: #475569;
+      background: #162032;
+      box-shadow: none;
+    }
+    .end-stat-medal {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #070d18 0%, #101b2d 100%);
+      border: 1px solid rgba(184, 131, 53, 0.42);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.72);
+    }
+    .end-stat-medal small {
+      display: block;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.15;
+    }
+    .end-stat-medal b {
+      display: block;
+      font-size: 14px;
+      color: #fef08a;
+      line-height: 1.2;
+    }
+
+    /* Start Screen Sanctuary Monument Plaque */
     .core-pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 9999px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 12px;
       line-height: 1.35;
-      font-weight: 800;
-      background: linear-gradient(135deg, rgba(120, 53, 15, 0.94), rgba(69, 26, 3, 0.96));
+      font-weight: 900;
+      background: linear-gradient(180deg, #050912, #1a1026);
       color: #fde047;
-      border: 1px solid #f59e0b;
-      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.28), 0 0 10px rgba(245, 158, 11, 0.28);
+      border: 1.5px solid #f59e0b;
+      box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.85), 0 0 10px rgba(245, 158, 11, 0.28);
       white-space: nowrap;
     }
     .sanctuary-entry-btn {
       width: 100%;
-      min-height: 40px;
+      min-height: 42px;
       padding: 7px 12px;
-      border-radius: 12px;
-      border: 1.5px solid color-mix(in srgb, #fbbf24 62%, var(--border));
+      border-radius: 13px;
+      border: 2px solid #c084fc;
       background:
-        radial-gradient(120% 140% at 0% 0%, rgba(245, 158, 11, 0.24), transparent 62%),
-        radial-gradient(120% 140% at 100% 100%, rgba(192, 132, 252, 0.20), transparent 62%),
-        linear-gradient(180deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
-      color: #f8fafc;
+        radial-gradient(120% 140% at 0% 0%, rgba(245, 158, 11, 0.26), transparent 58%),
+        linear-gradient(180deg, #3b1763 0%, #1d1038 65%, #120924 100%);
+      color: #fef3c7;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.20), 0 4px 14px rgba(0, 0, 0, 0.32);
-      transition: transform .15s, border-color .15s, box-shadow .15s;
+      box-shadow:
+        inset 0 1.5px 0 rgba(243, 232, 255, 0.35),
+        0 3.5px 0 #14052b,
+        0 6px 16px rgba(0, 0, 0, 0.52);
+      transition: transform .1s, border-color .15s, box-shadow .1s;
     }
     .sanctuary-entry-btn:hover {
       border-color: #fde047;
-      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.30), 0 0 16px rgba(245, 158, 11, 0.28);
     }
-    .sanctuary-entry-btn:active { transform: scale(0.985); }
+    .sanctuary-entry-btn:active {
+      transform: translateY(2.5px);
+      box-shadow: 0 1px 0 #14052b;
+    }
     .sanctuary-entry-label {
       display: inline-flex;
       align-items: center;
@@ -1152,10 +1631,19 @@ SOFTWARE.
       max-width: 460px;
       margin: 0 auto;
       border-radius: 18px;
-      border: 1.5px solid color-mix(in srgb, #fbbf24 46%, var(--border));
-      background-color: var(--card);
-      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.14), 0 22px 54px rgba(0, 0, 0, 0.65);
+      border: 2px solid #b88335;
+      background-color: #0e1828;
+      box-shadow: 0 0 0 1px #04070d, inset 0 1.5px 0 rgba(254, 240, 138, 0.24), 0 24px 56px rgba(0, 0, 0, 0.78);
       overflow: clip;
+    }
+    #endOverlay > div {
+      background:
+        radial-gradient(circle at 10px 10px, #fde68a 0 1.4px, #78350f 1.5px 3px, transparent 3.2px),
+        radial-gradient(circle at calc(100% - 10px) 10px, #fde68a 0 1.4px, #78350f 1.5px 3px, transparent 3.2px),
+        radial-gradient(120% 70% at 50% 0%, rgba(245, 158, 11, 0.22), transparent 65%),
+        linear-gradient(180deg, #17253d 0%, #0b1322 100%);
+      border: 2px solid #d97706;
+      box-shadow: 0 0 0 1px #04070d, inset 0 1.5px 0 rgba(254, 240, 138, 0.3), 0 24px 54px rgba(0, 0, 0, 0.78);
     }
     .sanctuary-sticky-header {
       position: sticky;
@@ -1166,16 +1654,17 @@ SOFTWARE.
       justify-content: space-between;
       gap: 8px;
       padding: 11px 13px;
-      background-color: color-mix(in srgb, var(--card) 96%, transparent);
-      background-image: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(168, 85, 247, 0.12) 55%, transparent);
+      background-color: #132036;
+      background-image: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(168, 85, 247, 0.16) 55%, rgba(15, 23, 42, 0.95));
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid #8a642f;
     }
     #sanctuaryTitle {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      color: #fef3c7;
     }
     #btnCloseSanctuary {
       display: inline-flex;
@@ -1184,16 +1673,17 @@ SOFTWARE.
       min-height: 34px;
       padding: 5px 11px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--background);
-      color: var(--foreground);
+      border: 1.5px solid #8a642f;
+      background: linear-gradient(180deg, #27354d, #111a2b);
+      color: #fef3c7;
       font-size: 12px;
       font-weight: 800;
       white-space: nowrap;
-      transition: border-color .15s, opacity .15s, transform .15s;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2.5px 0 #050912;
+      transition: border-color .15s, transform .1s;
     }
-    #btnCloseSanctuary:hover { border-color: var(--primary); }
-    #btnCloseSanctuary:active { transform: scale(0.96); }
+    #btnCloseSanctuary:hover { border-color: #fbbf24; }
+    #btnCloseSanctuary:active { transform: translateY(2px); }
 
     /* Sanctuary 3-Tab Quick Navigation Bar (#sanctuaryTabs) */
     #sanctuaryTabs {
@@ -1202,10 +1692,10 @@ SOFTWARE.
       z-index: 14;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 5px;
-      padding: 7px 12px;
-      background: color-mix(in srgb, var(--background) 96%, transparent);
-      border-bottom: 1px solid var(--border);
+      gap: 6px;
+      padding: 8px 12px;
+      background: #0a1220;
+      border-bottom: 1.5px solid rgba(184, 131, 53, 0.35);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
@@ -1214,27 +1704,29 @@ SOFTWARE.
       align-items: center;
       justify-content: center;
       gap: 4px;
-      min-height: 34px;
+      min-height: 35px;
       padding: 5px 6px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted-foreground);
+      border: 1.5px solid #334155;
+      background: linear-gradient(180deg, #1b2a42 0%, #0e1729 100%);
+      color: #94a3b8;
       font-size: 12px;
       line-height: 1.2;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
-      transition: border-color .15s, color .15s, background-color .15s, box-shadow .15s;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2.5px 0 #040811;
+      transition: border-color .15s, color .15s, transform .1s, box-shadow .15s;
     }
     .sanctuary-tab-btn:hover {
-      border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
-      color: var(--foreground);
+      border-color: #fbbf24;
+      color: #f8fafc;
     }
     .sanctuary-tab-btn:is(.is-active, [aria-pressed="true"]) {
-      border-color: #fbbf24;
-      background: linear-gradient(180deg, #92400e 0%, #451a03 100%);
-      color: #fef3c7;
-      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.28), 0 0 10px rgba(245, 158, 11, 0.26);
+      border-color: #fef08a;
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 55%, #92400e 100%);
+      color: #1c0901;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.65), 0 2.5px 0 #451a03, 0 0 12px rgba(245, 158, 11, 0.38);
     }
     /* Tab-based section visibility (DOM remains mounted & interactive at all times) */
     .sanctuary-sheet[data-active-tab="armory"] .sanctuary-section[data-section="talent"],
@@ -1277,11 +1769,11 @@ SOFTWARE.
     .sanctuary-card {
       position: relative;
       overflow: hidden;
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 10px;
-      border: 1px solid var(--border);
-      background-color: var(--background);
-      color: var(--foreground);
+      border: 1.5px solid #475569;
+      background: linear-gradient(180deg, #162338 0%, #0b1322 100%);
+      color: #f8fafc;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1289,7 +1781,8 @@ SOFTWARE.
       text-align: left;
       font-size: 12px;
       line-height: 1.42;
-      transition: border-color .15s, transform .15s, box-shadow .15s, opacity .15s;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.12), 0 3px 0 #040811;
+      transition: border-color .15s, transform .12s, box-shadow .15s, opacity .15s;
     }
     button.sanctuary-card:hover:not(:disabled), .sanctuary-card.can-afford:hover {
       border-color: var(--r-border, var(--primary));
@@ -1375,39 +1868,45 @@ SOFTWARE.
       margin-top: 2px;
     }
     .armory-action-row button {
-      min-height: 32px;
-      padding: 4px 7px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--card) 92%, #0f172a);
-      color: var(--foreground);
+      min-height: 34px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      border: 1.5px solid #475569;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      color: #f8fafc;
       font-size: 12px;
       line-height: 1.25;
-      font-weight: 800;
+      font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      transition: border-color .15s, background-color .15s, transform .12s, opacity .15s;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2.5px 0 #040811;
+      transition: border-color .15s, transform .1s, box-shadow .1s, opacity .15s;
     }
-    .armory-action-row button:hover:not(:disabled) { border-color: var(--primary); }
-    .armory-action-row button:active:not(:disabled) { transform: scale(0.96); }
-    .armory-action-row button:disabled { opacity: 0.50; cursor: not-allowed; }
+    .armory-action-row button:hover:not(:disabled) { border-color: #fde047; }
+    .armory-action-row button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 0.5px 0 #040811;
+    }
+    .armory-action-row button:disabled { opacity: 0.48; cursor: not-allowed; }
     .armory-action-row .btn-forge {
-      border-color: #f59e0b;
-      background: linear-gradient(180deg, #92400e 0%, #451a03 100%);
-      color: #fef3c7;
+      border-color: #fbbf24;
+      background: linear-gradient(180deg, #d97706 0%, #78350f 100%);
+      color: #fffbeb;
+      box-shadow: inset 0 1.5px 0 rgba(254, 240, 138, 0.45), 0 2.5px 0 #2e1202;
     }
     .armory-action-row .btn-favored {
-      border-color: #a855f7;
-      background: linear-gradient(180deg, #581c87 0%, #2e1065 100%);
-      color: #f3e8ff;
+      border-color: #c084fc;
+      background: linear-gradient(180deg, #6b21a8 0%, #3b0764 100%);
+      color: #fae8ff;
+      box-shadow: inset 0 1.5px 0 rgba(245, 208, 254, 0.35), 0 2.5px 0 #17042b;
     }
     .armory-action-row .btn-favored.is-favored {
-      border-color: #fbbf24;
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      color: #0f172a;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.42);
+      border-color: #fffbeb;
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 65%, #b45309 100%);
+      color: #1c0901;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.7), 0 2.5px 0 #5c2206, 0 0 12px rgba(245, 158, 11, 0.48);
     }
 
     /* Sandbox Summary Desktop vs Mobile Labels */
@@ -1428,23 +1927,23 @@ SOFTWARE.
       .synergy-icon { width: 17px; height: 17px; font-size: 12px; }
       .synergy-icon img, .synergy-icon .art-icon { width: 14px; height: 14px; }
       #startOverlay { padding: 10px 12px; }
-      #btnDash { padding-inline: 10px; }
-      #controlHint { right: 128px; }
+      #btnDash { width: 62px; height: 62px; min-height: 62px; }
+      #controlHint { right: 82px; }
       #wsUpgradeCards button { padding: 8px; }
-      .weapon-icon-box { width: 44px; height: 44px; }
-      .weapon-icon-box img, .weapon-icon-box .art-icon { width: 36px; height: 36px; }
-      .hero-avatar-box { width: 38px; height: 38px; }
-      .hero-avatar-box img, .hero-avatar-box .art-icon { width: 32px; height: 32px; }
+      .weapon-icon-box { width: 46px; height: 46px; }
+      .weapon-icon-box img, .weapon-icon-box .art-icon { width: 38px; height: 38px; }
+      .hero-avatar-box { width: 44px; height: 44px; }
+      .hero-avatar-box img, .hero-avatar-box .art-icon { width: 42px; height: 42px; }
       .sanctuary-body { padding: 10px; }
       .sanctuary-card { padding: 9px; }
     }
     @media (max-width: 355px) {
       #vitalsRow .inline-flex { gap: 1px; }
       #vitalsRow #hudSynergies { gap: 1px; }
-      .synergy-icon { width: 15px; height: 16px; }
+      .synergy-icon { width: 17px; height: 17px; }
       #hudWaveName { display: none; }
-      #controlHint { right: 122px; }
-      #btnDash { padding-inline: 7px; }
+      #controlHint { right: 78px; }
+      #btnDash { width: 58px; height: 58px; min-height: 58px; }
       .intro-guide { line-height: 1.45; }
       .sanctuary-tab-btn { padding-inline: 3px; }
     }
@@ -1637,10 +2136,10 @@ SOFTWARE.
         </div>
       </div>
 
-      <!-- Row 2: Resources (Wood, Crystal, Level/XP) & Vitals (HP, Wooden Backpack Armor) -->
-      <div id="vitalsRow" class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs pt-1 border-t border-[var(--border)]">
-        <div class="flex items-center gap-2.5 font-mono tabular-nums">
-          <span class="inline-flex items-center gap-1 font-bold" title="原木（砍树掉落，用于购买武器与改装）">
+      <!-- Row 2: Overlapping Medallion Resources & Vitals -->
+      <div id="vitalsRow" class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs pt-1">
+        <div class="flex items-center gap-1.5 font-mono tabular-nums">
+          <span class="res-capsule font-extrabold" title="原木（砍树掉落，用于购买武器与改装）">
             <span class="ico-inline" data-art-icon="res_wood">
               <svg class="ui-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M5 10.5L14.8 5.2a3.4 4.8 -28 0 1 4.2 7.2L9.2 17.8Z" fill="#854d0e" stroke="#451a03" stroke-width="1.3"/>
@@ -1651,7 +2150,7 @@ SOFTWARE.
             </span>
             <span id="hudWood">0</span>
           </span>
-          <span class="inline-flex items-center gap-1 font-bold" title="紫晶（碎晶掉落，用于高阶神兵与底盘）">
+          <span class="res-capsule is-crystal font-extrabold" title="紫晶（碎晶掉落，用于高阶神兵与底盘）">
             <span class="ico-inline" data-art-icon="res_crystal">
               <svg class="ui-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <polygon points="12,2.5 18.2,8.5 16.4,19.8 12,21.8 7.6,19.8 5.8,8.5" fill="#9333ea" stroke="#4c1d95" stroke-width="1.2" stroke-linejoin="round"/>
@@ -1662,16 +2161,16 @@ SOFTWARE.
             </span>
             <span id="hudCrystal">0</span>
           </span>
-          <div class="relative inline-flex items-center gap-1.5">
-            <span id="hudLevel" class="font-bold text-[var(--primary)]">Lv.1</span>
-            <div class="xp-meter w-12 h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div class="relative inline-flex items-center gap-1">
+            <span id="hudLevel" class="lv-badge-pill">Lv.1</span>
+            <div class="xp-meter w-11 h-2.5 rounded-full overflow-hidden">
               <div id="hudXpBar" class="h-full transition-all duration-150" style="width: 0%"></div>
             </div>
           </div>
         </div>
         <div id="hudSynergies" role="status" aria-label="已激活的元素共鸣"></div>
-        <div class="flex items-center gap-2.5 font-mono tabular-nums">
-          <span class="inline-flex items-center gap-1 font-bold" title="魔偶核心生命">
+        <div class="flex items-center gap-1.5 font-mono tabular-nums">
+          <span class="res-capsule is-hp font-extrabold" title="魔偶核心生命">
             <span class="ico-inline" data-art-icon="stat_hp">
               <svg class="ui-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M12 20.4l-7.2-6.8C2.4 11.3 2.5 7.4 5 5.4c2.1-1.7 5-1.2 7 1.1 2-2.3 4.9-2.8 7-1.1 2.5 2 2.6 5.9.2 8.2L12 20.4Z" fill="#dc2626" stroke="#fecaca" stroke-width="1.3" stroke-linejoin="round"/>
@@ -1681,7 +2180,7 @@ SOFTWARE.
             </span>
             <span id="hudHp">5/5</span>
           </span>
-          <span class="inline-flex items-center gap-1 font-bold" title="背部原木护甲（自动替你格挡伤害）">
+          <span class="res-capsule is-shield font-extrabold" title="背部原木护甲（自动替你格挡伤害）">
             <span class="ico-inline" data-art-icon="stat_shield">
               <svg class="ui-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M12 2.8l7.5 2.7v6.1c0 4.6-3.1 8.4-7.5 10-4.4-1.6-7.5-5.4-7.5-10V5.5L12 2.8Z" fill="#92400e" stroke="#cbd5e1" stroke-width="1.6" stroke-linejoin="round"/>
@@ -1732,7 +2231,7 @@ SOFTWARE.
             </span>
             <span id="hudComboText" class="font-mono font-bold tabular-nums text-[var(--muted-foreground)]">0 连斩</span>
           </div>
-          <div class="w-full h-2 rounded-full bg-[var(--card)] overflow-hidden border border-[var(--border)]">
+          <div class="fever-tube w-full h-2 rounded-full overflow-hidden">
             <div id="hudFeverBar" class="h-full transition-all duration-100" style="width: 0%"></div>
           </div>
         </div>
@@ -1762,7 +2261,7 @@ SOFTWARE.
             </span>
             <span id="bossShieldText" class="font-mono font-bold text-[var(--primary)] shrink-0">护盾 ×3</span>
           </div>
-          <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div class="boss-hp-tube relative w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
             <div id="bossHpBar" class="h-full transition-all duration-100" style="width: 100%"></div>
           </div>
         </div>
@@ -1787,28 +2286,33 @@ SOFTWARE.
         </div>
       </div>
 
-      <!-- Bottom-Right On-Screen Comet Dash Action Button -->
-      <button id="btnDash" type="button" class="absolute bottom-3 right-3 z-10 px-3.5 py-2.5 rounded-2xl border-2 text-[var(--foreground)] active:scale-95 transition flex items-center gap-1.5 text-xs font-extrabold">
-        <span class="inline-flex items-center gap-1">
-          <span class="ico-inline" data-art-icon="stat_dash">
-            <svg class="ui-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M20.5 3.5l-8.8 11.4-2.6-2.6L20.5 3.5Z" fill="#fde047" stroke="#f59e0b" stroke-width="1.2" stroke-linejoin="round"/>
-              <path d="M3.5 19.5l5.4-5.4M5 13.5l3.2-3.2M10.5 19l3.2-3.2" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span>冲锋斩</span>
+      <!-- Bottom-Right ARPG Circular Dual-Ring Comet Dash Skill Medallion -->
+      <button id="btnDash" type="button" class="absolute bottom-3 right-3 z-10 transition flex items-center text-xs font-extrabold">
+        <span class="ico-inline" data-art-icon="stat_dash">
+          <svg class="ui-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.5 3.5l-8.8 11.4-2.6-2.6L20.5 3.5Z" fill="#fde047" stroke="#f59e0b" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M3.5 19.5l5.4-5.4M5 13.5l3.2-3.2M10.5 19l3.2-3.2" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
         </span>
-        <span id="btnDashBadge" class="px-1.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-mono tabular-nums text-xs">×2</span>
+        <span class="dash-wheel-label">冲锋斩</span>
+        <span id="btnDashBadge" class="font-mono tabular-nums text-xs">×2</span>
       </button>
 
       <!-- Start / Intro Modal Overlay -->
       <div id="startOverlay" class="absolute inset-0 flex flex-col items-center justify-between p-5 text-center z-20">
-        <div class="w-full space-y-1">
+        <div class="w-full logo-heraldic-wrap">
+          <svg class="logo-crest-svg" viewBox="0 0 220 40" fill="none" aria-hidden="true">
+            <path d="M16 26L68 18L84 26L28 31Z" fill="#92400e" stroke="#fbbf24" stroke-width="1.3"/>
+            <path d="M204 26L152 18L136 26L192 31Z" fill="#92400e" stroke="#fbbf24" stroke-width="1.3"/>
+            <path d="M36 18L78 14L88 22L44 23Z" fill="#d97706" stroke="#fef08a" stroke-width="1.1"/>
+            <path d="M184 18L142 14L132 22L176 23Z" fill="#d97706" stroke="#fef08a" stroke-width="1.1"/>
+            <circle cx="110" cy="21" r="14" fill="#1e1b4b" stroke="#fbbf24" stroke-width="2.2"/>
+            <circle cx="110" cy="21" r="9.5" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <polygon points="110,4 115,15 126,21 115,27 110,38 105,27 94,21 105,15" fill="#fde047" stroke="#78350f" stroke-width="1.4"/>
+            <circle cx="110" cy="21" r="3.5" fill="#ffffff"/>
+          </svg>
           <h1 class="intro-title">万刃魔偶</h1>
           <p class="intro-subtitle">奇幻森林大扫荡</p>
-          <div class="intro-crest-line" aria-hidden="true">
-            <span class="intro-crest-diamond"></span>
-          </div>
           <p id="bestScore" class="hidden"></p>
         </div>
         <noscript class="w-full max-w-[350px]">
@@ -9512,20 +10016,53 @@ SOFTWARE.
   }
 
   function icoRoundBg(ctx, cTop, cBot, rim) {
-    roundRectPath(ctx, 2, 2, 44, 44, 11);
-    const g = ctx.createLinearGradient(0, 2, 48, 46);
+    // Ornate octagonal fantasy shield-crest medallion on transparent canvas (no boxy web square!)
+    const pts = [
+      [15, 3], [33, 3], [45, 15], [45, 33],
+      [33, 45], [15, 45], [3, 33], [3, 15]
+    ];
+    // Soft outer elemental aura on transparent background
+    const aura = ctx.createRadialGradient(24, 24, 12, 24, 24, 24);
+    aura.addColorStop(0, rgba(rim, 0.34));
+    aura.addColorStop(1, rgba(rim, 0));
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, 48, 48);
+
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+      if (i === 0) ctx.moveTo(pts[i][0], pts[i][1]);
+      else ctx.lineTo(pts[i][0], pts[i][1]);
+    }
+    ctx.closePath();
+    const g = ctx.createLinearGradient(4, 3, 44, 45);
     g.addColorStop(0, cTop);
-    g.addColorStop(1, cBot);
+    g.addColorStop(0.65, cBot);
+    g.addColorStop(1, '#070b14');
     ctx.fillStyle = g;
     ctx.fill();
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = '#090d16';
+    ctx.stroke();
+    ctx.lineWidth = 1.6;
     ctx.strokeStyle = rim;
     ctx.stroke();
-    // Subtle top specular bevel
+
+    // Inner beveled rim & top specular highlight
     ctx.save();
-    roundRectPath(ctx, 4.5, 4.5, 39, 17, 8);
-    ctx.fillStyle = 'rgba(255,255,255,0.10)';
+    ctx.beginPath();
+    ctx.moveTo(16.5, 6.2); ctx.lineTo(31.5, 6.2); ctx.lineTo(41.8, 16.5);
+    ctx.lineTo(41.8, 22); ctx.lineTo(6.2, 22); ctx.lineTo(6.2, 16.5);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
     ctx.fill();
+    // 4 tiny corner brass rivets
+    const rivets = [[16, 6.5], [32, 6.5], [16, 41.5], [32, 41.5]];
+    ctx.fillStyle = '#fde68a';
+    for (let i = 0; i < rivets.length; i++) {
+      ctx.beginPath();
+      ctx.arc(rivets[i][0], rivets[i][1], 1.3, 0, TAU);
+      ctx.fill();
+    }
     ctx.restore();
   }
 
@@ -9793,7 +10330,158 @@ SOFTWARE.
     ctx.restore();
   }
 
+  function buildHeroBustSprite(key) {
+    // 64x64 logical (128x128 physical 2x supersampled) die-cut circular arcane medallion hero busts
+    return makeOffscreen(64, 64, function (ctx) {
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      const cx = 32, cy = 32;
+
+      function drawArcaneHalo(cOuter, cMid, cInner, rimCol) {
+        const glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, 31);
+        glow.addColorStop(0, rgba(rimCol, 0.42));
+        glow.addColorStop(0.72, rgba(cOuter, 0.24));
+        glow.addColorStop(1, rgba(rimCol, 0));
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 64, 64);
+
+        // Circular rune disc
+        ctx.beginPath();
+        ctx.arc(cx, cy, 26.5, 0, TAU);
+        const bg = ctx.createRadialGradient(cx - 6, cy - 8, 3, cx, cy, 27);
+        bg.addColorStop(0, cMid);
+        bg.addColorStop(0.7, cInner);
+        bg.addColorStop(1, '#060a12');
+        ctx.fillStyle = bg;
+        ctx.fill();
+        ctx.lineWidth = 3.0;
+        ctx.strokeStyle = '#070b14';
+        ctx.stroke();
+        ctx.lineWidth = 1.9;
+        ctx.strokeStyle = rimCol;
+        ctx.stroke();
+
+        // Inner rune ring & 8 cardinal ticks
+        ctx.save();
+        ctx.strokeStyle = rgba(rimCol, 0.45);
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 22.5, 0, TAU);
+        ctx.stroke();
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * TAU;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * 22.5, cy + Math.sin(a) * 22.5);
+          ctx.lineTo(cx + Math.cos(a) * 25.5, cy + Math.sin(a) * 25.5);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      if (key === 'hero_gale') {
+        drawArcaneHalo('#0284c7', '#1e3a5f', '#091526', '#38bdf8');
+        // Sweeping wind-blade crescents behind shoulders
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.72)';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(21, 31, 17, 2.3, 4.1); ctx.stroke();
+        ctx.beginPath(); ctx.arc(43, 31, 17, -0.95, 0.85); ctx.stroke();
+        // Steel pauldrons & crimson battle scarf
+        ctx.fillStyle = '#334155'; ctx.strokeStyle = '#090d16'; ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.moveTo(11, 53); ctx.quadraticCurveTo(15, 39, 32, 39); ctx.quadraticCurveTo(49, 39, 53, 53);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ef4444'; ctx.strokeStyle = '#450a0a'; ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.moveTo(14, 49); ctx.quadraticCurveTo(32, 38, 50, 49);
+        ctx.quadraticCurveTo(41, 57, 23, 57); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Fluttering scarf tail
+        ctx.beginPath();
+        ctx.moveTo(41, 42); ctx.quadraticCurveTo(55, 34, 59, 43); ctx.lineTo(50, 49); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Clockwork azure helmet
+        icoDisk(ctx, 32, 30, 16, '#7dd3fc', '#1e3a5f', '#090d16');
+        // Brass & cyan valkyrie wind-wings
+        ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#090d16'; ctx.lineWidth = 1.7;
+        ctx.beginPath();
+        ctx.moveTo(16, 28); ctx.lineTo(5, 16); ctx.lineTo(12, 34); ctx.closePath();
+        ctx.moveTo(48, 28); ctx.lineTo(59, 16); ctx.lineTo(52, 34); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Forehead wind-gear crest
+        icoGear(ctx, 32, 14, 5.8, 4.0, 6, '#fef08a', '#d97706', 1.8);
+        // Visor & blazing cyan eyes
+        roundRectPath(ctx, 18, 23, 28, 12.5, 5.5);
+        ctx.fillStyle = '#040812'; ctx.fill();
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(25.5, 29.2, 4.2, 0, TAU); ctx.arc(38.5, 29.2, 4.2, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(24.3, 28, 1.7, 0, TAU); ctx.arc(37.3, 28, 1.7, 0, TAU); ctx.fill();
+      } else if (key === 'hero_magma') {
+        drawArcaneHalo('#ea580c', '#571c0e', '#180705', '#f59e0b');
+        // Heavy riveted obsidian pauldrons
+        ctx.fillStyle = '#292524'; ctx.strokeStyle = '#090d16'; ctx.lineWidth = 2.3;
+        ctx.beginPath();
+        ctx.moveTo(8, 53); ctx.lineTo(13, 36); ctx.lineTo(51, 36); ctx.lineTo(56, 53);
+        ctx.quadraticCurveTo(32, 59, 8, 53); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.6; ctx.stroke();
+        // Blazing furnace core gem on chest
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.moveTo(32, 41); ctx.lineTo(38, 48); ctx.lineTo(32, 55); ctx.lineTo(26, 48); ctx.closePath();
+        ctx.fill(); ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 1.6; ctx.stroke();
+        // Forged golden bull horns
+        ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#1c0a04'; ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(18, 23); ctx.quadraticCurveTo(6, 13, 9, 6); ctx.quadraticCurveTo(15, 13, 23, 17); ctx.closePath();
+        ctx.moveTo(46, 23); ctx.quadraticCurveTo(58, 13, 55, 6); ctx.quadraticCurveTo(49, 13, 41, 17); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Heavy iron-magma juggernaut helm
+        icoDisk(ctx, 32, 29, 16.5, '#9a3412', '#1c1917', '#f59e0b');
+        // Molten visor slit
+        roundRectPath(ctx, 18, 23.5, 28, 11, 4.5);
+        ctx.fillStyle = '#140502'; ctx.fill();
+        ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.6; ctx.stroke();
+        const eg = ctx.createRadialGradient(32, 29, 1, 32, 29, 10);
+        eg.addColorStop(0, '#ffffff'); eg.addColorStop(0.35, '#fef08a'); eg.addColorStop(1, '#ea580c');
+        ctx.fillStyle = eg;
+        ctx.beginPath(); ctx.ellipse(32, 29, 9.5, 3.8, 0, 0, TAU); ctx.fill();
+        glint(ctx, 49, 18, 4.5, '#fde047');
+      } else {
+        drawArcaneHalo('#9333ea', '#3b0764', '#0d0620', '#d8b4fe');
+        // Royal arcane mantle & gold trim
+        ctx.fillStyle = '#1e1b4b'; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(10, 53); ctx.quadraticCurveTo(32, 35, 54, 53);
+        ctx.quadraticCurveTo(32, 59, 10, 53); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Floating shoulder rune crystals
+        icoGem(ctx, 12, 35, 4.5, 7.5, '#ffffff', '#38bdf8', '#1d4ed8', '#090d16');
+        icoGem(ctx, 52, 35, 4.5, 7.5, '#ffffff', '#e879f9', '#6b21a8', '#090d16');
+        // Astral archmage head
+        icoDisk(ctx, 32, 31, 15.5, '#a855f7', '#1e1b4b', '#f3e8ff');
+        // Floating sovereign 3-spire golden star crown
+        ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#2e1065'; ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.moveTo(16, 21); ctx.lineTo(18, 9); ctx.lineTo(26, 16);
+        ctx.lineTo(32, 4.5); ctx.lineTo(38, 16); ctx.lineTo(46, 9); ctx.lineTo(48, 21);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Starlight eyes
+        roundRectPath(ctx, 19, 25, 26, 11, 5);
+        ctx.fillStyle = '#070412'; ctx.fill();
+        ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 1.5; ctx.stroke();
+        glint(ctx, 25.5, 30.5, 5.2, '#67e8f9');
+        glint(ctx, 38.5, 30.5, 5.2, '#f5d0fe');
+        drawVectorStar(ctx, 32, 48, 6.8, 2.6, 4, 0);
+        ctx.fillStyle = '#fde047'; ctx.fill();
+      }
+    });
+  }
+
   function buildIconSprite(key) {
+    if (key === 'hero_gale' || key === 'hero_magma' || key === 'hero_astral') {
+      return buildHeroBustSprite(key);
+    }
     return makeOffscreen(48, 48, function (ctx) {
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
@@ -12071,33 +12759,75 @@ SOFTWARE.
     ctx.setTransform(pw / W, 0, 0, ph / H, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    // Rich arcane workshop blueprint backdrop
-    const bg = ctx.createRadialGradient(cx, cy, 8, cx, cy, minDim * 0.56);
-    bg.addColorStop(0, '#172a46');
-    bg.addColorStop(0.65, '#0f1c30');
-    bg.addColorStop(1, '#09111e');
+    // Rich dwarven clockwork alchemist forge turntable backdrop
+    const bg = ctx.createRadialGradient(cx, cy, 6, cx, cy, W * 0.58);
+    bg.addColorStop(0, '#271e14');
+    bg.addColorStop(0.45, '#131d30');
+    bg.addColorStop(1, '#070c16');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Blueprint calibration crosshairs & degree ticks
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.10)';
+    // Subtle slowly rotating giant watermark gear in the forge floor
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(t * 0.14);
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.08)';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(0, 0, minDim * 0.44, 0, TAU);
+    ctx.stroke();
+    for (let g = 0; g < 16; g++) {
+      const ga = (g / 16) * TAU;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ga) * (minDim * 0.41), Math.sin(ga) * (minDim * 0.41));
+      ctx.lineTo(Math.cos(ga) * (minDim * 0.49), Math.sin(ga) * (minDim * 0.49));
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Astrolabe brass calibration crosshairs, degree ring & beveled frame rivets
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.14)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(cx, 10);
     ctx.lineTo(cx, H - 10);
-    ctx.moveTo(10, cy);
-    ctx.lineTo(W - 10, cy);
+    ctx.moveTo(14, cy);
+    ctx.lineTo(W - 14, cy);
     ctx.stroke();
 
-    for (let k = 0; k < 24; k++) {
-      const a = (k / 24) * TAU;
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.24)';
+    for (let k = 0; k < 36; k++) {
+      const a = (k / 36) * TAU;
       const r0 = minDim * 0.45;
-      const r1 = r0 + (k % 3 === 0 ? 5 : 2.5);
+      const r1 = r0 + (k % 3 === 0 ? 5.5 : 2.5);
       ctx.beginPath();
       ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
       ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
       ctx.stroke();
     }
+
+    // Inner brass frame & 4 corner hex rivets
+    ctx.save();
+    roundRectPath(ctx, 4, 4, W - 8, H - 8, 9);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(217, 119, 6, 0.42)';
+    ctx.stroke();
+    const cornerPts = [[13, 13], [W - 13, 13], [13, H - 13], [W - 13, H - 13]];
+    for (let c = 0; c < cornerPts.length; c++) {
+      const rx = cornerPts[c][0], ry = cornerPts[c][1];
+      ctx.beginPath();
+      ctx.arc(rx, ry, 3.6, 0, TAU);
+      ctx.fillStyle = '#b45309';
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#fde68a';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(rx - 0.8, ry - 0.8, 1.1, 0, TAU);
+      ctx.fillStyle = '#fef3c7';
+      ctx.fill();
+    }
+    ctx.restore();
 
     ctx.translate(cx, cy);
     ctx.scale(fit, fit);
@@ -13837,7 +14567,7 @@ SOFTWARE.
         pill.setAttribute('data-key', key);
         pill.setAttribute('aria-label', [name, active[key] ? '已激活' : '未激活', recipe, effect].join('，'));
         pill.title = effect;
-        pill.innerHTML = `<span class="inline-flex items-center gap-1">${artIcon(iconKey, 15)}<span>${name}</span></span><small>${recipe}</small>`;
+        pill.innerHTML = `${artIcon(iconKey, 24)}<span class="min-w-0 flex-1"><span class="block truncate">${name}</span><small class="truncate">${recipe}</small></span>`;
         shop.appendChild(pill);
       }
       if (hud && active[key]) {
@@ -16769,22 +17499,32 @@ SOFTWARE.
     return options[0];
   }
 
+  function renderLvGems(currentLv, nextLv, maxLv = 5) {
+    let gems = '<span class="card-lv-gems" aria-hidden="true">';
+    for (let i = 1; i <= maxLv; i++) {
+      const cls = i <= currentLv ? ' is-owned' : i === nextLv ? ' is-next' : '';
+      gems += `<span class="lv-gem${cls}"></span>`;
+    }
+    return gems + '</span>';
+  }
+
   function draftContent(g, option) {
     const { id, rarity, name, kind } = option;
     const passive = kind === 'blessing';
     const level = passive ? g.blessings[id] : option.level;
     const next = level + 1;
-    let tag = '战技 · Lv.' + next;
+    let acqClass = 'is-upgrade';
+    let tag = '秘宝战技 · Lv.' + next;
     let desc = option.desc;
-    let stat = level ? `Lv.${level} 至 Lv.${next}` : '首次获得';
+    let stat = level ? `Lv.${level} 升至 Lv.${next}` : '首次领悟';
     let hint = '';
     let mechPill = '';
-    let icon = `<span class="weapon-icon-box">${artIcon(option.iconKey || 'ui_star', 34)}</span>`;
+    let icon = `<span class="draft-pedestal-col"><span class="weapon-icon-box">${artIcon(option.iconKey || 'ui_star', 38)}</span>${renderLvGems(Math.min(4, level), Math.min(5, next), 5)}</span>`;
     if (!passive) {
       const fm = getWeaponForgeMults(option);
-      icon = weaponIcon(option, GD.LEVEL_CONFIG[next].visualTier);
+      icon = `<span class="draft-pedestal-col">${weaponIcon(option, GD.LEVEL_CONFIG[next].visualTier)}${renderLvGems(level, next, 5)}</span>`;
       const power = rank => Math.round(option.baseDmg * GD.LEVEL_CONFIG[rank].dmgMult * fm.dmgMult);
-      stat = level ? `威力 ${power(level)} 至 ${power(next)}` : '威力 ' + power(next);
+      stat = level ? `威力 ${power(level)} → ${power(next)}` : '威力 ' + power(next);
       if (option.mechanicName) {
         mechPill = `<span class="mechanic-pill">${option.mechanicName}</span>`;
       }
@@ -16792,20 +17532,22 @@ SOFTWARE.
         hint += `<span class="acquire-badge is-favored">${artIcon('ui_favored', 12)}<span>本命</span></span>`;
       }
       if (level) {
-        tag = `Lv.${level} 升至 Lv.${next}`;
+        acqClass = next === 5 ? 'is-awaken' : 'is-upgrade';
+        tag = next === 5 ? 'Lv.5 终极觉醒' : `升至 Lv.${next}`;
         if (next === 3) desc = 'Lv.3 进阶 · ' + option.lv3Perk;
         if (next === 5) desc = 'Lv.5 觉醒 · ' + option.awakening;
       } else {
-        tag = '新获取 · 装入' + (option.ring === 'inner' ? '内环' : '外环');
+        acqClass = 'is-new';
+        tag = '新神兵 · ' + (option.ring === 'inner' ? '装内环' : '装外环');
         const projected = activeSynergies(g.player, id);
         const synergy = GD.SYNERGIES.find(({ key }) => projected[key] && !g.player.synergies[key]);
-        if (synergy) hint += `<span class="synergy-hint-pill">${artIcon(synergy.iconKey, 12)}<span>${synergy.name}</span></span>`;
+        if (synergy) hint += `<span class="acquire-badge is-synergy">${artIcon(synergy.iconKey, 13)}<span>${synergy.name}</span></span>`;
       }
     }
     return `<span class="draft-card-inner">${icon}<span class="draft-card-body">
-      <span class="card-tag-row">${rarityBadge(rarity)}<span class="level-pill">${tag}</span>${hint}</span>
-      <span class="flex flex-wrap items-center gap-1.5"><b>${name}</b>${mechPill}<span class="stat-delta-pill">${stat}</span></span>
-      <span class="block text-xs text-[var(--muted-foreground)] leading-snug">${desc}</span></span></span>`;
+      <span class="card-tag-row">${rarityBadge(rarity)}<span class="acquire-badge ${acqClass}">${tag}</span>${hint}</span>
+      <span class="flex flex-wrap items-center gap-1.5"><b class="text-sm">${name}</b>${mechPill}</span>
+      <span class="draft-perk-tray block"><span class="stat-delta-pill mb-1">${stat}</span><span class="block text-xs text-[#cbd5e1] leading-snug">${desc}</span></span></span></span>`;
   }
 
   function openBlessingModal(g, reroll = false) {
@@ -17066,30 +17808,26 @@ SOFTWARE.
 
     function buildChips(container, arr, ringName) {
       container.innerHTML = '';
-      if (arr.length === 0) {
-        const empty = document.createElement('span');
-        empty.className = 'text-xs text-[var(--muted-foreground)] py-1 inline-flex items-center gap-1';
-        empty.innerHTML = ringName === 'inner'
-          ? '暂无内环武器'
-          : caps.outerUnlocked
-          ? '暂无外环武器'
-          : `${artIcon('ui_lock', 12)}<span>第2章或圣殿开启</span>`;
-        container.appendChild(empty);
+      const slotCap = ringName === 'inner' ? caps.innerUnlocked : caps.outerUnlocked;
+      if (slotCap <= 0 && arr.length === 0) {
+        const locked = document.createElement('span');
+        locked.className = 'ws-empty-slot';
+        locked.innerHTML = `${artIcon('ui_lock', 13)}<span>第2章或圣殿开启外环刀槽</span>`;
+        container.appendChild(locked);
         return;
       }
+      // Always append equipped weapon buttons FIRST so children[0] is the first equipped weapon
       arr.forEach((w, idx) => {
         const wCfg = GD.WEAPONS[w.id] || GD.WEAPONS.saw;
         const rCfg = GD.RARITIES[wCfg.rarity];
         const isSelected = ws.selectedSlot && ws.selectedSlot.ring === ringName && ws.selectedSlot.index === idx;
         const chip = document.createElement('button');
         chip.type = 'button';
-        chip.className = `px-2 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1 transition active:scale-95 ${
-          isSelected
-            ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
-            : 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]'
-        }`;
-        chip.innerHTML = `${artIcon(wCfg.iconKey, 15)}<span>${wCfg.name}</span><span class="font-mono" style="color:${
-          isSelected ? 'inherit' : rCfg.color
+        chip.className = 'ws-weapon-chip' + (isSelected ? ' is-selected' : '');
+        const url = window.GameArt && GameArt.getWeaponIconURL ? GameArt.getWeaponIconURL(w.id, w.tier || GD.LEVEL_CONFIG[w.level].visualTier) : '';
+        const iconHTML = url ? `<img src="${url}" alt="" width="18" height="18" class="art-icon" draggable="false" />` : artIcon(wCfg.iconKey, 16);
+        chip.innerHTML = `${iconHTML}<span>${wCfg.name}</span><span class="font-mono" style="color:${
+          isSelected ? '#1c0901' : rCfg.color
         }">Lv.${w.level}</span>`;
         chip.addEventListener('click', () => {
           if (isSelected) ws.selectedSlot = null;
@@ -17098,6 +17836,13 @@ SOFTWARE.
         });
         container.appendChild(chip);
       });
+      // Render remaining unlocked empty physical sockets after equipped weapon buttons
+      for (let s = arr.length; s < slotCap; s++) {
+        const emptySlot = document.createElement('span');
+        emptySlot.className = 'ws-empty-slot';
+        emptySlot.innerHTML = `<span class="ws-empty-dot"></span><span>空刀槽</span>`;
+        container.appendChild(emptySlot);
+      }
     }
 
     buildChips(dom.wsInnerChips, p.innerWeapons, 'inner');
@@ -17171,15 +17916,26 @@ SOFTWARE.
         ? `<span class="acquire-badge is-favored">${artIcon('ui_favored', 11)}<span>本命</span></span>`
         : '';
       const desc = level === 2 ? config.lv3Perk : level === 4 ? config.awakening : (config.mechanicName || config.roleTag);
-      const priceHTML = costCrystal > 0
-        ? `${artIcon('res_wood', 13)}<span>${costWood}</span>${artIcon('res_crystal', 13)}<span>${costCrystal}</span>`
-        : `${artIcon('res_wood', 13)}<span>${costWood}</span>`;
+      const nextVisualLv = Math.min(5, level + 1);
+      const priceHTML = offer.sold
+        ? `<span>已锻入刀阵</span>`
+        : full
+        ? `${artIcon('ui_lock', 13)}<span>当前刀槽已满</span>`
+        : costCrystal > 0
+        ? `${artIcon('res_wood', 15)}<span>${costWood}</span>${artIcon('res_crystal', 15)}<span>${costCrystal}</span>`
+        : `${artIcon('res_wood', 15)}<span>${costWood}</span>`;
 
-      card.innerHTML = `<span class="card-tag-row">${weaponIcon(config, GD.LEVEL_CONFIG[Math.min(5, level + 1)].visualTier)}${rarityBadge(config.rarity)}${favBadge}</span>
-        <span class="flex flex-wrap items-center gap-1.5"><b>${config.name}</b><span class="acquire-badge ${acqClass}">${acqText}</span></span>
-        <span class="text-xs text-[var(--muted-foreground)] leading-snug">${desc}</span>
-        <span class="stat-delta-pill">${priceHTML}</span>`;
-      if (card.disabled) card.style.opacity = offer.sold ? '0.45' : '0.72';
+      card.innerHTML = `
+        <span class="flex items-start gap-2.5 w-full">
+          <span class="draft-pedestal-col">${weaponIcon(config, GD.LEVEL_CONFIG[nextVisualLv].visualTier)}${renderLvGems(level, offer.sold ? level : nextVisualLv, 5)}</span>
+          <span class="min-w-0 flex-1 space-y-1">
+            <span class="card-tag-row">${rarityBadge(config.rarity)}<span class="acquire-badge ${acqClass}">${acqText}</span>${favBadge}</span>
+            <b class="block text-sm text-[#fef3c7]">${config.name}</b>
+            <span class="block text-xs text-[#cbd5e1] leading-snug">${desc}</span>
+          </span>
+        </span>
+        <span class="shop-price-bar stat-delta-pill${offer.sold ? ' is-sold' : ''}">${priceHTML}</span>`;
+      if (card.disabled) card.style.opacity = offer.sold ? '0.68' : '0.82';
       card.addEventListener('click', () => {
         if (g.state !== 'workshop' || card.disabled || offer.sold || g.wood < costWood || g.crystal < costCrystal) return;
         if (!acquireOrUpgradeWeapon(g, offer.id, ws.targetRing)) return;
@@ -17207,25 +17963,25 @@ SOFTWARE.
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.disabled = !canAfford;
-      btn.className = `p-2.5 rounded-xl border text-left transition flex flex-col justify-between gap-1 ${
-        canAfford
-          ? 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] active:scale-[0.98]'
-          : 'border-[var(--border)] bg-[var(--background)] opacity-55'
+      btn.className = `chassis-module-card text-left flex flex-col justify-between gap-1.5 ${
+        canAfford ? '' : 'opacity-70'
       }`;
 
+      const segs = Array.from({ length: upg.maxLv }, (_, idx) => `<span class="module-lv-seg${idx < lv ? ' is-on' : ''}"></span>`).join('');
       const costHTML = isMax
-        ? '<span>MAX</span>'
+        ? '<span>已满级 MAX</span>'
         : cost.crystal > 0
-        ? `${artIcon('res_wood', 13)}<span>${cost.wood}</span>${artIcon('res_crystal', 13)}<span>${cost.crystal}</span>`
-        : `${artIcon('res_wood', 13)}<span>${cost.wood}</span>`;
+        ? `${artIcon('res_wood', 14)}<span>${cost.wood}</span>${artIcon('res_crystal', 14)}<span>${cost.crystal}</span>`
+        : `${artIcon('res_wood', 14)}<span>${cost.wood}</span>`;
 
       btn.innerHTML = `
         <div class="flex items-center justify-between gap-1">
-          <span class="font-bold text-xs inline-flex items-center gap-1">${artIcon(upg.iconKey, 16)}<span>${upg.name}</span></span>
-          <span class="font-mono text-xs text-[var(--primary)] font-bold shrink-0">Lv.${lv}/${upg.maxLv}</span>
+          <span class="font-extrabold text-xs inline-flex items-center gap-1.5 text-[#fef3c7]">${artIcon(upg.iconKey, 20)}<span>${upg.name}</span></span>
+          <span class="font-mono text-xs text-[#fbbf24] font-extrabold shrink-0">Lv.${lv}/${upg.maxLv}</span>
         </div>
-        <div class="text-xs text-[var(--muted-foreground)] leading-snug">${upg.desc}</div>
-        <div class="pt-0.5 font-mono font-bold text-xs flex items-center justify-end gap-1">${costHTML}</div>
+        <div class="module-lv-bar" aria-hidden="true">${segs}</div>
+        <div class="text-xs text-[#94a3b8] leading-snug">${upg.desc}</div>
+        <div class="shop-price-bar font-mono text-xs">${costHTML}</div>
       `;
 
       btn.addEventListener('click', () => {
@@ -17287,12 +18043,12 @@ SOFTWARE.
 
     const totalWeapons = g.player.innerWeapons.length + g.player.outerWeapons.length;
     dom.endStats.innerHTML = `
-      <div class="inline-flex items-center gap-1">${artIcon('res_wood', 14)}<span>砍伐巨木:</span><b class="font-mono">${g.stats.treesChopped}</b></div>
-      <div class="inline-flex items-center gap-1">${artIcon('res_crystal', 14)}<span>击碎紫晶:</span><b class="font-mono">${g.stats.crystalsShattered}</b></div>
-      <div class="inline-flex items-center gap-1">${artIcon('ui_boss', 14)}<span>讨伐魔物:</span><b class="font-mono">${g.stats.monstersSlain}</b></div>
-      <div class="inline-flex items-center gap-1">${artIcon('stat_fever', 14)}<span>最高连斩:</span><b class="font-mono">${g.stats.maxCombo}</b></div>
-      <div class="inline-flex items-center gap-1">${artIcon('ui_star', 14)}<span>神兵升级:</span><b class="font-mono">${g.stats.merges} 次</b></div>
-      <div class="inline-flex items-center gap-1">${artIcon('ui_swords', 14)}<span>挂载神兵:</span><b class="font-mono">${totalWeapons} 把</b></div>
+      <div class="end-stat-medal">${artIcon('res_wood', 22)}<div><small>砍伐巨木</small><b class="font-mono">${g.stats.treesChopped}</b></div></div>
+      <div class="end-stat-medal">${artIcon('res_crystal', 22)}<div><small>击碎紫晶</small><b class="font-mono">${g.stats.crystalsShattered}</b></div></div>
+      <div class="end-stat-medal">${artIcon('ui_boss', 22)}<div><small>讨伐魔物</small><b class="font-mono">${g.stats.monstersSlain}</b></div></div>
+      <div class="end-stat-medal">${artIcon('stat_fever', 22)}<div><small>最高连斩</small><b class="font-mono">${g.stats.maxCombo}</b></div></div>
+      <div class="end-stat-medal">${artIcon('ui_star', 22)}<div><small>神兵进阶</small><b class="font-mono">${g.stats.merges} 次</b></div></div>
+      <div class="end-stat-medal">${artIcon('ui_swords', 22)}<div><small>挂载神兵</small><b class="font-mono">${totalWeapons} 把</b></div></div>
     `;
 
     if (isVictory) {
@@ -18064,7 +18820,7 @@ SOFTWARE.
         const url = window.GameArt && GameArt.getWeaponIconURL ? GameArt.getWeaponIconURL(st.id, GD.LEVEL_CONFIG[st.level || 1].visualTier) : '';
         return url ? `<img src="${url}" alt="" draggable="false" />` : artIcon(wCfg.iconKey, 16);
       }).join('');
-      card.innerHTML = `<span class="hero-avatar-box">${artIcon(hero.iconKey, 34)}</span><b>${hero.name}</b><small>${hero.tag}</small><span class="hero-weapon-preview">${previewIcons}</span>`;
+      card.innerHTML = `<small>${hero.tag}</small><span class="hero-avatar-box">${artIcon(hero.iconKey, 48)}</span><b>${hero.name}</b><span class="hero-weapon-preview">${previewIcons}</span>`;
       card.addEventListener('click', () => chooseHero(hero.id));
       dom.heroSelectRow.appendChild(card);
     }
