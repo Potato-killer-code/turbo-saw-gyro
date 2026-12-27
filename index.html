@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0b131e" />
-  <title>星穹无尽试炼 · 万刃魔偶</title>
+  <title>王者峡谷无尽试炼 · 万刃英雄</title>
     <style>
     :root {
       --background: #0b131e;
@@ -2211,7 +2211,7 @@ SOFTWARE.
       <div id="hudRow" class="flex items-center justify-between gap-2 min-w-0">
         <div class="flex items-center gap-1.5 min-w-0">
           <span id="hudWaveBadge" class="px-2 py-0.5 rounded-lg font-extrabold text-xs whitespace-nowrap">第 1/5 波</span>
-          <span id="hudWaveName" class="font-bold text-xs sm:text-sm truncate">晨曦翠林</span>
+          <span id="hudWaveName" class="font-bold text-xs sm:text-sm truncate">晨曦河道</span>
         </div>
         <div id="hudControls" class="flex items-center gap-1.5 shrink-0 text-xs">
           <span id="hudTimer" class="px-2 py-0.5 rounded-lg border font-mono font-bold tabular-nums">00:42</span>
@@ -2360,7 +2360,7 @@ SOFTWARE.
       <!-- Row 4: Compact Live Dual-Ring Weapon Loadout Strip + Difficulty Tag -->
       <div id="hudBottomRow" class="flex items-center gap-1.5 min-w-0">
         <div id="hudLoadoutBar" class="flex-1 min-w-0" role="status" aria-label="当前内外环已装备神兵"></div>
-        <span id="hudDifficultyTag">试炼 I · 启程</span>
+        <span id="hudDifficultyTag">峡谷 I · 初遇兵线</span>
       </div>
     </div>
 
@@ -2380,7 +2380,7 @@ SOFTWARE.
                   <polygon points="15.5,12.2 13.4,13.5 15.5,14.5" fill="#fde047"/>
                 </svg>
               </span>
-              <span id="bossNameText" class="truncate">千年树精长老</span>
+              <span id="bossNameText" class="truncate">暗影暴君</span>
             </span>
             <span id="bossShieldText" class="font-mono font-bold text-[var(--primary)] shrink-0">护盾 ×3</span>
           </div>
@@ -2443,7 +2443,7 @@ SOFTWARE.
             <circle cx="110" cy="21" r="3.5" fill="#ffffff"/>
           </svg>
           <h1 class="intro-title">万刃魔偶</h1>
-          <p class="intro-subtitle">星穹无尽试炼</p>
+          <p class="intro-subtitle">王者峡谷无尽试炼</p>
           <p id="bestScore" class="hidden"></p>
         </div>
         <noscript class="w-full max-w-[350px]">
@@ -2585,7 +2585,7 @@ SOFTWARE.
                 <path d="M12 14.5v3.5M8.5 19.5h7" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </span>
-            <span>荡平紫晶王庭！</span>
+            <span>斩落风暴龙王！</span>
           </div>
           <div id="endSub" class="text-xs text-[var(--muted-foreground)]">万刃魔偶战绩结算</div>
           <div id="endCoreReward" class="end-core-banner">
@@ -3059,70 +3059,70 @@ SOFTWARE.
   const HEROES = {
     gale: {
       id: 'gale',
-      name: '苍风剑使',
+      name: '李白',
       element: 'anemo',
       iconKey: 'hero_gale',
       starterUnlocked: true,
-      tag: '风刃聚怪',
-      desc: '转速+15%，冲锋4连斩返能；大招【万象风涡】聚拢敌群与掉落并引爆扩散',
-      burstName: '万象风涡',
-      burstDesc: '生成翠青风眼聚拢敌群与掉落并引爆扩散',
+      tag: '青莲剑仙',
+      desc: '转速+15%，冲锋4连斩返能；大招【青莲剑歌】聚拢兵线与掉落并引爆扩散',
+      burstName: '青莲剑歌',
+      burstDesc: '青莲剑气化作风眼聚拢敌群与掉落并引爆扩散',
       startInner: [{ id: 'saw', level: 2 }],
       startOuter: [],
       bonusOuterSlot: 0,
       constellationCosts: [12, 24, 40],
-      palette: { shell: '#183f3d', rim: '#34d399', eye: '#a7f3d0', scarf: '#e2f9f2' }
+      palette: { shell: '#163848', rim: '#38d9c0', eye: '#e0faff', scarf: '#f8fafc' }
     },
     magma: {
       id: 'magma',
-      name: '炎岩神卫',
+      name: '孙悟空',
       element: 'geo',
       iconKey: 'hero_magma',
       starterUnlocked: true,
-      tag: '岩盾天星',
-      desc: '开局激活【爆裂伐木】，岩甲+2，爆炸灼烧+25%；大招【天星陨落】石化群敌',
-      burstName: '天星陨落',
-      burstDesc: '召唤熔岩陨星石化敌群、震碎晶矿并赐予3层岩盾',
+      tag: '齐天大圣',
+      desc: '开局激活【爆裂伐木】，岩甲+2，爆炸灼烧+25%；大招【如意金箍】震晕群敌',
+      burstName: '如意金箍',
+      burstDesc: '金箍棒坠地砸晕敌群、震碎晶矿并赐予3层金甲',
       startInner: [{ id: 'flame', level: 1 }, { id: 'drill', level: 1 }],
       startOuter: [],
       bonusOuterSlot: 0,
       constellationCosts: [12, 24, 40],
-      palette: { shell: '#3b2412', rim: '#fbbf24', eye: '#fef08a', scarf: '#f97316' }
+      palette: { shell: '#4a1b12', rim: '#fbbf24', eye: '#fef08a', scarf: '#ef4444' }
     },
     astral: {
       id: 'astral',
-      name: '紫电魔导',
+      name: '貂蝉',
       element: 'electro',
       iconKey: 'hero_astral',
       starterUnlocked: true,
-      tag: '雷电超频',
-      desc: '额外+1外环先导槽！开局激活【超导雷狱】；大招【无想断雷】清弹并雷神超频',
-      burstName: '无想断雷',
-      burstDesc: '全屏紫电斩击并进入5秒雷神超频态',
+      tag: '绝世舞姬',
+      desc: '额外+1外环先导槽！开局激活【超导雷狱】；大招【绽·风华】清弹并雷电超频',
+      burstName: '绽·风华',
+      burstDesc: '全屏莲华雷光斩击清弹幕并进入5秒超频舞态',
       startInner: [{ id: 'thunder', level: 1 }],
       startOuter: [{ id: 'frost', level: 1 }],
       bonusOuterSlot: 1,
       constellationCosts: [12, 24, 40],
-      palette: { shell: '#2d1a52', rim: '#c084fc', eye: '#f3e8ff', scarf: '#93c5fd' }
+      palette: { shell: '#311552', rim: '#d8b4fe', eye: '#fae8ff', scarf: '#f472b6' }
     },
     frost_maiden: {
       id: 'frost_maiden',
-      name: '霜华灵使',
+      name: '王昭君',
       element: 'cryo',
       iconKey: 'hero_frost',
       starterUnlocked: false,
       unlockWave: 3,
       metaUnlockCost: 18,
       unlockHint: '通关第3章免费解锁 或 18星核祈愿解锁',
-      tag: '冰华领域',
-      desc: '元素反应伤害+30%，开局携带Lv.2雾切霜华刃；大招【绝对冰莲】冻结全场',
-      burstName: '绝对冰莲',
-      burstDesc: '展开全屏冰晶莲华冻结敌群并处决低血魔物',
+      tag: '冰雪之华',
+      desc: '元素反应伤害+30%，开局携带Lv.2雾切霜华刃；大招【凛冬已至】冻结全场',
+      burstName: '凛冬已至',
+      burstDesc: '降下漫天寒霜莲华冻结敌群并处决低血小兵野怪',
       startInner: [{ id: 'frost', level: 2 }],
       startOuter: [],
       bonusOuterSlot: 0,
       constellationCosts: [14, 26, 44],
-      palette: { shell: '#173857', rim: '#67e8f9', eye: '#e0f2fe', scarf: '#bae6fd' }
+      palette: { shell: '#163a5f', rim: '#67e8f9', eye: '#e0f2fe', scarf: '#e0f2fe' }
     }
   };
 
@@ -3476,10 +3476,10 @@ SOFTWARE.
   ];
 
   const ENDLESS_AFFIXES = [
-    { id: 'gale_rush', name: '狂风急袭', desc: '魔物移速+20% · 箭手射速提升', enemySpeedMult: 1.20, enemyHpMult: 1.0, projSpeedMult: 1.18, bomberChanceBonus: 0 },
-    { id: 'arcane_barrage', name: '秘境弹潮', desc: '弹幕速度+26% · 法师萨满更活跃', enemySpeedMult: 1.05, enemyHpMult: 1.05, projSpeedMult: 1.26, bomberChanceBonus: 0 },
-    { id: 'iron_trial', name: '铁壁试炼', desc: '魔物生命+28% · 星核掉落更丰厚', enemySpeedMult: 1.0, enemyHpMult: 1.28, projSpeedMult: 1.05, bomberChanceBonus: 0 },
-    { id: 'volatile_swarm', name: '爆裂虫群', desc: '自爆灵密度提升 · 击杀触发连锁爆燃', enemySpeedMult: 1.10, enemyHpMult: 1.08, projSpeedMult: 1.08, bomberChanceBonus: 0.12 }
+    { id: 'gale_rush', name: '疾行兵线', desc: '小兵野怪移速+20% · 远程小兵射速提升', enemySpeedMult: 1.20, enemyHpMult: 1.0, projSpeedMult: 1.18, bomberChanceBonus: 0 },
+    { id: 'arcane_barrage', name: '法兵齐射', desc: '弹幕速度+26% · 蔚蓝与猩红石像更活跃', enemySpeedMult: 1.05, enemyHpMult: 1.05, projSpeedMult: 1.26, bomberChanceBonus: 0 },
+    { id: 'iron_trial', name: '重装炮阵', desc: '炮车与野怪生命+28% · 星核掉落更丰厚', enemySpeedMult: 1.0, enemyHpMult: 1.28, projSpeedMult: 1.05, bomberChanceBonus: 0 },
+    { id: 'volatile_swarm', name: '赤蜥暴走', desc: '爆裂赤蜥密度提升 · 击杀触发连锁爆燃', enemySpeedMult: 1.10, enemyHpMult: 1.08, projSpeedMult: 1.08, bomberChanceBonus: 0.12 }
   ];
 
   const MAX_RING_CAP = 5;
@@ -3585,9 +3585,9 @@ SOFTWARE.
     {
       wave: 1,
       chapter: '第一章',
-      difficultyLabel: '试炼 I · 启程',
-      name: '第一章 · 晨曦翠林',
-      milestoneHint: '初始内环 2 槽 · 熟悉元素反应与【神兵剑冢】拔剑',
+      difficultyLabel: '峡谷 I · 初遇兵线',
+      name: '第一章 · 晨曦河道',
+      milestoneHint: '初始内环 2 槽 · 清理近战小兵与炮车，抢占【河道之灵】与神兵剑冢',
       baseInnerSlots: 2,
       baseOuterSlots: 0,
       rarityWeights: { common: 54, rare: 34, epic: 12, legendary: 0 },
@@ -3607,9 +3607,9 @@ SOFTWARE.
     {
       wave: 2,
       chapter: '第二章',
-      difficultyLabel: '试炼 II · 远程夹击',
-      name: '第二章 · 鎏金晶谷',
-      milestoneHint: '外环开启 (内3+外1) · 风箭手与自爆灵入场，通关解锁【赤月噬魂镰】',
+      difficultyLabel: '峡谷 II · 远程炮兵',
+      name: '第二章 · 对线兵潮',
+      milestoneHint: '外环开启 (内3+外1) · 远程小兵与爆裂赤蜥入场，通关解锁【赤月噬魂镰】',
       unlockWeaponReward: 'vamp',
       baseInnerSlots: 3,
       baseOuterSlots: 1,
@@ -3630,9 +3630,9 @@ SOFTWARE.
     {
       wave: 3,
       chapter: '第三章',
-      difficultyLabel: '试炼 III · 首领二阶',
-      name: '第三章 · 古树祭坛 (首领)',
-      milestoneHint: '外环扩容 (内3+外2) · 护盾法师现身，通关解锁【霜华灵使】与【天空风涡卷】',
+      difficultyLabel: '峡谷 III · 暗影暴君',
+      name: '第三章 · 暴君龙坑 (首领)',
+      milestoneHint: '外环扩容 (内3+外2) · 蔚蓝石像蓝Buff现身，通关解锁【王昭君】与【天空风涡卷】',
       unlockWeaponReward: 'boomerang',
       unlockHeroReward: 'frost_maiden',
       baseInnerSlots: 3,
@@ -3656,9 +3656,9 @@ SOFTWARE.
     {
       wave: 4,
       chapter: '第四章',
-      difficultyLabel: '试炼 IV · 督军高压',
-      name: '第四章 · 暗夜兽潮',
-      milestoneHint: '内环扩容 (内4+外2) · 古林萨满与22s精英督军来袭，善用冲锋切弹！',
+      difficultyLabel: '峡谷 IV · 红蓝双霸',
+      name: '第四章 · 野区争霸',
+      milestoneHint: '内环扩容 (内4+外2) · 猩红石像红Buff与22s精英督军来袭，善用冲锋切弹！',
       baseInnerSlots: 4,
       baseOuterSlots: 2,
       rarityWeights: { common: 18, rare: 33, epic: 30, legendary: 19 },
@@ -3679,9 +3679,9 @@ SOFTWARE.
     {
       wave: 5,
       chapter: '终章',
-      difficultyLabel: '试炼 V · 帝王弹幕',
-      name: '终章 · 血月紫晶王庭 (帝王)',
-      milestoneHint: '终局刀阵 (内4+外3) · 决战二阶段紫晶帝王，通关解锁【终焉日冕法典】',
+      difficultyLabel: '峡谷 V · 风暴龙王',
+      name: '终章 · 风暴决战 (龙王)',
+      milestoneHint: '终局刀阵 (内4+外3) · 决战二阶段风暴龙王，通关解锁【终焉日冕法典】',
       unlockWeaponReward: 'laser',
       baseInnerSlots: 4,
       baseOuterSlots: 3,
@@ -9556,73 +9556,65 @@ SOFTWARE.
     ctx.restore();
   }
 
-  // ---------- 6. drawEnemy (Slime, Beetle, Boar, Treant Boss, Crystal King) ----------
+  // ---------- 6. drawEnemy (Canyon Minions, Jungle Buffs, River Spirit & Epic Dragons) ----------
   function drawLootGoblin(ctx, t, flash, frozen) {
-    const stride = frozen ? 0 : Math.sin(t * 14);
-    const hop = Math.abs(stride);
-    ctx.lineJoin = 'round';
-    function paint(color, outline = '#452109', width = 1.9) {
-      ctx.fillStyle = color;
-      ctx.fill();
-      ctx.strokeStyle = outline;
-      ctx.lineWidth = width;
-      ctx.stroke();
-    }
-    // Spinning coins describe the escape direction even in a crowded pack.
+    // River Spirit (河道之灵 — Golden-Jade Crab carrying overflowing treasure sack)
+    const scuttle = frozen ? 0 : Math.sin(t * 14);
+    const hop = Math.abs(scuttle);
+    ctx.lineJoin = ctx.lineCap = 'round';
+    // Spinning coins marking escape direction
     for (let i = 0; i < 4; i++) {
       const u = (t * 1.8 + i * 0.25) % 1;
-      const x = -14 - 24 * u, y = -8 - 11 * Math.sin(u * Math.PI) + 17 * u;
-      ctx.beginPath();
-      ctx.ellipse(x, y, 0.6 + 2 * Math.abs(Math.sin(u * 10)), 3.4, -0.4, 0, TAU);
-      paint('#ffe663', '#b45309', 1);
-      glint(ctx, x + 2, y - 2, (1 - u) * 4.5, '#fffde1');
+      const x = -14 - 24 * u;
+      const y = -7 - 10 * Math.sin(u * Math.PI) + 16 * u;
+      oval(ctx, x, y, 0.8 + 2.2 * Math.abs(Math.sin(u * 10)), 3.4, '#fde047', '#b45309', 1.1);
+      glint(ctx, x + 1.5, y - 1.5, (1 - u) * 4.2, '#fffde1');
     }
-    ctx.translate(0, -hop * 6);
-    for (let i = -1; i <= 1; i += 2) {
-      ctx.beginPath();
-      ctx.ellipse(2 + i * (4 + stride * 5), 11 - i * stride * 2, 5, 3.3, i * stride * 0.35, 0, TAU);
-      paint('#85461d');
+    ctx.translate(0, -hop * 3.5);
+    // Scuttling jade-gold crab legs
+    for (const side of [-1, 1]) {
+      for (let k = 0; k < 2; k++) {
+        const swing = Math.sin(t * 16 + k * 1.8 + side) * 2.5;
+        shape(ctx, [side * 9, 4 + k * 3, side * 16, 7 + k * 4 + swing, side * 18, 12 + k * 2], null, '#065f46', 2.4);
+      }
     }
-    // Ruby silk loot sack, cinched neck and a protruding faceted emerald.
+    // Waving twin pincers
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(side * 12, -2);
+      ctx.rotate(side * (0.35 + Math.sin(t * 10 + side) * 0.22));
+      oval(ctx, side * 3, -5, 5.5, 4.2, flash ? '#fff' : frozen ? '#bae6fd' : '#34d399', '#064e3b', 1.7);
+      shape(ctx, [side * 1, -8, side * 7, -11, side * 5, -5], '#fef08a', '#92400e', 1.1);
+      ctx.restore();
+    }
+    // Golden-jade carapace shell
+    const shell = ctx.createRadialGradient(-3, -6, 2, 0, 1, 15);
+    shell.addColorStop(0, '#a7f3d0');
+    shell.addColorStop(0.55, '#10b981');
+    shell.addColorStop(1, '#065f46');
+    oval(ctx, 0, 1, 13.5, 10.5, flash ? '#fff' : frozen ? '#7dd3fc' : shell, '#052e16', 2.1);
+    // Rim & lotus pattern
+    oval(ctx, 0, 1, 10.5, 7.2, null, 'rgba(254, 240, 138, 0.72)', 1.3);
+    // Red-gold treasure sack strapped on top-back
     ctx.save();
-    ctx.translate(-12, -1 + 2 * stride);
-    ctx.rotate(-0.35);
-    ctx.beginPath();
-    ctx.moveTo(-4, -8); ctx.lineTo(-8, -16); ctx.lineTo(6, -15); ctx.lineTo(3, -8);
-    ctx.bezierCurveTo(15, 3, 9, 11, 0, 11);
-    ctx.bezierCurveTo(-14, 11, -13, 0, -4, -8);
-    paint('#b93450');
-    ctx.fillStyle = '#ffce53'; ctx.fillRect(-5, -10, 10, 3);
-    ctx.beginPath();
-    ctx.moveTo(-9, -1); ctx.lineTo(-5, -5); ctx.lineTo(0, -4);
-    ctx.lineTo(3, 0); ctx.lineTo(-4, 7); ctx.closePath();
-    paint('#22e5c0', '#ffdf67', 1.5);
-    glint(ctx, -5, -2, 4 + Math.sin(t * 11), '#efffff');
+    ctx.translate(-3, -10 + scuttle * 1.2);
+    ctx.rotate(-0.18);
+    oval(ctx, 0, 0, 7.8, 6.2, '#b91c1c', '#450a0a', 1.6);
+    shape(ctx, [-4, -5, -6, -9, 5, -9, 3, -5], '#dc2626', '#450a0a', 1.2);
+    shape(ctx, [-5, -5, 4, -5], null, '#fde047', 2.2);
+    oval(ctx, 2, -2, 2.8, 2.6, '#fde047', '#b45309', 1);
+    glint(ctx, 3, -6, 4 + Math.sin(t * 11), '#fff');
     ctx.restore();
-    // Swept pointed hood with an amber hem and mint ears.
-    const hood = ctx.createLinearGradient(0, -20, 0, 9);
-    hood.addColorStop(0, '#fff7b4'); hood.addColorStop(0.5, '#ffd326'); hood.addColorStop(1, '#e37c0e');
-    ctx.beginPath();
-    ctx.moveTo(-10, -17); ctx.quadraticCurveTo(7, -25, 15, -9);
-    ctx.quadraticCurveTo(22, 7, 7, 10);
-    ctx.quadraticCurveTo(-13, 13, -7, -6); ctx.closePath();
-    paint(flash ? '#fff' : frozen ? '#a5f3fc' : hood);
-    ctx.beginPath();
-    ctx.ellipse(6, -1, 10.6, 7.8, -0.15, 0, TAU);
-    paint('#15372d', '#fff1a5', 1.5);
-    for (let i = -1; i <= 1; i += 2) {
-      ctx.beginPath();
-      ctx.moveTo(5 + i * 9, -4); ctx.lineTo(5 + i * 17, -9);
-      ctx.quadraticCurveTo(5 + i * 15, -1, 5 + i * 10, 1);
-      paint('#8bd56a', '#365232', 1.3);
-      ctx.beginPath();
-      ctx.ellipse(7 + i * 4, -2, 1.6, 2.5, i * 0.32, 0, TAU);
-      ctx.fillStyle = '#fff373'; ctx.fill();
+    // Cute round stalk eyes
+    for (const side of [-1, 1]) {
+      shape(ctx, [side * 4, -6, side * 5.5, -11], null, '#065f46', 2.6);
+      oval(ctx, side * 5.5, -11, 3.2, 3.2, '#ffffff', '#052e16', 1.3);
+      oval(ctx, side * 6.2, -11, 1.5, 1.9, '#0f172a');
+      oval(ctx, side * 6.8, -11.6, 0.7, 0.7, '#ffffff');
     }
-    ctx.beginPath();
-    ctx.moveTo(5, 2); ctx.lineTo(11, 1); ctx.lineTo(8, 4); ctx.closePath();
-    ctx.fillStyle = '#fff'; ctx.fill();
-    glint(ctx, 3, -14, 5 + Math.sin(t * 10), '#fff');
+    // Rosy cheeks
+    oval(ctx, -6, 2.5, 2.1, 1.2, 'rgba(251, 113, 133, 0.6)');
+    oval(ctx, 6, 2.5, 2.1, 1.2, 'rgba(251, 113, 133, 0.6)');
   }
 
   // Keep the outside stroke at the damage radius as the countdown fills in.
@@ -9646,94 +9638,129 @@ SOFTWARE.
 
   function drawTrialEnemy(ctx, enemy, t, r, facing, flash, frozen) {
     const { type } = enemy;
-    const ink = '#171328', gold = '#ffcf60';
+    const ink = '#1a1026', gold = '#fde047';
     const frost = flash ? '#fff' : frozen ? '#a3eeff' : null;
-    const floatY = Math.sin(t * 4) * 2;
+    const floatY = Math.sin(t * 4.2) * 2;
     ctx.save();
     ctx.scale(r / 16, r / 16);
     ctx.lineCap = ctx.lineJoin = 'round';
     if (type === 'bomber') {
+      // 爆裂赤蜥 (Crimson Magma Jungle Lizard hugging a molten core)
       const charge = clamp(safeNum(enemy.detonateProgress, 0), 0, 1);
-      const pulse = 1 + charge * 0.32 + Math.sin(t * (charge ? 22 : 6)) * (0.05 + charge * 0.04);
-      ctx.scale(pulse, pulse);
-      backlight(ctx, 22, '#ff310b', 0.85);
+      const pulse = 1 + charge * 0.30 + Math.sin(t * (charge ? 22 : 7)) * (0.04 + charge * 0.04);
+      ctx.scale(facing * pulse, pulse);
+      backlight(ctx, 21, '#ff451c', 0.8);
+      // Flaming curved lizard tail
       ctx.beginPath();
-      ctx.moveTo(-10,-6); ctx.quadraticCurveTo(-16,-14,-8,-20);
-      ctx.lineTo(-6,-14); ctx.quadraticCurveTo(2,-20,1,-25+floatY);
-      ctx.quadraticCurveTo(14,-17,10,-5);
-      paint(ctx, '#fe4b15', '#791322', 1.7);
-      icoFlame(ctx, 1, -13, 0.43, '#ff8510', '#ffe05d', '#fff');
-      const lava = ctx.createRadialGradient(-4,-6,1,0,0,15);
-      lava.addColorStop(0,'#772739'); lava.addColorStop(0.65,'#291324'); lava.addColorStop(1,'#090a17');
-      oval(ctx, 0, 0, 15, 15, frost || lava, '#f63a18', 2);
-      for (const side of [-1, 1]) {
-        ctx.save(); ctx.scale(side, 1);
-        shape(ctx, [6,-13,4,-9,10,-7,13,-4], null, '#ff611d', 2);
-        shape(ctx, [13,6,8,6,4,13], null, '#ff451c', 2.2);
-        shape(ctx, [2,0,11,-4,8,3,3,3], '#fff788', '#ff2910', 1.35);
-        ctx.restore();
+      ctx.moveTo(-9, 3);
+      ctx.quadraticCurveTo(-19, 1, -17, -10);
+      ctx.quadraticCurveTo(-12, -13, -10, -4);
+      paint(ctx, frost || '#c2410c', '#450a0a', 1.6);
+      icoFlame(ctx, -16, -11, 0.36, '#ff6b1a', '#fde047', '#fff');
+      // Dorsal magma spikes
+      for (const sx of [-7, -2, 3]) {
+        shape(ctx, [sx - 2, -10, sx, -17 - charge * 2, sx + 2, -10], '#fb923c', '#7c2d12', 1.2);
       }
-      shape(ctx, [-5,6,0,8,5,6,0,12], '#ff8116');
-      glint(ctx, 0, -8, 2.6 + charge * 3.7, '#fff896');
+      // Squat crimson lizard body
+      const bodyG = ctx.createRadialGradient(-2, -4, 1, 0, 1, 14);
+      bodyG.addColorStop(0, '#f87171');
+      bodyG.addColorStop(0.55, '#b91c1c');
+      bodyG.addColorStop(1, '#450a0a');
+      oval(ctx, 0, 1, 13.5, 11.5, frost || bodyG, '#2d0606', 2);
+      // Belly glowing magma core
+      oval(ctx, 4, 4, 6.2, 5.2, '#fde047', '#ea580c', 1.8);
+      glint(ctx, 4, 4, 3.2 + charge * 4.2, '#fff');
+      // Fierce amber eyes
+      oval(ctx, 4, -4, 2.8, 2.4, '#fef08a', '#450a0a', 1.2);
+      oval(ctx, 5, -4, 1.1, 1.4, '#7f1d1d');
+      shape(ctx, [0, -7, 8, -5.5], null, '#2d0606', 1.8);
     } else if (type === 'archer') {
+      // 远程小兵 (Crimson-Violet Hooded Mage Minion with crystal staff)
       const aiming = enemy.aimTelegraph > 0;
       const angle = aiming ? safeNum(enemy.aimAngle, 0) : facing < 0 ? Math.PI : 0;
+      const bob = frozen ? 0 : Math.sin(t * 7.5) * 1.4;
       ctx.save();
       ctx.scale(Math.cos(angle) < 0 ? -1 : 1, 1);
-      shape(ctx, [-8,0,-18,10,-10,9,-13,14,8,11,6,1], '#087461', ink, 1.8);
-      oval(ctx, 0, -2, 10.5, 10, frost || ink, '#18bf90', 1.7);
-      shape(ctx, [-15,-5,-8,-11,-12,-22,1,-18,10,-8,15,-6,3,-3], frost || '#078463', ink, 1.8);
-      shape(ctx, [-11,-20,-2,-16,3,-9,-6,-11], '#55e4a9');
-      shape(ctx, [-13,-6,3,-5,13,-7], null, gold, 2.3);
-      shape(ctx, [-7,-9,-3,-18,-1,-10,-4,-6], gold, ink, 1);
-      shape(ctx, [-6,-1,0,1,-3,4], '#acffbb');
-      shape(ctx, [3,1,8,-2,6,4], '#acffbb');
-      shape(ctx, [-5,6,1,9,7,6,1,13], gold, ink, 1);
+      ctx.translate(0, bob);
+      // Robed minion body
+      shape(ctx, [-9, 12, -7, -2, 7, -2, 10, 12, 0, 14], frost || '#991b1b', ink, 1.8);
+      shape(ctx, [-8, 10, 8, 10], null, gold, 1.8);
+      // Pointed crimson-violet caster hood
+      shape(ctx, [-11, 2, -9, -11, -3, -18, 6, -13, 12, -2, 2, 3], frost || '#b91c1c', ink, 1.9);
+      shape(ctx, [-8, -10, -2, -16, 4, -10, -2, -8], '#a855f7');
+      // Deep hooded shadow face + glowing minion eyes
+      oval(ctx, 2, -3, 6.2, 5.2, '#1e1b4b', gold, 1.3);
+      oval(ctx, 0, -3.2, 1.7, 2.1, '#fde047');
+      oval(ctx, 5, -3.2, 1.7, 2.1, '#fde047');
       ctx.restore();
+      // Crystal magic staff rotated toward target
       ctx.rotate(angle);
-      const pull = aiming ? -5 : 8;
-      shape(ctx, [9,-15,pull,0,9,15], null, '#e2fff8', 1.35);
-      ctx.beginPath(); ctx.moveTo(9,-15); ctx.quadraticCurveTo(25,0,9,15);
-      paint(ctx, null, ink, 4.5); paint(ctx, null, gold, 2.5);
+      shape(ctx, [4, 7, 17, 0], null, '#78350f', 4);
+      shape(ctx, [4, 7, 17, 0], null, '#d97706', 2);
+      icoGem(ctx, 20, 0, 4.2, 6, '#ffffff', '#e879f9', '#7e22ce', '#2e1065');
       if (aiming) {
-        shape(ctx, [pull,0,22,0], null, '#fff', 2);
-        shape(ctx, [26,0,18,-4,20,0,18,4], '#afffdf', '#046053', 1.1);
+        glint(ctx, 21, 0, 5.5 + Math.sin(t * 20) * 2, '#fff');
       }
     } else if (type === 'mage') {
+      // 蔚蓝石像 (Blue Buff — Azure Sentinel Rune Stone Golem)
       ctx.translate(0, floatY - 1);
-      shape(ctx, [0,-7,-14,11,-5,8,0,16,5,8,14,11], frost || '#6544b9', ink, 1.8);
-      shape(ctx, [0,-3,-6,5,0,13,6,5], '#342164', '#8adaff', 1.3);
-      shape(ctx, [-13,-3,-9,-13,0,-20,10,-12,13,-3,0,5], frost || '#886def', ink, 2);
-      shape(ctx, [-9,-4,0,-13,9,-4,0,4], '#1e1851', '#b3f9ff', 1.5);
-      icoBolt(ctx, 0, -4, 0.38, '#f3e8ff', '#fff', '#7c3bd4');
+      // Blue Buff rotating foot aura
+      ctx.save();
+      ctx.translate(0, 14);
+      ctx.scale(1, 0.45);
+      oval(ctx, 0, 0, 18, 18, 'rgba(56, 189, 248, 0.14)', '#38bdf8', 2.2);
+      oval(ctx, 0, 0, 13, 13, null, '#e0f2fe', 1.1);
+      ctx.restore();
+      // Floating slate boulder arms
       for (const side of [-1, 1]) {
-        icoGem(ctx, side*14, 3+side*floatY, 3.6, 6, '#fff', '#55efff', '#5141c3', ink);
+        shape(ctx, [side * 12, -4 + side * floatY, side * 19, 1 + side * floatY, side * 16, 10 + side * floatY, side * 10, 7], frost || '#334155', '#0f172a', 1.8);
+        shape(ctx, [side * 13, -1 + side * floatY, side * 16, 4 + side * floatY], null, '#38bdf8', 1.6);
       }
+      // Broad blue-grey monolith torso
+      shape(ctx, [-12, -8, -8, -17, 8, -17, 12, -8, 10, 9, 0, 14, -10, 9], frost || '#1e3a5f', '#0b1629', 2.1);
+      // Carved stone shoulders & head crest
+      shape(ctx, [-13, -10, -7, -19, 0, -14, 7, -19, 13, -10, 8, -5, -8, -5], frost || '#3b82f6', '#0f172a', 1.6);
+      // Glowing blue rune visor eyes
+      shape(ctx, [-6, -12, -2, -10, -6, -9], '#bae6fd');
+      shape(ctx, [6, -12, 2, -10, 6, -9], '#bae6fd');
+      // Iconic chest Azure Blue-Buff core crystal
+      icoGem(ctx, 0, 1, 5.2, 7.2, '#ffffff', '#38bdf8', '#0369a1', '#082f49');
+      glint(ctx, 0, 0, 4.2, '#e0f2fe');
       if (enemy.barrierHp > 0) {
-        const shield = [0,-23,20,-11,20,11,0,23,-20,11,-20,-11];
-        shape(ctx, shield, 'rgba(114,137,255,0.18)', '#6655cd', 3.5);
-        shape(ctx, shield, 'rgba(66,240,255,0.07)', '#a9ffff', 1.65);
+        const shield = [0, -23, 20, -11, 20, 11, 0, 23, -20, 11, -20, -11];
+        shape(ctx, shield, 'rgba(56, 189, 248, 0.16)', '#0284c7', 3.4);
+        shape(ctx, shield, 'rgba(186, 230, 253, 0.08)', '#bae6fd', 1.6);
         glint(ctx, 20, -11, 4 + floatY, '#fff');
       }
     } else {
-      // Warlord mask, plume crown and a carved, ember-eyed staff.
-      ctx.scale(facing, 1);
-      shape(ctx, [-8,0,-14,13,-6,11,0,16,11,12,8,1], frost || '#983d28', ink, 1.8);
-      for (let i = -2; i <= 2; i++) {
-        ctx.save(); ctx.rotate(i * 0.4);
-        shape(ctx, [-4,-8,-4,-16,0,-24+Math.abs(i)*2,4,-16,4,-8], i%2 ? '#22bc8c' : '#fa7537', ink, 1.5);
-        shape(ctx, [0,-17,0,-9], null, gold, 1.5);
-        ctx.restore();
+      // 猩红石像 (Red Buff — Crimson Brambleback Magma Golem)
+      const breath = Math.sin(t * 5) * 0.04;
+      ctx.scale(facing * (1 + breath), 1 - breath);
+      // Red Buff rotating flame aura underneath
+      ctx.save();
+      ctx.translate(0, 14);
+      ctx.scale(1, 0.45);
+      oval(ctx, 0, 0, 19, 19, 'rgba(239, 68, 68, 0.16)', '#f97316', 2.4);
+      oval(ctx, 0, 0, 14, 14, null, '#fde047', 1.2);
+      ctx.restore();
+      // Heavy molten rock fists
+      for (const side of [-1, 1]) {
+        shape(ctx, [side * 12, -3, side * 20, 0, side * 18, 12, side * 11, 10], frost || '#572017', '#1f0805', 1.9);
+        shape(ctx, [side * 15, 2, side * 17, 7], null, '#fb923c', 1.8);
       }
-      shape(ctx, [-11,-10,11,-10,9,3,0,10,-9,3], frost || '#693021', ink, 2);
-      shape(ctx, [-10,-10,0,-6,10,-10], null, gold, 2);
-      shape(ctx, [-8,-4,-2,-1,-7,1, -8,-4], '#87ffac');
-      shape(ctx, [8,-4,2,-1,7,1, 8,-4], '#87ffac');
-      shape(ctx, [0,-4,3,3,0,8,-3,3], '#ffcf60');
-      shape(ctx, [15,14,16,-13], null, ink, 5);
-      shape(ctx, [15,14,16,-13], null, '#e89439', 2.6);
-      shape(ctx, [10,-17,16,-13,22,-17,20,-7,16,-4,12,-7], '#713722', gold, 1.5);
-      glint(ctx, 16,-10,4.2,'#87ffac');
+      // Massive obsidian-crimson rock torso
+      shape(ctx, [-13, -7, -9, -16, 9, -16, 13, -7, 11, 10, 0, 14, -11, 10], frost || '#451a13', '#1a0604', 2.2);
+      // Giant curved molten shoulder horns
+      for (const side of [-1, 1]) {
+        shape(ctx, [side * 6, -14, side * 14, -22, side * 18, -14, side * 12, -9], '#ea580c', '#450a0a', 1.6);
+        shape(ctx, [side * 9, -14, side * 14, -19, side * 14, -13], '#fde047');
+      }
+      // Fiery cracks & angry eyes
+      shape(ctx, [-7, -10, -2, -8, -6, -6], '#fef08a');
+      shape(ctx, [7, -10, 2, -8, 6, -6], '#fef08a');
+      // Iconic chest Red-Buff blazing core
+      icoFlame(ctx, 0, 3, 0.56, '#ef4444', '#fb923c', '#fef08a');
+      glint(ctx, 0, 2, 4.4, '#fff');
     }
     ctx.restore();
   }
@@ -9921,361 +9948,166 @@ SOFTWARE.
       ctx.scale(facingX * er / 16, er / 16);
       drawLootGoblin(ctx, t, hitFlash, isFrozen);
     } else if (type === 'slime') {
-      // Bouncy glossy translucent jelly slime
-      const hopPhase = t * 6.8 + seed;
-      const bounce = Math.sin(hopPhase);
-      const hopLift = Math.max(0, bounce) * 5.5;
-      const sx = 1 - bounce * 0.13;
-      const sy = 1 + bounce * 0.15;
-
-      ctx.translate(0, -hopLift + er * 0.2);
-      ctx.scale(sx * facingX, sy);
-
-      ctx.beginPath();
-      ctx.moveTo(-er * 0.98, er * 0.38);
-      ctx.bezierCurveTo(-er * 1.08, -er * 0.65, -er * 0.52, -er * 1.05, 0, -er * 1.05);
-      ctx.bezierCurveTo(er * 0.52, -er * 1.05, er * 1.08, -er * 0.65, er * 0.98, er * 0.38);
-      ctx.quadraticCurveTo(0, er * 0.62, -er * 0.98, er * 0.38);
-      ctx.closePath();
-
-      if (hitFlash) {
-        ctx.fillStyle = '#ffffff';
-      } else {
-        const sg = ctx.createRadialGradient(-er * 0.22, -er * 0.35, er * 0.1, 0, -er * 0.1, er * 1.1);
-        sg.addColorStop(0, isFrozen ? '#e0f2fe' : '#bbf7d0');
-        sg.addColorStop(0.45, isFrozen ? '#38bdf8' : '#22c55e');
-        sg.addColorStop(1, isFrozen ? '#0369a1' : '#14532d');
-        ctx.fillStyle = sg;
-      }
-      ctx.fill();
-      ctx.lineWidth = 2.1;
-      ctx.strokeStyle = '#052e16';
-      ctx.stroke();
-
-      // Internal jelly bubble & glossy top-left sheen
-      if (!hitFlash) {
-        ctx.fillStyle = 'rgba(255,255,255,0.68)';
-        ctx.beginPath();
-        ctx.ellipse(-er * 0.36, -er * 0.52, er * 0.26, er * 0.13, -0.5, 0, TAU);
-        ctx.fill();
-
-        ctx.fillStyle = 'rgba(255,255,255,0.35)';
-        ctx.beginPath();
-        ctx.arc(er * 0.35, -er * 0.18, er * 0.12, 0, TAU);
-        ctx.fill();
-      }
-
-      // Expressive mischievous eyes
-      ctx.fillStyle = '#052e16';
-      ctx.beginPath();
-      ctx.ellipse(-er * 0.22, -er * 0.12, er * 0.13, er * 0.17, 0, 0, TAU);
-      ctx.ellipse(er * 0.32, -er * 0.12, er * 0.13, er * 0.17, 0, 0, TAU);
-      ctx.fill();
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath();
-      ctx.arc(-er * 0.19, -er * 0.16, er * 0.06, 0, TAU);
-      ctx.arc(er * 0.35, -er * 0.16, er * 0.06, 0, TAU);
-      ctx.fill();
+      // 近战小兵 (Iron-helmet Canyon Melee Minion with shield & short sword)
+      const step = isFrozen ? 0 : Math.sin(t * 10 + seed);
+      const bob = Math.abs(step) * 2.8;
+      ctx.save();
+      ctx.scale(facingX * er / 14, er / 14);
+      ctx.translate(0, -bob);
+      // Marching boots
+      oval(ctx, -4 + step * 3, 10, 3.6, 2.5, '#450a0a', '#1a0505', 1.2);
+      oval(ctx, 4 - step * 3, 10, 3.6, 2.5, '#450a0a', '#1a0505', 1.2);
+      // Crimson armor tunic
+      shape(ctx, [-8, 10, -7, -1, 7, -1, 8, 10], hitFlash ? '#fff' : isFrozen ? '#38bdf8' : '#b91c1c', '#2d0606', 1.7);
+      // Steel dome helmet with red crest plume
+      shape(ctx, [-2, -13, 0, -19, 3, -13], '#ef4444', '#450a0a', 1.2);
+      oval(ctx, 0, -5, 9.5, 8.2, hitFlash ? '#fff' : isFrozen ? '#bae6fd' : '#64748b', '#0f172a', 1.9);
+      shape(ctx, [-9, -3, 9, -3], null, '#fde047', 1.6);
+      // Visor face & bright amber eyes
+      shape(ctx, [-6, -2, 6, -2, 5, 4, -5, 4], '#1e1b4b', '#0f172a', 1.1);
+      oval(ctx, -2.5, 0.8, 1.5, 1.8, '#fef08a');
+      oval(ctx, 2.8, 0.8, 1.5, 1.8, '#fef08a');
+      // Left hand short iron sword
+      ctx.save();
+      ctx.translate(-9, 3);
+      ctx.rotate(-0.55 + step * 0.25);
+      shape(ctx, [-2, 0, 2, 0, 1.5, -11, 0, -14, -1.5, -11], '#e2e8f0', '#0f172a', 1.2);
+      shape(ctx, [-4, 0, 4, 0], null, '#f59e0b', 2);
+      ctx.restore();
+      // Right hand round iron-rimmed wooden shield
+      oval(ctx, 9, 4, 5.5, 6.2, hitFlash ? '#fff' : '#92400e', '#cbd5e1', 1.8);
+      oval(ctx, 9, 4, 2.2, 2.4, '#fde047', '#451a03', 1);
+      ctx.restore();
     } else if (type === 'beetle') {
-      // Armored Horned Chitin Beetle
-      const scuttle = Math.sin(t * 15 + seed);
-      ctx.rotate(scuttle * 0.05);
-      ctx.scale(facingX, 1 + Math.abs(scuttle) * 0.04);
-
-      // 6 animated scuttling legs
-      ctx.strokeStyle = '#1e1b4b';
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = 'round';
-      for (let i = -1; i <= 1; i++) {
-        const legSwing = Math.sin(t * 18 + i * 1.9 + seed) * 3.5;
-        ctx.beginPath();
-        ctx.moveTo(i * er * 0.42, er * 0.2);
-        ctx.lineTo(i * er * 0.55 + legSwing, er * 0.78);
-        ctx.moveTo(i * er * 0.42, -er * 0.2);
-        ctx.lineTo(i * er * 0.55 - legSwing, -er * 0.65);
-        ctx.stroke();
+      // 重装炮车 (Armored Siege Cannon Minion on spoked wheels)
+      const rumble = Math.sin(t * 14 + seed) * 0.8;
+      ctx.save();
+      ctx.scale(facingX * er / 16, er / 16);
+      ctx.translate(0, rumble);
+      // Spoked wheels
+      for (const wx of [-9, 7]) {
+        oval(ctx, wx, 9, 5.8, 5.8, '#451a03', '#cbd5e1', 1.9);
+        oval(ctx, wx, 9, 2.2, 2.2, '#fbbf24', '#1e1b4b', 1.1);
       }
-
-      // Glossy armored carapace
-      ctx.beginPath();
-      ctx.ellipse(-er * 0.08, 0, er * 0.96, er * 0.78, 0, 0, TAU);
-      if (hitFlash) {
-        ctx.fillStyle = '#ffffff';
-      } else {
-        const bg = ctx.createRadialGradient(-er * 0.25, -er * 0.28, 2, 0, 0, er);
-        bg.addColorStop(0, isFrozen ? '#bae6fd' : '#c4b5fd');
-        bg.addColorStop(0.4, isFrozen ? '#0284c7' : '#6d28d9');
-        bg.addColorStop(1, '#1e1b4b');
-        ctx.fillStyle = bg;
-      }
-      ctx.fill();
-      ctx.lineWidth = 2.2;
-      ctx.strokeStyle = '#0f0a26';
-      ctx.stroke();
-
-      // Carapace wing seam & metallic rivets
-      ctx.strokeStyle = 'rgba(15, 10, 38, 0.7)';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(-er * 0.95, 0);
-      ctx.lineTo(er * 0.35, 0);
-      ctx.stroke();
-
-      // Curved golden rhino horn pointing forward (+X)
-      ctx.beginPath();
-      ctx.moveTo(er * 0.65, -er * 0.22);
-      ctx.quadraticCurveTo(er * 1.42, -er * 0.55, er * 1.48, -er * 0.06);
-      ctx.quadraticCurveTo(er * 1.15, er * 0.2, er * 0.65, er * 0.16);
-      ctx.closePath();
-      ctx.fillStyle = hitFlash ? '#ffffff' : '#facc15';
-      ctx.fill();
-      ctx.lineWidth = 1.8;
-      ctx.strokeStyle = '#1e1b4b';
-      ctx.stroke();
-
-      // Glowing orange eyes
-      ctx.fillStyle = '#fb923c';
-      ctx.beginPath();
-      ctx.arc(er * 0.58, -er * 0.26, er * 0.15, 0, TAU);
-      ctx.arc(er * 0.58, er * 0.26, er * 0.15, 0, TAU);
-      ctx.fill();
+      // Armored iron-wood wagon chassis
+      shape(ctx, [-14, 7, -14, -6, 10, -6, 12, 7], hitFlash ? '#fff' : isFrozen ? '#0284c7' : '#7f1d1d', '#1e1b4b', 2.0);
+      shape(ctx, [-12, -5, 8, -5], null, '#fde047', 1.8);
+      // Frontal crimson iron shield plate with rivets
+      shape(ctx, [8, -9, 13, -7, 13, 8, 8, 9], hitFlash ? '#fff' : '#475569', '#0f172a', 1.7);
+      oval(ctx, 10.5, -4, 1.1, 1.1, '#fde047');
+      oval(ctx, 10.5, 3, 1.1, 1.1, '#fde047');
+      // Heavy bronze siege cannon barrel pointing forward
+      shape(ctx, [-9, -11, 14, -14, 16, -6, -9, -4], hitFlash ? '#fff' : isFrozen ? '#38bdf8' : '#334155', '#0f172a', 2.0);
+      oval(ctx, 15, -10, 3.2, 4.4, '#f59e0b', '#1e1b4b', 1.4);
+      glint(ctx, 15.5, -10, 3.2 + Math.sin(t * 12), '#fef08a');
+      // Little gunner helmet crest behind barrel
+      oval(ctx, -6, -12, 4.5, 3.8, '#991b1b', '#0f172a', 1.3);
+      ctx.restore();
     } else if (type === 'boar') {
-      // Fierce Tusked Forest Boar
-      const gallop = Math.sin(t * 13 + seed);
-      const sx = 1 + gallop * 0.07;
-      const sy = 1 - gallop * 0.06;
-      ctx.scale(facingX * sx, sy);
-
-      // Muscular bristled torso
-      ctx.beginPath();
-      ctx.ellipse(-er * 0.06, 0, er * 1.06, er * 0.82, 0, 0, TAU);
-      if (hitFlash) {
-        ctx.fillStyle = '#ffffff';
-      } else {
-        const rg = ctx.createLinearGradient(0, -er * 0.85, 0, er * 0.85);
-        rg.addColorStop(0, isFrozen ? '#7dd3fc' : '#c2410c');
-        rg.addColorStop(0.5, isFrozen ? '#0284c7' : '#7c2d12');
-        rg.addColorStop(1, '#3b1106');
-        ctx.fillStyle = rg;
+      // 超级兵 (Horned Heavy-Armor Super Minion wielding giant battle axe)
+      const gallop = Math.sin(t * 12 + seed);
+      ctx.save();
+      ctx.scale(facingX * (1 + gallop * 0.05) * er / 19, (1 - gallop * 0.04) * er / 19);
+      // Heavy cape
+      shape(ctx, [-10, -4, -19, 14, -6, 12], '#7f1d1d', '#2d0606', 1.6);
+      // Broad heavy crimson-gold armored torso
+      shape(ctx, [-13, 14, -14, -6, 14, -6, 13, 14], hitFlash ? '#fff' : isFrozen ? '#0284c7' : '#991b1b', '#220606', 2.2);
+      // Glowing gold chest crest
+      shape(ctx, [0, -3, 5, 3, 0, 9, -5, 3], '#fde047', '#78350f', 1.4);
+      // Massive spiked gold-trimmed pauldrons
+      for (const side of [-1, 1]) {
+        oval(ctx, side * 14, -4, 6.5, 5.5, hitFlash ? '#fff' : '#dc2626', '#fbbf24', 1.9);
       }
-      ctx.fill();
-      ctx.lineWidth = 2.3;
-      ctx.strokeStyle = '#1f0903';
-      ctx.stroke();
-
-      // Spiky dorsal mohawk mane
-      if (!hitFlash) {
-        ctx.fillStyle = '#ea580c';
-        ctx.beginPath();
-        ctx.moveTo(-er * 0.7, -er * 0.65);
-        ctx.lineTo(-er * 0.4, -er * 1.05);
-        ctx.lineTo(-er * 0.15, -er * 0.75);
-        ctx.lineTo(er * 0.15, -er * 1.08);
-        ctx.lineTo(er * 0.4, -er * 0.68);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      // Gleaming curved ivory tusks
-      ctx.fillStyle = '#fef3c7';
-      ctx.strokeStyle = '#1f0903';
-      ctx.lineWidth = 1.6;
-      for (let s = -1; s <= 1; s += 2) {
-        ctx.beginPath();
-        ctx.moveTo(er * 0.75, s * er * 0.25);
-        ctx.quadraticCurveTo(er * 1.38, s * er * 0.68, er * 1.25, s * er * 0.08);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      }
-
-      // Snout
-      ctx.beginPath();
-      ctx.ellipse(er * 0.92, 0.05 * er, er * 0.26, er * 0.34, 0, 0, TAU);
-      ctx.fillStyle = hitFlash ? '#ffffff' : '#fb923c';
-      ctx.fill();
-      ctx.stroke();
-
-      // Angry glowing crimson-gold eye + furrowed brow
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath();
-      ctx.arc(er * 0.48, -er * 0.22, er * 0.16, 0, TAU);
-      ctx.fill();
-      ctx.strokeStyle = '#1f0903';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(er * 0.25, -er * 0.42);
-      ctx.lineTo(er * 0.7, -er * 0.24);
-      ctx.stroke();
+      // Horned knight helm
+      oval(ctx, 0, -11, 9.2, 8.2, hitFlash ? '#fff' : '#475569', '#0f172a', 2);
+      shape(ctx, [-8, -14, -15, -22, -4, -17], '#fef3c7', '#451a03', 1.5);
+      shape(ctx, [8, -14, 15, -22, 4, -17], '#fef3c7', '#451a03', 1.5);
+      // Fierce glowing visor eyes
+      shape(ctx, [-6, -12, 6, -12, 5, -7, -5, -7], '#1e1b4b');
+      oval(ctx, -2.5, -9.5, 1.8, 1.6, '#fde047');
+      oval(ctx, 2.8, -9.5, 1.8, 1.6, '#fde047');
+      // Giant double-headed battle axe
+      ctx.save();
+      ctx.translate(12, 2);
+      ctx.rotate(0.45 + gallop * 0.18);
+      shape(ctx, [0, 14, 0, -18], null, '#78350f', 4.2);
+      shape(ctx, [0, 14, 0, -18], null, '#fbbf24', 2);
+      shape(ctx, [-9, -18, 0, -13, 9, -18, 11, -7, 0, -10, -11, -7], '#e2e8f0', '#0f172a', 1.6);
+      ctx.restore();
+      ctx.restore();
     } else if (type === 'treant_boss') {
-      // Towering Ancient Treant Elder Boss
-      const lumber = Math.sin(t * 3.6 + seed);
-      ctx.scale(1 + lumber * 0.04, 1 - lumber * 0.04);
-
-      // Swinging heavy log-claw arms
-      for (let side = -1; side <= 1; side += 2) {
+      // 暗影暴君 (Shadow Tyrant Dragon Boss — Dark Purple & Gold-Horned Winged Dragon)
+      const flap = Math.sin(t * 4.8 + seed);
+      ctx.save();
+      ctx.scale(er / 38, er / 38);
+      // Huge dark-purple bat-dragon wings
+      for (const side of [-1, 1]) {
         ctx.save();
-        ctx.translate(side * er * 0.88, -er * 0.1);
-        ctx.rotate(side * (0.25 + Math.sin(t * 4 + side) * 0.18));
-        roundRectPath(ctx, -er * 0.24, -er * 0.15, er * 0.48, er * 0.82, 8);
-        ctx.fillStyle = hitFlash ? '#ffffff' : '#573114';
-        ctx.fill();
-        ctx.lineWidth = 2.4;
-        ctx.strokeStyle = '#1c0f06';
-        ctx.stroke();
+        ctx.scale(side, 1);
+        ctx.rotate(-0.18 + flap * 0.18);
+        shape(ctx, [10, -6, 38, -28, 46, -4, 34, 4, 32, 16, 18, 10], hitFlash ? '#fff' : '#3b0764', '#facc15', 2.2);
+        shape(ctx, [14, -4, 35, -18, 40, -2, 20, 6], 'rgba(192, 132, 252, 0.35)');
         ctx.restore();
       }
-
-      // Gnarled ancient bark colossus torso
-      ctx.beginPath();
-      ctx.moveTo(-er * 0.88, er * 0.65);
-      ctx.lineTo(-er * 0.96, -er * 0.48);
-      ctx.lineTo(-er * 0.55, -er * 0.96);
-      ctx.lineTo(er * 0.55, -er * 0.96);
-      ctx.lineTo(er * 0.96, -er * 0.48);
-      ctx.lineTo(er * 0.88, er * 0.65);
-      ctx.closePath();
-
-      if (hitFlash) {
-        ctx.fillStyle = '#ffffff';
-      } else {
-        const tg = ctx.createLinearGradient(-er, -er, er, er);
-        tg.addColorStop(0, '#8a5021');
-        tg.addColorStop(0.5, '#4e2c13');
-        tg.addColorStop(1, '#271408');
-        ctx.fillStyle = tg;
+      // Muscular dark-armored tyrant body
+      shape(ctx, [-26, 20, -30, -14, -18, -32, 18, -32, 30, -14, 26, 20, 0, 28], hitFlash ? '#fff' : '#2e1065', '#0f0524', 3);
+      // Gold ribbed dragon belly plates
+      shape(ctx, [-14, 22, -16, -2, 16, -2, 14, 22, 0, 26], '#581c87', '#fbbf24', 1.8);
+      // Massive curved golden dragon horns
+      for (const side of [-1, 1]) {
+        shape(ctx, [side * 12, -26, side * 26, -48, side * 34, -36, side * 22, -20], '#f59e0b', '#451a03', 2.2);
+        shape(ctx, [side * 16, -26, side * 25, -42, side * 26, -30], '#fef08a');
       }
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#140a04';
-      ctx.stroke();
-
-      // Root-crown antlers & emerald-gold spirit foliage crown
-      if (!hitFlash) {
-        const crownPuffs = [
-          [-er * 0.62, -er * 0.88, er * 0.36, '#15803d'],
-          [er * 0.62, -er * 0.88, er * 0.36, '#15803d'],
-          [0, -er * 1.05, er * 0.44, '#22c55e'],
-          [-er * 0.28, -er * 1.12, er * 0.25, '#facc15'],
-          [er * 0.28, -er * 1.12, er * 0.25, '#4ade80']
-        ];
-        for (let i = 0; i < crownPuffs.length; i++) {
-          const cp = crownPuffs[i];
-          ctx.beginPath();
-          ctx.arc(cp[0], cp[1], cp[2], 0, TAU);
-          ctx.fillStyle = cp[3];
-          ctx.fill();
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = '#052e16';
-          ctx.stroke();
-        }
+      // Glowing Tyrant chest energy core
+      icoGem(ctx, 0, 10, 10, 12, '#ffffff', '#e879f9', '#7e22ce', '#fde047');
+      // Clawed forelimbs
+      for (const side of [-1, 1]) {
+        shape(ctx, [side * 22, -4, side * 34, 10, side * 28, 22, side * 20, 16], hitFlash ? '#fff' : '#4c1d95', '#0f0524', 2.2);
+        shape(ctx, [side * 30, 18, side * 36, 24, side * 26, 22], '#fde047', '#451a03', 1.2);
       }
-
-      // Blazing amber-furnace eyes & jagged hollow maw
-      ctx.fillStyle = '#f59e0b';
-      ctx.beginPath();
-      ctx.moveTo(-er * 0.48, -er * 0.28);
-      ctx.lineTo(-er * 0.14, -er * 0.15);
-      ctx.lineTo(-er * 0.42, -er * 0.06);
-      ctx.closePath();
-      ctx.moveTo(er * 0.48, -er * 0.28);
-      ctx.lineTo(er * 0.14, -er * 0.15);
-      ctx.lineTo(er * 0.42, -er * 0.06);
-      ctx.closePath();
-      ctx.fill();
-
-      // Jagged furnace mouth
-      ctx.beginPath();
-      ctx.moveTo(-er * 0.44, er * 0.26);
-      ctx.lineTo(-er * 0.22, er * 0.14);
-      ctx.lineTo(0, er * 0.28);
-      ctx.lineTo(er * 0.22, er * 0.14);
-      ctx.lineTo(er * 0.44, er * 0.26);
-      ctx.lineTo(er * 0.25, er * 0.42);
-      ctx.lineTo(-er * 0.25, er * 0.42);
-      ctx.closePath();
-      ctx.fillStyle = '#fef08a';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#451a03';
-      ctx.stroke();
+      // Fierce glowing magenta-gold dragon eyes & fangs
+      shape(ctx, [-16, -18, -4, -12, -14, -9], '#fde047');
+      shape(ctx, [16, -18, 4, -12, 14, -9], '#fde047');
+      shape(ctx, [-12, -3, -6, 3, 0, -2, 6, 3, 12, -3], '#fde047', '#451a03', 1.4);
+      ctx.restore();
     } else {
-      // Crystal King (紫晶魔偶帝王 — Levitating Arcane Crystalline Mecha-Emperor)
-      const hover = Math.sin(t * 3.2) * 5;
+      // 风暴龙王 (Storm Dragon King — Levitating Azure-Silver Lightning Emperor Dragon)
+      const hover = Math.sin(t * 3.4) * 4.5;
+      const flap = Math.sin(t * 5.2) * 0.16;
+      ctx.save();
       ctx.translate(0, hover - 4);
-
-      // Jagged amethyst shoulder spires
-      for (let side = -1; side <= 1; side += 2) {
+      ctx.scale(er / 42, er / 42);
+      // Giant crackling storm-lightning wings
+      for (const side of [-1, 1]) {
         ctx.save();
-        ctx.translate(side * er * 0.85, -er * 0.35);
-        ctx.rotate(side * 0.38);
-        ctx.beginPath();
-        ctx.moveTo(-er * 0.24, er * 0.35);
-        ctx.lineTo(0, -er * 0.72);
-        ctx.lineTo(er * 0.24, er * 0.35);
-        ctx.closePath();
-        ctx.fillStyle = hitFlash ? '#ffffff' : '#c084fc';
-        ctx.fill();
-        ctx.lineWidth = 2.4;
-        ctx.strokeStyle = '#1e0538';
-        ctx.stroke();
+        ctx.scale(side, 1);
+        ctx.rotate(-0.14 + flap);
+        shape(ctx, [12, -8, 42, -34, 54, -8, 42, 4, 40, 20, 22, 12], hitFlash ? '#fff' : '#0c4a6e', '#67e8f9', 2.6);
+        shape(ctx, [16, -6, 40, -22, 46, -6, 24, 6], 'rgba(103, 232, 249, 0.34)');
+        icoBolt(ctx, 32, -8, 0.72, '#e0f2fe', '#ffffff', '#0284c7');
         ctx.restore();
       }
-
-      // Obsidian & gold runic emperor chassis
-      ctx.beginPath();
-      for (let k = 0; k < 8; k++) {
-        const a = (k / 8) * TAU + Math.PI / 8;
-        const rad = er * (k % 2 === 0 ? 0.96 : 0.88);
-        if (k === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
-        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
-      }
-      ctx.closePath();
-
-      if (hitFlash) {
-        ctx.fillStyle = '#ffffff';
-      } else {
-        const kg = ctx.createRadialGradient(-er * 0.2, -er * 0.25, 4, 0, 0, er);
-        kg.addColorStop(0, '#4c1d95');
-        kg.addColorStop(0.6, '#1e1b4b');
-        kg.addColorStop(1, '#090d16');
-        ctx.fillStyle = kg;
-      }
-      ctx.fill();
-      ctx.lineWidth = 3.2;
-      ctx.strokeStyle = '#facc15';
-      ctx.stroke();
-
-      // Floating golden crystal crown spires
+      // Levitating azure-obsidian dragon torso
+      shape(ctx, [-28, 18, -32, -16, -18, -34, 18, -34, 32, -16, 28, 18, 0, 32], hitFlash ? '#fff' : '#0f172a', '#fde047', 3);
+      shape(ctx, [-16, 20, -18, -4, 18, -4, 16, 20, 0, 28], '#1e3a8a', '#67e8f9', 1.9);
+      // Towering golden Storm-Dragon crown & antlers
       for (let c = -1; c <= 1; c++) {
-        ctx.beginPath();
-        ctx.moveTo(c * er * 0.34 - 5, -er * 0.88);
-        ctx.lineTo(c * er * 0.38, -er * (c === 0 ? 1.38 : 1.18));
-        ctx.lineTo(c * er * 0.34 + 5, -er * 0.88);
-        ctx.closePath();
-        ctx.fillStyle = c === 0 ? '#fde047' : '#e879f9';
-        ctx.fill();
-        ctx.lineWidth = 1.8;
-        ctx.strokeStyle = '#1e0538';
-        ctx.stroke();
+        shape(ctx, [c * 14 - 5, -31, c * 17, c === 0 ? -54 : -46, c * 14 + 5, -31], c === 0 ? '#fde047' : '#67e8f9', '#0f172a', 2);
       }
-
-      // Blazing magenta-cyan visor core eye
-      roundRectPath(ctx, -er * 0.54, -er * 0.22, er * 1.08, er * 0.32, 6);
+      // Radiant Storm Core on chest
+      icoGem(ctx, 0, 10, 11, 14, '#ffffff', '#67e8f9', '#2563eb', '#fde047');
+      glint(ctx, 0, 9, 10 + Math.sin(t * 10) * 2, '#e0f2fe');
+      // Blazing cyan-white dragon visor eyes
+      roundRectPath(ctx, -20, -21, 40, 13, 6);
       ctx.fillStyle = '#090d16';
       ctx.fill();
-      ctx.strokeStyle = '#e879f9';
-      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = '#67e8f9';
+      ctx.lineWidth = 2;
       ctx.stroke();
-
-      ctx.fillStyle = '#f0abfc';
-      ctx.beginPath();
-      ctx.arc(Math.sin(t * 2.5) * er * 0.16, -er * 0.06, er * 0.14, 0, TAU);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(Math.sin(t * 2.5) * er * 0.16, -er * 0.06, er * 0.07, 0, TAU);
-      ctx.fill();
+      const eyeX = Math.sin(t * 2.8) * 5;
+      oval(ctx, -9 + eyeX * 0.4, -14.5, 4.2, 3.2, '#67e8f9', '#ffffff', 1.2);
+      oval(ctx, 9 + eyeX * 0.4, -14.5, 4.2, 3.2, '#67e8f9', '#ffffff', 1.2);
+      ctx.restore();
     }
 
     if (enemy.burning && (enemy.burning === true || enemy.burning > 0)) {
@@ -10831,130 +10663,188 @@ SOFTWARE.
     ctx.restore();
   }
 
-  // Portraits and field characters share a face-centred drawing space.
+  // Portraits and field characters share a face-centred drawing space (Honor of Kings Heroes: 李白 / 孙悟空 / 貂蝉 / 王昭君)
   const TRIAL_STYLES = {
-    hero_gale:   { ink: '#103638', hair: '#12605d', shine: '#63edc0', iris: '#0b9879', cloth: '#168978' },
-    hero_magma:  { ink: '#411c21', hair: '#8b2e23', shine: '#ff943d', iris: '#ee750e', cloth: '#823419' },
-    hero_astral: { ink: '#29183f', hair: '#483484', shine: '#b48afa', iris: '#9255ef', cloth: '#6433ad' },
-    hero_frost:  { ink: '#1b365e', hair: '#90bce8', shine: '#ffffff', iris: '#068dd0', cloth: '#479ee0' }
+    hero_gale:   { ink: '#0f2836', hair: '#1d2d44', shine: '#64748b', iris: '#0ea5a4', cloth: '#e0f2fe' },
+    hero_magma:  { ink: '#3b120c', hair: '#9a3412', shine: '#fdba74', iris: '#f59e0b', cloth: '#b91c1c' },
+    hero_astral: { ink: '#2e1042', hair: '#6b21a8', shine: '#f472b6', iris: '#d946ef', cloth: '#a855f7' },
+    hero_frost:  { ink: '#172e54', hair: '#bae6fd', shine: '#ffffff', iris: '#0ea5e9', cloth: '#1d4ed8' }
   };
 
   function drawTrialFigure(ctx, key, bust, lookX, lookY, stride, powered) {
     const { ink, hair, shine, iris, cloth } = TRIAL_STYLES[key];
-    const frost = key === 'hero_frost', rock = key === 'hero_magma', thunder = key === 'hero_astral';
-    const gold = '#ffda83', silk = frost ? '#f4feff' : rock ? '#ff9534' : thunder ? '#e7c5ff' : '#baffec';
-    const skin = rock ? '#ffc593' : '#ffe2ca';
+    const frost = key === 'hero_frost', rock = key === 'hero_magma', thunder = key === 'hero_astral', libai = key === 'hero_gale';
+    const gold = '#fde047';
+    const silk = frost ? '#f0f9ff' : rock ? '#ef4444' : thunder ? '#f9a8d4' : '#38d9c0';
+    const skin = rock ? '#ffd1a1' : '#ffe4cc';
     ctx.save();
     ctx.lineJoin = ctx.lineCap = 'round';
-    const locks = ctx.createLinearGradient(0, -14, 0, 9);
+    const locks = ctx.createLinearGradient(0, -16, 0, 9);
     locks.addColorStop(0, shine);
-    locks.addColorStop(0.66, hair);
-    locks.addColorStop(1, frost ? '#6087c9' : ink);
+    locks.addColorStop(0.58, hair);
+    locks.addColorStop(1, frost ? '#60a5fa' : ink);
 
-    // Back hair, bun and split ponytail.
-    if (frost) {
-      oval(ctx, 2, -13.7, 7.6, 5.8, '#eafcff', ink, 1.3);
-      oval(ctx, 0, -14, 4.5, 4.6, '#ffffff', '#aecfee', 0.9);
-      shape(ctx, [-6,-12, 9,-14, 8,-10, -5,-9], '#45caff', ink, 1);
-    } else if (thunder) {
+    // 1. Iconic Back Hair & Silhouettes
+    if (libai) {
+      // 李白: High ink-black swordsman ponytail + flowing crimson tie ribbon
+      ctx.beginPath();
+      ctx.moveTo(4, -10);
+      ctx.bezierCurveTo(18, -22, 23, -8, 17, 11);
+      ctx.quadraticCurveTo(12, 4, 8, -4);
+      ctx.closePath();
+      paint(ctx, locks, ink, 1.5);
+      // Red ponytail silk ribbon
+      shape(ctx, [3, -12, 13, -15, 22, -9, 15, -7, 19, -2, 11, -6, 3, -9], '#ef4444', '#7f1d1d', 1.1);
+      oval(ctx, 4, -11, 3.2, 3.2, '#ef4444', gold, 1.1);
+    } else if (rock) {
+      // 孙悟空: Iconic twin soaring crimson-red pheasant plumes (双赤红长翎羽!)
       for (const side of [-1, 1]) {
         ctx.save();
         ctx.scale(side, 1);
         ctx.beginPath();
-        ctx.moveTo(9, -7); ctx.bezierCurveTo(22, -9, 12, 11, 19, 15);
-        ctx.quadraticCurveTo(8, 15, 8, 3); ctx.closePath();
-        paint(ctx, locks, ink, 1.5);
+        ctx.moveTo(2, -14);
+        ctx.bezierCurveTo(9, -28, 22, -26, 25, -10);
+        ctx.quadraticCurveTo(21, -18, 12, -19);
+        ctx.quadraticCurveTo(7, -19, 3, -11);
+        ctx.closePath();
+        const plume = ctx.createLinearGradient(2, -14, 24, -16);
+        plume.addColorStop(0, '#fde047');
+        plume.addColorStop(0.35, '#ef4444');
+        plume.addColorStop(1, '#991b1b');
+        paint(ctx, plume, '#450a0a', 1.25);
+        ctx.restore();
+      }
+      // Spiky monkey-king fur ears & wild mane
+      for (const side of [-1, 1]) {
+        oval(ctx, side * 13.5, 1, 3.4, 4.4, '#ffd1a1', ink, 1.2);
+      }
+      shape(ctx, [-14, -1, -18, -9, -11, -9, -12, -15, -5, -12, 0, -17, 5, -12, 12, -15, 11, -9, 18, -9, 14, -1], locks, ink, 1.4);
+    } else if (thunder) {
+      // 貂蝉: Graceful twin violet hair buns with flowing dancer ribbons
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.scale(side, 1);
+        oval(ctx, 11, -11, 5.6, 5.2, locks, ink, 1.35);
+        // Hanging pink-violet silky hair strand
+        ctx.beginPath();
+        ctx.moveTo(11, -4);
+        ctx.bezierCurveTo(20, 0, 17, 13, 12, 17);
+        ctx.quadraticCurveTo(9, 11, 9, 1);
+        ctx.closePath();
+        paint(ctx, locks, ink, 1.25);
+        // Golden lotus/butterfly hairpin
+        shape(ctx, [11, -11, 18, -17, 20, -11, 15, -8], '#f472b6', gold, 1.15);
         ctx.restore();
       }
     } else {
-      shape(ctx, rock ? [-13,-3,-17,-10,-10,-9,-12,-15,-5,-12,0,-18,4,-12,12,-15,10,-9,16,-9,12,1]
-        : [-12,-2,-18,-9,-11,-8,-16,-14,-7,-12,-9,-18,1,-13,9,-15,8,-9,13,-6], locks, ink, 1.5);
+      // 王昭君: Flowing silver-ice princess locks with fur cape backing
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.scale(side, 1);
+        ctx.beginPath();
+        ctx.moveTo(9, -6);
+        ctx.bezierCurveTo(19, -4, 17, 12, 14, 18);
+        ctx.quadraticCurveTo(9, 14, 8, 2);
+        ctx.closePath();
+        paint(ctx, locks, ink, 1.25);
+        ctx.restore();
+      }
+      oval(ctx, 0, -13, 7.2, 4.6, '#e0f2fe', ink, 1.2);
     }
-    oval(ctx, 0, -1, 14.5, 13, locks, ink, 1.6);
+    oval(ctx, 0, -1, 14.2, 12.8, locks, ink, 1.55);
 
-    // Boots, flared tunic, sleeves and crossed lapels.
+    // 2. Boots, Robes, Sleeves & Iconic Accessories
     if (!bust) {
       for (const side of [-1, 1]) {
         const foot = 30 + side * stride;
-        oval(ctx, side * 4.6, foot, 3.4, 5, '#302441', ink, 1.4);
-        oval(ctx, side * 4.8, foot + 2.3, 3.9, 2.8, cloth, ink, 1.3);
-        shape(ctx, [side*2,foot, side*7,foot-1], null, gold, 1.4);
+        oval(ctx, side * 4.6, foot, 3.4, 5, '#1e293b', ink, 1.4);
+        oval(ctx, side * 4.8, foot + 2.3, 3.9, 2.8, rock ? '#991b1b' : libai ? '#0f766e' : cloth, ink, 1.3);
+        shape(ctx, [side * 2, foot, side * 7, foot - 1], null, gold, 1.4);
       }
     }
     const hem = bust ? 21 : 27;
-    shape(ctx, [-7,9,7,9,8,17,11,hem-2,0,hem+1,-11,hem-2,-8,17], cloth, ink, 1.6);
+    shape(ctx, [-7, 9, 7, 9, 8, 17, 11, hem - 2, 0, hem + 1, -11, hem - 2, -8, 17], cloth, ink, 1.6);
     for (const side of [-1, 1]) {
       ctx.save();
       ctx.scale(side, 1);
-      shape(ctx, [5,10,11,10,rock?16:14,14,16,hem-2,9,hem,6,16], frost ? '#d6f7ff' : ink, ink, 1.3);
-      shape(ctx, [8,11,12,10,16,15,10,17], rock ? gold : cloth, silk, 1);
-      shape(ctx, [10,hem-3,15,hem-5], null, frost ? '#539af4' : gold, 1.7);
+      shape(ctx, [5, 10, 11, 10, rock ? 16 : 14, 14, 16, hem - 2, 9, hem, 6, 16], frost ? '#f0f9ff' : libai ? '#0e7490' : rock ? '#991b1b' : '#7e22ce', ink, 1.3);
+      shape(ctx, [8, 11, 12, 10, 16, 15, 10, 17], rock ? gold : thunder ? '#f472b6' : cloth, silk, 1);
+      shape(ctx, [10, hem - 3, 15, hem - 5], null, frost ? '#38bdf8' : gold, 1.7);
       if (!bust) oval(ctx, 12.5, 24 + side * stride * 0.4, 2.5, 2.5, skin, ink, 1.1);
-      shape(ctx, [8,10,1,18,-3,16,5,9], silk, ink, 0.8);
+      shape(ctx, [8, 10, 1, 18, -3, 16, 5, 9], silk, ink, 0.8);
       ctx.restore();
     }
-    shape(ctx, [-8,17,0,18,8,17,9,20,0,21,-9,20], ink, gold, 0.9);
-    shape(ctx, [-10,9,0,11,10,8,7,13,0,15,-9,12], silk, ink, 1.2);
-    shape(ctx, [0,12,3.4,15.5,0,20,-3.4,15.5], iris, gold, 1.3);
+    // Waist belt + chest ornament
+    shape(ctx, [-8, 17, 0, 18, 8, 17, 9, 20, 0, 21, -9, 20], libai ? '#0f766e' : ink, gold, 0.95);
+    shape(ctx, [-10, 9, 0, 11, 10, 8, 7, 13, 0, 15, -9, 12], frost ? '#ffffff' : silk, ink, 1.2);
+    if (libai) {
+      // Golden wine gourd (酒葫芦) hanging at hip!
+      oval(ctx, 8, 18.5, 2.8, 3.2, '#f59e0b', '#78350f', 1.1);
+      oval(ctx, 7.6, 15.6, 1.9, 2.1, '#fde047', '#78350f', 1);
+    }
+    shape(ctx, [0, 12, 3.2, 15.5, 0, 19.5, -3.2, 15.5], frost ? '#38bdf8' : rock ? '#f59e0b' : iris, gold, 1.3);
     glint(ctx, 0, 15, 2, '#fff');
 
-    // A rounded jaw, blush and two-tone irises with independent gaze.
-    oval(ctx, 0, 1.1, 12.6, 10.6, skin, ink, 1.35);
+    // 3. Expressive Face, Eyes & Brows
+    oval(ctx, 0, 1.1, 12.4, 10.5, skin, ink, 1.35);
     for (const side of [-1, 1]) {
-      const x = side * 5.25 + lookX, y = 3.2 + lookY;
-      oval(ctx, side * 8.6, 6.3, 2.3, 1.1, '#fa9e8f');
-      oval(ctx, x, y, 2.85, 3.85, ink);
-      oval(ctx, x, y + 0.7, 2.25, 2.75, powered ? '#ffb01b' : iris);
-      oval(ctx, x, y - 0.5, 1.25, 2.15, ink);
-      oval(ctx, x - 0.85, y - 1.4, 1.1, 1.15, '#fff');
-      oval(ctx, x + 0.85, y + 1.9, 0.65, 0.68, '#fff');
-      shape(ctx, [x-side*2.3,y-(rock||powered?1:2.4),x+side*1.2,y-3.5,x+side*3.4,y-3.8], null, ink, 1.35);
+      const x = side * 5.15 + lookX, y = 3.2 + lookY;
+      oval(ctx, side * 8.4, 6.3, 2.2, 1.1, '#fb929e');
+      oval(ctx, x, y, 2.85, 3.8, ink);
+      oval(ctx, x, y + 0.7, 2.2, 2.7, powered || rock ? '#fbbf24' : iris);
+      oval(ctx, x, y - 0.5, 1.2, 2.05, ink);
+      oval(ctx, x - 0.8, y - 1.4, 1.05, 1.1, '#fff');
+      oval(ctx, x + 0.8, y + 1.85, 0.62, 0.65, '#fff');
+      shape(ctx, [x - side * 2.3, y - (rock || libai || powered ? 1.2 : 2.4), x + side * 1.2, y - 3.5, x + side * 3.4, y - 3.8], null, ink, 1.35);
+    }
+    if (thunder) {
+      // 貂蝉 red lotus forehead mark (花钿)
+      shape(ctx, [0, -2.5, 1.4, -0.4, 0, 1.2, -1.4, -0.4], '#f43f5e', '#fff', 0.5);
     }
     ctx.beginPath();
-    ctx.moveTo(-1.7, 7.6); ctx.quadraticCurveTo(0, frost ? 8.5 : 9.6, 1.8, rock ? 7 : 7.6);
+    ctx.moveTo(-1.7, 7.6);
+    ctx.quadraticCurveTo(0, libai || rock ? 7.1 : 8.8, 1.8, rock ? 7.1 : 7.6);
     paint(ctx, null, '#984e49', 0.95);
 
-    // Swept fringe and temple locks leave the eyes clear at play size.
+    // 4. Swept Fringe & Iconic Crown/Headband
     ctx.beginPath();
-    ctx.moveTo(-12, 7); ctx.bezierCurveTo(-21,-12,-5,-16,4,-13);
-    ctx.quadraticCurveTo(18,-11,12,8);
-    ctx.lineTo(9,-2); ctx.quadraticCurveTo(5,-3,3,-7);
+    ctx.moveTo(-12, 7);
+    ctx.bezierCurveTo(-20, -12, -5, -16, 4, -13);
+    ctx.quadraticCurveTo(17, -11, 12, 8);
+    ctx.lineTo(9, -2);
+    ctx.quadraticCurveTo(5, -3, 3, -7);
     if (frost) {
-      ctx.lineTo(2,0); ctx.lineTo(-1,-3); ctx.lineTo(-7,-1); ctx.lineTo(-7,-5);
+      ctx.lineTo(2, 0); ctx.lineTo(-1, -3); ctx.lineTo(-7, -1); ctx.lineTo(-7, -5);
     } else if (rock) {
-      ctx.lineTo(0,0); ctx.lineTo(-3,-6); ctx.lineTo(-8,-2);
+      ctx.lineTo(0, 0); ctx.lineTo(-3, -6); ctx.lineTo(-8, -2);
     } else {
-      ctx.quadraticCurveTo(1,-1,-5,0); ctx.lineTo(-3,-4); ctx.lineTo(-9,-1);
+      ctx.quadraticCurveTo(1, -1, -5, 0); ctx.lineTo(-3, -4); ctx.lineTo(-9, -1);
     }
-    ctx.closePath(); paint(ctx, locks, ink, 1.25);
-    ctx.beginPath(); ctx.moveTo(-10,-7); ctx.quadraticCurveTo(-7,-11,-3,-10);
-    paint(ctx, null, frost ? '#fff' : rgba(shine, 0.9), 1.8);
-    if (frost) {
-      ctx.translate(10, -6);
-      for (let i = -2; i <= 2; i++) {
-        ctx.save(); ctx.rotate(i * 0.68);
-        shape(ctx, [0,1,-2.4,-3,0,-8,2.4,-3], i%2 ? '#59d6ff' : '#dcfbff', '#23669e', 0.85);
-        ctx.restore();
-      }
-      oval(ctx, 0, 0, 2.1, 2.1, '#fff', gold, 1.1);
-      shape(ctx, [3,2,3,8], null, gold, 1.2);
-      glint(ctx, 3, 8, 2.6, '#98ffff');
-    } else if (rock) {
-      for (const side of [-1, 1]) {
-        ctx.save(); ctx.scale(side, 1);
-        shape(ctx, [8,-6,14,-10,17,-15,17,-6,12,-2], gold, ink, 1.4);
-        shape(ctx, [10,-6,15,-8,12,-4], '#cf6110');
-        ctx.restore();
-      }
-      shape(ctx, [0,-13,4,-9,0,-5,-4,-9], '#ff891f', gold, 1.45);
+    ctx.closePath();
+    paint(ctx, locks, ink, 1.25);
+    ctx.beginPath();
+    ctx.moveTo(-9, -7);
+    ctx.quadraticCurveTo(-6, -11, -2, -10);
+    paint(ctx, null, frost ? '#fff' : rgba(shine, 0.9), 1.7);
+
+    if (rock) {
+      // 孙悟空 Iconic Golden Tightening Headband (金光紧箍!)
+      shape(ctx, [-12, -6, 0, -9.5, 12, -6, 12, -3.5, 0, -6.5, -12, -3.5], gold, '#78350f', 1.2);
+      shape(ctx, [0, -12.5, 3.2, -8, 0, -5, -3.2, -8], '#f97316', '#fffbeb', 1.2);
+      shape(ctx, [-5, -9, -2.5, -13, 0, -9, 2.5, -13, 5, -9], null, gold, 1.6);
+    } else if (frost) {
+      // 王昭君 Ice-Crystal Phoenix Tiara
+      shape(ctx, [-9, -8, -5, -14, 0, -19, 5, -14, 9, -8, 4, -7, 0, -10, -4, -7], '#e0f2fe', '#0284c7', 1.3);
+      shape(ctx, [0, -16, 2.6, -11, 0, -7, -2.6, -11], '#38bdf8', '#fff', 1);
+      oval(ctx, 0, -9, 2.2, 2.2, '#ffffff', '#0284c7', 1.1);
     } else if (thunder) {
-      shape(ctx, [-10,-9,-11,-16,-4,-12,0,-18,4,-12,11,-16,9,-9,0,-7], gold, ink, 1.3);
-      shape(ctx, [0,-15,3,-10,0,-6,-3,-10], '#b949ff', '#fff6ce', 1);
-      icoBolt(ctx, -12, -3, 0.4, '#ffda83', '#fff', ink);
+      // 貂蝉 Golden Lotus Diadem
+      shape(ctx, [-7, -8, -3, -14, 0, -11, 3, -14, 7, -8, 0, -6], gold, '#78350f', 1.2);
+      oval(ctx, 0, -9.5, 2.6, 2.2, '#f472b6', '#fff', 1);
     } else {
-      shape(ctx, [9,-4,12,-12,19,-16,16,-9,20,-10,14,-4], '#e9fff3', ink, 1.2);
-      shape(ctx, [10,-4,16,-11], null, '#18ae94', 1.3);
-      oval(ctx, 10, -4, 2.2, 2.2, iris, gold, 1.35);
+      // 李白 Jade Lotus Feather Clip
+      shape(ctx, [8, -5, 12, -12, 18, -14, 15, -7, 11, -3], '#38d9c0', ink, 1.1);
+      oval(ctx, 9.5, -4.5, 2.1, 2.1, '#ffffff', gold, 1.2);
     }
     ctx.restore();
   }
@@ -15537,8 +15427,8 @@ SOFTWARE.
 
     if (enemy.isElite) {
       g.eliteSpawned = true;
-      showBanner(g, '精英督军降临！击败必爆紫晶与星辉能量', 2.8, 'ui_boss');
-      VFXBus.explosion(g.vfxState, x, y, 68, '#c084fc');
+      showBanner(g, '红Buff 猩红石像督军降临！击败必爆紫晶与星辉能量', 2.8, 'ui_boss');
+      VFXBus.explosion(g.vfxState, x, y, 68, '#ef4444');
     }
 
     if (type === 'loot_goblin') {
@@ -15547,7 +15437,7 @@ SOFTWARE.
       enemy.bounceTimer = 0;
       g.goblinSpawned = true;
       AudioBus.play('goblinAlert');
-      showBanner(g, '黄金哥布林出没！追击夺取神兵', 2.4, 'ui_goblin');
+      showBanner(g, '河道之灵出没！追击夺取神兵', 2.4, 'ui_goblin');
     }
     g.enemies.push(enemy);
 
@@ -15558,8 +15448,8 @@ SOFTWARE.
         AudioBus.setBgmMode('boss');
       }
       const bossTitle = type === 'crystal_king'
-        ? '紫晶魔偶帝王降临！击碎护盾晶球眩晕它！'
-        : '千年树精长老降临！冲锋斩可一击破盾！';
+        ? '风暴龙王降临！击碎雷晶龙魂眩晕它！'
+        : '暗影暴君降临！冲锋斩可一击破盾！';
       showBanner(g, bossTitle, 3.5, 'ui_boss');
       VFXBus.explosion(g.vfxState, x, y, 95, type === 'crystal_king' ? '#c084fc' : '#22c55e');
       g.shake = Math.max(g.shake, 9);
@@ -16339,7 +16229,7 @@ SOFTWARE.
       });
       p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + 3);
       VFXBus.explosion(g.vfxState, p.x, p.y, 195, '#fbbf24');
-      VFXBus.popup(g.vfxState, p.x, p.y - 46, '天星陨落 · 岩盾+3!', '#fde047', 1.35, true);
+      VFXBus.popup(g.vfxState, p.x, p.y - 46, '如意金箍 · 岩盾+3!', '#fde047', 1.35, true);
       for (let i = g.props.length - 1; i >= 0; i--) {
         const pr = g.props[i];
         if (isAlive(pr) && pr.type === 'crystal' && Math.hypot(pr.x - p.x, pr.y - p.y) <= 210) {
@@ -16375,7 +16265,7 @@ SOFTWARE.
       g.burstBuffTimer = 5.0;
       g.burstBoltTimer = 0.25;
       VFXBus.explosion(g.vfxState, p.x, p.y, 260, '#c084fc');
-      VFXBus.popup(g.vfxState, p.x, p.y - 46, '无想断雷 · 超频5s!', '#e9d5ff', 1.35, true);
+      VFXBus.popup(g.vfxState, p.x, p.y - 46, '绽·风华 · 超频5s!', '#e9d5ff', 1.35, true);
       for (let i = g.enemies.length - 1; i >= 0; i--) {
         const e = g.enemies[i];
         if (!isAlive(e) || Math.hypot(e.x - p.x, e.y - p.y) > 320 + e.r) continue;
@@ -16393,7 +16283,7 @@ SOFTWARE.
         maxLife: 1.8
       });
       VFXBus.explosion(g.vfxState, p.x, p.y, 235, '#67e8f9');
-      VFXBus.popup(g.vfxState, p.x, p.y - 46, '绝对冰莲!', '#bae6fd', 1.35, true);
+      VFXBus.popup(g.vfxState, p.x, p.y - 46, '凛冬已至!', '#bae6fd', 1.35, true);
       for (let i = g.enemies.length - 1; i >= 0; i--) {
         const e = g.enemies[i];
         if (!isAlive(e) || Math.hypot(e.x - p.x, e.y - p.y) > 240 + e.r) continue;
@@ -18084,7 +17974,7 @@ SOFTWARE.
           for (let h = 0; h < 2; h++) {
             spawnEnemyHazard(g, p.x + randRange(-80, 80), p.y + randRange(-80, 80), 56, 1.1, true);
           }
-          VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '二阶荆棘弹幕!', '#4ade80', 1.18, true);
+          VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '暴君怒啸弹幕!', '#c084fc', 1.18, true);
         }
       } else if (e.type === 'crystal_king' && e.hp / e.maxHp < 0.65) {
         e.phase2Cd -= dt;
@@ -18098,7 +17988,7 @@ SOFTWARE.
           for (let h = 0; h < 3; h++) {
             spawnEnemyHazard(g, p.x + randRange(-105, 105), p.y + randRange(-105, 105), 54, 1.05, true);
           }
-          VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '紫晶星陨!', '#c084fc', 1.2, true);
+          VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '风暴龙雷!', '#67e8f9', 1.2, true);
         }
       }
 
@@ -19065,11 +18955,11 @@ SOFTWARE.
     AudioBus.setBgmMode('idle');
 
     dom.endTitle.innerHTML = isVictory
-      ? `${artIcon('ui_trophy', 19)}<span>传奇通关：荡平紫晶魔偶王庭！</span>`
-      : `${artIcon('stat_fever', 19)}<span>发条核心过载 · 本局战绩</span>`;
+      ? `${artIcon('ui_trophy', 19)}<span>传奇通关：斩落风暴龙王！</span>`
+      : `${artIcon('stat_fever', 19)}<span>英雄力竭 · 本局峡谷战绩</span>`;
     dom.endSub.textContent = isVictory
-      ? '你已击败终局帝王！可进入工坊继续神锻挑战无尽狂暴模式'
-      : `止步于 第 ${g.waveNum} 波 · 下次试试 Lv.5 觉醒神兵与彗星连斩`;
+      ? '你已击败风暴龙王称霸峡谷！可进入工坊继续神锻挑战无尽兵潮'
+      : `止步于 第 ${g.waveNum} 波 · 下次试试 Lv.5 觉醒神兵与彗星切弹`;
 
     const totalWeapons = g.player.innerWeapons.length + g.player.outerWeapons.length;
     dom.endStats.innerHTML = `
@@ -19195,7 +19085,7 @@ SOFTWARE.
     const boss = getActiveBoss(g);
     if (boss && dom.bossHud) {
       dom.bossHud.classList.remove('hidden');
-      dom.bossNameText.textContent = boss.type === 'crystal_king' ? '紫晶魔偶帝王' : '千年树精长老';
+      dom.bossNameText.textContent = boss.type === 'crystal_king' ? '风暴龙王' : '暗影暴君';
       const orbCount = boss.shieldOrbs ? boss.shieldOrbs.length : 0;
       dom.bossShieldText.textContent = boss.armorShred > 0 ? '蒸汽破甲' : orbCount > 0 ? `护盾晶球 ×${orbCount}` : '护盾已破';
       dom.bossHpBar.style.width = `${clamp((boss.hp / boss.maxHp) * 100, 0, 100).toFixed(1)}%`;
