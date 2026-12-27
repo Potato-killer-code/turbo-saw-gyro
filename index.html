@@ -170,7 +170,7 @@ SOFTWARE.
         0 14px 34px rgba(2, 6, 18, 0.66),
         inset 0 0 0 1px rgba(246, 231, 196, 0.14);
     }
-    #arenaPanel:has(#startOverlay:not(.hidden)) :is(#btnDash, #btnBurst, #controlHint) { display: none; }
+    #arenaPanel:has(#startOverlay:not(.hidden)) :is(#btnDash, #btnSkill2, #btnBurst, #controlHint) { display: none; }
 
     /* Top HUD Row 1: War-Banner Shield, Pocket-Watch Timer & 3D Cast-Iron Keys */
     #hudWaveBadge {
@@ -710,9 +710,9 @@ SOFTWARE.
     .intro-guide b { color: #fde047; }
 
     /* =====================================================================
-       V6 Dual ARPG Circular Skill Wheels (#btnDash & #btnBurst Q)
+       V8 Honor of Kings Classic 3-Skill Fan Wheel (#btnDash / #btnSkill2 / #btnBurst)
        ===================================================================== */
-    #controlHint { right: 152px; }
+    #controlHint { right: 158px; }
     #controlHint > div {
       background: linear-gradient(180deg, rgba(14, 26, 48, 0.90), rgba(7, 13, 27, 0.94));
       border: 1.5px solid rgba(216, 188, 134, 0.56);
@@ -720,6 +720,64 @@ SOFTWARE.
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(246, 231, 196, 0.14);
     }
     #controlHint b { color: #f6e7c4; }
+    @keyframes skill2ReadyPulse {
+      0%, 100% { box-shadow: 0 0 0 2px #070d1b, 0 3px 0 #0b4f4a, 0 0 14px rgba(52, 211, 153, 0.42), inset 0 2px 4px rgba(255, 255, 255, 0.35); }
+      50% { box-shadow: 0 0 0 2px #070d1b, 0 3px 0 #0b4f4a, 0 0 22px rgba(103, 232, 249, 0.72), inset 0 2px 5px rgba(255, 255, 255, 0.50); }
+    }
+    #btnSkill2 {
+      width: 58px;
+      height: 58px;
+      min-height: 58px;
+      padding: 4px;
+      border-radius: 50%;
+      border: 2px solid #6ee7b7;
+      color: #ecfdf5;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1px;
+      background: radial-gradient(circle at 50% 38%, rgba(52, 211, 153, 0.38) 0%, rgba(15, 118, 110, 0.88) 58%, #071923 94%);
+      box-shadow: 0 0 0 2px #070d1b, 0 3px 0 #082f49, 0 6px 14px rgba(0, 0, 0, 0.52);
+      transition: transform .12s, opacity .15s, border-color .15s;
+    }
+    #btnSkill2.is-ready {
+      animation: skill2ReadyPulse 2s ease-in-out infinite;
+    }
+    #btnSkill2:not(.is-ready) {
+      border-color: #64748b;
+      background: linear-gradient(180deg, #1e293b, #0f172a);
+      opacity: 0.72;
+    }
+    #btnSkill2:active { transform: translateY(2px) scale(0.94); }
+    #btnSkill2 .skill2-wheel-label {
+      font-size: 12px;
+      line-height: 1.0;
+      font-weight: 900;
+      color: #d1fae5;
+      text-shadow: 0 1.5px 2px #000;
+      white-space: nowrap;
+      max-width: 52px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #btnSkill2Badge {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 28px;
+      height: 17px;
+      padding: 0 4px;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      background: #0f172a;
+      color: #6ee7b7;
+      border: 1px solid #d8bc86;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 900;
+      white-space: nowrap;
+    }
     @keyframes burstReadyPulse {
       0%, 100% { box-shadow: 0 0 0 2px #070d1b, 0 3px 0 #3b1d6b, 0 0 16px rgba(103, 232, 249, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.45); transform: scale(1); }
       50% { box-shadow: 0 0 0 2px #070d1b, 0 3px 0 #3b1d6b, 0 0 28px rgba(246, 231, 196, 0.85), inset 0 2px 6px rgba(255, 255, 255, 0.65); transform: scale(1.05); }
@@ -2045,8 +2103,9 @@ SOFTWARE.
       .synergy-icon img, .synergy-icon .art-icon { width: 14px; height: 14px; }
       #startOverlay { padding: 8px 10px; }
       #btnDash { width: 58px; height: 58px; min-height: 58px; }
-      #btnBurst { width: 54px; height: 54px; min-height: 54px; right: 76px; }
-      #controlHint { right: 138px; }
+      #btnSkill2 { width: 52px; height: 52px; min-height: 52px; right: 78px; bottom: 14px; }
+      #btnBurst { width: 54px; height: 54px; min-height: 54px; right: 16px; bottom: 78px; }
+      #controlHint { right: 140px; }
       #wsUpgradeCards button { padding: 8px; }
       .weapon-icon-box { width: 46px; height: 46px; }
       .weapon-icon-box img, .weapon-icon-box .art-icon { width: 38px; height: 38px; }
@@ -2063,7 +2122,8 @@ SOFTWARE.
       #hudWaveName { display: none; }
       #controlHint { right: 132px; }
       #btnDash { width: 54px; height: 54px; min-height: 54px; }
-      #btnBurst { width: 50px; height: 50px; min-height: 50px; right: 70px; }
+      #btnSkill2 { width: 48px; height: 48px; min-height: 48px; right: 72px; bottom: 12px; }
+      #btnBurst { width: 50px; height: 50px; min-height: 50px; right: 14px; bottom: 72px; }
       .intro-guide { line-height: 1.45; }
       .sanctuary-tab-btn { padding-inline: 3px; }
     }
@@ -2405,18 +2465,26 @@ SOFTWARE.
       <!-- Bottom-Left Dynamic Control Hint -->
       <div id="controlHint" class="absolute bottom-3 left-3 right-28 pointer-events-none z-10">
         <div class="inline-block px-2.5 py-1.5 rounded-xl backdrop-blur-sm border border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-snug">
-          拖动/WASD 移动自动施展英雄绝技<br><b>松手/空格冲锋切弹 · Q 键爆发</b>
+          拖动/WASD 自动施展绝技<br><b>空格 1技能 · F 2技能 · Q 大招</b>
         </div>
       </div>
 
-      <!-- Bottom-Right Dual ARPG Circular Skill Wheels (#btnBurst Q & #btnDash) -->
-      <button id="btnBurst" type="button" class="absolute bottom-3 right-[84px] z-10 flex items-center text-xs font-extrabold" aria-label="释放元素爆发 Q">
+      <!-- Bottom-Right Classic Honor of Kings 3-Skill Fan Wheel -->
+      <button id="btnBurst" type="button" class="absolute bottom-[84px] right-4 z-10 flex items-center text-xs font-extrabold" aria-label="释放三技能大招 Q">
         <svg class="ui-svg ui-svg-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 2.2l2.3 6.9L21.2 12l-6.9 2.9L12 21.8l-2.3-6.9L2.8 12l6.9-2.9L12 2.2Z" fill="#67e8f9" stroke="#f6e7c4" stroke-width="1.3" stroke-linejoin="round"/>
           <circle cx="12" cy="12" r="2.2" fill="#fffbeb"/>
         </svg>
-        <span class="burst-wheel-label">爆发</span>
+        <span id="btnBurstLabel" class="burst-wheel-label">青莲剑歌</span>
         <span id="btnBurstBadge" class="font-mono tabular-nums">0%</span>
+      </button>
+      <button id="btnSkill2" type="button" class="absolute bottom-[14px] right-[84px] z-10 flex items-center text-xs font-extrabold is-ready" aria-label="释放二技能 F">
+        <svg class="ui-svg ui-svg-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" stroke="#6ee7b7" stroke-width="1.8" stroke-dasharray="4 2"/>
+          <polygon points="12,5 17,12 12,19 7,12" fill="#34d399" stroke="#ecfdf5" stroke-width="1.2"/>
+        </svg>
+        <span id="btnSkill2Label" class="skill2-wheel-label">神来之笔</span>
+        <span id="btnSkill2Badge" class="font-mono tabular-nums">F</span>
       </button>
       <button id="btnDash" type="button" class="absolute bottom-3 right-3 z-10 transition flex items-center text-xs font-extrabold">
         <span class="ico-inline" data-art-icon="stat_dash">
@@ -2425,7 +2493,7 @@ SOFTWARE.
             <path d="M3.5 19.5l5.4-5.4M5 13.5l3.2-3.2M10.5 19l3.2-3.2" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </span>
-        <span class="dash-wheel-label">冲锋斩</span>
+        <span id="btnDashLabel" class="dash-wheel-label">将进酒</span>
         <span id="btnDashBadge" class="font-mono tabular-nums text-xs">×2</span>
       </button>
 
@@ -2465,8 +2533,8 @@ SOFTWARE.
           <div id="heroSelectRow" role="group" aria-label="选择出战英雄"></div>
           <p id="heroDescription" aria-live="polite"></p>
           <div class="intro-guide">
-            <p><b>拖动/WASD</b> 移动自动施展英雄绝技 · <b>松手/空格</b> 冲锋切弹 · <b>Q 键</b> 爆发</p>
-            <p>四位王者专属普攻与大招 · 神兵赋能 <b>Lv.5 终极觉醒</b></p>
+            <p><b>空格</b> 一技能 · <b>F</b> 二技能 · <b>Q</b> 三技能大招</p>
+            <p>王者神装自由搭配 · 抢红蓝Buff · <b>Lv.5 终极觉醒</b></p>
           </div>
           <button id="btnOpenSanctuary" type="button" class="sanctuary-entry-btn">
             <span class="sanctuary-entry-label">
@@ -3066,7 +3134,11 @@ SOFTWARE.
       tag: '青莲剑仙',
       attackStyleName: '三段青莲剑弧 · 4印飞剑齐射',
       signatureWeaponId: 'saw',
-      desc: '挥出三段青莲剑弧连斩，4印齐射穿刺飞剑；冲锋留醉影回斩；大招【青莲剑歌】',
+      skill1Name: '将进酒',
+      skill2Name: '神来之笔',
+      skill2Desc: '画青莲剑阵清弹幕破甲减速并短暂不可选中',
+      skill2Cd: 6.5,
+      desc: '一技能【将进酒】留影回斩，二技能【神来之笔】画圈清弹破甲，大招【青莲剑歌】',
       burstName: '青莲剑歌',
       burstDesc: '青莲剑气化作风眼聚拢敌群与掉落并引爆扩散',
       startInner: [{ id: 'saw', level: 2 }],
@@ -3084,7 +3156,11 @@ SOFTWARE.
       tag: '齐天大圣',
       attackStyleName: '如意金箍棒 · 横扫与擎天重砸',
       signatureWeaponId: 'drill',
-      desc: '金箍棒横扫千军，第3击擎天重砸必暴击震晕；冲锋重置重砸；大招【如意金箍】',
+      skill1Name: '护身咒法',
+      skill2Name: '斗战冲锋',
+      skill2Desc: '腾云重击必暴击眩晕并获得2层金甲与移速提升',
+      skill2Cd: 6.2,
+      desc: '一技能【护身咒法】切弹回甲，二技能【斗战冲锋】重击晕敌，大招【如意金箍】',
       burstName: '如意金箍',
       burstDesc: '金箍棒坠地砸晕敌群、震碎晶矿并赐予3层金甲',
       startInner: [{ id: 'flame', level: 1 }, { id: 'drill', level: 1 }],
@@ -3102,7 +3178,11 @@ SOFTWARE.
       tag: '绝世舞姬',
       attackStyleName: '落红雨花球 · 4层花印真伤',
       signatureWeaponId: 'thunder',
-      desc: '远程抛射往返花球与追踪莲瓣，叠满4层花印真伤爆破减CD；大招【绽·风华】',
+      skill1Name: '缘·心结',
+      skill2Name: '莲华阵',
+      skill2Desc: '展开莲华阵齐射6莲瓣，阵内攻速+45%且冲锋回能翻倍',
+      skill2Cd: 7.5,
+      desc: '一技能【缘·心结】抛莲瓣，二技能【莲华阵】加速减CD，大招【绽·风华】',
       burstName: '绽·风华',
       burstDesc: '全屏莲华雷光斩击清弹幕并进入5秒超频舞态',
       startInner: [{ id: 'thunder', level: 1 }],
@@ -3123,7 +3203,11 @@ SOFTWARE.
       tag: '冰雪之华',
       attackStyleName: '冰锥齐射 · 禁锢寒霜冰阵',
       signatureWeaponId: 'frost',
-      desc: '远程齐射穿透冰锥，周期降下禁锢寒霜冰阵冻结碎冰；破盾冰爆；大招【凛冬已至】',
+      skill1Name: '凛冬步',
+      skill2Name: '禁锢寒霜',
+      skill2Desc: '在敌群召唤双联六芒冰晶法阵极速破土冰冻眩晕',
+      skill2Cd: 6.8,
+      desc: '反应伤+30%，一技能【凛冬步】，二技能【禁锢寒霜】双冰阵，大招【凛冬已至】',
       burstName: '凛冬已至',
       burstDesc: '降下漫天寒霜莲华冻结敌群并处决低血小兵野怪',
       startInner: [{ id: 'frost', level: 2 }],
@@ -3147,8 +3231,8 @@ SOFTWARE.
       starterUnlocked: true,
       forgeCosts: [8, 16, 28],
       maxForgeLv: 3,
-      name: '翠风流刃',
-      desc: '紧贴内轨高速自转的青玉风刃，伐木+45%，叠加流血并触发翠绿元素扩散',
+      name: '影刃',
+      desc: '暴击攻速双刃，提升英雄普攻频率，叠加撕裂流血并触发翠绿元素扩散',
       lv3Perk: '双联风锯：流血翻倍，每切5次弹射追踪裂风副刃',
       awakening: '裂风回旋：冲锋挥出青玉巨型风刃波，副刃弹跳次数+2',
       costWood: 16,
@@ -3176,8 +3260,8 @@ SOFTWARE.
       starterUnlocked: true,
       forgeCosts: [8, 16, 28],
       maxForgeLv: 3,
-      name: '贯虹破岳枪',
-      desc: '感知外圈强敌自动突刺+26距离，对紫晶与护盾3.4倍暴击并生成结晶盾片',
+      name: '暗影战斧',
+      desc: '重装破甲神器，对紫晶炮车与首领护盾3.4倍暴击并生成结晶盾片',
       lv3Perk: '震地岩枪：突刺或碎晶时迸发岩波，击退并眩晕近敌0.7秒',
       awakening: '地脉崩裂：击碎紫晶或金树返还25%冲锋并额外爆出+1资源',
       costWood: 18,
@@ -3205,8 +3289,8 @@ SOFTWARE.
       starterUnlocked: true,
       forgeCosts: [8, 16, 28],
       maxForgeLv: 3,
-      name: '焚曜炎大剑',
-      desc: '大幅度前劈挥出烈焰重剑波，施加火元素附着并在阵亡时引发火环殉爆',
+      name: '红莲斗篷',
+      desc: '业火灼烧重甲，赋予攻击火元素附着并在阵亡时引发烈焰火环殉爆',
       lv3Perk: '爆燃蔓延：挥斩扇面再扩25%，殉爆范围+35%并引燃周围敌群',
       awakening: '焚天业火：每次彗星冲锋沿途铺下3处持续灼烧的熔岩火海',
       costWood: 22,
@@ -3235,8 +3319,8 @@ SOFTWARE.
       starterUnlocked: true,
       forgeCosts: [8, 16, 28],
       maxForgeLv: 3,
-      name: '雾切霜华刃',
-      desc: '周期斩下减速50%的寒霜冰雾，挂冰附着并冰碎处决28%血以下普通魔物',
+      name: '凝冰之息',
+      desc: '寒霜法器，周期凝结减速50%的寒冰霜雾，挂冰附着并处决28%血以下敌兵',
       lv3Perk: '极寒刺骨：处决线提至34%，寒霜冰雾扩大且冻伤易伤+20%',
       awakening: '绝对零度：每3.2秒自动爆发凛冬冰环，冻结周围敌群2秒',
       costWood: 22,
@@ -3265,8 +3349,8 @@ SOFTWARE.
       starterUnlocked: true,
       forgeCosts: [10, 18, 30],
       maxForgeLv: 3,
-      name: '鸣神雷光剑',
-      desc: '悬浮外轨自动向195距离内敌群劈出远程连锁紫电，挂雷附着并触发超导/超载',
+      name: '闪电匕首',
+      desc: '雷霆电弧利刃，自动向195距离内敌群劈出连锁紫电并触发超导/超载',
       lv3Perk: '高压雷网：远程雷击间隔缩短，弹射目标+2并附加感电易伤',
       awakening: '九天落雷：每第4次雷击召唤贯通天地的雷柱轰炸高血目标',
       costWood: 25,
@@ -3299,8 +3383,8 @@ SOFTWARE.
       unlockHint: '通关第2章免费解锁 或 14星核祈愿解锁',
       forgeCosts: [10, 18, 30],
       maxForgeLv: 3,
-      name: '赤月噬魂镰',
-      desc: '横跨内外环的绯红新月巨镰，斩击抽取血魂飞回魔偶自动修复护盾',
+      name: '泣血之刃',
+      desc: '绯月吸血神兵，斩击抽取血魂飞回英雄自动修复护甲与生命',
       lv3Perk: '血月回响：血魂汲取效率提速35%，满甲时凝结临时血月金甲',
       awakening: '永夜神镰：冲锋挥出巨型猩红剑气，每汲取20血魂回复1点生命',
       costWood: 26,
@@ -3330,8 +3414,8 @@ SOFTWARE.
       unlockHint: '击败第3章树精首领免费解锁 或 20星核祈愿解锁',
       forgeCosts: [12, 22, 35],
       maxForgeLv: 3,
-      name: '天空风涡卷',
-      desc: '实体脱槽远射穿透整排树林与兽潮，牵引战利品归槽并引发风元素扩散',
+      name: '宗师之力',
+      desc: '强击神兵，定时射出穿透回旋光轮横扫兵线，强力牵引掉落物并触发扩散',
       lv3Perk: '双生天风：每次交叉射出2枚风涡轮，往返穿透伤害+35%',
       awakening: '万象天引：齐射3枚巨型青金神轮盘旋绞杀，强力聚拢掉落物',
       costWood: 32,
@@ -3361,8 +3445,8 @@ SOFTWARE.
       unlockHint: '通关终章免费解锁 或 25星核祈愿解锁',
       forgeCosts: [12, 22, 35],
       maxForgeLv: 3,
-      name: '终焉日冕法典',
-      desc: '浮游圣典独立转向绘出星轨瞄准线，每1.3秒轰出贯穿全线的真实破甲光束',
+      name: '破晓',
+      desc: '射手终极神弓，锁定高血目标每1.3秒轰出贯穿全屏的真实破甲金光',
       lv3Perk: '日冕聚焦：圣光束加宽45%且射程延长，命中首领引发日冕爆闪',
       awakening: '破晓歼星：每次齐射3道贯穿全屏的黄金歼星光束蒸发战线',
       costWood: 34,
@@ -3385,48 +3469,48 @@ SOFTWARE.
     {
       key: 'steam',
       iconKey: 'syn_steam',
-      name: '冰火融爆',
-      recipe: '焚曜炎大剑 + 雾切霜华刃',
+      name: '冰火双甲',
+      recipe: '红莲斗篷 + 凝冰之息',
       weapons: ['flame', 'frost'],
       effect: '火击冰冻或冰击灼烧引发蒸汽融爆（65 范围伤 + 削甲 3 秒）。'
     },
     {
       key: 'conduct',
       iconKey: 'syn_conduct',
-      name: '超导雷狱',
-      recipe: '鸣神雷光剑 + 霜华刃/破岳枪',
+      name: '电刃破甲',
+      recipe: '闪电匕首 + 凝冰之息/暗影战斧',
       weapons: ['thunder', 'frost', 'drill'],
       effect: '闪电额外弹射 +2 次，感电目标所受伤害提高 25%。'
     },
     {
       key: 'timber',
       iconKey: 'syn_timber',
-      name: '爆裂伐木',
-      recipe: '贯虹破岳枪 + 焚曜炎大剑',
+      name: '战斧业火',
+      recipe: '暗影战斧 + 红莲斗篷',
       weapons: ['drill', 'flame'],
       effect: '伐倒树木自动发射 3 枚追踪火木刺轰击附近魔物。'
     },
     {
       key: 'crimson',
       iconKey: 'syn_crimson',
-      name: '猩红风暴',
-      recipe: '赤月噬魂镰 + 翠风流刃',
+      name: '双刃泣血',
+      recipe: '泣血之刃 + 影刃',
       weapons: ['vamp', 'saw'],
-      effect: '双环转速 +20%，噬魂镰收割计数加快并可叠超额护甲。'
+      effect: '英雄攻速 +16%，泣血收割计数加快并可叠超额护甲。'
     },
     {
       key: 'sky_storm',
       iconKey: 'syn_sky_storm',
-      name: '天穹雷暴',
-      recipe: '天空风涡卷 + 鸣神雷光剑',
+      name: '宗师雷链',
+      recipe: '宗师之力 + 闪电匕首',
       weapons: ['boomerang', 'thunder'],
-      effect: '风涡卷飞行途中自动向沿途敌群劈落连锁闪电！'
+      effect: '光轮飞行途中自动向沿途敌群劈落连锁闪电！'
     },
     {
       key: 'solar_flare',
       iconKey: 'syn_solar_flare',
-      name: '曜阳焚世',
-      recipe: '终焉日冕法典 + 焚曜炎大剑',
+      name: '破晓焚世',
+      recipe: '破晓 + 红莲斗篷',
       weapons: ['laser', 'flame'],
       effect: '贯穿圣光束引爆目标烈焰火环，对整条直线附加高额灼烧！'
     }
@@ -3437,7 +3521,7 @@ SOFTWARE.
       id: 'crit_wind',
       iconKey: 'bls_crit_wind',
       rarity: 'epic',
-      name: '暴击风刃',
+      name: '无双铭文',
       color: '#38bdf8',
       desc: '武器暴击率 +18%，暴击造成 1.85 倍伤害并卷起裂风斩'
     },
@@ -3445,7 +3529,7 @@ SOFTWARE.
       id: 'fire_splash',
       iconKey: 'bls_fire_splash',
       rarity: 'epic',
-      name: '火焰溅射',
+      name: '红月铭文',
       color: '#fb923c',
       desc: '攻击附加烈焰灼烧，砍倒树木或击杀魔物迸发火环爆燃'
     },
@@ -3453,7 +3537,7 @@ SOFTWARE.
       id: 'mag_storm',
       iconKey: 'bls_mag_storm',
       rarity: 'epic',
-      name: '磁暴牵引',
+      name: '狩猎铭文',
       color: '#c084fc',
       desc: '磁吸范围 +45%，每拾取 5 个资源自动降下雷霆轰击近敌'
     },
@@ -3461,7 +3545,7 @@ SOFTWARE.
       id: 'thorn_armor',
       iconKey: 'bls_thorn_armor',
       rarity: 'rare',
-      name: '荆棘木甲',
+      name: '霸者重装',
       color: '#22c55e',
       desc: '护甲上限 +2 并立刻补满，格挡时震退并重创周围敌群'
     },
@@ -3469,7 +3553,7 @@ SOFTWARE.
       id: 'rapid_charge',
       iconKey: 'bls_rapid_charge',
       rarity: 'rare',
-      name: '极速充能',
+      name: '冷静之靴',
       color: '#f59e0b',
       desc: '立刻回满冲锋，充能速度 +28%，冲锋连斩刷新阈值降至 4 目标'
     },
@@ -3477,7 +3561,7 @@ SOFTWARE.
       id: 'giant_blade',
       iconKey: 'bls_giant_blade',
       rarity: 'legendary',
-      name: '巨神兵锋',
+      name: '破军',
       color: '#f43f5e',
       desc: '英雄攻击范围与法宝尺寸 +15%，全技能伤害 +20%'
     }
@@ -3553,7 +3637,7 @@ SOFTWARE.
     {
       id: 'rpm',
       iconKey: 'chassis_rpm',
-      name: '攻速与法宝增压',
+      name: '急速战靴',
       desc: '英雄普攻频率与神兵触发速度 +20%',
       baseWood: 18,
       baseCrystal: 0,
@@ -3562,8 +3646,8 @@ SOFTWARE.
     {
       id: 'dash',
       iconKey: 'chassis_dash',
-      name: '彗星推进引擎',
-      desc: '冲锋斩充能上限/速度提升，冲锋伤害 +30%',
+      name: '闪现冷却',
+      desc: '一技能冲锋充能上限/速度提升，冲锋伤害 +30%',
       baseWood: 20,
       baseCrystal: 3,
       maxLv: 5
@@ -3571,8 +3655,8 @@ SOFTWARE.
     {
       id: 'forestry',
       iconKey: 'chassis_forestry',
-      name: '丰饶秘境祝福',
-      desc: '黄金古树、紫晶与爆裂菇刷新 +30%，掉落 +20%',
+      name: '贪婪之噬',
+      desc: '野区古树、紫晶与爆裂菇刷新 +30%，掉落 +20%',
       baseWood: 15,
       baseCrystal: 0,
       maxLv: 5
@@ -3580,8 +3664,8 @@ SOFTWARE.
     {
       id: 'magnet',
       iconKey: 'chassis_magnet',
-      name: '引力护盾核心',
-      desc: '拾取磁吸范围 +35%，护盾上限 +2（总上限10）',
+      name: '反伤刺甲',
+      desc: '拾取磁吸范围 +35%，护甲上限 +2（总上限10）',
       baseWood: 16,
       baseCrystal: 2,
       maxLv: 5
@@ -12418,15 +12502,42 @@ SOFTWARE.
       }
     }
 
-    // Hero signature held weapon silhouette
+    // Hero signature held weapon silhouette + Red/Blue Buff player rings!
+    if (gState && (gState.blueBuffTimer > 0 || gState.redBuffTimer > 0)) {
+      ctx.save();
+      ctx.translate(px, py + 14);
+      ctx.scale(1, 0.46);
+      if (gState.blueBuffTimer > 0) {
+        ctx.save();
+        ctx.rotate(t * 2.2);
+        oval(ctx, 0, 0, 34, 34, 'rgba(56, 189, 248, 0.14)', '#38bdf8', 2.8);
+        ctx.setLineDash([12, 8]);
+        oval(ctx, 0, 0, 28, 28, null, '#e0f2fe', 1.8);
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+      if (gState.redBuffTimer > 0) {
+        ctx.save();
+        ctx.rotate(-t * 2.6);
+        oval(ctx, 0, 0, 42, 42, 'rgba(239, 68, 68, 0.12)', '#f97316', 2.8);
+        ctx.setLineDash([10, 6]);
+        oval(ctx, 0, 0, 37, 37, null, '#fde047', 1.8);
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
     ctx.save();
     ctx.translate(px, py - 2);
     if (heroId === 'gale') {
-      // 李白: Drawn gleaming Qinglian sword pointing along aim + 0..4 sword marks!
+      // 李白: Drawn gleaming Qinglian sword with crimson-gold tassel + 0..4 sword marks!
       ctx.save();
       ctx.rotate(facing);
-      shape(ctx, [12, -1.8, 36, -1.8, 41, 0, 36, 1.8, 12, 1.8], '#e0faff', '#0e7490', 1.3);
-      shape(ctx, [10, -5, 13, -5, 13, 5, 10, 5], '#fde047', '#78350f', 1.2);
+      shape(ctx, [12, -2, 38, -1.8, 44, 0, 38, 1.8, 12, 2], '#e0faff', '#0e7490', 1.35);
+      shape(ctx, [10, -5.5, 13.5, -5.5, 13.5, 5.5, 10, 5.5], '#fde047', '#78350f', 1.2);
+      // Crimson-gold sword tassel flowing behind hilt
+      shape(ctx, [9, 1, 2, 4 + Math.sin(t * 9) * 2.2, 5, 7 + Math.sin(t * 9) * 2.2], '#ef4444', '#7f1d1d', 1);
       ctx.restore();
       const marks = safeNum(gState?.swordMarks, 0);
       for (let m = 0; m < marks; m++) {
@@ -12438,15 +12549,25 @@ SOFTWARE.
         ctx.restore();
       }
     } else if (heroId === 'magma') {
-      // 孙悟空: Iconic red-gold Ruyi Jingu Bang (如意金箍棒) resting/ready across stance
+      // 孙悟空: Iconic red-gold Ruyi Jingu Bang with flame collars!
       ctx.save();
       ctx.rotate(facing + (dashing ? 0 : -0.45 + Math.sin(t * 3.5) * 0.08));
-      shape(ctx, [-26, -2.6, 28, -2.6, 28, 2.6, -26, 2.6], '#b91c1c', '#450a0a', 1.3);
-      shape(ctx, [-30, -3.6, -21, -3.6, -21, 3.6, -30, 3.6], '#fde047', '#78350f', 1.2);
-      shape(ctx, [21, -3.6, 30, -3.6, 30, 3.6, 21, 3.6], '#fde047', '#78350f', 1.2);
+      shape(ctx, [-28, -2.8, 30, -2.8, 30, 2.8, -28, 2.8], '#b91c1c', '#450a0a', 1.3);
+      shape(ctx, [-33, -4.2, -22, -4.2, -22, 4.2, -33, 4.2], '#fde047', '#78350f', 1.3);
+      shape(ctx, [22, -4.2, 33, -4.2, 33, 4.2, 22, 4.2], '#fde047', '#78350f', 1.3);
+      glint(ctx, 28, 0, 4.2 + Math.sin(t * 10), '#fef08a');
       ctx.restore();
     } else if (heroId === 'astral') {
-      // 貂蝉: Gentle drifting rose-violet lotus aura petals
+      // 貂蝉: Dual flowing pink-violet dancer silk ribbons (披帛) + drifting lotus petals
+      for (const side of [-1, 1]) {
+        ctx.save();
+        const wave = Math.sin(t * 4.5 + side * 1.6) * 5;
+        ctx.beginPath();
+        ctx.moveTo(side * 8, -2);
+        ctx.bezierCurveTo(side * 24, -10 + wave, side * 32, 10 - wave, side * 20, 20 + wave * 0.6);
+        paint(ctx, null, 'rgba(249, 168, 212, 0.72)', 3.2);
+        ctx.restore();
+      }
       for (let k = 0; k < 3; k++) {
         const pa = t * 1.4 + k * (TAU / 3);
         ctx.save();
@@ -12456,20 +12577,63 @@ SOFTWARE.
         ctx.restore();
       }
     } else {
-      // 王昭君: Radiant crystal snowflake halo behind her
+      // 王昭君: Radiant crystal snowflake halo + slender frost-gem staff!
       ctx.save();
       ctx.translate(0, -6);
       ctx.rotate(t * 0.35);
-      ctx.globalAlpha = feverActive ? 0.9 : 0.58;
+      ctx.globalAlpha = feverActive ? 0.9 : 0.62;
       icoSnowflake(ctx, 0, 0, 28, '#bae6fd', '#ffffff');
+      ctx.restore();
+      ctx.save();
+      ctx.translate(15, 2);
+      ctx.rotate(0.28);
+      shape(ctx, [0, 14, 0, -16], null, '#0284c7', 3.2);
+      shape(ctx, [0, 14, 0, -16], null, '#e0f2fe', 1.4);
+      icoGem(ctx, 0, -18, 4, 6, '#ffffff', '#67e8f9', '#0369a1', '#e0f2fe');
       ctx.restore();
     }
     ctx.restore();
   }
 
   function drawHeroZones(ctx, g, time) {
-    if (!g || !Array.isArray(g.heroZones) || !g.heroZones.length) return;
+    if (!g) return;
     const t = safeNum(time, 0);
+    // V8 Skill 2 Hero Domains: 李白【神来之笔】青莲剑阵 & 貂蝉【绽·莲华阵】菱形法阵
+    if (Array.isArray(g.heroDomains) && g.heroDomains.length) {
+      for (let i = 0; i < g.heroDomains.length; i++) {
+        const d = g.heroDomains[i];
+        const ratio = clamp(d.life / (d.maxLife || 2.2), 0, 1);
+        ctx.save();
+        ctx.translate(d.x, d.y);
+        ctx.globalAlpha = Math.min(1, ratio * 1.6);
+        if (d.kind === 'libai_circle') {
+          ctx.rotate(t * 0.8);
+          oval(ctx, 0, 0, d.r, d.r, 'rgba(56, 217, 192, 0.12)', '#38d9c0', 3.4);
+          ctx.setLineDash([14, 8]);
+          oval(ctx, 0, 0, d.r * 0.88, d.r * 0.88, null, '#e0faff', 2);
+          ctx.setLineDash([]);
+          for (let k = 0; k < 6; k++) {
+            const a = (k / 6) * TAU;
+            ctx.save();
+            ctx.rotate(a);
+            shape(ctx, [d.r - 12, -3, d.r + 12, 0, d.r - 12, 3], '#f0fdfa', '#0e7490', 1.2);
+            ctx.restore();
+          }
+        } else if (d.kind === 'diaochan_domain') {
+          // 貂蝉标志性粉紫菱形法阵
+          ctx.rotate(Math.sin(t * 0.6) * 0.08);
+          shape(ctx, [0, -d.r, d.r, 0, 0, d.r, -d.r, 0], 'rgba(244, 114, 182, 0.14)', '#f472b6', 3.2);
+          shape(ctx, [0, -d.r * 0.72, d.r * 0.72, 0, 0, d.r * 0.72, -d.r * 0.72, 0], 'rgba(216, 180, 254, 0.12)', '#fae8ff', 1.8);
+          oval(ctx, 0, 0, d.r * 0.34, d.r * 0.34, null, '#f9a8d4', 1.8);
+          for (let k = 0; k < 4; k++) {
+            const a = k * (Math.PI * 0.5);
+            glint(ctx, Math.cos(a) * d.r, Math.sin(a) * d.r, 9 + Math.sin(t * 8 + k) * 2, '#f9a8d4');
+          }
+        }
+        ctx.restore();
+      }
+    }
+    if (!Array.isArray(g.heroZones) || !g.heroZones.length) return;
     for (let i = 0; i < g.heroZones.length; i++) {
       const z = g.heroZones[i];
       const p = clamp(safeNum(z.progress, 0), 0, 1);
@@ -14979,6 +15143,12 @@ SOFTWARE.
       heroProjectiles: [],
       heroZones: [],
       heroAfterimage: null,
+      skill2Cd: 0,
+      skill2MaxCd: hero.skill2Cd || 6.5,
+      redBuffTimer: 0,
+      blueBuffTimer: 0,
+      wukongHasteTimer: 0,
+      heroDomains: [],
 
       combo: 0,
       comboTimer: 0,
@@ -15251,6 +15421,10 @@ SOFTWARE.
     g.heroProjectiles.length = 0;
     g.heroZones.length = 0;
     g.heroAfterimage = null;
+    g.skill2Cd = 0;
+    g.skill2MaxCd = (GD.HEROES[g.heroId] && GD.HEROES[g.heroId].skill2Cd) || 6.5;
+    g.heroDomains.length = 0;
+    g.wukongHasteTimer = 0;
     g.frostTimer = 3.2;
     g.boomerangTimer = 0;
     g.laserTimer = 0;
@@ -16491,8 +16665,14 @@ SOFTWARE.
     const feverMult = p.feverActive ? 1.35 : 1.0;
     const giantMult = 1 + g.blessings.giant_blade * 0.2;
     const overclock = (meta && meta.upgrades && meta.upgrades.overclock) || 0;
+    const inDiaoDomain = Boolean(
+      g.heroId === 'astral' &&
+      g.heroDomains &&
+      g.heroDomains.some(d => d.kind === 'diaochan_domain' && Math.hypot(p.x - d.x, p.y - d.y) <= d.r)
+    );
     const atkSpd = (1 + g.upgrades.rpm * 0.16) * (1 + overclock * 0.06) *
       (p.feverActive ? 1.38 : 1.0) * (g.burstBuffTimer > 0 ? 1.35 : 1.0) *
+      (inDiaoDomain ? 1.45 : 1.0) *
       (p.synergies.crimson ? 1.16 : 1.0);
     const rangeMult = 1 + g.blessings.giant_blade * 0.15 + Math.min(0.26, Math.max(0, all.length - 1) * 0.05);
     return {
@@ -16685,6 +16865,23 @@ SOFTWARE.
 
     updateHeroProjectiles(g, dt);
     updateHeroZones(g, dt);
+
+    // V8 Skill 2 cooldown & Buff timers & active hero domains
+    if (g.redBuffTimer > 0) g.redBuffTimer = Math.max(0, g.redBuffTimer - dt);
+    if (g.blueBuffTimer > 0) g.blueBuffTimer = Math.max(0, g.blueBuffTimer - dt);
+    if (g.wukongHasteTimer > 0) g.wukongHasteTimer = Math.max(0, g.wukongHasteTimer - dt);
+    const cdRate = (g.blueBuffTimer > 0 ? 1.45 : 1.0) * (1 + ((meta && meta.upgrades && meta.upgrades.overclock) || 0) * 0.08);
+    if (g.skill2Cd > 0) g.skill2Cd = Math.max(0, g.skill2Cd - dt * cdRate);
+    if (g.heroDomains && g.heroDomains.length) {
+      for (let i = g.heroDomains.length - 1; i >= 0; i--) {
+        const d = g.heroDomains[i];
+        d.life -= dt;
+        if (d.kind === 'diaochan_domain' && Math.hypot(p.x - d.x, p.y - d.y) <= d.r) {
+          accelerateDashCharge(g, dt * 0.35);
+        }
+        if (d.life <= 0) g.heroDomains.splice(i, 1);
+      }
+    }
 
     // 王昭君 passive periodic skill: 禁锢寒霜 (frost_prison)
     if (g.heroId === 'frost_maiden') {
@@ -16991,16 +17188,114 @@ SOFTWARE.
     }
   }
 
+  // V8 Active Skill 2 (F / R / #btnSkill2)
+  function tryLaunchSkill2(g) {
+    if (!g || g.state !== 'playing' || (g.skill2Cd || 0) > 0) return false;
+    const p = g.player;
+    const hero = GD.HEROES[g.heroId] || GD.HEROES.gale;
+    const loadout = computeHeroLoadout(g);
+    g.skill2MaxCd = hero.skill2Cd || 6.5;
+    g.skill2Cd = g.skill2MaxCd;
+    g.shake = Math.max(g.shake, 5.5);
+
+    if (g.heroId === 'gale') {
+      // 李白【神来之笔】：青莲剑阵画圈清弹破甲减速 + 0.5s不可选中
+      p.invuln = Math.max(p.invuln, 0.5);
+      g.heroDomains.push({ kind: 'libai_circle', x: p.x, y: p.y, r: 132, life: 2.2, maxLife: 2.2 });
+      for (let i = g.enemyProjectiles.length - 1; i >= 0; i--) {
+        if (Math.hypot(g.enemyProjectiles[i].x - p.x, g.enemyProjectiles[i].y - p.y) <= 140) {
+          g.enemyProjectiles.splice(i, 1);
+        }
+      }
+      AudioBus.play('bladeWave');
+      VFXBus.explosion(g.vfxState, p.x, p.y, 132, '#38d9c0');
+      VFXBus.popup(g.vfxState, p.x, p.y - 44, '神来之笔!', '#67e8f9', 1.24, true);
+      for (let i = g.enemies.length - 1; i >= 0; i--) {
+        const e = g.enemies[i];
+        if (!isAlive(e) || Math.hypot(e.x - p.x, e.y - p.y) > 132 + e.r) continue;
+        e.armorShred = Math.max(e.armorShred || 0, 4.0);
+        e.frozen = Math.max(e.frozen || 0, 1.5);
+        damageEnemy(g, e, Math.round(loadout.atkDmg * 1.9), { weaponCfg: GD.WEAPONS.saw, isTruePierce: true, isCrit: true, slotKey: 'skill2' });
+      }
+    } else if (g.heroId === 'magma') {
+      // 孙悟空【斗战冲锋】：+2金甲 + 2.5s移速 + 前方暴击重砸眩晕
+      p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + 2);
+      g.wukongHasteTimer = 2.5;
+      const aim = p.facingAngle || 0;
+      const sx = clamp(p.x + Math.cos(aim) * 112, -WORLD_HALF + 28, WORLD_HALF - 28);
+      const sy = clamp(p.y + Math.sin(aim) * 112, -WORLD_HALF + 28, WORLD_HALF - 28);
+      g.heroSlashes.push({ kind: 'staff_slam', x: p.x, y: p.y, sx, sy, angle: aim, radius: 155, slamR: 86, life: 0.36, maxLife: 0.36 });
+      AudioBus.play('boomShroom');
+      VFXBus.explosion(g.vfxState, sx, sy, 86, '#fbbf24');
+      VFXBus.popup(g.vfxState, p.x, p.y - 44, '斗战冲锋 · 金甲+2!', '#fde047', 1.24, true);
+      for (let i = g.enemies.length - 1; i >= 0; i--) {
+        const e = g.enemies[i];
+        if (!isAlive(e) || Math.hypot(e.x - sx, e.y - sy) > 86 + e.r) continue;
+        if (!e.isBoss) e.stunTimer = Math.max(e.stunTimer || 0, 0.9);
+        damageEnemy(g, e, Math.round(loadout.atkDmg * 2.2), { weaponCfg: GD.WEAPONS.drill, isCrit: true, isTruePierce: true, slotKey: 'skill2' });
+      }
+    } else if (g.heroId === 'astral') {
+      // 貂蝉【绽·莲华阵】：展开粉紫菱形法阵 + 齐射6枚追踪莲瓣
+      g.heroDomains.push({ kind: 'diaochan_domain', x: p.x, y: p.y, r: 138, life: 4.5, maxLife: 4.5 });
+      AudioBus.play('boomerangThrow');
+      VFXBus.explosion(g.vfxState, p.x, p.y, 128, '#f472b6');
+      VFXBus.popup(g.vfxState, p.x, p.y - 44, '绽·莲华阵!', '#f9a8d4', 1.24, true);
+      const petalDmg = Math.round(loadout.atkDmg * 0.95);
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const tgt = findHeroAimTarget(g, 360, true);
+        g.heroProjectiles.push({
+          kind: 'lotus_petal',
+          x: p.x + Math.cos(a) * 16,
+          y: p.y + Math.sin(a) * 16,
+          vx: Math.cos(a) * 340,
+          vy: Math.sin(a) * 340,
+          r: 8,
+          angle: a,
+          dmg: petalDmg,
+          targetUid: tgt ? tgt.uid : null,
+          life: 1.35,
+          maxLife: 1.35,
+          hitIds: new Set()
+        });
+      }
+    } else {
+      // 王昭君【禁锢寒霜】：在敌群召唤双联六芒冰晶法阵
+      AudioBus.play('shatterCrystal');
+      VFXBus.popup(g.vfxState, p.x, p.y - 44, '禁锢寒霜 · 双阵!', '#bae6fd', 1.24, true);
+      const t1 = findHeroAimTarget(g, 300, true);
+      const bx = t1 ? t1.x : p.x + Math.cos(p.facingAngle || 0) * 120;
+      const by = t1 ? t1.y : p.y + Math.sin(p.facingAngle || 0) * 120;
+      const offs = [[-36, -12], [44, 24]];
+      for (let k = 0; k < 2; k++) {
+        g.heroZones.push({
+          kind: 'frost_prison',
+          x: clamp(bx + offs[k][0], -WORLD_HALF + 50, WORLD_HALF - 50),
+          y: clamp(by + offs[k][1], -WORLD_HALF + 50, WORLD_HALF - 50),
+          r: 78,
+          elapsed: 0,
+          delay: 0.45,
+          progress: 0,
+          dmg: Math.round(loadout.atkDmg * 2.15)
+        });
+      }
+    }
+    gainBurstEnergy(g, 8);
+    updateHUD(g);
+    return true;
+  }
+
   // V6 Burst Energy & Elemental Burst (Q Skill)
   function gainBurstEnergy(g, amount) {
     if (!g || g.state !== 'playing' || amount <= 0) return;
     const prev = g.burstEnergy || 0;
     const star = (meta && meta.heroConstellation && meta.heroConstellation[g.heroId]) || 0;
     const overclock = (meta && meta.upgrades && meta.upgrades.overclock) || 0;
-    const mult = (1 + overclock * 0.09) * (1 + star * 0.08);
+    const blueMult = g.blueBuffTimer > 0 ? 1.35 : 1.0;
+    const mult = (1 + overclock * 0.09) * (1 + star * 0.08) * blueMult;
     g.burstEnergy = Math.min(100, prev + amount * mult);
     if (prev < 100 && g.burstEnergy >= 100) {
-      VFXBus.popup(g.vfxState, g.player.x, g.player.y - 52, '元素爆发就绪 [Q]!', '#fde047', 1.22, true);
+      VFXBus.popup(g.vfxState, g.player.x, g.player.y - 52, '大招就绪 [Q]!', '#fde047', 1.22, true);
     }
   }
 
@@ -17861,6 +18156,13 @@ SOFTWARE.
       }
     }
 
+    // V8 Red Buff passive bonus (+25% burn dmg & slow)
+    if (g.redBuffTimer > 0 && !opts?.skipReaction && !opts?.isRedBonus) {
+      dmg = Math.round(dmg * 1.25);
+      e.frozen = Math.max(e.frozen || 0, 0.9);
+      e.burning = Math.max(e.burning || 0, 1.5);
+    }
+
     dmg = Math.max(1, Math.round(dmg));
     if (e.isBoss) {
       const heat = e.impactHeat / (e.maxHp * 0.016);
@@ -17913,6 +18215,14 @@ SOFTWARE.
     if (killed) {
       g.stats.monstersSlain++;
       gainBurstEnergy(g, e.isBoss ? 35 : e.isElite ? 12 : 4.5);
+      // V8 Real Honor of Kings Blue/Red Buff drops!
+      if (e.type === 'mage') {
+        g.blueBuffTimer = 12.0;
+        VFXBus.popup(g.vfxState, g.player.x, g.player.y - 54, '蓝Buff · 减CD+回能!', '#38bdf8', 1.24, true);
+      } else if (e.type === 'shaman') {
+        g.redBuffTimer = 12.0;
+        VFXBus.popup(g.vfxState, g.player.x, g.player.y - 54, '红Buff · 灼烧+减速!', '#fb7185', 1.24, true);
+      }
       harvestWithVamp(g, e.x, e.y);
 
       if (!opts?.skipSplash && (e.burning > 0 || (wCfg && wCfg.id === 'flame') || g.blessings.fire_splash > 0)) {
@@ -18093,7 +18403,8 @@ SOFTWARE.
     if (g.dashCharges < g.maxDashCharges) {
       const baseRechargeTime = Math.max(2.6, 4.5 - g.upgrades.dash * 0.36);
       const blessingRate = 1 + g.blessings.rapid_charge * 0.28;
-      g.dashCharges = Math.min(g.maxDashCharges, g.dashCharges + (dt / baseRechargeTime) * blessingRate * (1 + meta.upgrades.overclock * 0.09));
+      const blueDashMult = g.blueBuffTimer > 0 ? 1.25 : 1.0;
+      g.dashCharges = Math.min(g.maxDashCharges, g.dashCharges + (dt / baseRechargeTime) * blessingRate * blueDashMult * (1 + meta.upgrades.overclock * 0.09));
     }
 
     if (g.hitCooldowns.size > 0) {
@@ -18106,7 +18417,7 @@ SOFTWARE.
 
     // Movement & Comet Cyclone Dash
     const feverSpdMult = p.feverActive ? 1.22 : 1.0;
-    const baseMoveSpeed = 198 * feverSpdMult;
+    const baseMoveSpeed = 198 * feverSpdMult * (g.wukongHasteTimer > 0 ? 1.24 : 1.0);
 
     if (p.dashing) {
       p.dashTimer -= dt;
@@ -19184,6 +19495,8 @@ SOFTWARE.
     g.heroProjectiles.length = 0;
     g.heroZones.length = 0;
     g.heroAfterimage = null;
+    g.heroDomains.length = 0;
+    g.skill2Cd = 0;
     g.harvestZone = null;
     g.weaponShrine = null;
 
@@ -19884,14 +20197,24 @@ SOFTWARE.
       }
     }
 
+    const curHero = GD.HEROES[g.heroId] || GD.HEROES.gale;
     if (dom.btnDash && dom.btnDashBadge) {
       dom.btnDashBadge.textContent = `×${fullBars}`;
       dom.btnDash.style.opacity = fullBars >= 1 ? '1' : '0.55';
     }
+    if (dom.btnDashLabel) dom.btnDashLabel.textContent = curHero.skill1Name || '一技能';
+    if (dom.btnSkill2 && dom.btnSkill2Badge) {
+      const cd = g.skill2Cd || 0;
+      const ready = cd <= 0.05;
+      dom.btnSkill2.classList.toggle('is-ready', ready);
+      dom.btnSkill2Badge.textContent = ready ? 'F' : `${cd.toFixed(1)}s`;
+    }
+    if (dom.btnSkill2Label) dom.btnSkill2Label.textContent = curHero.skill2Name || '二技能';
+    if (dom.btnBurstLabel) dom.btnBurstLabel.textContent = curHero.burstName || '大招';
     if (dom.btnBurst && dom.btnBurstBadge) {
       const energy = Math.floor(clamp(g.burstEnergy || 0, 0, 100));
       const ready = energy >= 100;
-      dom.btnBurstBadge.textContent = ready ? 'Q 爆发' : `${energy}%`;
+      dom.btnBurstBadge.textContent = ready ? 'Q' : `${energy}%`;
       dom.btnBurst.classList.toggle('is-ready', ready);
       dom.btnBurst.style.opacity = ready ? '1' : '0.72';
       dom.btnBurst.style.setProperty?.('--burst-pct', `${energy}%`);
@@ -20864,6 +21187,10 @@ SOFTWARE.
         e.preventDefault();
         AudioBus.init();
         tryLaunchElementalBurst(game);
+      } else if ((e.code === 'KeyF' || e.code === 'KeyR') && game && game.state === 'playing') {
+        e.preventDefault();
+        AudioBus.init();
+        tryLaunchSkill2(game);
       }
     });
 
@@ -20887,6 +21214,16 @@ SOFTWARE.
         e.stopPropagation();
         AudioBus.init();
         tryLaunchElementalBurst(game);
+      });
+    }
+    if (dom.btnSkill2) {
+      dom.btnSkill2.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+      });
+      dom.btnSkill2.addEventListener('click', (e) => {
+        e.stopPropagation();
+        AudioBus.init();
+        tryLaunchSkill2(game);
       });
     }
 
@@ -21171,7 +21508,7 @@ SOFTWARE.
 
     for (const id of ['startCoreCount', 'metaCoreCount', 'btnOpenSanctuary', 'btnEndToSanctuary', 'btnCloseSanctuary',
       'sanctuaryOverlay', 'metaSlotCards', 'metaTalentCards', 'armoryGrid', 'endCoreReward', 'btnRerollDraft', 'wsStageMilestone',
-      'hudDifficultyTag', 'btnBurst', 'btnBurstBadge', 'heroSanctuaryGrid']) {
+      'hudDifficultyTag', 'btnBurst', 'btnBurstBadge', 'btnBurstLabel', 'btnSkill2', 'btnSkill2Badge', 'btnSkill2Label', 'btnDashLabel', 'heroSanctuaryGrid']) {
       dom[id] = document.getElementById(id);
     }
     hydrateStaticArtIcons();
@@ -21206,6 +21543,7 @@ SOFTWARE.
     updateHeroProjectiles,
     updateHeroZones,
     computeHeroLoadout,
+    tryLaunchSkill2,
     getGame: () => game,
     setMeta: (m) => { meta = m; }
   };
