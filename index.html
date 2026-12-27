@@ -2405,7 +2405,7 @@ SOFTWARE.
       <!-- Bottom-Left Dynamic Control Hint -->
       <div id="controlHint" class="absolute bottom-3 left-3 right-28 pointer-events-none z-10">
         <div class="inline-block px-2.5 py-1.5 rounded-xl backdrop-blur-sm border border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-snug">
-          拖动或 WASD 移动<br><b>松手、双击或空格冲锋</b>
+          拖动/WASD 移动自动施展英雄绝技<br><b>松手/空格冲锋切弹 · Q 键爆发</b>
         </div>
       </div>
 
@@ -2465,8 +2465,8 @@ SOFTWARE.
           <div id="heroSelectRow" role="group" aria-label="选择出战英雄"></div>
           <p id="heroDescription" aria-live="polite"></p>
           <div class="intro-guide">
-            <p><b>拖动/WASD</b> 移动 · <b>松手/空格</b> 冲锋切弹 · <b>Q 键</b> 元素爆发</p>
-            <p>五维元素反应爆发 · 同款升阶 <b>Lv.5 终极觉醒</b></p>
+            <p><b>拖动/WASD</b> 移动自动施展英雄绝技 · <b>松手/空格</b> 冲锋切弹 · <b>Q 键</b> 爆发</p>
+            <p>四位王者专属普攻与大招 · 神兵赋能 <b>Lv.5 终极觉醒</b></p>
           </div>
           <button id="btnOpenSanctuary" type="button" class="sanctuary-entry-btn">
             <span class="sanctuary-entry-label">
@@ -2653,7 +2653,7 @@ SOFTWARE.
                 <circle cx="12" cy="12" r="2.3" fill="#0f172a" stroke="#fde68a" stroke-width="1.3"/>
               </svg>
             </span>
-            <span>双环齿轮改装工坊</span>
+            <span>英雄神兵锻造工坊</span>
           </div>
           <div class="text-xs text-[var(--muted-foreground)]">同款神兵购入直升 <b>Lv.1 → Lv.5</b> · Lv.3 进阶 / Lv.5 终极觉醒</div>
           <div id="wsStageMilestone" class="ws-milestone-pill">
@@ -2685,7 +2685,7 @@ SOFTWARE.
                   <path d="M19 12a7 7 0 1 1-2.1-5" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
                   <path d="M17.2 3.8v4.1h-4.1" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <span>内环刀阵（顺时针高频）</span>
+                <span>主战神兵槽（核心普攻增幅）</span>
               </span>
               <span id="wsInnerCount" class="font-mono text-[var(--muted-foreground)]">1 / 2 槽位</span>
             </div>
@@ -2699,7 +2699,7 @@ SOFTWARE.
                   <path d="M5 12a7 7 0 1 0 2.1-5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
                   <path d="M6.8 3.8v4.1h4.1" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <span>外环刀阵（逆时针大范围）</span>
+                <span>辅战法宝槽（技能特效协同）</span>
               </span>
               <span id="wsOuterCount" class="font-mono text-[var(--muted-foreground)]">0 / 0 槽位</span>
             </div>
@@ -2757,14 +2757,14 @@ SOFTWARE.
                 <path d="M19 12a7 7 0 1 1-2.1-5" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
                 <path d="M17.2 3.8v4.1h-4.1" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span>内环</span>
+              <span>主战</span>
             </button>
             <button id="btnTargetOuter" type="button" class="btn-ws-inline px-2.5 py-1 rounded-lg font-bold border border-[var(--border)] transition">
               <svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M5 12a7 7 0 1 0 2.1-5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
                 <path d="M6.8 3.8v4.1h4.1" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span>外环</span>
+              <span>辅战</span>
             </button>
           </div>
           <div class="shop-actions">
@@ -3064,7 +3064,9 @@ SOFTWARE.
       iconKey: 'hero_gale',
       starterUnlocked: true,
       tag: '青莲剑仙',
-      desc: '转速+15%，冲锋4连斩返能；大招【青莲剑歌】聚拢兵线与掉落并引爆扩散',
+      attackStyleName: '三段青莲剑弧 · 4印飞剑齐射',
+      signatureWeaponId: 'saw',
+      desc: '挥出三段青莲剑弧连斩，4印齐射穿刺飞剑；冲锋留醉影回斩；大招【青莲剑歌】',
       burstName: '青莲剑歌',
       burstDesc: '青莲剑气化作风眼聚拢敌群与掉落并引爆扩散',
       startInner: [{ id: 'saw', level: 2 }],
@@ -3080,7 +3082,9 @@ SOFTWARE.
       iconKey: 'hero_magma',
       starterUnlocked: true,
       tag: '齐天大圣',
-      desc: '开局激活【爆裂伐木】，岩甲+2，爆炸灼烧+25%；大招【如意金箍】震晕群敌',
+      attackStyleName: '如意金箍棒 · 横扫与擎天重砸',
+      signatureWeaponId: 'drill',
+      desc: '金箍棒横扫千军，第3击擎天重砸必暴击震晕；冲锋重置重砸；大招【如意金箍】',
       burstName: '如意金箍',
       burstDesc: '金箍棒坠地砸晕敌群、震碎晶矿并赐予3层金甲',
       startInner: [{ id: 'flame', level: 1 }, { id: 'drill', level: 1 }],
@@ -3096,7 +3100,9 @@ SOFTWARE.
       iconKey: 'hero_astral',
       starterUnlocked: true,
       tag: '绝世舞姬',
-      desc: '额外+1外环先导槽！开局激活【超导雷狱】；大招【绽·风华】清弹并雷电超频',
+      attackStyleName: '落红雨花球 · 4层花印真伤',
+      signatureWeaponId: 'thunder',
+      desc: '远程抛射往返花球与追踪莲瓣，叠满4层花印真伤爆破减CD；大招【绽·风华】',
       burstName: '绽·风华',
       burstDesc: '全屏莲华雷光斩击清弹幕并进入5秒超频舞态',
       startInner: [{ id: 'thunder', level: 1 }],
@@ -3115,7 +3121,9 @@ SOFTWARE.
       metaUnlockCost: 18,
       unlockHint: '通关第3章免费解锁 或 18星核祈愿解锁',
       tag: '冰雪之华',
-      desc: '元素反应伤害+30%，开局携带Lv.2雾切霜华刃；大招【凛冬已至】冻结全场',
+      attackStyleName: '冰锥齐射 · 禁锢寒霜冰阵',
+      signatureWeaponId: 'frost',
+      desc: '远程齐射穿透冰锥，周期降下禁锢寒霜冰阵冻结碎冰；破盾冰爆；大招【凛冬已至】',
       burstName: '凛冬已至',
       burstDesc: '降下漫天寒霜莲华冻结敌群并处决低血小兵野怪',
       startInner: [{ id: 'frost', level: 2 }],
@@ -3469,9 +3477,9 @@ SOFTWARE.
       id: 'giant_blade',
       iconKey: 'bls_giant_blade',
       rarity: 'legendary',
-      name: '巨神兵刃',
+      name: '巨神兵锋',
       color: '#f43f5e',
-      desc: '双环刀阵半径与武器尺寸 +15%，所有武器伤害 +20%'
+      desc: '英雄攻击范围与法宝尺寸 +15%，全技能伤害 +20%'
     }
   ];
 
@@ -3545,8 +3553,8 @@ SOFTWARE.
     {
       id: 'rpm',
       iconKey: 'chassis_rpm',
-      name: '星轨发条增压',
-      desc: '本局内外刀环旋转切割速度 +20%',
+      name: '攻速与法宝增压',
+      desc: '英雄普攻频率与神兵触发速度 +20%',
       baseWood: 18,
       baseCrystal: 0,
       maxLv: 5
@@ -10235,6 +10243,21 @@ SOFTWARE.
       drawVectorGlyph(ctx, 'goblin', ex, ey - er - 16 + Math.sin(t * 7) * 2.5, 7.2, '#facc15');
     }
 
+    // 7. 貂蝉 Lotus Marks (1..3 glowing rose-pink petals above target)
+    if (enemy.lotusMarks > 0) {
+      const mCount = Math.min(4, Math.floor(enemy.lotusMarks));
+      const my = (isBoss ? ey - er * 1.42 - 36 : headTop - (enemy.isElite ? 34 : 20));
+      const gap = 9;
+      const sx = ex - ((mCount - 1) * gap) * 0.5;
+      for (let m = 0; m < mCount; m++) {
+        ctx.save();
+        ctx.translate(sx + m * gap, my);
+        ctx.rotate(Math.sin(t * 5 + m) * 0.15);
+        shape(ctx, [0, -4.5, 3.2, 0, 0, 4.5, -3.2, 0], '#f472b6', '#fff1f2', 1.1);
+        ctx.restore();
+      }
+    }
+
     ctx.restore();
   }
 
@@ -12350,6 +12373,257 @@ SOFTWARE.
     }
   }
 
+  function drawHeroWeaponStance(ctx, player, px, py, facing, t, feverActive, dashing, gState) {
+    const heroId = player.heroId || 'gale';
+    const allWeapons = [...(player.innerWeapons || []), ...(player.outerWeapons || [])];
+    const wCount = allWeapons.length;
+
+    // Subtle non-spinning relic sockets gently hovering behind the hero (NO circular spinning blade rings!)
+    if (wCount > 0) {
+      for (let i = 0; i < wCount; i++) {
+        const w = allWeapons[i];
+        const wCfg = window.GameData?.WEAPONS?.[w.id];
+        if (!wCfg) continue;
+        const bob = Math.sin(t * 2.8 + i * 1.4) * 3;
+        let rx, ry;
+        if (heroId === 'gale') {
+          // 李白: Graceful half-moon Sword Case arc behind shoulders
+          const span = Math.min(1.6, Math.max(0.5, (wCount - 1) * 0.42));
+          const a = -Math.PI * 0.5 + (wCount === 1 ? 0 : (i / (wCount - 1) - 0.5) * span);
+          rx = px + Math.cos(a) * 38;
+          ry = py - 8 + Math.sin(a) * 28 + bob;
+        } else if (heroId === 'magma') {
+          // 孙悟空: Floating golden war talismans flanking shoulders
+          const side = i % 2 === 0 ? -1 : 1;
+          const row = Math.floor(i / 2);
+          rx = px + side * (32 + row * 12);
+          ry = py - 12 + row * 16 + bob;
+        } else if (heroId === 'astral') {
+          // 貂蝉: Graceful swaying lotus lanterns beside dancer sleeves
+          const spread = (i - (wCount - 1) * 0.5) * 22;
+          rx = px + spread + Math.sin(t * 2.2 + i) * 3;
+          ry = py + 12 + Math.abs(spread) * 0.14 + bob;
+        } else {
+          // 王昭君: Fixed points along her frost crystal snowflake halo
+          const a = -Math.PI * 0.5 + (i / wCount) * TAU;
+          rx = px + Math.cos(a) * 40;
+          ry = py - 6 + Math.sin(a) * 24 + bob * 0.7;
+        }
+        ctx.save();
+        ctx.translate(rx, ry);
+        const col = wCfg.trailColor || '#fde047';
+        oval(ctx, 0, 0, 8.5, 8.5, 'rgba(9, 15, 29, 0.78)', col, 1.5);
+        oval(ctx, 0, 0, 4.2, 4.2, col, '#ffffff', 0.8);
+        ctx.restore();
+      }
+    }
+
+    // Hero signature held weapon silhouette
+    ctx.save();
+    ctx.translate(px, py - 2);
+    if (heroId === 'gale') {
+      // 李白: Drawn gleaming Qinglian sword pointing along aim + 0..4 sword marks!
+      ctx.save();
+      ctx.rotate(facing);
+      shape(ctx, [12, -1.8, 36, -1.8, 41, 0, 36, 1.8, 12, 1.8], '#e0faff', '#0e7490', 1.3);
+      shape(ctx, [10, -5, 13, -5, 13, 5, 10, 5], '#fde047', '#78350f', 1.2);
+      ctx.restore();
+      const marks = safeNum(gState?.swordMarks, 0);
+      for (let m = 0; m < marks; m++) {
+        const ma = -Math.PI * 0.85 + m * 0.55;
+        ctx.save();
+        ctx.translate(Math.cos(ma) * 26, -10 + Math.sin(ma) * 20);
+        ctx.rotate(ma + Math.PI * 0.5);
+        shape(ctx, [0, -7, 2.6, 0, 0, 5, -2.6, 0], '#67e8f9', '#ffffff', 1);
+        ctx.restore();
+      }
+    } else if (heroId === 'magma') {
+      // 孙悟空: Iconic red-gold Ruyi Jingu Bang (如意金箍棒) resting/ready across stance
+      ctx.save();
+      ctx.rotate(facing + (dashing ? 0 : -0.45 + Math.sin(t * 3.5) * 0.08));
+      shape(ctx, [-26, -2.6, 28, -2.6, 28, 2.6, -26, 2.6], '#b91c1c', '#450a0a', 1.3);
+      shape(ctx, [-30, -3.6, -21, -3.6, -21, 3.6, -30, 3.6], '#fde047', '#78350f', 1.2);
+      shape(ctx, [21, -3.6, 30, -3.6, 30, 3.6, 21, 3.6], '#fde047', '#78350f', 1.2);
+      ctx.restore();
+    } else if (heroId === 'astral') {
+      // 貂蝉: Gentle drifting rose-violet lotus aura petals
+      for (let k = 0; k < 3; k++) {
+        const pa = t * 1.4 + k * (TAU / 3);
+        ctx.save();
+        ctx.translate(Math.cos(pa) * 28, Math.sin(pa) * 18);
+        ctx.rotate(pa + 0.6);
+        shape(ctx, [0, -5, 3, 0, 0, 5, -3, 0], '#f9a8d4', '#a855f7', 1);
+        ctx.restore();
+      }
+    } else {
+      // 王昭君: Radiant crystal snowflake halo behind her
+      ctx.save();
+      ctx.translate(0, -6);
+      ctx.rotate(t * 0.35);
+      ctx.globalAlpha = feverActive ? 0.9 : 0.58;
+      icoSnowflake(ctx, 0, 0, 28, '#bae6fd', '#ffffff');
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawHeroZones(ctx, g, time) {
+    if (!g || !Array.isArray(g.heroZones) || !g.heroZones.length) return;
+    const t = safeNum(time, 0);
+    for (let i = 0; i < g.heroZones.length; i++) {
+      const z = g.heroZones[i];
+      const p = clamp(safeNum(z.progress, 0), 0, 1);
+      ctx.save();
+      ctx.translate(z.x, z.y);
+      ctx.rotate(t * 0.7);
+      oval(ctx, 0, 0, z.r, z.r, 'rgba(103, 232, 249, 0.14)', '#0284c7', 3);
+      oval(ctx, 0, 0, z.r * (0.2 + 0.8 * p), z.r * (0.2 + 0.8 * p), 'rgba(186, 230, 253, 0.22)', '#e0f2fe', 2);
+      icoSnowflake(ctx, 0, 0, z.r * 0.72, 'rgba(186, 230, 253, 0.6)', '#ffffff');
+      ctx.restore();
+    }
+  }
+
+  function drawHeroAttacks(ctx, g, time) {
+    if (!g) return;
+    const t = safeNum(time, 0);
+
+    // 1. 李白醉影残像 (Drunken Afterimage)
+    if (g.heroAfterimage && g.heroAfterimage.life > 0) {
+      const a = clamp(g.heroAfterimage.life / (g.heroAfterimage.maxLife || 0.72), 0, 1);
+      ctx.save();
+      ctx.globalAlpha = a * 0.68;
+      ctx.translate(g.heroAfterimage.x, g.heroAfterimage.y - 10);
+      oval(ctx, 0, 8, 16, 22, 'rgba(56, 217, 192, 0.35)', '#67e8f9', 1.8);
+      ctx.scale(0.8, 0.8);
+      drawTrialFigure(ctx, 'hero_gale', false, 0, 0, 0, true);
+      ctx.restore();
+    }
+
+    // 2. Hero Slashes (sword arcs, staff sweeps/slams, shadow recall lines, lotus bursts)
+    const slashes = g.heroSlashes || [];
+    for (let i = 0; i < slashes.length; i++) {
+      const s = slashes[i];
+      const ratio = clamp(s.life / (s.maxLife || 0.25), 0, 1);
+      ctx.save();
+      if (s.kind === 'sword_slash') {
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.angle);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = ratio * 0.92;
+        const span = s.step === 2 ? 1.45 : 1.15;
+        ctx.beginPath();
+        ctx.arc(0, 0, s.radius, -span, span);
+        ctx.strokeStyle = '#38d9c0';
+        ctx.lineWidth = s.step === 2 ? 18 : 13;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, s.radius * 0.94, -span * 0.9, span * 0.9);
+        ctx.strokeStyle = '#f0fdfa';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+        if (s.step === 2) {
+          ctx.beginPath();
+          ctx.arc(0, 0, s.radius * 0.72, -span * 0.75, span * 0.75);
+          ctx.strokeStyle = '#67e8f9';
+          ctx.lineWidth = 7;
+          ctx.stroke();
+        }
+      } else if (s.kind === 'shadow_line') {
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = ratio;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.tx, s.ty);
+        ctx.strokeStyle = '#38d9c0';
+        ctx.lineWidth = 22 * ratio;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 7 * ratio;
+        ctx.stroke();
+      } else if (s.kind === 'staff_sweep') {
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.angle);
+        ctx.globalAlpha = ratio * 0.9;
+        const span = 1.25;
+        ctx.beginPath();
+        ctx.arc(0, 0, s.radius, -span, span);
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 18 * ratio + 4;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, s.radius * 0.98, -span * 0.92, span * 0.92);
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 7 * ratio + 2;
+        ctx.stroke();
+      } else if (s.kind === 'staff_slam') {
+        ctx.globalAlpha = ratio;
+        // Extended giant golden cudgel from hero to impact point
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.sx, s.sy);
+        ctx.strokeStyle = '#b91c1c';
+        ctx.lineWidth = 16;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 7;
+        ctx.stroke();
+        // Ground golden shock ring
+        oval(ctx, s.sx, s.sy, s.slamR * (1.12 - ratio * 0.3), s.slamR * (1.12 - ratio * 0.3), 'rgba(251, 191, 36, 0.22)', '#fde047', 4.5);
+      } else if (s.kind === 'lotus_burst') {
+        ctx.translate(s.x, s.y);
+        ctx.globalAlpha = ratio;
+        const rr = s.radius * (1.15 - ratio * 0.45);
+        oval(ctx, 0, 0, rr, rr, 'rgba(244, 114, 182, 0.20)', '#f9a8d4', 4);
+        for (let k = 0; k < 6; k++) {
+          ctx.save();
+          ctx.rotate(k * (TAU / 6) + (1 - ratio) * 1.2);
+          shape(ctx, [0, -rr * 0.2, rr * 0.22, -rr * 0.65, 0, -rr, -rr * 0.22, -rr * 0.65], 'rgba(249, 168, 212, 0.45)', '#f472b6', 1.6);
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 3. Hero Projectiles (flying swords, returning lotus orbs, homing petals, ice shards)
+    const projs = g.heroProjectiles || [];
+    for (let i = 0; i < projs.length; i++) {
+      const pr = projs[i];
+      ctx.save();
+      ctx.translate(pr.x, pr.y);
+      ctx.rotate(pr.angle || 0);
+      if (pr.kind === 'sword') {
+        // 李白青莲飞剑
+        shape(ctx, [-26, 0, 4, -3.5, 16, 0, 4, 3.5], 'rgba(103, 232, 249, 0.55)');
+        shape(ctx, [-12, -2.5, 14, -2.5, 22, 0, 14, 2.5, -12, 2.5], '#e0faff', '#0891b2', 1.6);
+        shape(ctx, [-8, -6, -5, -6, -5, 6, -8, 6], '#fde047', '#78350f', 1.1);
+      } else if (pr.kind === 'lotus_orb') {
+        // 貂蝉落红雨往返花球
+        ctx.rotate(t * 9);
+        backlight(ctx, 20, '#f472b6', 0.75);
+        for (let k = 0; k < 6; k++) {
+          ctx.save();
+          ctx.rotate(k * (TAU / 6));
+          shape(ctx, [0, 0, 6, -9, 0, -16, -6, -9], '#f9a8d4', '#a855f7', 1.3);
+          ctx.restore();
+        }
+        oval(ctx, 0, 0, 6.2, 6.2, '#ffffff', '#e879f9', 1.8);
+      } else if (pr.kind === 'lotus_petal') {
+        shape(ctx, [-12, 0, 0, -5, 11, 0, 0, 5], '#f472b6', '#fff1f2', 1.4);
+        shape(ctx, [-5, 0, 2, -2.2, 7, 0, 2, 2.2], '#ffffff');
+      } else if (pr.kind === 'ice_shard') {
+        // 王昭君穿透冰锥
+        shape(ctx, [-20, 0, 0, -3.5, 0, 3.5], 'rgba(103, 232, 249, 0.45)');
+        shape(ctx, [-10, -4.5, 14, 0, -10, 4.5, -6, 0], '#bae6fd', '#0284c7', 1.6);
+        shape(ctx, [-6, -2, 10, 0, -6, 2], '#ffffff');
+      }
+      ctx.restore();
+    }
+  }
+
   function drawPlayerAndRings(ctx, player, time, vfxState) {
     if (!player) return;
     initArt();
@@ -12416,33 +12690,8 @@ SOFTWARE.
       ctx.restore();
     }
 
-    // 2. Dual Counter-Rotating Weapon Rings + Additive Slash Ribbons!
-    drawWeaponRingLayer(
-      ctx,
-      px,
-      py,
-      effOuterR,
-      safeNum(player.outerAngle, -t * 2.5),
-      player.outerWeapons || [],
-      -1,
-      t,
-      feverActive,
-      dashing,
-      interRingSpan
-    );
-    drawWeaponRingLayer(
-      ctx,
-      px,
-      py,
-      effInnerR,
-      safeNum(player.innerAngle, t * 4.0),
-      player.innerWeapons || [],
-      1,
-      t,
-      feverActive,
-      dashing,
-      interRingSpan
-    );
+    // 2. V7 Non-Spinning Hero-Specific Weapon Stance & Calm Floating Weapon Relics!
+    drawHeroWeaponStance(ctx, player, px, py, facing, t, feverActive, dashing, vfxState);
 
     // Hurt invulnerability blink (never blink invisible during dash!)
     if (!dashing && invuln > 0 && Math.floor(t * 22) % 2 === 0) {
@@ -13151,7 +13400,7 @@ SOFTWARE.
 
     drawResonanceLinks(ctx, cx, cy, innerR, outerR, t, synergies);
 
-    // Render live rotating Hero + Inner CW & Outer CCW Rings!
+    // Render live Hero in signature non-spinning weapon stance!
     drawPlayerAndRings(
       ctx,
       {
@@ -13175,7 +13424,8 @@ SOFTWARE.
         innerWeapons: innerArr,
         outerWeapons: outerArr
       },
-      t
+      t,
+      { swordMarks: heroId === 'gale' ? 3 : 0 }
     );
 
     ctx.restore();
@@ -14426,6 +14676,8 @@ SOFTWARE.
     drawProp: drawProp,
     drawEnemy: drawEnemy,
     drawEnemyProjectiles: drawEnemyProjectiles,
+    drawHeroZones: drawHeroZones,
+    drawHeroAttacks: drawHeroAttacks,
     drawPlayerAndRings: drawPlayerAndRings,
     drawScreenOverlay: drawScreenOverlay,
     drawChassisPreview: drawChassisPreview
@@ -14718,6 +14970,15 @@ SOFTWARE.
       crystallizeCount: 0,
       eliteSpawned: false,
       endlessAffix: null,
+      heroAttackTimer: 0.12,
+      heroComboStep: 0,
+      heroSpecialTimer: 1.8,
+      heroEnchantIdx: 0,
+      swordMarks: 0,
+      heroSlashes: [],
+      heroProjectiles: [],
+      heroZones: [],
+      heroAfterimage: null,
 
       combo: 0,
       comboTimer: 0,
@@ -14982,6 +15243,14 @@ SOFTWARE.
     g.burstBoltTimer = 0;
     g.eliteSpawned = false;
     g.endlessAffix = g.waveCfg.affix || null;
+    g.heroAttackTimer = 0.12;
+    g.heroComboStep = 0;
+    g.heroSpecialTimer = 1.8;
+    g.swordMarks = 0;
+    g.heroSlashes.length = 0;
+    g.heroProjectiles.length = 0;
+    g.heroZones.length = 0;
+    g.heroAfterimage = null;
     g.frostTimer = 3.2;
     g.boomerangTimer = 0;
     g.laserTimer = 0;
@@ -16149,6 +16418,30 @@ SOFTWARE.
     p.dashRefunded = false;
 
     launchDashSkills(g, ang);
+    if (g.heroId === 'gale') {
+      g.heroAfterimage = { x: p.x, y: p.y, life: 0.72, maxLife: 0.72 };
+    } else if (g.heroId === 'astral') {
+      const loadout = computeHeroLoadout(g);
+      const petalDmg = Math.round(loadout.atkDmg * 0.72);
+      for (let i = 0; i < 3; i++) {
+        const a = ang + (i - 1) * 0.48;
+        const tgt = findHeroAimTarget(g, 340, true);
+        g.heroProjectiles.push({
+          kind: 'lotus_petal',
+          x: p.x,
+          y: p.y,
+          vx: Math.cos(a) * 340,
+          vy: Math.sin(a) * 340,
+          r: 8,
+          angle: a,
+          dmg: petalDmg,
+          targetUid: tgt ? tgt.uid : null,
+          life: 1.35,
+          maxLife: 1.35,
+          hitIds: new Set()
+        });
+      }
+    }
     AudioBus.play('dashLaunch');
     VFXBus.dashTrail(g.vfxState, p.x, p.y, ang, p.outerR * 1.4);
     g.shake = Math.max(g.shake, 6);
@@ -16166,6 +16459,535 @@ SOFTWARE.
       triggerLocalMagneticPull(g, 290);
       AudioBus.play('gatePass');
       VFXBus.popup(g.vfxState, p.x, p.y - 46, '连斩刷新 +60%!', '#38bdf8', 1.28, true);
+    }
+  }
+
+  // =========================================================================
+  // V7 Non-Spinning Hero-Specific Combat Kits (李白 / 孙悟空 / 貂蝉 / 王昭君)
+  // =========================================================================
+  function computeHeroLoadout(g) {
+    const p = g.player;
+    const all = [
+      ...p.innerWeapons.map(w => ({ w, weight: 1.0 })),
+      ...p.outerWeapons.map(w => ({ w, weight: 0.85 }))
+    ];
+    let totalPower = 0;
+    let bestArmor = 0.75;
+    let bestWood = 1.0;
+    for (let i = 0; i < all.length; i++) {
+      const entry = all[i];
+      const wCfg = GD.WEAPONS[entry.w.id] || GD.WEAPONS.saw;
+      const lvCfg = GD.LEVEL_CONFIG[entry.w.level || 1];
+      const fm = getWeaponForgeMults(wCfg);
+      const isSig = GD.HEROES[g.heroId]?.signatureWeaponId === wCfg.id;
+      const sigBonus = isSig ? 1.18 : 1.0;
+      totalPower += wCfg.baseDmg * lvCfg.dmgMult * fm.dmgMult * entry.weight * sigBonus;
+      bestArmor = Math.max(bestArmor, wCfg.armorMult || 0.75);
+      bestWood = Math.max(bestWood, wCfg.woodMult || 1.0);
+    }
+    if (all.length === 0) totalPower = 20;
+    // Balanced sub-linear scaling so wave 1 stays crisp while late game scales explosively
+    const effectiveBase = totalPower > 48 ? 48 + (totalPower - 48) * 0.62 : totalPower;
+    const feverMult = p.feverActive ? 1.35 : 1.0;
+    const giantMult = 1 + g.blessings.giant_blade * 0.2;
+    const overclock = (meta && meta.upgrades && meta.upgrades.overclock) || 0;
+    const atkSpd = (1 + g.upgrades.rpm * 0.16) * (1 + overclock * 0.06) *
+      (p.feverActive ? 1.38 : 1.0) * (g.burstBuffTimer > 0 ? 1.35 : 1.0) *
+      (p.synergies.crimson ? 1.16 : 1.0);
+    const rangeMult = 1 + g.blessings.giant_blade * 0.15 + Math.min(0.26, Math.max(0, all.length - 1) * 0.05);
+    return {
+      weapons: all.map(a => a.w),
+      atkDmg: Math.max(14, Math.round(effectiveBase * feverMult * giantMult)),
+      atkSpd,
+      rangeMult,
+      armorMult: bestArmor,
+      woodMult: bestWood,
+      critChance: g.blessings.crit_wind * 0.18
+    };
+  }
+
+  function pickEnchantWeapon(g, loadout) {
+    if (!loadout.weapons.length) return GD.WEAPONS.saw;
+    const w = loadout.weapons[g.heroEnchantIdx % loadout.weapons.length];
+    g.heroEnchantIdx++;
+    return GD.WEAPONS[w.id] || GD.WEAPONS.saw;
+  }
+
+  function findHeroAimTarget(g, maxRange, enemiesOnly = false) {
+    const p = g.player;
+    let best = null;
+    let bestScore = Infinity;
+    for (let i = 0; i < g.enemies.length; i++) {
+      const e = g.enemies[i];
+      if (!isAlive(e)) continue;
+      if (e.shieldOrbs) {
+        for (let oi = 0; oi < e.shieldOrbs.length; oi++) {
+          const orb = e.shieldOrbs[oi];
+          if (!isAlive(orb)) continue;
+          const d = Math.hypot(orb.x - p.x, orb.y - p.y);
+          if (d <= maxRange && d * 0.65 < bestScore) {
+            bestScore = d * 0.65;
+            best = { x: orb.x, y: orb.y, uid: orb.uid, kind: 'orb', boss: e, orbIndex: oi };
+          }
+        }
+      }
+      const d = Math.hypot(e.x - p.x, e.y - p.y);
+      const prio = e.isBoss ? 0.72 : e.isElite ? 0.8 : 0.86;
+      if (d <= maxRange && d * prio < bestScore) {
+        bestScore = d * prio;
+        best = { x: e.x, y: e.y, uid: e.uid, kind: 'enemy', ref: e };
+      }
+    }
+    if (!enemiesOnly && !best) {
+      for (let i = 0; i < g.props.length; i++) {
+        const pr = g.props[i];
+        if (!isAlive(pr)) continue;
+        const d = Math.hypot(pr.x - p.x, pr.y - p.y);
+        const prio = pr.type === 'chest' ? 0.6 : pr.type === 'crystal' ? 0.85 : 1.0;
+        if (d <= maxRange && d * prio < bestScore) {
+          bestScore = d * prio;
+          best = { x: pr.x, y: pr.y, uid: pr.uid, kind: 'prop', ref: pr };
+        }
+      }
+    }
+    return best;
+  }
+
+  function applyHeroDamageToArc(g, angle, arcHalf, radius, dmg, wCfg, opts = {}) {
+    const p = g.player;
+    const hitIds = new Set();
+    let enemyHits = 0;
+
+    function insideArc(tx, ty, tr) {
+      const dx = tx - p.x;
+      const dy = ty - p.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > radius + tr) return false;
+      if (dist < tr + 24) return true;
+      let diff = Math.atan2(dy, dx) - angle;
+      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      return Math.abs(diff) <= arcHalf;
+    }
+
+    for (let i = g.enemies.length - 1; i >= 0; i--) {
+      const e = g.enemies[i];
+      if (!isAlive(e)) continue;
+      if (e.shieldOrbs) {
+        for (let oi = e.shieldOrbs.length - 1; oi >= 0; oi--) {
+          const orb = e.shieldOrbs[oi];
+          if (isAlive(orb) && insideArc(orb.x, orb.y, orb.r)) {
+            damageBossShieldOrb(g, e, oi, dmg, wCfg, Boolean(opts.isTruePierce));
+          }
+        }
+      }
+      if (insideArc(e.x, e.y, e.r)) {
+        hitIds.add(e.uid);
+        enemyHits++;
+        if (opts.stun) e.stunTimer = Math.max(e.stunTimer || 0, opts.stun);
+        if (opts.freeze) e.frozen = Math.max(e.frozen || 0, opts.freeze);
+        damageEnemy(g, e, dmg, {
+          weaponCfg: wCfg,
+          isCrit: Boolean(opts.isCrit),
+          isTruePierce: Boolean(opts.isTruePierce),
+          slotKey: opts.slotKey || 'hero'
+        });
+      }
+    }
+
+    for (let i = g.props.length - 1; i >= 0; i--) {
+      const pr = g.props[i];
+      if (!isAlive(pr)) continue;
+      if (insideArc(pr.x, pr.y, pr.r)) {
+        damageProp(g, pr, dmg, {
+          fromWeapon: wCfg,
+          isCrit: Boolean(opts.isCrit),
+          isTruePierce: Boolean(opts.isTruePierce)
+        });
+      }
+    }
+    return { enemyHits, hitIds };
+  }
+
+  function applyHeroDamageAlongLine(g, x1, y1, x2, y2, halfWidth, dmg, wCfg) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len2 = dx * dx + dy * dy || 1;
+    function nearLine(tx, ty, tr) {
+      const t = clamp(((tx - x1) * dx + (ty - y1) * dy) / len2, 0, 1);
+      const px = x1 + t * dx;
+      const py = y1 + t * dy;
+      return Math.hypot(tx - px, ty - py) <= halfWidth + tr;
+    }
+    for (let i = g.enemies.length - 1; i >= 0; i--) {
+      const e = g.enemies[i];
+      if (!isAlive(e)) continue;
+      if (e.shieldOrbs) {
+        for (let oi = e.shieldOrbs.length - 1; oi >= 0; oi--) {
+          if (isAlive(e.shieldOrbs[oi]) && nearLine(e.shieldOrbs[oi].x, e.shieldOrbs[oi].y, e.shieldOrbs[oi].r)) {
+            damageBossShieldOrb(g, e, oi, dmg, wCfg, true);
+          }
+        }
+      }
+      if (nearLine(e.x, e.y, e.r)) {
+        damageEnemy(g, e, dmg, { weaponCfg: wCfg, isCrit: true, isTruePierce: true, slotKey: 'shadow' });
+      }
+    }
+    for (let i = g.props.length - 1; i >= 0; i--) {
+      const pr = g.props[i];
+      if (isAlive(pr) && nearLine(pr.x, pr.y, pr.r)) {
+        damageProp(g, pr, dmg, { fromWeapon: wCfg, isCrit: true, isTruePierce: true });
+      }
+    }
+  }
+
+  function triggerLotusBurst(g, e) {
+    if (!isAlive(e)) return;
+    e.lotusMarks = 0;
+    const loadout = computeHeroLoadout(g);
+    const burstDmg = Math.round(loadout.atkDmg * 2.15);
+    g.heroSlashes.push({
+      kind: 'lotus_burst',
+      x: e.x,
+      y: e.y,
+      angle: 0,
+      radius: 92,
+      life: 0.42,
+      maxLife: 0.42
+    });
+    AudioBus.play('shatterCrystal');
+    VFXBus.explosion(g.vfxState, e.x, e.y, 92, '#f472b6');
+    VFXBus.popup(g.vfxState, e.x, e.y - e.r - 16, '花印爆破!', '#f9a8d4', 1.24, true);
+    accelerateDashCharge(g, 0.3);
+    gainBurstEnergy(g, 4);
+    g.laserTimer = Math.max(0.05, (g.laserTimer || 0) - 0.25);
+    g.boomerangTimer = Math.max(0.05, (g.boomerangTimer || 0) - 0.25);
+    for (let i = g.enemies.length - 1; i >= 0; i--) {
+      const t = g.enemies[i];
+      if (!isAlive(t) || Math.hypot(t.x - e.x, t.y - e.y) > 92 + t.r) continue;
+      t.frozen = Math.max(t.frozen || 0, 1.2);
+      damageEnemy(g, t, burstDmg, { weaponCfg: GD.WEAPONS.thunder, isTruePierce: true, isCrit: true, slotKey: 'lotus' });
+    }
+  }
+
+  function updateHeroCombat(g, dt) {
+    const p = g.player;
+    const loadout = computeHeroLoadout(g);
+
+    // Update decaying hero slash VFX & afterimage
+    for (let i = g.heroSlashes.length - 1; i >= 0; i--) {
+      g.heroSlashes[i].life -= dt;
+      if (g.heroSlashes[i].life <= 0) g.heroSlashes.splice(i, 1);
+    }
+    if (g.heroAfterimage) {
+      g.heroAfterimage.life -= dt;
+      if (g.heroAfterimage.life <= 0) g.heroAfterimage = null;
+    }
+
+    updateHeroProjectiles(g, dt);
+    updateHeroZones(g, dt);
+
+    // 王昭君 passive periodic skill: 禁锢寒霜 (frost_prison)
+    if (g.heroId === 'frost_maiden') {
+      g.heroSpecialTimer -= dt;
+      if (g.heroSpecialTimer <= 0) {
+        const tgt = findHeroAimTarget(g, 290, true);
+        if (tgt) {
+          g.heroSpecialTimer = 2.8 / Math.sqrt(loadout.atkSpd);
+          g.heroZones.push({
+            kind: 'frost_prison',
+            x: tgt.x,
+            y: tgt.y,
+            r: Math.round(68 * loadout.rangeMult),
+            elapsed: 0,
+            delay: 0.55,
+            progress: 0,
+            dmg: Math.round(loadout.atkDmg * 1.9)
+          });
+        } else {
+          g.heroSpecialTimer = 0.25;
+        }
+      }
+    }
+
+    if (p.dashing) return;
+    g.heroAttackTimer -= dt;
+    if (g.heroAttackTimer > 0) return;
+
+    const rangeCheck = g.heroId === 'gale' ? 140 : g.heroId === 'magma' ? 158 : g.heroId === 'astral' ? 260 : 285;
+    const target = findHeroAimTarget(g, rangeCheck * loadout.rangeMult);
+    if (!target) {
+      g.heroAttackTimer = 0.08;
+      return;
+    }
+
+    const aim = Math.atan2(target.y - p.y, target.x - p.x);
+    p.facingAngle = aim;
+    const wCfg = pickEnchantWeapon(g, loadout);
+    const crit = loadout.critChance > 0 && Math.random() < loadout.critChance;
+    const baseDmg = crit ? Math.round(loadout.atkDmg * 1.75) : loadout.atkDmg;
+
+    if (g.heroId === 'gale') {
+      // 李白: 3-stage semi-lunar sword arc + 4-mark piercing flying swords
+      const step = g.heroComboStep % 3;
+      g.heroComboStep = (step + 1) % 3;
+      const radius = Math.round((step === 2 ? 118 : step === 1 ? 102 : 96) * loadout.rangeMult);
+      const dmg = Math.round(baseDmg * (step === 2 ? 1.35 : 0.96));
+      g.heroSlashes.push({
+        kind: 'sword_slash',
+        x: p.x,
+        y: p.y,
+        angle: aim,
+        radius,
+        step,
+        life: 0.24,
+        maxLife: 0.24
+      });
+      AudioBus.play('chopWood', step === 2 ? 1.25 : 1.05);
+      const res = applyHeroDamageToArc(g, aim, step === 2 ? 1.45 : 1.15, radius, dmg, wCfg, { isCrit: crit || step === 2, slotKey: 'libai' });
+      if (res.enemyHits > 0) {
+        g.swordMarks = Math.min(4, (g.swordMarks || 0) + 1);
+        if (g.swordMarks >= 4) {
+          g.swordMarks = 0;
+          const swordCount = 4 + Math.floor(loadout.weapons.length / 2);
+          AudioBus.play('bladeWave');
+          VFXBus.popup(g.vfxState, p.x, p.y - 44, '侠客行 · 飞剑!', '#67e8f9', 1.18, true);
+          const enemies = g.enemies.filter(isAlive).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y));
+          for (let k = 0; k < swordCount; k++) {
+            const tgt = enemies[k % Math.max(1, enemies.length)];
+            const sa = tgt ? Math.atan2(tgt.y - p.y, tgt.x - p.x) : aim + (k - swordCount / 2) * 0.25;
+            g.heroProjectiles.push({
+              kind: 'sword',
+              x: p.x + Math.cos(sa) * 18,
+              y: p.y + Math.sin(sa) * 18,
+              vx: Math.cos(sa) * 520,
+              vy: Math.sin(sa) * 520,
+              r: 10,
+              angle: sa,
+              dmg: Math.round(loadout.atkDmg * 1.15),
+              life: 0.85,
+              maxLife: 0.85,
+              pierce: true,
+              hitIds: new Set()
+            });
+          }
+        }
+      }
+      g.heroAttackTimer = 0.36 / loadout.atkSpd;
+    } else if (g.heroId === 'magma') {
+      // 孙悟空: 2x sweeping Golden Cudgel + 3rd strike guaranteed-crit Heavy Slam!
+      const step = g.heroComboStep % 3;
+      g.heroComboStep = (step + 1) % 3;
+      if (step < 2) {
+        const radius = Math.round(116 * loadout.rangeMult);
+        g.heroSlashes.push({
+          kind: 'staff_sweep',
+          x: p.x,
+          y: p.y,
+          angle: aim,
+          radius,
+          step,
+          life: 0.26,
+          maxLife: 0.26
+        });
+        AudioBus.play('chopWood', 0.9);
+        applyHeroDamageToArc(g, aim, 1.25, radius, baseDmg, wCfg, { isCrit: crit, slotKey: 'wukong' });
+      } else {
+        // 擎天重砸!
+        const reach = Math.round(148 * loadout.rangeMult);
+        const sx = clamp(p.x + Math.cos(aim) * (reach * 0.72), -WORLD_HALF + 28, WORLD_HALF - 28);
+        const sy = clamp(p.y + Math.sin(aim) * (reach * 0.72), -WORLD_HALF + 28, WORLD_HALF - 28);
+        const slamR = Math.round(74 * loadout.rangeMult);
+        const slamDmg = Math.round(loadout.atkDmg * 1.78);
+        g.heroSlashes.push({
+          kind: 'staff_slam',
+          x: p.x,
+          y: p.y,
+          sx,
+          sy,
+          angle: aim,
+          radius: reach,
+          slamR,
+          life: 0.34,
+          maxLife: 0.34
+        });
+        AudioBus.play('boomShroom');
+        VFXBus.explosion(g.vfxState, sx, sy, slamR, '#fbbf24');
+        VFXBus.popup(g.vfxState, sx, sy - 24, '暴击重砸!', '#fde047', 1.15, true);
+        g.shake = Math.max(g.shake, 5.5);
+        for (let i = g.enemies.length - 1; i >= 0; i--) {
+          const e = g.enemies[i];
+          if (!isAlive(e)) continue;
+          if (e.shieldOrbs) {
+            for (let oi = e.shieldOrbs.length - 1; oi >= 0; oi--) {
+              if (isAlive(e.shieldOrbs[oi]) && Math.hypot(e.shieldOrbs[oi].x - sx, e.shieldOrbs[oi].y - sy) <= slamR + e.shieldOrbs[oi].r) {
+                damageBossShieldOrb(g, e, oi, slamDmg, GD.WEAPONS.drill, false);
+              }
+            }
+          }
+          if (Math.hypot(e.x - sx, e.y - sy) <= slamR + e.r) {
+            if (!e.isBoss) e.stunTimer = Math.max(e.stunTimer || 0, 0.45);
+            damageEnemy(g, e, slamDmg, { weaponCfg: GD.WEAPONS.drill, isCrit: true, slotKey: 'slam' });
+          }
+        }
+        for (let i = g.props.length - 1; i >= 0; i--) {
+          const pr = g.props[i];
+          if (isAlive(pr) && Math.hypot(pr.x - sx, pr.y - sy) <= slamR + pr.r) {
+            damageProp(g, pr, slamDmg, { fromWeapon: GD.WEAPONS.drill, isCrit: true });
+          }
+        }
+      }
+      g.heroAttackTimer = (step === 2 ? 0.62 : 0.50) / loadout.atkSpd;
+    } else if (g.heroId === 'astral') {
+      // 貂蝉: Returning Lotus Orb (落·红雨) + 4-mark true damage bloom
+      const orbCount = loadout.weapons.length >= 3 ? 2 : 1;
+      AudioBus.play('boomerangThrow');
+      for (let i = 0; i < orbCount; i++) {
+        const off = orbCount === 2 ? (i === 0 ? -0.18 : 0.18) : 0;
+        const a = aim + off;
+        g.heroProjectiles.push({
+          kind: 'lotus_orb',
+          x: p.x,
+          y: p.y,
+          vx: Math.cos(a) * 390,
+          vy: Math.sin(a) * 390,
+          r: 14,
+          angle: a,
+          dmg: Math.round(baseDmg * 1.18),
+          life: 0,
+          maxLife: 1.25,
+          returning: false,
+          hitIds: new Set()
+        });
+      }
+      g.heroAttackTimer = 0.62 / loadout.atkSpd;
+    } else {
+      // 王昭君: Piercing Ice Shard fan volley
+      const shardCount = loadout.weapons.length >= 3 ? 4 : 3;
+      AudioBus.play('bladeWave');
+      for (let i = 0; i < shardCount; i++) {
+        const a = aim + (i - (shardCount - 1) / 2) * 0.18;
+        g.heroProjectiles.push({
+          kind: 'ice_shard',
+          x: p.x + Math.cos(a) * 14,
+          y: p.y + Math.sin(a) * 14,
+          vx: Math.cos(a) * 440,
+          vy: Math.sin(a) * 440,
+          r: 9,
+          angle: a,
+          dmg: Math.round(baseDmg * 0.78),
+          life: 0.72,
+          maxLife: 0.72,
+          pierce: true,
+          hitIds: new Set()
+        });
+      }
+      g.heroAttackTimer = 0.54 / loadout.atkSpd;
+    }
+  }
+
+  function updateHeroProjectiles(g, dt) {
+    const p = g.player;
+    for (let i = g.heroProjectiles.length - 1; i >= 0; i--) {
+      const pr = g.heroProjectiles[i];
+      if (pr.kind === 'lotus_orb') {
+        pr.life += dt;
+        if (!pr.returning && pr.life >= 0.44) {
+          pr.returning = true;
+          pr.hitIds.clear();
+        }
+        const dx = p.x - pr.x;
+        const dy = p.y - pr.y;
+        const d = Math.hypot(dx, dy);
+        if (pr.life > pr.maxLife || (pr.returning && d < 24)) {
+          g.heroProjectiles.splice(i, 1);
+          continue;
+        }
+        if (pr.returning) {
+          const ang = Math.atan2(dy, dx);
+          pr.vx = Math.cos(ang) * 450;
+          pr.vy = Math.sin(ang) * 450;
+        }
+        pr.x += pr.vx * dt;
+        pr.y += pr.vy * dt;
+        pr.angle += dt * 12;
+      } else if (pr.kind === 'lotus_petal') {
+        pr.life -= dt;
+        if (pr.life <= 0) { g.heroProjectiles.splice(i, 1); continue; }
+        let tgt = g.enemies.find(e => e.uid === pr.targetUid && isAlive(e));
+        if (!tgt) tgt = nearestTarget(g, pr, true, 300);
+        if (tgt) {
+          const desired = Math.atan2(tgt.y - pr.y, tgt.x - pr.x);
+          const diff = Math.atan2(Math.sin(desired - pr.angle), Math.cos(desired - pr.angle));
+          pr.angle += clamp(diff, -dt * 12, dt * 12);
+        }
+        pr.x += Math.cos(pr.angle) * 420 * dt;
+        pr.y += Math.sin(pr.angle) * 420 * dt;
+      } else {
+        pr.life -= dt;
+        if (pr.life <= 0) { g.heroProjectiles.splice(i, 1); continue; }
+        pr.x += pr.vx * dt;
+        pr.y += pr.vy * dt;
+      }
+
+      const wCfg = pr.kind === 'ice_shard' ? GD.WEAPONS.frost : pr.kind === 'sword' ? GD.WEAPONS.saw : GD.WEAPONS.thunder;
+      let consumed = false;
+      for (let ei = g.enemies.length - 1; ei >= 0; ei--) {
+        const e = g.enemies[ei];
+        if (!isAlive(e) || pr.hitIds.has(e.uid)) continue;
+        if (e.shieldOrbs) {
+          for (let oi = e.shieldOrbs.length - 1; oi >= 0; oi--) {
+            const orb = e.shieldOrbs[oi];
+            if (isAlive(orb) && !pr.hitIds.has(orb.uid) && Math.hypot(orb.x - pr.x, orb.y - pr.y) <= orb.r + pr.r) {
+              pr.hitIds.add(orb.uid);
+              damageBossShieldOrb(g, e, oi, pr.dmg, wCfg, pr.kind === 'sword');
+            }
+          }
+        }
+        if (Math.hypot(e.x - pr.x, e.y - pr.y) <= e.r + pr.r) {
+          pr.hitIds.add(e.uid);
+          let hitDmg = pr.dmg;
+          if (pr.kind === 'ice_shard' && e.frozen > 0) hitDmg = Math.round(hitDmg * 1.45);
+          if (pr.kind === 'ice_shard') e.frozen = Math.max(e.frozen || 0, 1.4);
+          damageEnemy(g, e, hitDmg, { weaponCfg: wCfg, isTruePierce: pr.kind === 'sword', slotKey: pr.kind });
+          if ((pr.kind === 'lotus_orb' || pr.kind === 'lotus_petal') && isAlive(e)) {
+            e.lotusMarks = (e.lotusMarks || 0) + 1;
+            if (e.lotusMarks >= 4) triggerLotusBurst(g, e);
+          }
+          if (pr.kind === 'lotus_petal') { consumed = true; break; }
+        }
+      }
+      if (!consumed) {
+        for (let pi = g.props.length - 1; pi >= 0; pi--) {
+          const prop = g.props[pi];
+          if (!isAlive(prop) || pr.hitIds.has(prop.uid)) continue;
+          if (Math.hypot(prop.x - pr.x, prop.y - pr.y) <= prop.r + pr.r) {
+            pr.hitIds.add(prop.uid);
+            damageProp(g, prop, pr.dmg, { fromWeapon: wCfg, isTruePierce: pr.kind === 'sword' });
+          }
+        }
+      }
+      if (consumed) g.heroProjectiles.splice(i, 1);
+    }
+  }
+
+  function updateHeroZones(g, dt) {
+    for (let i = g.heroZones.length - 1; i >= 0; i--) {
+      const z = g.heroZones[i];
+      z.elapsed += dt;
+      z.progress = clamp(z.elapsed / z.delay, 0, 1);
+      if (z.progress >= 1) {
+        g.heroZones.splice(i, 1);
+        AudioBus.play('shatterCrystal');
+        VFXBus.explosion(g.vfxState, z.x, z.y, z.r, '#67e8f9');
+        VFXBus.popup(g.vfxState, z.x, z.y - 22, '禁锢寒霜!', '#bae6fd', 1.18, true);
+        for (let ei = g.enemies.length - 1; ei >= 0; ei--) {
+          const e = g.enemies[ei];
+          if (!isAlive(e) || Math.hypot(e.x - z.x, e.y - z.y) > z.r + e.r) continue;
+          e.frozen = Math.max(e.frozen || 0, 2.2);
+          if (!e.isBoss) e.stunTimer = Math.max(e.stunTimer || 0, 1.4);
+          damageEnemy(g, e, z.dmg, { weaponCfg: GD.WEAPONS.frost, isTruePierce: true, isCrit: true, slotKey: 'prison' });
+        }
+      }
     }
   }
 
@@ -16389,6 +17211,10 @@ SOFTWARE.
       if (p.dashing && dist <= parryR + pr.r) {
         g.enemyProjectiles.splice(i, 1);
         gainBurstEnergy(g, 6);
+        if (g.heroId === 'magma' && p.shieldBlocks < p.maxShieldBlocks) {
+          p.shieldBlocks++;
+          VFXBus.popup(g.vfxState, pr.x, pr.y - 26, '金甲 +1!', '#fbbf24', 1.08, false);
+        }
         AudioBus.play('clangArmor');
         VFXBus.crystalHit(g.vfxState, pr.x, pr.y, true);
         VFXBus.popup(g.vfxState, pr.x, pr.y - 16, '切弹!', '#67e8f9', 1.12, true);
@@ -17137,8 +17963,11 @@ SOFTWARE.
       g.shake = Math.max(g.shake, isHeavy ? 7 : 5);
 
       const thornLv = g.blessings.thorn_armor;
-      const blastR = thornLv > 0 ? 115 : 80;
-      if (thornLv > 0) {
+      const blastR = thornLv > 0 || g.heroId === 'frost_maiden' ? 118 : 80;
+      if (g.heroId === 'frost_maiden') {
+        VFXBus.explosion(g.vfxState, p.x, p.y, blastR, '#67e8f9');
+        VFXBus.popup(g.vfxState, p.x, p.y - 44, '寒冰反击!', '#bae6fd', 1.18, true);
+      } else if (thornLv > 0) {
         VFXBus.explosion(g.vfxState, p.x, p.y, blastR, '#22c55e');
       }
       for (let i = g.enemies.length - 1; i >= 0; i--) {
@@ -17151,7 +17980,10 @@ SOFTWARE.
             e.x = clamp(e.x + Math.cos(ang) * 48, -WORLD_HALF + 28, WORLD_HALF - 28);
             e.y = clamp(e.y + Math.sin(ang) * 48, -WORLD_HALF + 28, WORLD_HALF - 28);
           }
-          if (thornLv > 0) {
+          if (g.heroId === 'frost_maiden') {
+            e.frozen = Math.max(e.frozen || 0, 1.2);
+            damageEnemy(g, e, 52, { weaponCfg: GD.WEAPONS.frost, isTruePierce: true });
+          } else if (thornLv > 0) {
             damageEnemy(g, e, 45 * thornLv, { isTruePierce: true, isCrit: true });
           }
         }
@@ -17298,6 +18130,26 @@ SOFTWARE.
         p.ringScale = getBaseRingScale(g);
         p.vx *= 0.35;
         p.vy *= 0.35;
+        if (g.heroId === 'gale' && g.heroAfterimage) {
+          const ax = g.heroAfterimage.x;
+          const ay = g.heroAfterimage.y;
+          const loadout = computeHeroLoadout(g);
+          g.heroSlashes.push({
+            kind: 'shadow_line',
+            x: ax,
+            y: ay,
+            tx: p.x,
+            ty: p.y,
+            life: 0.32,
+            maxLife: 0.32
+          });
+          applyHeroDamageAlongLine(g, ax, ay, p.x, p.y, 26, Math.round(loadout.atkDmg * 1.45), GD.WEAPONS.saw);
+          VFXBus.popup(g.vfxState, p.x, p.y - 40, '醉影回斩!', '#38d9c0', 1.15, true);
+          g.heroAfterimage = null;
+        } else if (g.heroId === 'magma') {
+          g.heroComboStep = 2;
+          g.heroAttackTimer = 0.02;
+        }
       }
     } else {
       const targetScale = getBaseRingScale(g);
@@ -17371,7 +18223,8 @@ SOFTWARE.
     updateBoomerangs(g, dt);
     updateLaser(g, dt);
     updateSoulWisps(g, dt);
-    evaluateWeaponCollisions(g, totalRpmMult);
+    updateHeroCombat(g, dt);
+    if (p.dashing) evaluateWeaponCollisions(g, totalRpmMult);
 
     // Twin Multiplier Gate Checks
     for (let i = g.gates.length - 1; i >= 0; i--) {
@@ -18327,6 +19180,10 @@ SOFTWARE.
     g.enemyHazards.length = 0;
     g.burstEffects.length = 0;
     g.burstBuffTimer = 0;
+    g.heroSlashes.length = 0;
+    g.heroProjectiles.length = 0;
+    g.heroZones.length = 0;
+    g.heroAfterimage = null;
     g.harvestZone = null;
     g.weaponShrine = null;
 
@@ -19073,10 +19930,10 @@ SOFTWARE.
           html += `</span>`;
           return html;
         }
-        let barHTML = renderGroup('内环', false, p.innerWeapons, caps.innerUnlocked);
+        let barHTML = renderGroup('主战', false, p.innerWeapons, caps.innerUnlocked);
         if (caps.outerUnlocked > 0 || p.outerWeapons.length > 0) {
           barHTML += `<span class="loadout-divider" aria-hidden="true"></span>`;
-          barHTML += renderGroup('外环', true, p.outerWeapons, Math.max(caps.outerUnlocked, p.outerWeapons.length));
+          barHTML += renderGroup('辅战', true, p.outerWeapons, Math.max(caps.outerUnlocked, p.outerWeapons.length));
         }
         dom.hudLoadoutBar.innerHTML = barHTML;
       }
@@ -19153,6 +20010,7 @@ SOFTWARE.
     }
 
     window.GameArt?.drawGroundZones?.(ctx, g, time);
+    window.GameArt?.drawHeroZones?.(ctx, g, time);
 
     // V6 Enemy Hazard Warning Rings
     if (g.enemyHazards && g.enemyHazards.length) {
@@ -19261,10 +20119,12 @@ SOFTWARE.
         } else if (item.kind === 'enemy' && GameArt.drawEnemy) {
           GameArt.drawEnemy(ctx, item.ref, time);
         } else if (item.kind === 'player' && GameArt.drawPlayerAndRings) {
-          GameArt.drawPlayerAndRings(ctx, item.ref, time);
+          GameArt.drawPlayerAndRings(ctx, item.ref, time, g);
         }
       }
     }
+
+    window.GameArt?.drawHeroAttacks?.(ctx, g, time);
 
     if (g.boomerangs.length && window.GameArt?.drawBoomerangs) GameArt.drawBoomerangs(ctx, g.boomerangs, time);
     for (const wave of g.bladeWaves) window.GameArt?.drawBladeWave?.(ctx, wave, time);
@@ -20342,6 +21202,10 @@ SOFTWARE.
     spawnEnemy,
     spawnEnemyProjectile,
     spawnEnemyHazard,
+    updateHeroCombat,
+    updateHeroProjectiles,
+    updateHeroZones,
+    computeHeroLoadout,
     getGame: () => game,
     setMeta: (m) => { meta = m; }
   };
