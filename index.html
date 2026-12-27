@@ -1538,7 +1538,9 @@ SOFTWARE.
       skyTint: 'day',
       duration: 90,
       bossSpawnAt: 58,
+      eliteAt: 32,
       bossType: 'treant_boss',
+      bossVariant: 'ancient_treant',
       bossName: '森冠古树',
       bossHp: 3200,
       baseInnerSlots: 3,
@@ -1550,7 +1552,7 @@ SOFTWARE.
       spawnInterval: 0.92,
       maxEnemies: 36,
       rarityWeights: { common: 54, rare: 34, epic: 12, legendary: 0 },
-      enemyMix: { slime: 0.8, beetle: 0.2, boar: 0, archer: 0, bomber: 0, mage: 0, shaman: 0 }
+      enemyMix: { slime: 0.42, beetle: 0.22, boar: 0.14, archer: 0.22, bomber: 0, mage: 0, shaman: 0 }
     },
     {
       wave: 2,
@@ -1560,7 +1562,9 @@ SOFTWARE.
       skyTint: 'golden',
       duration: 96,
       bossSpawnAt: 62,
+      eliteAt: 28,
       bossType: 'crystal_king',
+      bossVariant: 'amber_behemoth',
       bossName: '琥珀晶兽',
       bossHp: 5600,
       unlockWeaponReward: 'vamp',
@@ -1573,7 +1577,7 @@ SOFTWARE.
       spawnInterval: 0.8,
       maxEnemies: 46,
       rarityWeights: { common: 36, rare: 38, epic: 19, legendary: 7 },
-      enemyMix: { slime: 0.38, beetle: 0.24, boar: 0.14, archer: 0.14, bomber: 0.1, mage: 0, shaman: 0 }
+      enemyMix: { slime: 0.22, beetle: 0.18, boar: 0.18, archer: 0.22, bomber: 0.2, mage: 0, shaman: 0 }
     },
     {
       wave: 3,
@@ -1583,7 +1587,9 @@ SOFTWARE.
       skyTint: 'dusk',
       duration: 102,
       bossSpawnAt: 66,
+      eliteAt: 26,
       bossType: 'treant_boss',
+      bossVariant: 'swamp_treant',
       bossName: '腐沼树王',
       bossHp: 8800,
       unlockWeaponReward: 'boomerang',
@@ -1597,7 +1603,7 @@ SOFTWARE.
       spawnInterval: 0.72,
       maxEnemies: 54,
       rarityWeights: { common: 25, rare: 37, epic: 26, legendary: 12 },
-      enemyMix: { slime: 0.26, beetle: 0.2, boar: 0.14, archer: 0.16, bomber: 0.1, mage: 0.14, shaman: 0 }
+      enemyMix: { slime: 0.16, beetle: 0.14, boar: 0.16, archer: 0.18, bomber: 0.16, mage: 0.2, shaman: 0 }
     },
     {
       wave: 4,
@@ -1607,7 +1613,9 @@ SOFTWARE.
       skyTint: 'crystal_night',
       duration: 108,
       bossSpawnAt: 70,
+      eliteAt: 24,
       bossType: 'crystal_king',
+      bossVariant: 'void_archon',
       bossName: '幽影晶主',
       bossHp: 12800,
       baseInnerSlots: 4,
@@ -1619,7 +1627,7 @@ SOFTWARE.
       spawnInterval: 0.62,
       maxEnemies: 62,
       rarityWeights: { common: 18, rare: 33, epic: 30, legendary: 19 },
-      enemyMix: { slime: 0.18, beetle: 0.18, boar: 0.16, archer: 0.16, bomber: 0.12, mage: 0.1, shaman: 0.1 }
+      enemyMix: { slime: 0.1, beetle: 0.14, boar: 0.16, archer: 0.18, bomber: 0.14, mage: 0.14, shaman: 0.14 }
     },
     {
       wave: 5,
@@ -1629,7 +1637,9 @@ SOFTWARE.
       skyTint: 'bloodmoon',
       duration: 115,
       bossSpawnAt: 72,
+      eliteAt: 22,
       bossType: 'crystal_king',
+      bossVariant: 'bloodmoon_colossus',
       bossName: '血月魔像',
       bossHp: 17500,
       unlockWeaponReward: 'laser',
@@ -1642,7 +1652,7 @@ SOFTWARE.
       spawnInterval: 0.56,
       maxEnemies: 70,
       rarityWeights: { common: 12, rare: 28, epic: 35, legendary: 25 },
-      enemyMix: { slime: 0.14, beetle: 0.18, boar: 0.16, archer: 0.16, bomber: 0.12, mage: 0.12, shaman: 0.12 }
+      enemyMix: { slime: 0.08, beetle: 0.12, boar: 0.16, archer: 0.18, bomber: 0.16, mage: 0.15, shaman: 0.15 }
     }
   ];
 
@@ -7939,11 +7949,48 @@ SOFTWARE.
       ctx.save();
       ctx.translate(ex, ey);
       ctx.rotate(safeNum(enemy.aimAngle, 0));
-      ctx.setLineDash([8, 5]);
-      ctx.lineDashOffset = -t * 46;
-      shape(ctx, [er,0,safeNum(enemy.aimDist, 360),0], null, '#88322c', 3.2);
-      paint(ctx, null, '#fff0aa', 1.6);
+      const aimDist = safeNum(enemy.aimDist, 320);
+      ctx.setLineDash([10, 6]);
+      ctx.lineDashOffset = -t * 58;
+      shape(ctx, [er, 0, aimDist, 0], null, 'rgba(239, 68, 68, 0.90)', 5.2);
+      shape(ctx, [er, 0, aimDist, 0], null, '#fef08a', 2.2);
       ctx.setLineDash([]);
+      glint(ctx, er + 10, 0, 5.5 + Math.sin(t * 24) * 1.8, '#fde047');
+      ctx.restore();
+    } else if (type === 'slime' && enemy.leapState === 'windup' && enemy.leapTarget) {
+      const tx = safeNum(enemy.leapTarget.x, ex);
+      const ty = safeNum(enemy.leapTarget.y, ey);
+      const prog = clamp(safeNum(enemy.leapProgress, 0.2), 0.05, 1);
+      ctx.save();
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(ex, ey);
+      ctx.quadraticCurveTo((ex + tx) * 0.5, (ey + ty) * 0.5 - 32, tx, ty);
+      ctx.strokeStyle = 'rgba(74, 222, 128, 0.85)';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.arc(tx, ty, 19, 0, TAU);
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+      ctx.fill();
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = '#4ade80';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(tx, ty, 19 * prog, 0, TAU);
+      ctx.fillStyle = 'rgba(74, 222, 128, 0.30)';
+      ctx.fill();
+      ctx.restore();
+    } else if (type === 'beetle' && enemy.spitTelegraph > 0) {
+      ctx.save();
+      ctx.translate(ex, ey);
+      ctx.rotate(safeNum(enemy.spitAngle, 0));
+      ctx.setLineDash([5, 4]);
+      shape(ctx, [er, 0, er + 44, 0], null, '#f59e0b', 3.0);
+      ctx.setLineDash([]);
+      shape(ctx, [er + 46, 0, er + 36, -6, er + 36, 6], '#fde047', '#451a03', 1.4);
+      glint(ctx, er + 4, 0, 5.2 + Math.sin(t * 22) * 1.6, '#fde047');
       ctx.restore();
     } else if (type === 'bomber' && enemy.detonateProgress > 0) {
       const radius = Math.max(1, safeNum(enemy.detonateRadius, safeNum(enemy.blastRadius, 76)));
@@ -8036,7 +8083,34 @@ SOFTWARE.
       ctx.restore();
     }
 
-    // 3. Ground Ambient Occlusion Shadow
+    // 3. Ground Ambient Occlusion Shadow (+ Elite & Warcry Haste Ground Auras)
+    if (enemy.isElite && !isBoss) {
+      ctx.save();
+      ctx.translate(ex, ey + er * 0.72);
+      ctx.scale(1, 0.52);
+      ctx.strokeStyle = 'rgba(250, 204, 21, 0.75)';
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([8, 5]);
+      ctx.lineDashOffset = -t * 36;
+      ctx.beginPath();
+      ctx.arc(0, 0, er * 1.38, 0, TAU);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+    if (enemy.hasteTimer > 0) {
+      ctx.save();
+      ctx.translate(ex, ey + er * 0.72);
+      ctx.scale(1, 0.50);
+      const hp = (t * 2.2) % 1;
+      ctx.strokeStyle = rgba('#fb923c', (1 - hp * 0.5) * 0.82);
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(0, 0, er * (1.12 + hp * 0.42), 0, TAU);
+      ctx.stroke();
+      ctx.restore();
+    }
+
     ctx.fillStyle = 'rgba(5, 12, 10, 0.36)';
     ctx.beginPath();
     ctx.ellipse(ex, ey + er * 0.75, er * 0.98, er * 0.46, 0, 0, TAU);
@@ -8055,13 +8129,25 @@ SOFTWARE.
       ctx.scale(facingX * er / 16, er / 16);
       drawLootGoblin(ctx, t, hitFlash, isFrozen);
     } else if (type === 'slime') {
-      // 草原史莱姆 — bouncy emerald jelly slime with big glossy eyes & sprout leaf
+      // 草原史莱姆 — bouncy emerald jelly slime with windup squash & leap arc
       const bounce = isFrozen ? 0 : Math.sin(t * 8.5 + seed);
-      const sx = 1 + bounce * 0.08;
-      const sy = 1 - bounce * 0.10;
+      let sx = 1 + bounce * 0.08;
+      let sy = 1 - bounce * 0.10;
+      let airOffset = -Math.max(0, -bounce) * 3.0;
+      if (enemy.leapState === 'windup') {
+        const wp = clamp(safeNum(enemy.leapProgress, 0.3), 0, 1);
+        sx = 1.24 + wp * 0.16;
+        sy = 0.74 - wp * 0.10;
+        airOffset = 3.5;
+      } else if (enemy.leapState === 'leaping') {
+        const lp = clamp(safeNum(enemy.leapProgress, 0.5), 0, 1);
+        sx = 0.88;
+        sy = 1.18;
+        airOffset = -Math.sin(lp * Math.PI) * 18;
+      }
       ctx.save();
       ctx.scale(facingX * sx * er / 14, sy * er / 14);
-      ctx.translate(0, -Math.max(0, -bounce) * 3.0);
+      ctx.translate(0, airOffset);
       // Tiny bouncy leaf sprout on top
       shape(ctx, [0, -10.5, 0, -15.5], null, '#15803d', 2.0);
       shape(ctx, [0, -14, -5.5, -18, -1.5, -11], '#4ade80', '#064e3b', 1.4);
@@ -13025,7 +13111,9 @@ SOFTWARE.
       return GD.WAVES[waveNum - 1];
     }
     const extra = waveNum - GD.WAVES.length;
-    const isTreant = extra % 2 === 1;
+    const bossVariants = ['ancient_treant', 'amber_behemoth', 'swamp_treant', 'void_archon', 'bloodmoon_colossus'];
+    const bossVariant = bossVariants[(extra - 1) % bossVariants.length];
+    const isTreant = bossVariant === 'ancient_treant' || bossVariant === 'swamp_treant';
     const skyList = ['golden', 'dusk', 'crystal_night', 'bloodmoon', 'day'];
     const affixes = GD.ENDLESS_AFFIXES || [];
     const affix = affixes.length ? affixes[(extra - 1) % affixes.length] : null;
@@ -13046,7 +13134,9 @@ SOFTWARE.
       name: `无尽第 ${waveNum} 章 · ${affix ? affix.name : '星环深渊'}`,
       duration: clamp(96 + (extra - 1) * 4, 96, 115),
       bossSpawnAt: clamp(64 + (extra - 1) * 2, 64, 74),
+      eliteAt: 24,
       bossType: isTreant ? 'treant_boss' : 'crystal_king',
+      bossVariant,
       bossName,
       bossHp: Math.round(18500 * Math.pow(1.38, extra)),
       hpScale: baseHpScale * (affix ? affix.enemyHpMult || 1 : 1),
@@ -13738,19 +13828,23 @@ SOFTWARE.
   function spawnEnemy(g, forcedType, isElite = false) {
     let type = forcedType;
     if (!type) {
-      const mix = g.waveCfg.enemyMix;
-      const roll = Math.random();
-      const order = ['slime', 'beetle', 'boar', 'archer', 'bomber', 'mage', 'shaman'];
-      let acc = 0;
-      for (let i = 0; i < order.length; i++) {
-        const key = order[i];
-        acc += mix[key] || 0;
-        if (roll < acc) {
-          type = key;
-          break;
+      if (g.waveNum === 1 && g.waveElapsed < 9) {
+        type = Math.random() < 0.72 ? 'slime' : 'beetle';
+      } else {
+        const mix = g.waveCfg.enemyMix;
+        const roll = Math.random();
+        const order = ['slime', 'beetle', 'boar', 'archer', 'bomber', 'mage', 'shaman'];
+        let acc = 0;
+        for (let i = 0; i < order.length; i++) {
+          const key = order[i];
+          acc += mix[key] || 0;
+          if (roll < acc) {
+            type = key;
+            break;
+          }
         }
+        if (!type) type = 'slime';
       }
-      if (!type) type = 'slime';
     }
 
     const isBoss = type === 'treant_boss' || type === 'crystal_king';
@@ -13879,19 +13973,32 @@ SOFTWARE.
       hasteTimer: 0,
       barrierHp,
       maxBarrierHp,
-      aimTimer: type === 'archer' ? 1.4 : 0,
+      leapState: 'none',
+      leapCooldown: type === 'slime' ? randRange(1.8, 3.2) : 0,
+      leapTimer: 0,
+      leapProgress: 0,
+      leapTarget: null,
+      leapDirX: 0,
+      leapDirY: 0,
+      spitCooldown: type === 'beetle' ? randRange(1.5, 2.8) : 0,
+      spitTelegraph: 0,
+      spitAngle: 0,
+      aimTimer: type === 'archer' ? randRange(0.8, 1.5) : 0,
       aimTelegraph: 0,
       aimAngle: 0,
       detonating: false,
       detonateTimer: 0,
       detonateProgress: 0,
-      castCooldown: type === 'mage' ? 2.4 : type === 'shaman' ? 2.6 : 4.2,
+      castCooldown: (type === 'mage' || type === 'shaman') ? randRange(1.2, 2.0) : 4.2,
       castPulse: 0,
-      phase2Cd: 4.0,
+      bossVariant: isBoss ? (g.waveCfg.bossVariant || (type === 'crystal_king' ? 'void_archon' : 'ancient_treant')) : '',
+      chainChargesLeft: 0,
+      phase2Cd: 2.6,
+      mageToggle: 0,
       shamanToggle: 0,
       chargeState: 'none',
       chargeTimer: 0,
-      chargeCooldown: isBoss ? 3.2 : randRange(2.2, 4.2),
+      chargeCooldown: isBoss ? 2.8 : randRange(1.2, 2.2),
       chargeTelegraph: 0,
       chargeTarget: null,
       chargeDirX: 0,
@@ -15497,9 +15604,10 @@ SOFTWARE.
     }
   }
 
-  // V6 Enemy Projectiles & Ground Hazards
+  // Enemy Projectiles & Ground Hazards (capped at 45 live projectiles for clarity & 60fps)
   function spawnEnemyProjectile(g, x, y, vx, vy, r, kind, isHeavy = false) {
-    g.enemyProjectiles.push({
+    if (g.enemyProjectiles.length >= 45) return null;
+    const proj = {
       x,
       y,
       vx,
@@ -15509,7 +15617,9 @@ SOFTWARE.
       isHeavy: Boolean(isHeavy),
       life: 4.0,
       angle: Math.atan2(vy, vx)
-    });
+    };
+    g.enemyProjectiles.push(proj);
+    return proj;
   }
 
   function spawnEnemyHazard(g, x, y, r, delay, isHeavy = false) {
@@ -16269,6 +16379,9 @@ SOFTWARE.
         }
       } else {
         if (e.type === 'loot_goblin') rewardGoblin(g, e);
+        if (e.type === 'bomber' && !e.detonating) {
+          spawnEnemyHazard(g, e.x, e.y, 46, 0.65, false);
+        }
         const xpVal = e.type === 'boar' ? 3 : e.type === 'beetle' ? 2 : 2;
         spawnDrop(g, e.x, e.y, 'xp', xpVal);
         if (e.type === 'boar' && g.player.hp < g.player.maxHp && Math.random() < 0.16) {
@@ -16708,6 +16821,12 @@ SOFTWARE.
           spawnEnemy(g);
         }
       }
+    }
+
+    if (!g.eliteSpawned && g.waveCfg.eliteAt && g.waveElapsed >= g.waveCfg.eliteAt) {
+      const elitePool = { 1: 'boar', 2: 'archer', 3: 'mage' };
+      const eliteType = elitePool[g.waveNum] || 'shaman';
+      spawnEnemy(g, eliteType, true);
     }
 
     if (g.waveCfg.bossType && !g.bossSpawnedThisWave && g.waveElapsed >= (g.waveCfg.bossSpawnAt || 58)) {
@@ -17170,39 +17289,163 @@ SOFTWARE.
       const dy = p.y - e.y;
       const distToPlayer = Math.hypot(dx, dy) || 1;
 
-      // V6 Boss Phase 2 Barrages & Hazards
-      if (e.type === 'treant_boss' && e.hp / e.maxHp < 0.62) {
+      // 5 Chapter Boss Variants: active Phase 1 patterns + intensified Phase 2 patterns (<50% HP)
+      if (e.isBoss) {
+        const isPhase2 = e.hp / e.maxHp < 0.5;
+        const variant = e.bossVariant || (e.type === 'crystal_king' ? 'void_archon' : 'ancient_treant');
         e.phase2Cd -= dt;
         if (e.phase2Cd <= 0) {
-          e.phase2Cd = 4.2;
           const baseAng = Math.atan2(dy, dx);
-          for (let k = 0; k < 6; k++) {
-            const a = baseAng + (k / 6) * Math.PI * 2;
-            spawnEnemyProjectile(g, e.x, e.y, Math.cos(a) * 185 * projMult, Math.sin(a) * 185 * projMult, 7, 'thorn', false);
+          if (variant === 'ancient_treant') {
+            e.phase2Cd = isPhase2 ? 2.8 : 4.0;
+            const count = isPhase2 ? 10 : 6;
+            const spinOff = isPhase2 ? globalTime * 0.45 : 0;
+            for (let k = 0; k < count; k++) {
+              const a = baseAng + spinOff + (k / count) * Math.PI * 2;
+              spawnEnemyProjectile(g, e.x, e.y, Math.cos(a) * (isPhase2 ? 195 : 172) * projMult, Math.sin(a) * (isPhase2 ? 195 : 172) * projMult, 7, 'thorn', false);
+            }
+            const hazCount = isPhase2 ? 2 : 1;
+            for (let h = 0; h < hazCount; h++) {
+              spawnEnemyHazard(g, p.x + randRange(-75, 75), p.y + randRange(-75, 75), 54, 1.05, true);
+            }
+            VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, isPhase2 ? '荆棘怒啸!' : '藤蔓刺环!', '#4ade80', 1.18, isPhase2);
+          } else if (variant === 'amber_behemoth') {
+            e.phase2Cd = isPhase2 ? 2.6 : 3.4;
+            const fan = isPhase2 ? 7 : 5;
+            const spread = isPhase2 ? 1.18 : 0.92;
+            for (let k = 0; k < fan; k++) {
+              const a = baseAng + ((k / (fan - 1)) - 0.5) * spread;
+              spawnEnemyProjectile(g, e.x, e.y, Math.cos(a) * 208 * projMult, Math.sin(a) * 208 * projMult, 7.2, 'crystal_bolt', false);
+            }
+            VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, isPhase2 ? '琥珀裂弹!' : '晶簇齐射!', '#fbbf24', 1.18, isPhase2);
+          } else if (variant === 'swamp_treant') {
+            e.phase2Cd = isPhase2 ? 2.8 : 3.9;
+            const arms = isPhase2 ? 10 : 8;
+            const twist = globalTime * 0.85;
+            for (let k = 0; k < arms; k++) {
+              const a = baseAng + twist + (k / arms) * Math.PI * 2;
+              const kind = k % 2 === 0 ? 'thorn' : 'orb';
+              spawnEnemyProjectile(g, e.x, e.y, Math.cos(a) * 182 * projMult, Math.sin(a) * 182 * projMult, 6.8, kind, false);
+            }
+            for (let h = 0; h < 3; h++) {
+              spawnEnemyHazard(g, p.x + randRange(-95, 95), p.y + randRange(-95, 95), 56, 1.08, true);
+            }
+            VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, isPhase2 ? '腐沼毒潮!' : '毒棘螺旋!', '#a3e635', 1.18, isPhase2);
+          } else if (variant === 'void_archon') {
+            e.phase2Cd = isPhase2 ? 2.6 : 3.6;
+            const stream = isPhase2 ? 3 : 2;
+            const rot = globalTime * 0.9;
+            for (let arm = 0; arm < 4; arm++) {
+              for (let s = 0; s < stream; s++) {
+                const a = rot + arm * (Math.PI * 0.5) + s * 0.14;
+                const spd = (178 + s * 28) * projMult;
+                spawnEnemyProjectile(g, e.x, e.y, Math.cos(a) * spd, Math.sin(a) * spd, 7, 'crystal_bolt', false);
+              }
+            }
+            for (let h = 0; h < 3; h++) {
+              const lead = 0.25 + h * 0.35;
+              spawnEnemyHazard(g, p.x + p.vx * lead, p.y + p.vy * lead, 52, 0.98 + h * 0.14, true);
+            }
+            VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '星璇裂光!', '#c084fc', 1.2, isPhase2);
+          } else {
+            // bloodmoon_colossus
+            e.phase2Cd = isPhase2 ? 2.7 : 3.8;
+            const ringCount = isPhase2 ? 10 : 8;
+            for (let k = 0; k < ringCount; k++) {
+              const a1 = baseAng + (k / ringCount) * Math.PI * 2;
+              const a2 = a1 + Math.PI / ringCount;
+              spawnEnemyProjectile(g, e.x, e.y, Math.cos(a1) * 195 * projMult, Math.sin(a1) * 195 * projMult, 7, 'orb', isPhase2);
+              if (isPhase2 || k % 2 === 0) {
+                spawnEnemyProjectile(g, e.x, e.y, Math.cos(a2) * 165 * projMult, Math.sin(a2) * 165 * projMult, 6.8, 'crystal_bolt', false);
+              }
+            }
+            for (let h = 0; h < 3; h++) {
+              spawnEnemyHazard(g, p.x + randRange(-105, 105), p.y + randRange(-105, 105), 56, 1.02, true);
+            }
+            VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '血月天陨!', '#fb7185', 1.22, true);
           }
-          for (let h = 0; h < 2; h++) {
-            spawnEnemyHazard(g, p.x + randRange(-80, 80), p.y + randRange(-80, 80), 56, 1.1, true);
-          }
-          VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '古树怒啸弹幕!', '#c084fc', 1.18, true);
-        }
-      } else if (e.type === 'crystal_king' && e.hp / e.maxHp < 0.65) {
-        e.phase2Cd -= dt;
-        if (e.phase2Cd <= 0) {
-          e.phase2Cd = 3.8;
-          const baseAng = Math.atan2(dy, dx) + globalTime * 0.6;
-          for (let k = 0; k < 8; k++) {
-            const a = baseAng + (k / 8) * Math.PI * 2;
-            spawnEnemyProjectile(g, e.x, e.y, Math.cos(a) * 205 * projMult, Math.sin(a) * 205 * projMult, 7, 'crystal_bolt', false);
-          }
-          for (let h = 0; h < 3; h++) {
-            spawnEnemyHazard(g, p.x + randRange(-105, 105), p.y + randRange(-105, 105), 54, 1.05, true);
-          }
-          VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '风暴龙雷!', '#67e8f9', 1.2, true);
         }
       }
 
-      // V6 4 Special Enemy AI Archetypes
-      if (e.type === 'archer') {
+      // 7 Distinct Monster AI Archetypes
+      if (e.type === 'slime') {
+        if (e.leapState === 'none') {
+          e.leapCooldown -= dt;
+          if (e.leapCooldown <= 0 && distToPlayer > 38 && distToPlayer < 138) {
+            e.leapState = 'windup';
+            e.leapTimer = 0.48;
+            e.leapProgress = 0.02;
+            e.leapDirX = dx / distToPlayer;
+            e.leapDirY = dy / distToPlayer;
+            e.leapTarget = {
+              x: clamp(e.x + e.leapDirX * 92, -WORLD_HALF + 28, WORLD_HALF - 28),
+              y: clamp(e.y + e.leapDirY * 92, -WORLD_HALF + 28, WORLD_HALF - 28)
+            };
+            e.vx = 0;
+            e.vy = 0;
+          } else {
+            const hopMult = 0.65 + 0.65 * Math.max(0, Math.sin(globalTime * 6.5 + e.animSeed));
+            const spd = e.speed * chillMult * hasteMult * hopMult;
+            e.vx = (dx / distToPlayer) * spd;
+            e.vy = (dy / distToPlayer) * spd;
+            e.x = clamp(e.x + e.vx * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+            e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+          }
+        } else if (e.leapState === 'windup') {
+          e.leapTimer -= dt;
+          e.leapProgress = clamp(1 - e.leapTimer / 0.48, 0.02, 1);
+          e.vx = 0;
+          e.vy = 0;
+          if (e.leapTimer <= 0) {
+            e.leapState = 'leaping';
+            e.leapTimer = 0.34;
+            e.leapProgress = 0;
+          }
+        } else if (e.leapState === 'leaping') {
+          e.leapTimer -= dt;
+          e.leapProgress = clamp(1 - e.leapTimer / 0.34, 0, 1);
+          const leapSpd = 245 * chillMult;
+          e.vx = e.leapDirX * leapSpd;
+          e.vy = e.leapDirY * leapSpd;
+          e.x = clamp(e.x + e.vx * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+          e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+          if (e.leapTimer <= 0) {
+            e.leapState = 'none';
+            e.leapTarget = null;
+            e.leapProgress = 0;
+            e.leapCooldown = 2.6;
+          }
+        }
+      } else if (e.type === 'beetle') {
+        if (e.spitTelegraph > 0) {
+          e.spitAngle = Math.atan2(dy, dx);
+          e.spitTelegraph -= dt;
+          e.vx = 0;
+          e.vy = 0;
+          if (e.spitTelegraph <= 0) {
+            const spd = 168 * projMult;
+            const offsets = e.isElite ? [-0.22, 0, 0.22] : [0];
+            for (const off of offsets) {
+              spawnEnemyProjectile(g, e.x, e.y, Math.cos(e.spitAngle + off) * spd, Math.sin(e.spitAngle + off) * spd, 6.5, 'thorn', false);
+            }
+            e.spitCooldown = e.isElite ? 2.4 : randRange(2.8, 3.8);
+          }
+        } else {
+          e.spitCooldown -= dt * hasteMult;
+          if (e.spitCooldown <= 0 && distToPlayer < 245) {
+            e.spitTelegraph = 0.48;
+            e.spitAngle = Math.atan2(dy, dx);
+            e.vx = 0;
+            e.vy = 0;
+          } else {
+            const spd = e.speed * chillMult * hasteMult;
+            e.vx = (dx / distToPlayer) * spd;
+            e.vy = (dy / distToPlayer) * spd;
+            e.x = clamp(e.x + e.vx * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+            e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+          }
+        }
+      } else if (e.type === 'archer') {
         if (e.aimTelegraph > 0) {
           e.aimAngle = Math.atan2(dy, dx);
           e.aimTelegraph -= dt;
@@ -17210,13 +17453,16 @@ SOFTWARE.
           e.vy = 0;
           if (e.aimTelegraph <= 0) {
             const spd = 235 * projMult;
-            spawnEnemyProjectile(g, e.x, e.y, Math.cos(e.aimAngle) * spd, Math.sin(e.aimAngle) * spd, 6, 'arrow', false);
-            e.aimTimer = 2.6;
+            const offsets = (g.waveNum >= 3 || e.isElite) ? [-0.14, 0.14] : [0];
+            for (const off of offsets) {
+              spawnEnemyProjectile(g, e.x, e.y, Math.cos(e.aimAngle + off) * spd, Math.sin(e.aimAngle + off) * spd, 6, 'arrow', false);
+            }
+            e.aimTimer = 2.2;
           }
         } else {
-          e.aimTimer -= dt;
+          e.aimTimer -= dt * hasteMult;
           if (e.aimTimer <= 0 && distToPlayer < 320) {
-            e.aimTelegraph = 0.55;
+            e.aimTelegraph = 0.58;
             e.aimAngle = Math.atan2(dy, dx);
           } else {
             let moveX = 0;
@@ -17232,7 +17478,7 @@ SOFTWARE.
           }
         }
       } else if (e.type === 'bomber') {
-        if (!e.detonating && (distToPlayer <= 68 || e.hp / e.maxHp < 0.28)) {
+        if (!e.detonating && (distToPlayer <= 74 || e.hp / e.maxHp < 0.35)) {
           e.detonating = true;
           e.detonateTimer = 0;
           e.detonateProgress = 0.02;
@@ -17245,12 +17491,12 @@ SOFTWARE.
           if (e.detonateProgress >= 1) {
             e.dead = true;
             AudioBus.play('boomShroom');
-            VFXBus.explosion(g.vfxState, e.x, e.y, 76, '#fb7185');
-            if (distToPlayer <= 76 + 14) hurtPlayer(g, e.x, e.y, true);
+            VFXBus.explosion(g.vfxState, e.x, e.y, 78, '#fb7185');
+            if (distToPlayer <= 78 + 14) hurtPlayer(g, e.x, e.y, true);
             for (let j = g.enemies.length - 1; j >= 0; j--) {
               const other = g.enemies[j];
-              if (other && other.uid !== e.uid && isAlive(other) && Math.hypot(other.x - e.x, other.y - e.y) <= 76 + other.r) {
-                damageEnemy(g, other, 65, { isTruePierce: true, skipReaction: true });
+              if (other && other.uid !== e.uid && isAlive(other) && Math.hypot(other.x - e.x, other.y - e.y) <= 78 + other.r) {
+                damageEnemy(g, other, 75, { isTruePierce: true, skipReaction: true });
               }
             }
             continue;
@@ -17263,11 +17509,20 @@ SOFTWARE.
           e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
         }
       } else if (e.type === 'mage') {
-        e.castCooldown -= dt;
+        e.castCooldown -= dt * hasteMult;
         if (e.castCooldown <= 0 && distToPlayer < 330) {
-          e.castCooldown = 3.8;
+          e.castCooldown = 3.0;
           e.castPulse = 0.6;
-          spawnEnemyHazard(g, p.x + p.vx * 0.35, p.y + p.vy * 0.35, 54, 1.05, true);
+          if ((e.mageToggle % 2) === 0) {
+            spawnEnemyHazard(g, p.x + p.vx * 0.35, p.y + p.vy * 0.35, 56, 1.05, true);
+          } else {
+            const baseAng = Math.atan2(dy, dx);
+            const spd = 178 * projMult;
+            for (const off of [-0.2, 0.2]) {
+              spawnEnemyProjectile(g, e.x, e.y, Math.cos(baseAng + off) * spd, Math.sin(baseAng + off) * spd, 6.5, 'crystal_bolt', false);
+            }
+          }
+          e.mageToggle = (e.mageToggle || 0) + 1;
         }
         const desired = 190;
         const moveSign = distToPlayer > desired + 25 ? 1 : distToPlayer < desired - 30 ? -1 : 0;
@@ -17277,25 +17532,26 @@ SOFTWARE.
         e.x = clamp(e.x + e.vx * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
         e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
       } else if (e.type === 'shaman') {
-        e.castCooldown -= dt;
+        e.castCooldown -= dt * hasteMult;
         if (e.castCooldown <= 0 && distToPlayer < 350) {
-          e.castCooldown = 3.6;
+          e.castCooldown = 3.0;
           e.castPulse = 0.65;
           if ((e.shamanToggle % 2) === 0) {
             const baseAng = Math.atan2(dy, dx);
             const spd = 185 * projMult;
-            for (const off of [-0.26, 0, 0.26]) {
+            const offsets = e.isElite ? [-0.46, -0.23, 0, 0.23, 0.46] : [-0.26, 0, 0.26];
+            for (const off of offsets) {
               spawnEnemyProjectile(g, e.x, e.y, Math.cos(baseAng + off) * spd, Math.sin(baseAng + off) * spd, 6.5, 'orb', e.isElite);
             }
           } else {
             for (let j = 0; j < g.enemies.length; j++) {
               const ally = g.enemies[j];
-              if (isAlive(ally) && Math.hypot(ally.x - e.x, ally.y - e.y) <= 140) {
-                ally.hasteTimer = Math.max(ally.hasteTimer || 0, 3.0);
+              if (isAlive(ally) && Math.hypot(ally.x - e.x, ally.y - e.y) <= 148) {
+                ally.hasteTimer = Math.max(ally.hasteTimer || 0, 3.5);
               }
             }
-            VFXBus.explosion(g.vfxState, e.x, e.y, 140, '#f59e0b');
-            VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '战吼加速!', '#fbbf24', 1.1, false);
+            VFXBus.explosion(g.vfxState, e.x, e.y, 148, '#f59e0b');
+            VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '战吼狂暴!', '#fbbf24', 1.12, false);
           }
           e.shamanToggle++;
         }
@@ -17308,8 +17564,8 @@ SOFTWARE.
         e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
       } else if (e.type === 'boar' || e.isBoss) {
         if (e.chargeState === 'none') {
-          e.chargeCooldown -= dt;
-          if (e.chargeCooldown <= 0 && distToPlayer < (e.isBoss ? 290 : 215)) {
+          e.chargeCooldown -= dt * hasteMult;
+          if (e.chargeCooldown <= 0 && distToPlayer < (e.isBoss ? 295 : 235)) {
             if (e.isBoss && Math.random() < 0.42 && distToPlayer < 175) {
               e.chargeState = 'slam_windup';
               e.chargeTimer = 1.05;
@@ -17328,6 +17584,9 @@ SOFTWARE.
                 y: clamp(e.y + e.chargeDirY * laneLen, -WORLD_HALF + 30, WORLD_HALF - 30)
               };
               e.chargeTelegraph = 0.01;
+              if (e.isBoss && e.bossVariant === 'amber_behemoth' && e.hp / e.maxHp < 0.5 && e.chainChargesLeft <= 0) {
+                e.chainChargesLeft = 1;
+              }
             }
           }
         } else if (e.chargeState === 'windup') {
@@ -17344,14 +17603,39 @@ SOFTWARE.
           }
         } else if (e.chargeState === 'charging') {
           e.chargeTimer -= dt;
-          const cSpd = (e.type === 'crystal_king' ? 335 : e.isBoss ? 295 : 275) * chillMult;
+          const cSpd = (e.type === 'crystal_king' ? 335 : e.isBoss ? 295 : 285) * chillMult;
           e.vx = e.chargeDirX * cSpd;
           e.vy = e.chargeDirY * cSpd;
           e.x = clamp(e.x + e.vx * dt, -WORLD_HALF + 32, WORLD_HALF - 32);
           e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 32, WORLD_HALF - 32);
           if (e.chargeTimer <= 0) {
+            if (e.type === 'boar' && e.isElite) {
+              AudioBus.play('boomShroom');
+              VFXBus.explosion(g.vfxState, e.x, e.y, 52, '#f97316');
+              if (Math.hypot(p.x - e.x, p.y - e.y) <= 52 + 14) hurtPlayer(g, e.x, e.y);
+            } else if (e.isBoss && e.bossVariant === 'amber_behemoth') {
+              const ba = Math.atan2(p.y - e.y, p.x - e.x);
+              for (let k = 0; k < 5; k++) {
+                const a = ba + ((k / 4) - 0.5) * 0.95;
+                spawnEnemyProjectile(g, e.x, e.y, Math.cos(a) * 205 * projMult, Math.sin(a) * 205 * projMult, 7, 'crystal_bolt', false);
+              }
+              if (e.chainChargesLeft > 0) {
+                e.chainChargesLeft--;
+                e.chargeState = 'windup';
+                e.chargeTimer = 0.62;
+                e.chargeDirX = (p.x - e.x) / (Math.hypot(p.x - e.x, p.y - e.y) || 1);
+                e.chargeDirY = (p.y - e.y) / (Math.hypot(p.x - e.x, p.y - e.y) || 1);
+                e.chargeTarget = {
+                  x: clamp(e.x + e.chargeDirX * 240, -WORLD_HALF + 30, WORLD_HALF - 30),
+                  y: clamp(e.y + e.chargeDirY * 240, -WORLD_HALF + 30, WORLD_HALF - 30)
+                };
+                e.chargeTelegraph = 0.01;
+                VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '二连折返冲锋!', '#fbbf24', 1.18, true);
+                continue;
+              }
+            }
             e.chargeState = 'none';
-            e.chargeCooldown = e.isBoss ? 3.2 : 3.6;
+            e.chargeCooldown = e.bossVariant === 'amber_behemoth' ? 2.4 : e.isBoss ? 3.0 : 3.2;
           }
         } else if (e.chargeState === 'slam_windup') {
           e.chargeTimer -= dt;
@@ -17363,7 +17647,7 @@ SOFTWARE.
             e.slamProgress = 0;
             e.chargeTelegraph = 0;
             e.chargeTarget = null;
-            e.chargeCooldown = 3.6;
+            e.chargeCooldown = 3.4;
             const slamR = 116;
             AudioBus.play('boomShroom');
             VFXBus.explosion(g.vfxState, e.x, e.y, slamR, e.type === 'crystal_king' ? '#c084fc' : '#ef4444');
@@ -17372,7 +17656,16 @@ SOFTWARE.
               hurtPlayer(g, e.x, e.y);
               if (!isAlive(e)) continue;
             }
-            if (e.type === 'treant_boss' && g.props.length < 110) {
+            if (e.bossVariant === 'swamp_treant' && e.hp / e.maxHp < 0.5 && g.enemies.length < 76) {
+              for (let m = 0; m < 2; m++) {
+                const sub = spawnEnemy(g, 'bomber', false);
+                if (sub) {
+                  const ma = randRange(0, Math.PI * 2);
+                  sub.x = clamp(e.x + Math.cos(ma) * 72, -WORLD_HALF + 45, WORLD_HALF - 45);
+                  sub.y = clamp(e.y + Math.sin(ma) * 72, -WORLD_HALF + 45, WORLD_HALF - 45);
+                }
+              }
+            } else if (e.type === 'treant_boss' && g.props.length < 110) {
               const ang = randRange(0, Math.PI * 2);
               const sx = clamp(e.x + Math.cos(ang) * 125, -WORLD_HALF + 65, WORLD_HALF - 65);
               const sy = clamp(e.y + Math.sin(ang) * 125, -WORLD_HALF + 65, WORLD_HALF - 65);
@@ -17382,12 +17675,8 @@ SOFTWARE.
         }
       }
 
-      if (e.chargeState === 'none' && !['archer', 'bomber', 'mage', 'shaman'].includes(e.type)) {
-        let hopMult = 1.0;
-        if (e.type === 'slime') {
-          hopMult = 0.65 + 0.65 * Math.max(0, Math.sin(globalTime * 6.5 + e.animSeed));
-        }
-        const spd = e.speed * chillMult * hasteMult * hopMult;
+      if (e.chargeState === 'none' && !['slime', 'beetle', 'archer', 'bomber', 'mage', 'shaman'].includes(e.type)) {
+        const spd = e.speed * chillMult * hasteMult;
         e.vx = (dx / distToPlayer) * spd;
         e.vy = (dy / distToPlayer) * spd;
         e.x = clamp(e.x + e.vx * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
