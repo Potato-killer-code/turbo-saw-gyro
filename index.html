@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0b131e" />
-  <title>万刃魔偶：奇幻森林大扫荡</title>
+  <title>星穹无尽试炼 · 万刃魔偶</title>
     <style>
     :root {
       --background: #0b131e;
@@ -58,23 +58,24 @@ SOFTWARE.
   </style>
   <style>
     /* =====================================================================
-       V5.5 Commercial Mobile ARPG Forged Brass & Obsidian UI Craft System
+       V6 Astral Trial Starlight Glass & Champagne Gold UI Craft System
        (Scoped to body / #gameShell / #sanctuaryOverlay — zero host root overrides)
        ===================================================================== */
     body {
-      background-color: #080e18;
+      background-color: #070d1b;
       background-image:
-        radial-gradient(120% 60% at 50% 0%, rgba(245, 158, 11, 0.09) 0%, rgba(15, 28, 48, 0.65) 45%, #060b13 100%);
+        radial-gradient(95% 55% at 50% 0%, rgba(125, 211, 252, 0.14) 0%, rgba(30, 52, 92, 0.42) 42%, #060b16 100%),
+        radial-gradient(60% 45% at 85% 95%, rgba(192, 132, 252, 0.10) 0%, transparent 65%);
       color: #f8fafc;
     }
     #gameShell, #sanctuaryOverlay {
-      --gf-obsidian: #0a111d;
-      --gf-plate: #121e31;
-      --gf-plate-hi: #1b2c46;
-      --gf-brass-dark: #6b4718;
-      --gf-brass: #b88335;
-      --gf-brass-hi: #fde68a;
-      --gf-gold: #f59e0b;
+      --gf-obsidian: #0a1224;
+      --gf-plate: rgba(15, 27, 50, 0.86);
+      --gf-plate-hi: #1d3257;
+      --gf-brass-dark: #7d653e;
+      --gf-brass: #d8bc86;
+      --gf-brass-hi: #f6e7c4;
+      --gf-gold: #e6c684;
       color: #f8fafc;
     }
     #gameCanvas { aspect-ratio: 440 / 600; }
@@ -127,32 +128,49 @@ SOFTWARE.
       background: rgba(245, 158, 11, 0.28);
     }
 
-    /* Forged Brass-Riveted Obsidian Game Plates */
+    /* V6 Astral Trial Translucent Starlight Glass & Champagne Gold Plates */
     #tacticalHud {
       position: relative;
-      background-color: #111c2e;
+      background-color: rgba(12, 22, 42, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       background-image:
-        radial-gradient(circle at 8px 8px, #fde68a 0 1.2px, #78350f 1.3px 2.6px, transparent 2.8px),
-        radial-gradient(circle at calc(100% - 8px) 8px, #fde68a 0 1.2px, #78350f 1.3px 2.6px, transparent 2.8px),
-        radial-gradient(circle at 8px calc(100% - 8px), #fde68a 0 1.2px, #78350f 1.3px 2.6px, transparent 2.8px),
-        radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #fde68a 0 1.2px, #78350f 1.3px 2.6px, transparent 2.8px),
-        linear-gradient(180deg, rgba(254, 240, 138, 0.08) 0%, rgba(18, 30, 49, 0.96) 28%, #0b1322 100%);
-      border: 2px solid #9a6e2f;
+        radial-gradient(circle at 8px 8px, #f6e7c4 0 1px, transparent 2px),
+        radial-gradient(circle at calc(100% - 8px) 8px, #f6e7c4 0 1px, transparent 2px),
+        radial-gradient(circle at 8px calc(100% - 8px), #f6e7c4 0 1px, transparent 2px),
+        radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #f6e7c4 0 1px, transparent 2px),
+        linear-gradient(180deg, rgba(186, 230, 253, 0.10) 0%, rgba(14, 25, 47, 0.90) 35%, rgba(8, 15, 31, 0.94) 100%);
+      border: 1.5px solid rgba(216, 188, 134, 0.68);
       box-shadow:
-        0 0 0 1px #04070d,
-        inset 0 1.5px 0 rgba(255, 247, 214, 0.26),
-        inset 0 -3px 0 rgba(3, 7, 15, 0.85),
-        0 8px 20px rgba(0, 0, 0, 0.52);
+        0 0 0 1px rgba(6, 11, 22, 0.9),
+        inset 0 1px 0 rgba(246, 231, 196, 0.28),
+        inset 0 -2px 0 rgba(5, 10, 22, 0.7),
+        0 8px 22px rgba(2, 6, 18, 0.56);
     }
+    #hudDifficultyTag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 9999px;
+      font-size: 12px;
+      line-height: 1.25;
+      font-weight: 800;
+      white-space: nowrap;
+      color: #f6e7c4;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.22), rgba(30, 58, 138, 0.48));
+      border: 1px solid rgba(216, 188, 134, 0.58);
+      flex-shrink: 0;
+    }
+    #hudDifficultyTag:empty { display: none; }
     #arenaPanel {
-      border: 2px solid #9a6e2f;
-      background-color: #09111e;
+      border: 1.5px solid rgba(216, 188, 134, 0.68);
+      background-color: #081020;
       box-shadow:
-        0 0 0 1px #04070d,
-        0 14px 32px rgba(0, 0, 0, 0.62),
-        inset 0 0 0 1px rgba(254, 240, 138, 0.14);
+        0 0 0 1px #040812,
+        0 14px 34px rgba(2, 6, 18, 0.66),
+        inset 0 0 0 1px rgba(246, 231, 196, 0.14);
     }
-    #arenaPanel:has(#startOverlay:not(.hidden)) :is(#btnDash, #controlHint) { display: none; }
+    #arenaPanel:has(#startOverlay:not(.hidden)) :is(#btnDash, #btnBurst, #controlHint) { display: none; }
 
     /* Top HUD Row 1: War-Banner Shield, Pocket-Watch Timer & 3D Cast-Iron Keys */
     #hudWaveBadge {
@@ -443,9 +461,9 @@ SOFTWARE.
       top: 0;
       z-index: 20;
     }
-    body:has(#workshopPanel:not(.hidden)) :is(#actionGauges, #hudLoadoutBar, #hudSynergies) { display: none; }
+    body:has(#workshopPanel:not(.hidden)) :is(#actionGauges, #hudLoadoutBar, #hudSynergies, #hudBottomRow) { display: none; }
     body.is-workshop #tacticalHud { position: sticky; top: 0; z-index: 35; }
-    body.is-workshop :is(#actionGauges, #hudLoadoutBar, #hudSynergies) { display: none; }
+    body.is-workshop :is(#actionGauges, #hudLoadoutBar, #hudSynergies, #hudBottomRow) { display: none; }
     body:has(#sanctuaryOverlay:not(.hidden)) #gameShell { min-height: 680px; }
 
     /* =====================================================================
@@ -534,62 +552,82 @@ SOFTWARE.
     }
     #bestScore.hidden { display: none; }
 
-    /* Arch-Topped Collectible Tarot Hero Pedestals */
+    /* Arch-Topped Collectible Tarot Hero Pedestals (V6: 4-Hero Starlight Grid) */
     #heroSelectRow {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
     }
     #heroSelectRow button {
-      --accent: #38bdf8;
-      --accent-dark: #0c4a6e;
+      --accent: #34d399;
+      --accent-dark: #065f46;
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      padding: 8px 4px 7px;
-      border: 2px solid color-mix(in srgb, var(--accent) 42%, #475569);
-      border-radius: 26px 26px 13px 13px;
+      gap: 2px;
+      padding: 6px 3px 5px;
+      border: 1.5px solid color-mix(in srgb, var(--accent) 44%, rgba(216, 188, 134, 0.35));
+      border-radius: 22px 22px 12px 12px;
       background:
-        radial-gradient(100% 70% at 50% 18%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 68%),
-        linear-gradient(180deg, #1a2942 0%, #0d1626 68%, #070d18 100%);
+        radial-gradient(100% 70% at 50% 18%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 68%),
+        linear-gradient(180deg, rgba(22, 38, 68, 0.94) 0%, rgba(11, 20, 38, 0.95) 70%, rgba(7, 13, 27, 0.98) 100%);
       color: #f8fafc;
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.18),
-        0 3.5px 0 #040811,
-        0 6px 14px rgba(0, 0, 0, 0.55);
+        inset 0 1px 0 rgba(246, 231, 196, 0.22),
+        0 3px 0 #040812,
+        0 6px 14px rgba(0, 0, 0, 0.50);
       transition: border-color .16s, transform .14s, box-shadow .16s;
-      font-size: clamp(12px, 3.4vw, 13px);
-      line-height: 1.25;
+      font-size: 12px;
+      line-height: 1.2;
       text-align: center;
     }
     #heroSelectRow button[data-hero-id="magma"] { --accent: #fbbf24; --accent-dark: #78350f; }
     #heroSelectRow button[data-hero-id="astral"] { --accent: #d8b4fe; --accent-dark: #4c1d95; }
+    #heroSelectRow button[data-hero-id="frost_maiden"] { --accent: #67e8f9; --accent-dark: #0e7490; }
+    #heroSelectRow button.is-locked {
+      opacity: 0.78;
+      filter: saturate(0.75);
+      border-style: dashed;
+    }
+    .hero-lock-pill {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 20px;
+      height: 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(12, 22, 42, 0.98);
+      border: 1.5px solid #d8bc86;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+      z-index: 3;
+    }
     #heroSelectRow button:hover {
       border-color: color-mix(in srgb, var(--accent) 82%, #ffffff);
     }
     #heroSelectRow button[aria-pressed="true"] {
       border-color: var(--accent);
       background:
-        radial-gradient(110% 78% at 50% 16%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 70%),
-        linear-gradient(180deg, #223556 0%, #101b2e 68%, #09101d 100%);
+        radial-gradient(110% 78% at 50% 16%, color-mix(in srgb, var(--accent) 40%, transparent), transparent 70%),
+        linear-gradient(180deg, rgba(28, 49, 86, 0.96) 0%, rgba(14, 26, 48, 0.96) 70%, #091224 100%);
       box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.32),
-        0 3.5px 0 var(--accent-dark),
-        0 0 18px color-mix(in srgb, var(--accent) 48%, transparent),
-        0 8px 18px rgba(0, 0, 0, 0.62);
-      transform: translateY(-3px);
+        inset 0 0 0 1px rgba(246, 231, 196, 0.36),
+        0 3px 0 var(--accent-dark),
+        0 0 16px color-mix(in srgb, var(--accent) 45%, transparent),
+        0 8px 18px rgba(0, 0, 0, 0.58);
+      transform: translateY(-2px);
     }
     /* Golden diamond crown seal on selected hero */
     #heroSelectRow button[aria-pressed="true"]::after {
       content: "";
       position: absolute;
-      right: 0px;
-      top: -5px;
-      width: 19px;
-      height: 19px;
-      border-radius: 5px;
+      right: -2px;
+      top: -8px;
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
       transform: rotate(45deg);
       background: linear-gradient(135deg, #fffbeb, var(--accent));
       border: 1.5px solid #090d16;
@@ -598,23 +636,24 @@ SOFTWARE.
     #heroSelectRow button[aria-pressed="true"]::before {
       content: "";
       position: absolute;
-      right: 7px;
-      top: -1px;
+      right: 4px;
+      top: -5px;
       width: 5px;
-      height: 9px;
+      height: 8px;
       z-index: 2;
-      border-right: 2.3px solid #090d16;
-      border-bottom: 2.3px solid #090d16;
+      border-right: 2.2px solid #090d16;
+      border-bottom: 2.2px solid #090d16;
       transform: rotate(40deg);
     }
     .hero-avatar-box {
-      width: 50px;
-      height: 50px;
+      position: relative;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      border: 2px solid color-mix(in srgb, var(--accent) 78%, #fde68a);
-      background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 36%, #1e293b), #060b14 85%);
+      border: 1.5px solid color-mix(in srgb, var(--accent) 72%, #f6e7c4);
+      background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 34%, #16243d), #070d1b 85%);
       box-shadow:
         inset 0 1.5px 3px rgba(255, 255, 255, 0.25),
         0 0 12px color-mix(in srgb, var(--accent) 28%, transparent),
@@ -622,8 +661,8 @@ SOFTWARE.
       overflow: visible;
     }
     .hero-avatar-box img, .hero-avatar-box .art-icon {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       object-fit: contain;
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.72));
     }
@@ -671,16 +710,79 @@ SOFTWARE.
     .intro-guide b { color: #fde047; }
 
     /* =====================================================================
-       ARPG Circular Battle Skill Wheel (#btnDash) & Winged Arena Plaques
+       V6 Dual ARPG Circular Skill Wheels (#btnDash & #btnBurst Q)
        ===================================================================== */
-    #controlHint { right: 92px; }
+    #controlHint { right: 152px; }
     #controlHint > div {
-      background: linear-gradient(180deg, rgba(18, 29, 48, 0.92), rgba(8, 13, 24, 0.95));
-      border: 1.5px solid rgba(184, 131, 53, 0.52);
+      background: linear-gradient(180deg, rgba(14, 26, 48, 0.90), rgba(7, 13, 27, 0.94));
+      border: 1.5px solid rgba(216, 188, 134, 0.56);
       color: #cbd5e1;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(246, 231, 196, 0.14);
     }
-    #controlHint b { color: #fde047; }
+    #controlHint b { color: #f6e7c4; }
+    @keyframes burstReadyPulse {
+      0%, 100% { box-shadow: 0 0 0 2px #070d1b, 0 3px 0 #3b1d6b, 0 0 16px rgba(103, 232, 249, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.45); transform: scale(1); }
+      50% { box-shadow: 0 0 0 2px #070d1b, 0 3px 0 #3b1d6b, 0 0 28px rgba(246, 231, 196, 0.85), inset 0 2px 6px rgba(255, 255, 255, 0.65); transform: scale(1.05); }
+    }
+    #btnBurst {
+      --burst-pct: 0%;
+      width: 60px;
+      height: 60px;
+      min-height: 60px;
+      padding: 4px;
+      border-radius: 50%;
+      border: 2px solid #d8bc86;
+      color: #f6e7c4;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(12, 22, 42, 0.90) 60%, transparent 62%),
+        conic-gradient(#67e8f9 var(--burst-pct), rgba(148, 163, 184, 0.22) 0);
+      box-shadow: 0 0 0 2px #070d1b, 0 3px 0 #0e2038, 0 6px 14px rgba(0, 0, 0, 0.55);
+      transition: transform .12s, opacity .15s, border-color .15s;
+    }
+    #btnBurst.is-ready {
+      border-color: #fde68a;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(103, 232, 249, 0.50) 0%, rgba(126, 34, 206, 0.85) 58%, #1a1033 94%);
+      animation: burstReadyPulse 1.6s ease-in-out infinite;
+    }
+    #btnBurst:active {
+      transform: translateY(2px) scale(0.94);
+    }
+    #btnBurst .burst-wheel-label {
+      font-size: 12px;
+      line-height: 1.05;
+      font-weight: 900;
+      color: #f6e7c4;
+      text-shadow: 0 1.5px 2px #000;
+      white-space: nowrap;
+    }
+    #btnBurstBadge {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 34px;
+      height: 18px;
+      padding: 0 5px;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #16243d, #091122);
+      color: #bae6fd;
+      border: 1px solid #d8bc86;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    #btnBurst.is-ready #btnBurstBadge {
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 65%, #b45309 100%);
+      color: #1c0901;
+      border-color: #fffbeb;
+    }
     #bossHud > div {
       background: linear-gradient(180deg, rgba(46, 11, 20, 0.94), rgba(15, 9, 18, 0.96));
       border: 2px solid #e11d48;
@@ -817,15 +919,15 @@ SOFTWARE.
        Dwarven Blacksmith Workshop, Physical Ring Sockets & Shield Synergies
        ===================================================================== */
     #workshopPanel {
-      background-color: #111c2e;
+      background-color: rgba(12, 22, 42, 0.94);
       background-image:
-        radial-gradient(circle at 10px 10px, #fde68a 0 1.4px, #78350f 1.5px 3px, transparent 3.2px),
-        radial-gradient(circle at calc(100% - 10px) 10px, #fde68a 0 1.4px, #78350f 1.5px 3px, transparent 3.2px),
-        linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, #111c2e 16%, #0b1322 100%);
-      border: 2px solid #a17232;
+        radial-gradient(circle at 10px 10px, #f6e7c4 0 1.2px, transparent 2.5px),
+        radial-gradient(circle at calc(100% - 10px) 10px, #f6e7c4 0 1.2px, transparent 2.5px),
+        linear-gradient(180deg, rgba(103, 232, 249, 0.08) 0%, rgba(15, 27, 50, 0.95) 18%, rgba(8, 15, 31, 0.98) 100%);
+      border: 1.5px solid #d8bc86;
       box-shadow:
-        0 0 0 1px #04070d,
-        inset 0 1.5px 0 rgba(254, 240, 138, 0.22),
+        0 0 0 1px #040812,
+        inset 0 1.5px 0 rgba(246, 231, 196, 0.22),
         0 16px 38px rgba(0, 0, 0, 0.62);
     }
     #workshopPanel button { scroll-margin-top: 92px; }
@@ -1074,16 +1176,16 @@ SOFTWARE.
     .draft-modal-shell {
       position: relative;
       overflow: hidden;
-      background-color: #101a2c;
+      background-color: rgba(12, 22, 42, 0.96);
       background-image:
-        radial-gradient(circle at 10px 10px, #fde68a 0 1.4px, #78350f 1.5px 3px, transparent 3.2px),
-        radial-gradient(circle at calc(100% - 10px) 10px, #fde68a 0 1.4px, #78350f 1.5px 3px, transparent 3.2px),
-        radial-gradient(120% 70% at 50% 0%, rgba(245, 158, 11, 0.24), transparent 68%),
-        linear-gradient(180deg, #18263f 0%, #0a111e 100%);
-      border: 2px solid #d97706;
+        radial-gradient(circle at 10px 10px, #f6e7c4 0 1.2px, transparent 2.5px),
+        radial-gradient(circle at calc(100% - 10px) 10px, #f6e7c4 0 1.2px, transparent 2.5px),
+        radial-gradient(120% 70% at 50% 0%, rgba(103, 232, 249, 0.20), transparent 68%),
+        linear-gradient(180deg, rgba(24, 42, 74, 0.96) 0%, rgba(9, 16, 32, 0.98) 100%);
+      border: 1.5px solid #d8bc86;
       box-shadow:
-        0 0 0 1px #04070d,
-        inset 0 1.5px 0 rgba(254, 240, 138, 0.32),
+        0 0 0 1px #040812,
+        inset 0 1.5px 0 rgba(246, 231, 196, 0.30),
         0 24px 52px rgba(0, 0, 0, 0.78);
     }
     .draft-header-accent {
@@ -1631,9 +1733,9 @@ SOFTWARE.
       max-width: 460px;
       margin: 0 auto;
       border-radius: 18px;
-      border: 2px solid #b88335;
-      background-color: #0e1828;
-      box-shadow: 0 0 0 1px #04070d, inset 0 1.5px 0 rgba(254, 240, 138, 0.24), 0 24px 56px rgba(0, 0, 0, 0.78);
+      border: 1.5px solid #d8bc86;
+      background-color: rgba(11, 20, 38, 0.96);
+      box-shadow: 0 0 0 1px #040812, inset 0 1.5px 0 rgba(246, 231, 196, 0.24), 0 24px 56px rgba(0, 0, 0, 0.78);
       overflow: clip;
     }
     #endOverlay > div {
@@ -1890,12 +1992,27 @@ SOFTWARE.
       box-shadow: 0 0.5px 0 #040811;
     }
     .armory-action-row button:disabled { opacity: 0.48; cursor: not-allowed; }
+    .sanctuary-card .btn-forge,
     .armory-action-row .btn-forge {
-      border-color: #fbbf24;
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.25;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1.5px solid #fbbf24;
       background: linear-gradient(180deg, #d97706 0%, #78350f 100%);
       color: #fffbeb;
       box-shadow: inset 0 1.5px 0 rgba(254, 240, 138, 0.45), 0 2.5px 0 #2e1202;
+      transition: border-color .15s, transform .1s, opacity .15s;
     }
+    .sanctuary-card .btn-forge:hover:not(:disabled) { border-color: #fde047; }
+    .sanctuary-card .btn-forge:active:not(:disabled) { transform: translateY(2px); }
+    .sanctuary-card .btn-forge:disabled { opacity: 0.48; cursor: not-allowed; }
     .armory-action-row .btn-favored {
       border-color: #c084fc;
       background: linear-gradient(180deg, #6b21a8 0%, #3b0764 100%);
@@ -1926,14 +2043,16 @@ SOFTWARE.
       #vitalsRow #hudSynergies { gap: 2px; }
       .synergy-icon { width: 17px; height: 17px; font-size: 12px; }
       .synergy-icon img, .synergy-icon .art-icon { width: 14px; height: 14px; }
-      #startOverlay { padding: 10px 12px; }
-      #btnDash { width: 62px; height: 62px; min-height: 62px; }
-      #controlHint { right: 82px; }
+      #startOverlay { padding: 8px 10px; }
+      #btnDash { width: 58px; height: 58px; min-height: 58px; }
+      #btnBurst { width: 54px; height: 54px; min-height: 54px; right: 76px; }
+      #controlHint { right: 138px; }
       #wsUpgradeCards button { padding: 8px; }
       .weapon-icon-box { width: 46px; height: 46px; }
       .weapon-icon-box img, .weapon-icon-box .art-icon { width: 38px; height: 38px; }
-      .hero-avatar-box { width: 44px; height: 44px; }
-      .hero-avatar-box img, .hero-avatar-box .art-icon { width: 42px; height: 42px; }
+      .hero-avatar-box { width: 40px; height: 40px; }
+      .hero-avatar-box img, .hero-avatar-box .art-icon { width: 38px; height: 38px; }
+      .hero-weapon-preview { padding: 1px 4px; gap: 2px; }
       .sanctuary-body { padding: 10px; }
       .sanctuary-card { padding: 9px; }
     }
@@ -1942,8 +2061,9 @@ SOFTWARE.
       #vitalsRow #hudSynergies { gap: 1px; }
       .synergy-icon { width: 17px; height: 17px; }
       #hudWaveName { display: none; }
-      #controlHint { right: 78px; }
-      #btnDash { width: 58px; height: 58px; min-height: 58px; }
+      #controlHint { right: 132px; }
+      #btnDash { width: 54px; height: 54px; min-height: 54px; }
+      #btnBurst { width: 50px; height: 50px; min-height: 50px; right: 70px; }
       .intro-guide { line-height: 1.45; }
       .sanctuary-tab-btn { padding-inline: 3px; }
     }
@@ -2237,8 +2357,11 @@ SOFTWARE.
         </div>
       </div>
 
-      <!-- Row 4: Compact Live Dual-Ring Weapon Loadout Strip (Auto-hides when empty or in workshop) -->
-      <div id="hudLoadoutBar" role="status" aria-label="当前内外环已装备神兵"></div>
+      <!-- Row 4: Compact Live Dual-Ring Weapon Loadout Strip + Difficulty Tag -->
+      <div id="hudBottomRow" class="flex items-center gap-1.5 min-w-0">
+        <div id="hudLoadoutBar" class="flex-1 min-w-0" role="status" aria-label="当前内外环已装备神兵"></div>
+        <span id="hudDifficultyTag">试炼 I · 启程</span>
+      </div>
     </div>
 
     <!-- Main Combat Arena Panel -->
@@ -2286,7 +2409,15 @@ SOFTWARE.
         </div>
       </div>
 
-      <!-- Bottom-Right ARPG Circular Dual-Ring Comet Dash Skill Medallion -->
+      <!-- Bottom-Right Dual ARPG Circular Skill Wheels (#btnBurst Q & #btnDash) -->
+      <button id="btnBurst" type="button" class="absolute bottom-3 right-[84px] z-10 flex items-center text-xs font-extrabold" aria-label="释放元素爆发 Q">
+        <svg class="ui-svg ui-svg-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.2l2.3 6.9L21.2 12l-6.9 2.9L12 21.8l-2.3-6.9L2.8 12l6.9-2.9L12 2.2Z" fill="#67e8f9" stroke="#f6e7c4" stroke-width="1.3" stroke-linejoin="round"/>
+          <circle cx="12" cy="12" r="2.2" fill="#fffbeb"/>
+        </svg>
+        <span class="burst-wheel-label">爆发</span>
+        <span id="btnBurstBadge" class="font-mono tabular-nums">0%</span>
+      </button>
       <button id="btnDash" type="button" class="absolute bottom-3 right-3 z-10 transition flex items-center text-xs font-extrabold">
         <span class="ico-inline" data-art-icon="stat_dash">
           <svg class="ui-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -2312,7 +2443,7 @@ SOFTWARE.
             <circle cx="110" cy="21" r="3.5" fill="#ffffff"/>
           </svg>
           <h1 class="intro-title">万刃魔偶</h1>
-          <p class="intro-subtitle">奇幻森林大扫荡</p>
+          <p class="intro-subtitle">星穹无尽试炼</p>
           <p id="bestScore" class="hidden"></p>
         </div>
         <noscript class="w-full max-w-[350px]">
@@ -2330,12 +2461,12 @@ SOFTWARE.
             2. <b>手机离线打开</b>：点右上角<b>更多菜单 → 保存到手机</b>，再用 <b>Via / Firefox / Edge</b> 从本地文件打开。
           </div>
         </noscript>
-        <div class="w-full max-w-[350px] space-y-2.5">
+        <div class="w-full max-w-[388px] space-y-2">
           <div id="heroSelectRow" role="group" aria-label="选择出战英雄"></div>
           <p id="heroDescription" aria-live="polite"></p>
           <div class="intro-guide">
-            <p><b>拖动或 WASD</b> 移动，<b>松手或按空格</b> 冲锋</p>
-            <p>神兵剑冢免费拔剑 · 同款升阶 <b>Lv.5 终极觉醒</b></p>
+            <p><b>拖动/WASD</b> 移动 · <b>松手/空格</b> 冲锋切弹 · <b>Q 键</b> 元素爆发</p>
+            <p>五维元素反应爆发 · 同款升阶 <b>Lv.5 终极觉醒</b></p>
           </div>
           <button id="btnOpenSanctuary" type="button" class="sanctuary-entry-btn">
             <span class="sanctuary-entry-label">
@@ -2752,6 +2883,22 @@ SOFTWARE.
         </nav>
 
         <div class="sanctuary-body">
+          <!-- Section 0: V6 Hero Unlocks & Constellations -->
+          <section class="sanctuary-section" data-section="talent" aria-label="星穹试炼者与命之座">
+            <div class="sanctuary-section-head">
+              <h3 class="sanctuary-section-title">
+                <span class="ico-inline" data-art-icon="ui_star">
+                  <svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2.5l2.3 6.8 6.9 2.7-6.9 2.7L12 21.5l-2.3-6.8-6.9-2.7 6.9-2.7L12 2.5Z" fill="#f6e7c4" stroke="#67e8f9" stroke-width="1.2" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>星穹试炼者 · 命之座</span>
+              </h3>
+              <span class="sanctuary-section-hint">祈愿解锁角色 · 激活命座强化元素爆发</span>
+            </div>
+            <div id="heroSanctuaryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </section>
+
           <!-- Section 1: Permanent Ring Slot Expansion -->
           <section class="sanctuary-section" data-section="talent" aria-label="刀环槽位永久扩建">
             <div class="sanctuary-section-head">
@@ -2834,8 +2981,18 @@ SOFTWARE.
 
   <script>
 // === data.js ===
-// Shared V5 Game Configuration & Balance Data (window.GameData) — Zero-Emoji Self-Rendered Art Edition
+// Shared V6 Game Configuration & Balance Data (window.GameData) — Astral Trial Edition
 (function () {
+  const ELEMENTS = {
+    anemo: { id: 'anemo', name: '风', iconKey: 'el_anemo', color: '#34d399', glow: 'rgba(52, 211, 153, 0.38)' },
+    geo: { id: 'geo', name: '岩', iconKey: 'el_geo', color: '#fbbf24', glow: 'rgba(251, 191, 36, 0.38)' },
+    pyro: { id: 'pyro', name: '火', iconKey: 'el_pyro', color: '#fb7185', glow: 'rgba(251, 113, 133, 0.42)' },
+    cryo: { id: 'cryo', name: '冰', iconKey: 'el_cryo', color: '#67e8f9', glow: 'rgba(103, 232, 249, 0.40)' },
+    electro: { id: 'electro', name: '雷', iconKey: 'el_electro', color: '#c084fc', glow: 'rgba(192, 132, 252, 0.42)' },
+    solar: { id: 'solar', name: '光', iconKey: 'el_solar', color: '#fde047', glow: 'rgba(253, 224, 71, 0.45)' },
+    crimson: { id: 'crimson', name: '绯月', iconKey: 'wpn_vamp', color: '#f43f5e', glow: 'rgba(244, 63, 94, 0.42)' }
+  };
+
   const RARITIES = {
     common: {
       id: 'common',
@@ -2902,55 +3059,90 @@ SOFTWARE.
   const HEROES = {
     gale: {
       id: 'gale',
-      name: '疾风剑圣',
+      name: '苍风剑使',
+      element: 'anemo',
       iconKey: 'hero_gale',
-      tag: '极速连斩',
-      desc: '转速+15%，冲锋4连斩即返能；初始携带 Lv.2 精钢旋风锯',
+      starterUnlocked: true,
+      tag: '风刃聚怪',
+      desc: '转速+15%，冲锋4连斩返能；大招【万象风涡】聚拢敌群与掉落并引爆扩散',
+      burstName: '万象风涡',
+      burstDesc: '生成翠青风眼聚拢敌群与掉落并引爆扩散',
       startInner: [{ id: 'saw', level: 2 }],
       startOuter: [],
       bonusOuterSlot: 0,
-      palette: { shell: '#1e3a5f', rim: '#38bdf8', eye: '#7dd3fc', scarf: '#ef4444' }
+      constellationCosts: [12, 24, 40],
+      palette: { shell: '#183f3d', rim: '#34d399', eye: '#a7f3d0', scarf: '#e2f9f2' }
     },
     magma: {
       id: 'magma',
-      name: '熔岩铁卫',
+      name: '炎岩神卫',
+      element: 'geo',
       iconKey: 'hero_magma',
-      tag: '爆裂重甲',
-      desc: '开局双武激活【爆裂伐木】，木甲+2，爆炸与灼烧伤害+25%',
+      starterUnlocked: true,
+      tag: '岩盾天星',
+      desc: '开局激活【爆裂伐木】，岩甲+2，爆炸灼烧+25%；大招【天星陨落】石化群敌',
+      burstName: '天星陨落',
+      burstDesc: '召唤熔岩陨星石化敌群、震碎晶矿并赐予3层岩盾',
       startInner: [{ id: 'flame', level: 1 }, { id: 'drill', level: 1 }],
       startOuter: [],
       bonusOuterSlot: 0,
-      palette: { shell: '#3b1512', rim: '#f59e0b', eye: '#fde047', scarf: '#f97316' }
+      constellationCosts: [12, 24, 40],
+      palette: { shell: '#3b2412', rim: '#fbbf24', eye: '#fef08a', scarf: '#f97316' }
     },
     astral: {
       id: 'astral',
-      name: '星界魔导',
+      name: '紫电魔导',
+      element: 'electro',
       iconKey: 'hero_astral',
-      tag: '双环先导',
-      desc: '额外+1外环先导槽！开局激活【超导雷狱】，磁吸+40%',
+      starterUnlocked: true,
+      tag: '雷电超频',
+      desc: '额外+1外环先导槽！开局激活【超导雷狱】；大招【无想断雷】清弹并雷神超频',
+      burstName: '无想断雷',
+      burstDesc: '全屏紫电斩击并进入5秒雷神超频态',
       startInner: [{ id: 'thunder', level: 1 }],
       startOuter: [{ id: 'frost', level: 1 }],
       bonusOuterSlot: 1,
-      palette: { shell: '#2b194d', rim: '#c084fc', eye: '#e9d5ff', scarf: '#38bdf8' }
+      constellationCosts: [12, 24, 40],
+      palette: { shell: '#2d1a52', rim: '#c084fc', eye: '#f3e8ff', scarf: '#93c5fd' }
+    },
+    frost_maiden: {
+      id: 'frost_maiden',
+      name: '霜华灵使',
+      element: 'cryo',
+      iconKey: 'hero_frost',
+      starterUnlocked: false,
+      unlockWave: 3,
+      metaUnlockCost: 18,
+      unlockHint: '通关第3章免费解锁 或 18星核祈愿解锁',
+      tag: '冰华领域',
+      desc: '元素反应伤害+30%，开局携带Lv.2雾切霜华刃；大招【绝对冰莲】冻结全场',
+      burstName: '绝对冰莲',
+      burstDesc: '展开全屏冰晶莲华冻结敌群并处决低血魔物',
+      startInner: [{ id: 'frost', level: 2 }],
+      startOuter: [],
+      bonusOuterSlot: 0,
+      constellationCosts: [14, 26, 44],
+      palette: { shell: '#173857', rim: '#67e8f9', eye: '#e0f2fe', scarf: '#bae6fd' }
     }
   };
 
-  // 8 Distinct Archetype Weapons across 4 Rarity Tiers (Each occupies 1 ring slot and upgrades Lv.1 -> Lv.5)
+  // 8 Fantasy Elemental Signature Weapons (internal IDs preserved for saves & QA compatibility)
   const WEAPONS = {
     saw: {
       id: 'saw',
+      element: 'anemo',
       iconKey: 'wpn_saw',
       rarity: 'common',
-      roleTag: '贴身绞杀',
+      roleTag: '风刃扩散',
       mechanic: 'buzzsaw',
-      mechanicName: '自转双锯 · 撕裂流血',
+      mechanicName: '双翼风刃 · 扩散流血',
       starterUnlocked: true,
       forgeCosts: [8, 16, 28],
       maxForgeLv: 3,
-      name: '精钢旋风锯',
-      desc: '紧贴内轨超高频自转切割，伐木+45%，连续切割叠加撕裂流血',
-      lv3Perk: '双联副锯：流血伤害翻倍，每切5次自动弹射回旋裂风副锯',
-      awakening: '裂风飞锯：冲锋挥出银白巨型旋风剑气，副锯弹跳次数+2',
+      name: '翠风流刃',
+      desc: '紧贴内轨高速自转的青玉风刃，伐木+45%，叠加流血并触发翠绿元素扩散',
+      lv3Perk: '双联风锯：流血翻倍，每切5次弹射追踪裂风副刃',
+      awakening: '裂风回旋：冲锋挥出青玉巨型风刃波，副刃弹跳次数+2',
       costWood: 16,
       costCrystal: 0,
       baseDmg: 15,
@@ -2961,23 +3153,24 @@ SOFTWARE.
       woodMult: 1.45,
       armorMult: 0.55,
       bleedDps: 16,
-      trailColor: '#e2e8f0',
-      glowColor: '#94a3b8',
-      accentColor: '#f8fafc'
+      trailColor: '#6ee7b7',
+      glowColor: '#10b981',
+      accentColor: '#ecfdf5'
     },
     drill: {
       id: 'drill',
+      element: 'geo',
       iconKey: 'wpn_drill',
       rarity: 'common',
-      roleTag: '液压破甲',
+      roleTag: '岩枪破盾',
       mechanic: 'piston_ram',
-      mechanicName: '径向突刺 · 碎晶破盾',
+      mechanicName: '鎏金突刺 · 结晶护盾',
       starterUnlocked: true,
       forgeCosts: [8, 16, 28],
       maxForgeLv: 3,
-      name: '破甲重锤钻',
-      desc: '感知外圈目标自动液压突刺+26距离，对紫晶与重甲护盾3.4倍暴击',
-      lv3Perk: '震地重锤：液压突刺或碎晶时迸发震波，击退并眩晕近敌0.7秒',
+      name: '贯虹破岳枪',
+      desc: '感知外圈强敌自动突刺+26距离，对紫晶与护盾3.4倍暴击并生成结晶盾片',
+      lv3Perk: '震地岩枪：突刺或碎晶时迸发岩波，击退并眩晕近敌0.7秒',
       awakening: '地脉崩裂：击碎紫晶或金树返还25%冲锋并额外爆出+1资源',
       costWood: 18,
       costCrystal: 1,
@@ -2989,22 +3182,23 @@ SOFTWARE.
       knockback: 26,
       woodMult: 1.15,
       armorMult: 3.4,
-      trailColor: '#facc15',
-      glowColor: '#eab308',
+      trailColor: '#fbbf24',
+      glowColor: '#d97706',
       accentColor: '#fef9c3'
     },
     flame: {
       id: 'flame',
+      element: 'pyro',
       iconKey: 'wpn_flame',
       rarity: 'rare',
-      roleTag: '扇斩火浪',
+      roleTag: '烈焰扇斩',
       mechanic: 'cleave_arc',
-      mechanicName: '宽幅挥斩 · 连锁殉爆',
+      mechanicName: '宽幅火斩 · 融化超载',
       starterUnlocked: true,
       forgeCosts: [8, 16, 28],
       maxForgeLv: 3,
-      name: '赤焰斩马刀',
-      desc: '大幅度前劈挥出宽幅烈焰刀浪点燃敌群，燃烧阵亡引发火环殉爆',
+      name: '焚曜炎大剑',
+      desc: '大幅度前劈挥出烈焰重剑波，施加火元素附着并在阵亡时引发火环殉爆',
       lv3Perk: '爆燃蔓延：挥斩扇面再扩25%，殉爆范围+35%并引燃周围敌群',
       awakening: '焚天业火：每次彗星冲锋沿途铺下3处持续灼烧的熔岩火海',
       costWood: 22,
@@ -3024,17 +3218,18 @@ SOFTWARE.
     },
     frost: {
       id: 'frost',
+      element: 'cryo',
       iconKey: 'wpn_frost',
       rarity: 'rare',
-      roleTag: '冰雾处决',
+      roleTag: '寒霜处决',
       mechanic: 'glacial_slam',
-      mechanicName: '寒霜冰径 · 斩杀碎冰',
+      mechanicName: '冰雾结界 · 碎冰斩杀',
       starterUnlocked: true,
       forgeCosts: [8, 16, 28],
       maxForgeLv: 3,
-      name: '凛冬冰魄斧',
-      desc: '周期重劈铺下减速50%的寒霜冰雾，直接冰碎处决28%血以下魔物',
-      lv3Perk: '极寒刺骨：处决线提至34%，寒霜冰雾范围扩大且冻伤易伤+20%',
+      name: '雾切霜华刃',
+      desc: '周期斩下减速50%的寒霜冰雾，挂冰附着并冰碎处决28%血以下普通魔物',
+      lv3Perk: '极寒刺骨：处决线提至34%，寒霜冰雾扩大且冻伤易伤+20%',
       awakening: '绝对零度：每3.2秒自动爆发凛冬冰环，冻结周围敌群2秒',
       costWood: 22,
       costCrystal: 3,
@@ -3047,22 +3242,23 @@ SOFTWARE.
       woodMult: 1.0,
       armorMult: 0.9,
       chillDur: 2.2,
-      trailColor: '#38bdf8',
+      trailColor: '#67e8f9',
       glowColor: '#0284c7',
       accentColor: '#e0f2fe'
     },
     thunder: {
       id: 'thunder',
+      element: 'electro',
       iconKey: 'wpn_thunder',
       rarity: 'epic',
       roleTag: '浮游落雷',
       mechanic: 'arc_sentinel',
-      mechanicName: '远程索敌 · 连锁紫电',
+      mechanicName: '远程御剑 · 连锁紫电',
       starterUnlocked: true,
       forgeCosts: [10, 18, 30],
       maxForgeLv: 3,
-      name: '雷鸣御剑轮',
-      desc: '悬浮外轨自动向195距离内敌群劈出远程连锁闪电，无需贴身亦能清场',
+      name: '鸣神雷光剑',
+      desc: '悬浮外轨自动向195距离内敌群劈出远程连锁紫电，挂雷附着并触发超导/超载',
       lv3Perk: '高压雷网：远程雷击间隔缩短，弹射目标+2并附加感电易伤',
       awakening: '九天落雷：每第4次雷击召唤贯通天地的雷柱轰炸高血目标',
       costWood: 25,
@@ -3083,21 +3279,22 @@ SOFTWARE.
     },
     vamp: {
       id: 'vamp',
+      element: 'crimson',
       iconKey: 'wpn_vamp',
       rarity: 'epic',
-      roleTag: '跨环汲魂',
+      roleTag: '血月汲魂',
       mechanic: 'reaper_scythe',
       mechanicName: '跨环巨镰 · 血魂虹吸',
       starterUnlocked: false,
       unlockWave: 2,
       metaUnlockCost: 14,
-      unlockHint: '通关第2章免费解锁 或 14星核锻造',
+      unlockHint: '通关第2章免费解锁 或 14星核祈愿解锁',
       forgeCosts: [10, 18, 30],
       maxForgeLv: 3,
-      name: '猩红夺魂镰',
-      desc: '横跨内外环的巨型新月镰刃，斩击抽取血魂飞回魔偶自动修复木甲',
+      name: '赤月噬魂镰',
+      desc: '横跨内外环的绯红新月巨镰，斩击抽取血魂飞回魔偶自动修复护盾',
       lv3Perk: '血月回响：血魂汲取效率提速35%，满甲时凝结临时血月金甲',
-      awakening: '永夜神镰：冲锋挥出巨型猩红剑气，每汲取20血魂回复1点核心生命',
+      awakening: '永夜神镰：冲锋挥出巨型猩红剑气，每汲取20血魂回复1点生命',
       costWood: 26,
       costCrystal: 6,
       baseDmg: 27,
@@ -3113,21 +3310,22 @@ SOFTWARE.
     },
     boomerang: {
       id: 'boomerang',
+      element: 'anemo',
       iconKey: 'wpn_boomerang',
       rarity: 'legendary',
-      roleTag: '实体脱槽',
+      roleTag: '脱槽聚风',
       mechanic: 'detach_chakram',
-      mechanicName: '脱槽远射 · 旋风聚宝',
+      mechanicName: '脱槽风涡 · 扩散聚宝',
       starterUnlocked: false,
       unlockWave: 3,
       metaUnlockCost: 20,
-      unlockHint: '击败第3章树精首领免费解锁 或 20星核锻造',
+      unlockHint: '击败第3章树精首领免费解锁 或 20星核祈愿解锁',
       forgeCosts: [12, 22, 35],
       maxForgeLv: 3,
-      name: '苍穹回旋风轮',
-      desc: '实体脱离刀槽远射穿透整排树林与兽潮，牵引沿途战利品归槽迸发风压',
-      lv3Perk: '双生天风：每次交叉射出2枚脱槽风轮，往返穿透伤害+35%',
-      awakening: '万象天引：齐射3枚巨型青金神轮盘旋绞杀，全屏强力聚拢掉落物',
+      name: '天空风涡卷',
+      desc: '实体脱槽远射穿透整排树林与兽潮，牵引战利品归槽并引发风元素扩散',
+      lv3Perk: '双生天风：每次交叉射出2枚风涡轮，往返穿透伤害+35%',
+      awakening: '万象天引：齐射3枚巨型青金神轮盘旋绞杀，强力聚拢掉落物',
       costWood: 32,
       costCrystal: 9,
       baseDmg: 30,
@@ -3143,19 +3341,20 @@ SOFTWARE.
     },
     laser: {
       id: 'laser',
+      element: 'solar',
       iconKey: 'wpn_laser',
       rarity: 'legendary',
-      roleTag: '锁定圣光',
+      roleTag: '裁决圣光',
       mechanic: 'solar_prism',
-      mechanicName: '红外锁定 · 贯穿激光',
+      mechanicName: '星轨锁定 · 贯穿圣光',
       starterUnlocked: false,
       unlockWave: 5,
       metaUnlockCost: 25,
-      unlockHint: '通关终章免费解锁 或 25星核锻造',
+      unlockHint: '通关终章免费解锁 或 25星核祈愿解锁',
       forgeCosts: [12, 22, 35],
       maxForgeLv: 3,
-      name: '曜阳圣光棱镜',
-      desc: '浮游棱镜独立转向绘出黄金瞄准线，每1.3秒轰出贯穿全线的真实破甲光束',
+      name: '终焉日冕法典',
+      desc: '浮游圣典独立转向绘出星轨瞄准线，每1.3秒轰出贯穿全线的真实破甲光束',
       lv3Perk: '日冕聚焦：圣光束加宽45%且射程延长，命中首领引发日冕爆闪',
       awakening: '破晓歼星：每次齐射3道贯穿全屏的黄金歼星光束蒸发战线',
       costWood: 34,
@@ -3179,15 +3378,15 @@ SOFTWARE.
       key: 'steam',
       iconKey: 'syn_steam',
       name: '冰火融爆',
-      recipe: '赤焰刀 + 冰魄斧',
+      recipe: '焚曜炎大剑 + 雾切霜华刃',
       weapons: ['flame', 'frost'],
-      effect: '火击冰冻或冰击灼烧引发蒸汽爆破（65 范围伤 + 削甲 3 秒）。'
+      effect: '火击冰冻或冰击灼烧引发蒸汽融爆（65 范围伤 + 削甲 3 秒）。'
     },
     {
       key: 'conduct',
       iconKey: 'syn_conduct',
       name: '超导雷狱',
-      recipe: '御剑轮 + 冰魄斧/重锤钻',
+      recipe: '鸣神雷光剑 + 霜华刃/破岳枪',
       weapons: ['thunder', 'frost', 'drill'],
       effect: '闪电额外弹射 +2 次，感电目标所受伤害提高 25%。'
     },
@@ -3195,7 +3394,7 @@ SOFTWARE.
       key: 'timber',
       iconKey: 'syn_timber',
       name: '爆裂伐木',
-      recipe: '重锤钻 + 赤焰刀',
+      recipe: '贯虹破岳枪 + 焚曜炎大剑',
       weapons: ['drill', 'flame'],
       effect: '伐倒树木自动发射 3 枚追踪火木刺轰击附近魔物。'
     },
@@ -3203,23 +3402,23 @@ SOFTWARE.
       key: 'crimson',
       iconKey: 'syn_crimson',
       name: '猩红风暴',
-      recipe: '夺魂镰 + 旋风锯',
+      recipe: '赤月噬魂镰 + 翠风流刃',
       weapons: ['vamp', 'saw'],
-      effect: '双环转速 +20%，夺魂镰收割计数加快并可叠超额护甲。'
+      effect: '双环转速 +20%，噬魂镰收割计数加快并可叠超额护甲。'
     },
     {
       key: 'sky_storm',
       iconKey: 'syn_sky_storm',
       name: '天穹雷暴',
-      recipe: '回旋风轮 + 御剑轮',
+      recipe: '天空风涡卷 + 鸣神雷光剑',
       weapons: ['boomerang', 'thunder'],
-      effect: '回旋风轮飞行途中自动向沿途敌群劈落连锁闪电！'
+      effect: '风涡卷飞行途中自动向沿途敌群劈落连锁闪电！'
     },
     {
       key: 'solar_flare',
       iconKey: 'syn_solar_flare',
       name: '曜阳焚世',
-      recipe: '圣光棱镜 + 赤焰刀',
+      recipe: '终焉日冕法典 + 焚曜炎大剑',
       weapons: ['laser', 'flame'],
       effect: '贯穿圣光束引爆目标烈焰火环，对整条直线附加高额灼烧！'
     }
@@ -3256,7 +3455,7 @@ SOFTWARE.
       rarity: 'rare',
       name: '荆棘木甲',
       color: '#22c55e',
-      desc: '护甲木块上限 +2 并立刻补满，格挡时震退并重创周围敌群'
+      desc: '护甲上限 +2 并立刻补满，格挡时震退并重创周围敌群'
     },
     {
       id: 'rapid_charge',
@@ -3276,10 +3475,15 @@ SOFTWARE.
     }
   ];
 
-  // Stage-gated base slot unlocks (before Meta Sanctuary permanent slot upgrades; hard cap 5 Inner + 5 Outer)
+  const ENDLESS_AFFIXES = [
+    { id: 'gale_rush', name: '狂风急袭', desc: '魔物移速+20% · 箭手射速提升', enemySpeedMult: 1.20, enemyHpMult: 1.0, projSpeedMult: 1.18, bomberChanceBonus: 0 },
+    { id: 'arcane_barrage', name: '秘境弹潮', desc: '弹幕速度+26% · 法师萨满更活跃', enemySpeedMult: 1.05, enemyHpMult: 1.05, projSpeedMult: 1.26, bomberChanceBonus: 0 },
+    { id: 'iron_trial', name: '铁壁试炼', desc: '魔物生命+28% · 星核掉落更丰厚', enemySpeedMult: 1.0, enemyHpMult: 1.28, projSpeedMult: 1.05, bomberChanceBonus: 0 },
+    { id: 'volatile_swarm', name: '爆裂虫群', desc: '自爆灵密度提升 · 击杀触发连锁爆燃', enemySpeedMult: 1.10, enemyHpMult: 1.08, projSpeedMult: 1.08, bomberChanceBonus: 0.12 }
+  ];
+
   const MAX_RING_CAP = 5;
 
-  // Outer-Game Meta Sanctuary Upgrades (Purchased with permanent Star Cores)
   const META_UPGRADES = [
     {
       id: 'inner_slot',
@@ -3322,7 +3526,7 @@ SOFTWARE.
       iconKey: 'meta_overclock',
       category: 'talent',
       name: '超频发条芯',
-      desc: '全局双环转速每级 +7%，彗星冲锋充能速度每级 +9%',
+      desc: '全局双环转速每级 +7%，冲锋与元素爆发充能每级 +9%',
       costs: [14, 26, 40, 58, 82],
       maxLv: 5
     },
@@ -3341,7 +3545,7 @@ SOFTWARE.
     {
       id: 'rpm',
       iconKey: 'chassis_rpm',
-      name: '涡轮发条增压',
+      name: '星轨发条增压',
       desc: '本局内外刀环旋转切割速度 +20%',
       baseWood: 18,
       baseCrystal: 0,
@@ -3369,68 +3573,81 @@ SOFTWARE.
       id: 'magnet',
       iconKey: 'chassis_magnet',
       name: '引力护盾核心',
-      desc: '拾取磁吸范围 +35%，背部护甲木块上限 +2',
+      desc: '拾取磁吸范围 +35%，护盾上限 +2（总上限10）',
       baseWood: 16,
       baseCrystal: 2,
       maxLv: 5
     }
   ];
 
-  // 5 Escalating Chapter Stages with clear slot progression, biome shifts & weapon unlock milestones
+  // 5 Escalating Chapter Stages with threat curve, new enemy archetypes & milestone unlocks
   const WAVES = [
     {
       wave: 1,
       chapter: '第一章',
+      difficultyLabel: '试炼 I · 启程',
       name: '第一章 · 晨曦翠林',
-      milestoneHint: '初始开启内环 2 槽 · 战场刷新【神兵剑冢】免费拔剑',
+      milestoneHint: '初始内环 2 槽 · 熟悉元素反应与【神兵剑冢】拔剑',
       baseInnerSlots: 2,
       baseOuterSlots: 0,
       rarityWeights: { common: 54, rare: 34, epic: 12, legendary: 0 },
       duration: 42,
+      hpScale: 1.0,
+      speedScale: 1.0,
+      projSpeedMult: 1.0,
       treeTarget: 38,
       crystalTarget: 9,
       shroomTarget: 7,
       spawnInterval: 1.15,
       maxEnemies: 34,
-      enemyMix: { slime: 0.85, beetle: 0.15, boar: 0 },
+      enemyMix: { slime: 0.78, beetle: 0.22, boar: 0, archer: 0, bomber: 0, mage: 0, shaman: 0 },
       skyTint: 'day',
       coreReward: 12
     },
     {
       wave: 2,
       chapter: '第二章',
+      difficultyLabel: '试炼 II · 远程夹击',
       name: '第二章 · 鎏金晶谷',
-      milestoneHint: '外环刀槽开启 (内3+外1) · 通关解锁【猩红夺魂镰】',
+      milestoneHint: '外环开启 (内3+外1) · 风箭手与自爆灵入场，通关解锁【赤月噬魂镰】',
       unlockWeaponReward: 'vamp',
       baseInnerSlots: 3,
       baseOuterSlots: 1,
       rarityWeights: { common: 36, rare: 38, epic: 19, legendary: 7 },
       duration: 48,
+      hpScale: 1.38,
+      speedScale: 1.08,
+      projSpeedMult: 1.0,
       treeTarget: 54,
       crystalTarget: 22,
       shroomTarget: 9,
       spawnInterval: 0.88,
       maxEnemies: 46,
-      enemyMix: { slime: 0.52, beetle: 0.33, boar: 0.15 },
+      enemyMix: { slime: 0.36, beetle: 0.22, boar: 0.12, archer: 0.18, bomber: 0.12, mage: 0, shaman: 0 },
       skyTint: 'golden',
       coreReward: 18
     },
     {
       wave: 3,
       chapter: '第三章',
+      difficultyLabel: '试炼 III · 首领二阶',
       name: '第三章 · 古树祭坛 (首领)',
-      milestoneHint: '外环扩容 (内3+外2) · 斩杀树精解锁【苍穹回旋风轮】',
+      milestoneHint: '外环扩容 (内3+外2) · 护盾法师现身，通关解锁【霜华灵使】与【天空风涡卷】',
       unlockWeaponReward: 'boomerang',
+      unlockHeroReward: 'frost_maiden',
       baseInnerSlots: 3,
       baseOuterSlots: 2,
       rarityWeights: { common: 25, rare: 37, epic: 26, legendary: 12 },
       duration: 60,
+      hpScale: 1.85,
+      speedScale: 1.15,
+      projSpeedMult: 1.08,
       treeTarget: 54,
       crystalTarget: 20,
       shroomTarget: 10,
       spawnInterval: 0.84,
       maxEnemies: 50,
-      enemyMix: { slime: 0.48, beetle: 0.32, boar: 0.20 },
+      enemyMix: { slime: 0.26, beetle: 0.20, boar: 0.14, archer: 0.16, bomber: 0.10, mage: 0.14, shaman: 0 },
       bossType: 'treant_boss',
       bossHp: 8500,
       skyTint: 'dusk',
@@ -3439,37 +3656,46 @@ SOFTWARE.
     {
       wave: 4,
       chapter: '第四章',
+      difficultyLabel: '试炼 IV · 督军高压',
       name: '第四章 · 暗夜兽潮',
-      milestoneHint: '内环扩容 (内4+外2) · 冲击 Lv.5 终极神兵觉醒',
+      milestoneHint: '内环扩容 (内4+外2) · 古林萨满与22s精英督军来袭，善用冲锋切弹！',
       baseInnerSlots: 4,
       baseOuterSlots: 2,
       rarityWeights: { common: 18, rare: 33, epic: 30, legendary: 19 },
       duration: 52,
+      hpScale: 2.55,
+      speedScale: 1.22,
+      projSpeedMult: 1.16,
+      eliteAt: 22,
       treeTarget: 60,
       crystalTarget: 26,
       shroomTarget: 13,
-      spawnInterval: 0.60,
+      spawnInterval: 0.62,
       maxEnemies: 64,
-      enemyMix: { slime: 0.38, beetle: 0.35, boar: 0.27 },
+      enemyMix: { slime: 0.18, beetle: 0.18, boar: 0.16, archer: 0.16, bomber: 0.12, mage: 0.10, shaman: 0.10 },
       skyTint: 'dusk',
       coreReward: 32
     },
     {
       wave: 5,
       chapter: '终章',
+      difficultyLabel: '试炼 V · 帝王弹幕',
       name: '终章 · 血月紫晶王庭 (帝王)',
-      milestoneHint: '终局刀阵 (内4+外3) · 通关解锁传说【曜阳圣光棱镜】',
+      milestoneHint: '终局刀阵 (内4+外3) · 决战二阶段紫晶帝王，通关解锁【终焉日冕法典】',
       unlockWeaponReward: 'laser',
       baseInnerSlots: 4,
       baseOuterSlots: 3,
       rarityWeights: { common: 12, rare: 28, epic: 35, legendary: 25 },
       duration: 75,
+      hpScale: 3.35,
+      speedScale: 1.28,
+      projSpeedMult: 1.24,
       treeTarget: 62,
       crystalTarget: 28,
       shroomTarget: 14,
-      spawnInterval: 0.56,
+      spawnInterval: 0.58,
       maxEnemies: 72,
-      enemyMix: { slime: 0.33, beetle: 0.35, boar: 0.32 },
+      enemyMix: { slime: 0.14, beetle: 0.18, boar: 0.16, archer: 0.16, bomber: 0.12, mage: 0.12, shaman: 0.12 },
       bossType: 'crystal_king',
       bossHp: 17000,
       skyTint: 'bloodmoon',
@@ -3482,6 +3708,7 @@ SOFTWARE.
     VIEW_H: 600,
     WORLD_HALF: 760,
     MAX_RING_CAP,
+    ELEMENTS,
     RARITIES,
     LEVEL_CONFIG,
     TIER_CONFIG,
@@ -3489,6 +3716,7 @@ SOFTWARE.
     WEAPONS,
     SYNERGIES,
     BLESSINGS,
+    ENDLESS_AFFIXES,
     META_UPGRADES,
     CHASSIS_UPGRADES,
     WAVES
@@ -5799,6 +6027,34 @@ SOFTWARE.
     return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + clamp(alpha, 0, 1).toFixed(3) + ')';
   }
 
+  function paint(ctx, fill, stroke, width = 1) {
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); }
+  }
+
+  // Unfilled paths stay open for contour lines, cracks and highlights.
+  function shape(ctx, points, fill, stroke, width) {
+    ctx.beginPath();
+    ctx.moveTo(points[0], points[1]);
+    for (let i = 2; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1]);
+    if (fill) ctx.closePath();
+    paint(ctx, fill, stroke, width);
+  }
+
+  function oval(ctx, x, y, rx, ry, fill, stroke, width) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, TAU);
+    paint(ctx, fill, stroke, width);
+  }
+
+  function backlight(ctx, r, color, alpha) {
+    const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+    glow.addColorStop(0, rgba(color, alpha));
+    glow.addColorStop(0.6, rgba(color, alpha * 0.5));
+    glow.addColorStop(1, rgba(color, 0));
+    oval(ctx, 0, 0, r, r, glow);
+  }
+
   function roundRectPath(ctx, x, y, w, h, r) {
     const rr = Math.max(0, Math.min(r, Math.min(w, h) * 0.5));
     ctx.beginPath();
@@ -6866,64 +7122,34 @@ SOFTWARE.
       }
 
       if (weaponId === 'saw') {
-        // 精钢旋风锯: 8 / 11 / 14 hooked buzzsaw teeth + metallic sheen + rune core
-        const teeth = tier === 1 ? 8 : tier === 2 ? 11 : 14;
-        const outerR = tier === 1 ? 22 : tier === 2 ? 25 : 28;
-        const innerR = outerR * 0.67;
-
-        ctx.beginPath();
-        for (let i = 0; i < teeth; i++) {
-          const a0 = (i / teeth) * TAU;
-          const aTip = a0 + (0.42 / teeth) * TAU;
-          const aHook = a0 + (0.58 / teeth) * TAU;
-          const aNext = ((i + 1) / teeth) * TAU;
-          if (i === 0) ctx.moveTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR);
-          else ctx.lineTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR);
-          ctx.lineTo(Math.cos(aTip) * outerR, Math.sin(aTip) * outerR);
-          ctx.lineTo(Math.cos(aHook) * (innerR * 0.94), Math.sin(aHook) * (innerR * 0.94));
-          ctx.lineTo(Math.cos(aNext) * innerR, Math.sin(aNext) * innerR);
+        // Paired jade wings flow into the circular cutting edge.
+        ctx.lineJoin = 'round';
+        const scale = 0.79 + 0.08 * tier;
+        ctx.scale(scale, scale);
+        const jade = ctx.createLinearGradient(-16, -16, 15, 17);
+        jade.addColorStop(0, '#f0fffc');
+        jade.addColorStop(0.35, '#74ffce');
+        jade.addColorStop(0.62, '#15bd97');
+        jade.addColorStop(1, '#05515b');
+        oval(ctx, 0, 0, 16, 16, '#09464d', '#072b38', 5.8);
+        oval(ctx, 0, 0, 16, 16, null, jade, 3.6);
+        for (let i = 0; i < 2; i++) {
+          ctx.rotate(Math.PI);
+          ctx.beginPath();
+          ctx.moveTo(-22,9); ctx.bezierCurveTo(-28,-15,-5,-30,25,-18);
+          ctx.quadraticCurveTo(11,-18,5,-12);
+          ctx.lineTo(17,-10); ctx.quadraticCurveTo(4,-8,-4,-2);
+          ctx.lineTo(-12,-3); ctx.quadraticCurveTo(-18,1,-22,9);
+          ctx.closePath(); paint(ctx, jade, '#062d36', 1.85);
+          ctx.beginPath(); ctx.moveTo(-20,0); ctx.quadraticCurveTo(-15,-22,14,-20);
+          paint(ctx, null, '#ecffff', 2);
+          shape(ctx, [-16,-2,-7,-13,3,-16,-5,-11], '#02796e');
+          if (tier >= 2) shape(ctx, [-16,-15,-7,-24,9,-28,0,-24], '#8affea', '#164955', 1);
+          if (tier === 3) shape(ctx, [-23,-2,-28,-9,-17,-19], '#ffdf85', '#784523', 1);
         }
-        ctx.closePath();
-
-        const sawGrad = ctx.createLinearGradient(-outerR, -outerR, outerR, outerR);
-        if (tier === 3) {
-          sawGrad.addColorStop(0, '#fef9c3');
-          sawGrad.addColorStop(0.35, '#facc15');
-          sawGrad.addColorStop(0.65, '#e2e8f0');
-          sawGrad.addColorStop(1, '#b45309');
-        } else if (tier === 2) {
-          sawGrad.addColorStop(0, '#ffffff');
-          sawGrad.addColorStop(0.45, '#bae6fd');
-          sawGrad.addColorStop(1, '#475569');
-        } else {
-          sawGrad.addColorStop(0, '#f8fafc');
-          sawGrad.addColorStop(0.5, '#cbd5e1');
-          sawGrad.addColorStop(1, '#475569');
-        }
-        ctx.fillStyle = sawGrad;
-        ctx.fill();
-        ctx.lineWidth = 1.9;
-        ctx.strokeStyle = '#0f172a';
-        ctx.stroke();
-
-        // Inner gunmetal housing ring
-        ctx.beginPath();
-        ctx.arc(0, 0, innerR * 0.68, 0, TAU);
-        ctx.fillStyle = '#1e293b';
-        ctx.fill();
-        ctx.lineWidth = 1.8;
-        ctx.strokeStyle = trimCol;
-        ctx.stroke();
-
-        // Glowing core rivet
-        ctx.beginPath();
-        ctx.arc(0, 0, tier === 3 ? 6.5 : 5, 0, TAU);
-        ctx.fillStyle = coreGemCol;
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(-1.5, -1.5, 1.8, 0, TAU);
-        ctx.fill();
+        oval(ctx, 0, 0, 9, 9, '#073746', '#ffda88', 2.5);
+        shape(ctx, [0,-8,6,0,0,8,-6,0], jade, '#eaffff', 1.25);
+        glint(ctx, -1, -1, 4.5, '#fff');
       } else if (weaponId === 'flame') {
         // 赤焰弯刀: Blazing curved magma scimitar sweeping forward (+Y cutting edge)
         ctx.save();
@@ -6992,76 +7218,31 @@ SOFTWARE.
         ctx.fill();
         ctx.restore();
       } else if (weaponId === 'drill') {
-        // 破甲金刚钻: Heavy conical golden-tungsten spiral siege auger angled into cut
-        ctx.save();
-        ctx.rotate(0.65); // points 37deg forward-outward into targets
-
-        const len = tier === 1 ? 24 : tier === 2 ? 27 : 30;
-        const baseW = tier === 1 ? 11 : tier === 2 ? 12.5 : 14;
-
-        // Heavy rear gear collar
-        roundRectPath(ctx, -15, -baseW - 1, 9, (baseW + 1) * 2, 3);
-        ctx.fillStyle = '#334155';
-        ctx.fill();
-        ctx.lineWidth = 1.8;
-        ctx.strokeStyle = '#0f172a';
-        ctx.stroke();
-
-        // Conical drill bit
-        ctx.beginPath();
-        ctx.moveTo(-6, -baseW);
-        ctx.lineTo(len, 0);
-        ctx.lineTo(-6, baseW);
-        ctx.closePath();
-
-        const dg = ctx.createLinearGradient(0, -baseW, 0, baseW);
-        if (tier === 3) {
-          dg.addColorStop(0, '#fef9c3');
-          dg.addColorStop(0.4, '#facc15');
-          dg.addColorStop(1, '#a16207');
-        } else if (tier === 2) {
-          dg.addColorStop(0, '#fef08a');
-          dg.addColorStop(0.5, '#eab308');
-          dg.addColorStop(1, '#713f12');
-        } else {
-          dg.addColorStop(0, '#fde047');
-          dg.addColorStop(0.5, '#ca8a04');
-          dg.addColorStop(1, '#52525b');
+        // Gilded mountain lance. The ridge runs along the radial lunge axis.
+        ctx.lineJoin = 'round';
+        const ink = '#482518', gold = '#ffd056', tip = 24 + tier * 3;
+        const metal = ctx.createLinearGradient(0, -11, 0, 11);
+        metal.addColorStop(0, '#d5771a');
+        metal.addColorStop(0.42, '#fffde0');
+        metal.addColorStop(0.5, gold);
+        metal.addColorStop(0.6, '#a85211');
+        metal.addColorStop(1, '#ffb22d');
+        shape(ctx, [-24,-3,0,-4,0,4,-24,3,-29,0], ink, gold, 1.5);
+        shape(ctx, [-23,0,-17,-2,-12,0,-17,2], '#ffdf8a');
+        for (const side of [-1, 1]) {
+          ctx.save();
+          ctx.scale(1, side);
+          shape(ctx, [-4,0,-18,-13,-7,-10,1,-14,12,-6,4,0], '#764013', ink, 1.8);
+          shape(ctx, [-13,-10,-5,-6,0,-11,8,-6], null, gold, 2);
+          if (tier >= 2) shape(ctx, [-8,-13,0,-15,8,-12,-1,-19], gold, ink, 1.3);
+          ctx.restore();
         }
-        ctx.fillStyle = dg;
-        ctx.fill();
-        ctx.lineWidth = 2.0;
-        ctx.strokeStyle = '#1c1917';
-        ctx.stroke();
-
-        // Helical spiral drill flutes
-        ctx.strokeStyle = '#1c1917';
-        ctx.lineWidth = 2.1;
-        for (let k = 0; k < 3; k++) {
-          const x0 = -3 + k * 7.5;
-          const ratio0 = 1 - (x0 + 6) / (len + 6);
-          const x1 = x0 + 4.5;
-          const ratio1 = Math.max(0.08, 1 - (x1 + 6) / (len + 6));
-          ctx.beginPath();
-          ctx.moveTo(x0, -baseW * ratio0 * 0.88);
-          ctx.lineTo(x1, baseW * ratio1 * 0.88);
-          ctx.stroke();
-        }
-
-        // Diamond-white apex tip & rune core
-        ctx.beginPath();
-        ctx.moveTo(len - 7, -3.2);
-        ctx.lineTo(len, 0);
-        ctx.lineTo(len - 7, 3.2);
-        ctx.closePath();
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(-10.5, 0, 3.4, 0, TAU);
-        ctx.fillStyle = coreGemCol;
-        ctx.fill();
-        ctx.restore();
+        shape(ctx, [-11,0,1,-11,tip,0,1,11], metal, ink, 2);
+        shape(ctx, [-5,0,3,-6,tip-6,0,3,6], '#8c400b', gold, 1.4);
+        shape(ctx, [-1,0,5,-3,tip-4,0,5,3], '#fff3b5');
+        shape(ctx, [-15,0,-6,-9,3,0,-6,9], '#4d2920', gold, 1.8);
+        shape(ctx, [-11,0,-6,-5,-1,0,-6,5], tier === 3 ? '#fff' : '#ff931d', '#ffdd70', 1.4);
+        if (tier === 3) glint(ctx, tip-4, 0, 6, '#fff');
       } else if (weaponId === 'frost') {
         // 凛冬战斧: Broad crystalline glacier battle-axe cleaving forward (+Y)
         // Shaft
@@ -8207,6 +8388,98 @@ SOFTWARE.
     });
   }
 
+  function drawBurstEffect(ctx, fx, t, cam) {
+    const life = clamp(safeNum(fx.life, 1) / Math.max(0.001, safeNum(fx.maxLife, 1)), 0, 1);
+    const age = 1 - life;
+    const r = Math.max(1, safeNum(fx.r, 195));
+    const bloom = 1 - Math.pow(1 - Math.min(1, age * 2.6), 3);
+    ctx.save();
+    ctx.translate(safeNum(fx.x, 0), safeNum(fx.y, 0));
+    ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.globalAlpha *= Math.min(1, life * 3);
+    if (fx.type === 'anemo_vortex') {
+      // Wide transparent lanes leave the pulled targets visible.
+      ctx.rotate(-t * 3.1);
+      backlight(ctx, r, '#16dcaa', 0.36);
+      for (let i = 0; i < 5; i++) {
+        ctx.rotate(TAU / 5);
+        ctx.beginPath();
+        ctx.moveTo(r,0);
+        ctx.bezierCurveTo(r*0.7,-r*0.68,-r*0.03,-r*0.45,-r*0.09,0);
+        ctx.bezierCurveTo(r*0.12,-r*0.38,r*0.68,-r*0.46,r,0);
+        paint(ctx, 'rgba(76,255,195,0.31)', 'rgba(181,255,242,0.83)', 1.6);
+        const dist = r * (1 - ((t * 0.85 + i * 0.38) % 1));
+        glint(ctx, dist, -dist * 0.3, 5.5, '#cefff8');
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.91, 0.1, 0.87);
+        paint(ctx, null, '#6fffd0', 2.5);
+      }
+      oval(ctx, 0, 0, r*0.14, r*0.14, 'rgba(7,66,81,0.67)', '#befff3', 3);
+      glint(ctx, 0, 0, r * 0.11, '#eefffc');
+    } else if (fx.type === 'geo_meteor') {
+      const fall = Math.max(0, 1 - age * 5);
+      const spread = clamp((age - 0.14) * 2.8, 0, 1);
+      if (spread > 0) {
+        const reach = r * Math.sqrt(spread);
+        backlight(ctx, reach, '#ff9900', 0.56);
+        oval(ctx, 0, 0, reach, reach, null, '#ffbd39', 7 - spread * 4);
+        oval(ctx, 0, 0, reach*0.92, reach*0.92, null, '#fff4b0', 2);
+        for (let i = 0; i < 10; i++) {
+          ctx.rotate(TAU / 10);
+          const len = reach * (0.65 + hash2i(i, 7, 23) * 0.35);
+          const dy = len * (i % 2 ? -0.12 : 0.12);
+          shape(ctx, [0,0,len*0.37,dy,len*0.51,0,len*0.68,dy*0.7,len,0], null, '#7b351e', 5);
+          paint(ctx, null, '#ffea82', 2);
+          shape(ctx, [len*0.51,0,len*0.65,-dy,len*0.8,-dy], null, '#ffce46', 1.8);
+        }
+      }
+      if (age < 0.4) {
+        ctx.translate(r*fall*0.5, -r*fall*1.4);
+        ctx.rotate(0.35 + fall);
+        ctx.globalAlpha *= Math.min(1, (0.4 - age) * 5);
+        const m = r * 0.23;
+        shape(ctx, [-m,0,-m*0.55,-m*3,0,-m*2,m*0.5,-m*4,m,0], 'rgba(255,179,27,0.56)');
+        icoGem(ctx, 0, 0, m, m*1.15, '#fff9ba', '#eda22a', '#6b281a', '#ffeb96');
+        shape(ctx, [-m*0.62,0,0,-m*0.67,m*0.62,0,0,m*0.67], '#905023', '#fff6b5', 3);
+      }
+    } else if (fx.type === 'electro_slash') {
+      const span = Math.hypot(window.GameData?.VIEW_W || 440, window.GameData?.VIEW_H || 600) / cameraZoom(cam);
+      ctx.rotate(-0.42 + age * 0.09);
+      ctx.scale(span / 500, 1);
+      const width = 5 + 29 * life;
+      shape(ctx, [-500,0,-100,-width,500,0,80,width], 'rgba(146,54,255,0.56)');
+      shape(ctx, [-500,0,0,-width*0.35,500,0,0,width*0.35], '#deafff');
+      shape(ctx, [-480,0,0,-width*0.15,480,0,0,width*0.15], '#fff');
+      for (const side of [-1,1]) {
+        ctx.beginPath(); ctx.moveTo(-440,0);
+        for (let k = 0; k <= 32; k++) {
+          const y = hash2i(k, Math.floor(t*15), side) * width * 1.9;
+          ctx.lineTo(-430 + k*27, side * (k % 4 ? y : 0));
+        }
+        paint(ctx, null, '#882dea', 5);
+        paint(ctx, null, '#f5d5ff', 1.6);
+      }
+      glint(ctx, (bloom - 0.5) * 470, 0, width * 2.5, '#fff');
+    } else if (fx.type === 'cryo_lotus') {
+      ctx.rotate(age * 0.48);
+      const reach = r * (0.24 + 0.76 * bloom);
+      backlight(ctx, reach, '#1dacf9', 0.55);
+      for (let layer = 0; layer < 2; layer++) {
+        const len = reach * (layer ? 0.65 : 1);
+        ctx.rotate(Math.PI / 6);
+        for (let i = 0; i < 6; i++) {
+          ctx.rotate(TAU / 6);
+          shape(ctx, [0,0,-len*0.24,-len*0.51,0,-len,len*0.24,-len*0.51],
+            layer ? 'rgba(143,229,255,0.44)' : 'rgba(87,175,255,0.29)', '#c4f9ff', 2.1);
+          shape(ctx, [0,0,0,-len,len*0.24,-len*0.51], 'rgba(229,255,255,0.29)');
+          shape(ctx, [-len*0.24,-len*0.51,0,-len*0.37,len*0.24,-len*0.51], null, '#98f4ff', 1.5);
+          glint(ctx, 0, -len, 5 + layer * 2, '#fff');
+        }
+      }
+      icoSnowflake(ctx, 0, 0, reach*0.28, '#8afaff', '#fff');
+    }
+    ctx.restore();
+  }
+
   function drawGroundZones(ctx, g, time) {
     if (!g) return;
     const t = safeNum(time, 0);
@@ -8687,6 +8960,20 @@ SOFTWARE.
         ctx.stroke();
 
         ctx.restore();
+      }
+    }
+    if (Array.isArray(g.burstEffects)) {
+      for (const fx of g.burstEffects) {
+        if (fx && !(fx.life <= 0)) drawBurstEffect(ctx, fx, t, g.cam);
+      }
+    }
+    // Warnings stay legible on top of the player's area effects.
+    if (Array.isArray(g.enemyHazards)) {
+      for (const h of g.enemyHazards) {
+        if (!h || h.life <= 0) continue;
+        const progress = safeNum(h.progress, safeNum(h.elapsed, 0) / Math.max(0.001, safeNum(h.delay, 1)));
+        drawWarningCircle(ctx, safeNum(h.x, 0), safeNum(h.y, 0), Math.max(1, safeNum(h.r, 54)),
+          progress, h.isHeavy || h.type === 'electro', t);
       }
     }
   }
@@ -9338,6 +9625,171 @@ SOFTWARE.
     glint(ctx, 3, -14, 5 + Math.sin(t * 10), '#fff');
   }
 
+  // Keep the outside stroke at the damage radius as the countdown fills in.
+  function drawWarningCircle(ctx, x, y, r, progress, violet, t) {
+    const p = clamp(progress, 0, 1);
+    const color = violet ? '#bf60ff' : '#ff344e';
+    const light = violet ? '#f5bcff' : '#ffcab2';
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(t * (violet ? -1 : 1));
+    oval(ctx, 0, 0, r, r, rgba(color, 0.12 + p * 0.12), violet ? '#4f188c' : '#880d22', 3.8);
+    oval(ctx, 0, 0, r, r, null, color, 2.2);
+    const wave = r * (0.09 + 0.91 * p);
+    oval(ctx, 0, 0, wave, wave, rgba(color, 0.16), light, 1.6 + p);
+    for (let k = 0; k < 8; k++) {
+      ctx.rotate(TAU / 8);
+      shape(ctx, [-4,-r+3,0,-r+10,4,-r+3], light, color, 1.25);
+    }
+    ctx.restore();
+  }
+
+  function drawTrialEnemy(ctx, enemy, t, r, facing, flash, frozen) {
+    const { type } = enemy;
+    const ink = '#171328', gold = '#ffcf60';
+    const frost = flash ? '#fff' : frozen ? '#a3eeff' : null;
+    const floatY = Math.sin(t * 4) * 2;
+    ctx.save();
+    ctx.scale(r / 16, r / 16);
+    ctx.lineCap = ctx.lineJoin = 'round';
+    if (type === 'bomber') {
+      const charge = clamp(safeNum(enemy.detonateProgress, 0), 0, 1);
+      const pulse = 1 + charge * 0.32 + Math.sin(t * (charge ? 22 : 6)) * (0.05 + charge * 0.04);
+      ctx.scale(pulse, pulse);
+      backlight(ctx, 22, '#ff310b', 0.85);
+      ctx.beginPath();
+      ctx.moveTo(-10,-6); ctx.quadraticCurveTo(-16,-14,-8,-20);
+      ctx.lineTo(-6,-14); ctx.quadraticCurveTo(2,-20,1,-25+floatY);
+      ctx.quadraticCurveTo(14,-17,10,-5);
+      paint(ctx, '#fe4b15', '#791322', 1.7);
+      icoFlame(ctx, 1, -13, 0.43, '#ff8510', '#ffe05d', '#fff');
+      const lava = ctx.createRadialGradient(-4,-6,1,0,0,15);
+      lava.addColorStop(0,'#772739'); lava.addColorStop(0.65,'#291324'); lava.addColorStop(1,'#090a17');
+      oval(ctx, 0, 0, 15, 15, frost || lava, '#f63a18', 2);
+      for (const side of [-1, 1]) {
+        ctx.save(); ctx.scale(side, 1);
+        shape(ctx, [6,-13,4,-9,10,-7,13,-4], null, '#ff611d', 2);
+        shape(ctx, [13,6,8,6,4,13], null, '#ff451c', 2.2);
+        shape(ctx, [2,0,11,-4,8,3,3,3], '#fff788', '#ff2910', 1.35);
+        ctx.restore();
+      }
+      shape(ctx, [-5,6,0,8,5,6,0,12], '#ff8116');
+      glint(ctx, 0, -8, 2.6 + charge * 3.7, '#fff896');
+    } else if (type === 'archer') {
+      const aiming = enemy.aimTelegraph > 0;
+      const angle = aiming ? safeNum(enemy.aimAngle, 0) : facing < 0 ? Math.PI : 0;
+      ctx.save();
+      ctx.scale(Math.cos(angle) < 0 ? -1 : 1, 1);
+      shape(ctx, [-8,0,-18,10,-10,9,-13,14,8,11,6,1], '#087461', ink, 1.8);
+      oval(ctx, 0, -2, 10.5, 10, frost || ink, '#18bf90', 1.7);
+      shape(ctx, [-15,-5,-8,-11,-12,-22,1,-18,10,-8,15,-6,3,-3], frost || '#078463', ink, 1.8);
+      shape(ctx, [-11,-20,-2,-16,3,-9,-6,-11], '#55e4a9');
+      shape(ctx, [-13,-6,3,-5,13,-7], null, gold, 2.3);
+      shape(ctx, [-7,-9,-3,-18,-1,-10,-4,-6], gold, ink, 1);
+      shape(ctx, [-6,-1,0,1,-3,4], '#acffbb');
+      shape(ctx, [3,1,8,-2,6,4], '#acffbb');
+      shape(ctx, [-5,6,1,9,7,6,1,13], gold, ink, 1);
+      ctx.restore();
+      ctx.rotate(angle);
+      const pull = aiming ? -5 : 8;
+      shape(ctx, [9,-15,pull,0,9,15], null, '#e2fff8', 1.35);
+      ctx.beginPath(); ctx.moveTo(9,-15); ctx.quadraticCurveTo(25,0,9,15);
+      paint(ctx, null, ink, 4.5); paint(ctx, null, gold, 2.5);
+      if (aiming) {
+        shape(ctx, [pull,0,22,0], null, '#fff', 2);
+        shape(ctx, [26,0,18,-4,20,0,18,4], '#afffdf', '#046053', 1.1);
+      }
+    } else if (type === 'mage') {
+      ctx.translate(0, floatY - 1);
+      shape(ctx, [0,-7,-14,11,-5,8,0,16,5,8,14,11], frost || '#6544b9', ink, 1.8);
+      shape(ctx, [0,-3,-6,5,0,13,6,5], '#342164', '#8adaff', 1.3);
+      shape(ctx, [-13,-3,-9,-13,0,-20,10,-12,13,-3,0,5], frost || '#886def', ink, 2);
+      shape(ctx, [-9,-4,0,-13,9,-4,0,4], '#1e1851', '#b3f9ff', 1.5);
+      icoBolt(ctx, 0, -4, 0.38, '#f3e8ff', '#fff', '#7c3bd4');
+      for (const side of [-1, 1]) {
+        icoGem(ctx, side*14, 3+side*floatY, 3.6, 6, '#fff', '#55efff', '#5141c3', ink);
+      }
+      if (enemy.barrierHp > 0) {
+        const shield = [0,-23,20,-11,20,11,0,23,-20,11,-20,-11];
+        shape(ctx, shield, 'rgba(114,137,255,0.18)', '#6655cd', 3.5);
+        shape(ctx, shield, 'rgba(66,240,255,0.07)', '#a9ffff', 1.65);
+        glint(ctx, 20, -11, 4 + floatY, '#fff');
+      }
+    } else {
+      // Warlord mask, plume crown and a carved, ember-eyed staff.
+      ctx.scale(facing, 1);
+      shape(ctx, [-8,0,-14,13,-6,11,0,16,11,12,8,1], frost || '#983d28', ink, 1.8);
+      for (let i = -2; i <= 2; i++) {
+        ctx.save(); ctx.rotate(i * 0.4);
+        shape(ctx, [-4,-8,-4,-16,0,-24+Math.abs(i)*2,4,-16,4,-8], i%2 ? '#22bc8c' : '#fa7537', ink, 1.5);
+        shape(ctx, [0,-17,0,-9], null, gold, 1.5);
+        ctx.restore();
+      }
+      shape(ctx, [-11,-10,11,-10,9,3,0,10,-9,3], frost || '#693021', ink, 2);
+      shape(ctx, [-10,-10,0,-6,10,-10], null, gold, 2);
+      shape(ctx, [-8,-4,-2,-1,-7,1, -8,-4], '#87ffac');
+      shape(ctx, [8,-4,2,-1,7,1, 8,-4], '#87ffac');
+      shape(ctx, [0,-4,3,3,0,8,-3,3], '#ffcf60');
+      shape(ctx, [15,14,16,-13], null, ink, 5);
+      shape(ctx, [15,14,16,-13], null, '#e89439', 2.6);
+      shape(ctx, [10,-17,16,-13,22,-17,20,-7,16,-4,12,-7], '#713722', gold, 1.5);
+      glint(ctx, 16,-10,4.2,'#87ffac');
+    }
+    ctx.restore();
+  }
+
+  const SHOT_TINTS = { arrow: '#37ffb5', orb: '#ff552f', thorn: '#c3ff39', crystal_bolt: '#dd69ff' };
+
+  function drawEnemyProjectiles(ctx, projectiles, time) {
+    if (!Array.isArray(projectiles)) return;
+    const t = safeNum(time, 0);
+    for (const shot of projectiles) {
+      if (!shot || shot.dead || shot.life <= 0) continue;
+      const kind = shot.kind || shot.type || 'orb';
+      const color = SHOT_TINTS[kind] || SHOT_TINTS.orb;
+      const r = Math.max(3, safeNum(shot.r, 6));
+      const angle = safeNum(shot.angle, Math.atan2(safeNum(shot.vy, 0), safeNum(shot.vx, 0)));
+      const ink = '#240f30';
+      ctx.save();
+      ctx.translate(safeNum(shot.x, 0), safeNum(shot.y, 0));
+      ctx.rotate(angle);
+      ctx.scale(r / 6, r / 6);
+      ctx.lineJoin = ctx.lineCap = 'round';
+      shape(ctx, [-27,0,0,-5,0,5], rgba(color, 0.52));
+      backlight(ctx, 13, color, 0.8);
+      if (kind === 'arrow') {
+        shape(ctx, [10,0,-2,-6,-1,-2,-11,-2,-16,-5,-14,0,-16,5,-11,2,-1,2,-2,6], color, ink, 1.9);
+        shape(ctx, [7,0,-2,-2,-1,0,-2,2], '#fff');
+        shape(ctx, [-12,0,3,0], null, '#fff', 1.7);
+      } else if (kind === 'thorn') {
+        shape(ctx, [10,0,-10,-7,-7,-2,-14,0,-7,2,-10,7], color, ink, 1.8);
+        shape(ctx, [-8,0,-3,-2,8,0,-3,2], '#fff');
+        shape(ctx, [-3,-3,-7,-8,1,-3], '#ed7732', ink, 1.2);
+      } else if (kind === 'crystal_bolt') {
+        shape(ctx, [11,0,-2,-7,-11,0,-2,7], color, ink, 2);
+        shape(ctx, [-9,0,-2,5,8,0], '#8636de');
+        shape(ctx, [-6,0,-1,-3,8,0,-1,3], '#fff');
+        glint(ctx, -2,-5,3+Math.sin(t*15),'#fff');
+      } else {
+        oval(ctx, 0, 0, 7, 7, color, ink, 2);
+        oval(ctx, 0, 0, 5.7, 5.7, null, '#ffca59', 1.35);
+        oval(ctx, 0, 0, 3.4, 3.4, '#fff');
+        ctx.rotate(t * 6);
+        glint(ctx, 0, 0, 6.5, '#fff');
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawAuraBadge(ctx, aura, x, y) {
+    const pyro = aura === 'pyro', cryo = aura === 'cryo';
+    const tint = pyro ? '#ff6538' : cryo ? '#6cecff' : '#cd84ff';
+    oval(ctx, x, y, 7.2, 7.2, '#19182f', tint, 1.3);
+    if (pyro) icoFlame(ctx, x, y+0.7, 0.36, '#f43f24', '#ffba50', '#fffaad');
+    else if (cryo) icoGem(ctx, x, y, 4.2, 6, '#fff', tint, '#1e6cc7', '#d6faff');
+    else icoBolt(ctx, x, y, 0.39, tint, '#fff', '#f1ceff');
+  }
+
   function drawEnemy(ctx, enemy, time) {
     if (!enemy) return;
     const t = safeNum(time, performance.now() * 0.001);
@@ -9356,6 +9808,32 @@ SOFTWARE.
     const facingX = vx < -3 ? -1 : vx > 3 ? 1 : enemy.facingX || 1;
 
     ctx.save();
+
+    const special = type === 'archer' || type === 'bomber' || type === 'mage' || type === 'shaman';
+    const hasAura = enemy.aura === 'pyro' || enemy.aura === 'cryo' || enemy.aura === 'electro';
+    if (type === 'archer' && enemy.aimTelegraph > 0) {
+      ctx.save();
+      ctx.translate(ex, ey);
+      ctx.rotate(safeNum(enemy.aimAngle, 0));
+      ctx.setLineDash([8, 5]);
+      ctx.lineDashOffset = -t * 46;
+      shape(ctx, [er,0,safeNum(enemy.aimDist, 360),0], null, '#88322c', 3.2);
+      paint(ctx, null, '#fff0aa', 1.6);
+      ctx.setLineDash([]);
+      ctx.restore();
+    } else if (type === 'bomber' && enemy.detonateProgress > 0) {
+      const radius = Math.max(1, safeNum(enemy.detonateRadius, safeNum(enemy.blastRadius, 76)));
+      drawWarningCircle(ctx, ex, ey, radius, enemy.detonateProgress, false, t);
+    } else if (type === 'shaman') {
+      const pulse = clamp(safeNum(enemy.castPulse, 0), 0, 1);
+      const radius = er * (1.3 + (t * 0.85 % 1));
+      if (pulse > 0 && enemy.shamanToggle % 2 === 0) {
+        const wave = 140 * (1 - pulse / 0.68);
+        oval(ctx, ex, ey, wave, wave, null, rgba('#ffce56', pulse), 3);
+      }
+      oval(ctx, ex, ey+er*0.5, radius, radius*0.53, 'rgba(255,164,56,0.09)', rgba('#ffbc40', 0.7 + pulse), 2);
+      oval(ctx, ex, ey+er*0.5, radius*0.8, radius*0.42, null, '#ffde80', 1);
+    }
 
     // 1. Boar / Boss Red Ground Charge Telegraph Lane!
     const telegraph = safeNum(enemy.chargeTelegraph, 0);
@@ -9437,7 +9915,9 @@ SOFTWARE.
     const hitFlash = safeNum(enemy.flash, enemy.flash ? 1 : 0) > 0;
     const isFrozen = Boolean(enemy.frozen && (enemy.frozen === true || enemy.frozen > 0));
 
-    if (type === 'loot_goblin') {
+    if (special) {
+      drawTrialEnemy(ctx, enemy, t + seed, er, facingX, hitFlash, isFrozen);
+    } else if (type === 'loot_goblin') {
       ctx.scale(facingX * er / 16, er / 16);
       drawLootGoblin(ctx, t, hitFlash, isFrozen);
     } else if (type === 'slime') {
@@ -9867,12 +10347,24 @@ SOFTWARE.
       }
     }
 
+    const headTop = ey - er * (special ? 1.6 : type === 'loot_goblin' ? 1.4 : 1.1);
+    if (enemy.isElite) {
+      ctx.save();
+      ctx.translate(ex, headTop - 4 + Math.sin(t * 4));
+      ctx.lineJoin = 'round';
+      oval(ctx, 0, 0, 16, 4.5, 'rgba(144,54,242,0.48)', '#c990ff', 2.1);
+      shape(ctx, [-13,-8,-5,-3,0,-10,5,-3,13,-8,9,2,-9,2], '#7e33ce', '#ffdb73', 1.7);
+      glint(ctx, 0, -3, 4, '#fff3b3');
+      ctx.restore();
+    }
+
     // 6. Crisp Health Bar for Bosses & Damaged Elites/Monsters
     if (isBoss) {
       const bw = Math.max(88, er * 2.35);
       const bh = 9;
       const bx = ex - bw * 0.5;
-      const by = ey - er * 1.42 - 14;
+      const by = ey - er * 1.42 - (enemy.isElite ? 28 : 14);
+      if (hasAura) drawAuraBadge(ctx, enemy.aura, bx + bw + 11, by + bh / 2);
 
       roundRectPath(ctx, bx - 2, by - 2, bw + 4, bh + 4, 5);
       ctx.fillStyle = 'rgba(9, 13, 22, 0.90)';
@@ -9892,10 +10384,11 @@ SOFTWARE.
       }
       // Hand-drawn golden royal crown crest centered above Boss HP bar
       drawVectorGlyph(ctx, 'crown', ex, by - 9, 8.5, '#facc15');
-    } else if (hpRatio < 0.99 && (type === 'boar' || type === 'beetle' || type === 'loot_goblin' || maxHp >= 45)) {
+    } else if (hasAura || enemy.isElite || (hpRatio < 0.99 && (special || type === 'boar' || type === 'beetle' || type === 'loot_goblin' || maxHp >= 45))) {
       const bw = Math.max(26, er * 1.7);
       const bx = ex - bw * 0.5;
-      const by = ey - er - (type === 'loot_goblin' ? 18 : 11);
+      const by = headTop - (enemy.isElite ? 24 : 10);
+      if (hasAura) drawAuraBadge(ctx, enemy.aura, bx + bw + 9, by + 2.5);
       roundRectPath(ctx, bx, by, bw, 5, 2.5);
       ctx.fillStyle = 'rgba(9, 13, 22, 0.80)';
       ctx.fill();
@@ -9923,9 +10416,18 @@ SOFTWARE.
     stat_dash: ['#38bdf8', '#fde047'],
     stat_fever: ['#f97316', '#fef08a'],
     stat_level: ['#facc15', '#fffbeb'],
-    hero_gale: ['#0ea5e9', '#ef4444'],
-    hero_magma: ['#b91c1c', '#f59e0b'],
-    hero_astral: ['#7e22ce', '#38bdf8'],
+    hero_gale: ['#047857', '#6fffd5'],
+    hero_magma: ['#b93812', '#ffce57'],
+    hero_astral: ['#7e22ce', '#d8b4fe'],
+    hero_frost: ['#2871b8', '#99f6ff'],
+    el_anemo: ['#069f80', '#86ffdb'],
+    el_geo: ['#c7690a', '#ffdd60'],
+    el_pyro: ['#f02d37', '#ffaf52'],
+    el_cryo: ['#1996d8', '#8af7ff'],
+    el_electro: ['#913cf2', '#e6b1ff'],
+    el_solar: ['#eda50e', '#fff592'],
+    ui_burst: ['#735bff', '#89f8ff'],
+    ui_settings: ['#617fae', '#ffe5aa'],
     wpn_saw: ['#94a3b8', '#f8fafc'],
     wpn_drill: ['#eab308', '#fef9c3'],
     wpn_flame: ['#ea580c', '#fef08a'],
@@ -9995,7 +10497,6 @@ SOFTWARE.
       '%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22' + c2 + '%22%2F%3E' +
       '%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22' + c1 + '%22%2F%3E' +
       '%3C%2FlinearGradient%3E%3C%2Fdefs%3E' +
-      '%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%2211%22%20fill%3D%22%230f172a%22%20stroke%3D%22' + c1 + '%22%20stroke-width%3D%222.5%22%2F%3E' +
       '%3Cpolygon%20points%3D%2224%2C8%2037%2C24%2024%2C40%2011%2C24%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23090d16%22%20stroke-width%3D%222%22%2F%3E' +
       '%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%225%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.85%22%2F%3E' +
       '%3C%2Fsvg%3E'
@@ -10330,156 +10831,207 @@ SOFTWARE.
     ctx.restore();
   }
 
-  function buildHeroBustSprite(key) {
-    // 64x64 logical (128x128 physical 2x supersampled) die-cut circular arcane medallion hero busts
-    return makeOffscreen(64, 64, function (ctx) {
-      ctx.lineJoin = 'round';
-      ctx.lineCap = 'round';
-      const cx = 32, cy = 32;
+  // Portraits and field characters share a face-centred drawing space.
+  const TRIAL_STYLES = {
+    hero_gale:   { ink: '#103638', hair: '#12605d', shine: '#63edc0', iris: '#0b9879', cloth: '#168978' },
+    hero_magma:  { ink: '#411c21', hair: '#8b2e23', shine: '#ff943d', iris: '#ee750e', cloth: '#823419' },
+    hero_astral: { ink: '#29183f', hair: '#483484', shine: '#b48afa', iris: '#9255ef', cloth: '#6433ad' },
+    hero_frost:  { ink: '#1b365e', hair: '#90bce8', shine: '#ffffff', iris: '#068dd0', cloth: '#479ee0' }
+  };
 
-      function drawArcaneHalo(cOuter, cMid, cInner, rimCol) {
-        const glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, 31);
-        glow.addColorStop(0, rgba(rimCol, 0.42));
-        glow.addColorStop(0.72, rgba(cOuter, 0.24));
-        glow.addColorStop(1, rgba(rimCol, 0));
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, 64, 64);
+  function drawTrialFigure(ctx, key, bust, lookX, lookY, stride, powered) {
+    const { ink, hair, shine, iris, cloth } = TRIAL_STYLES[key];
+    const frost = key === 'hero_frost', rock = key === 'hero_magma', thunder = key === 'hero_astral';
+    const gold = '#ffda83', silk = frost ? '#f4feff' : rock ? '#ff9534' : thunder ? '#e7c5ff' : '#baffec';
+    const skin = rock ? '#ffc593' : '#ffe2ca';
+    ctx.save();
+    ctx.lineJoin = ctx.lineCap = 'round';
+    const locks = ctx.createLinearGradient(0, -14, 0, 9);
+    locks.addColorStop(0, shine);
+    locks.addColorStop(0.66, hair);
+    locks.addColorStop(1, frost ? '#6087c9' : ink);
 
-        // Circular rune disc
-        ctx.beginPath();
-        ctx.arc(cx, cy, 26.5, 0, TAU);
-        const bg = ctx.createRadialGradient(cx - 6, cy - 8, 3, cx, cy, 27);
-        bg.addColorStop(0, cMid);
-        bg.addColorStop(0.7, cInner);
-        bg.addColorStop(1, '#060a12');
-        ctx.fillStyle = bg;
-        ctx.fill();
-        ctx.lineWidth = 3.0;
-        ctx.strokeStyle = '#070b14';
-        ctx.stroke();
-        ctx.lineWidth = 1.9;
-        ctx.strokeStyle = rimCol;
-        ctx.stroke();
-
-        // Inner rune ring & 8 cardinal ticks
+    // Back hair, bun and split ponytail.
+    if (frost) {
+      oval(ctx, 2, -13.7, 7.6, 5.8, '#eafcff', ink, 1.3);
+      oval(ctx, 0, -14, 4.5, 4.6, '#ffffff', '#aecfee', 0.9);
+      shape(ctx, [-6,-12, 9,-14, 8,-10, -5,-9], '#45caff', ink, 1);
+    } else if (thunder) {
+      for (const side of [-1, 1]) {
         ctx.save();
-        ctx.strokeStyle = rgba(rimCol, 0.45);
-        ctx.lineWidth = 1.1;
+        ctx.scale(side, 1);
         ctx.beginPath();
-        ctx.arc(cx, cy, 22.5, 0, TAU);
-        ctx.stroke();
-        for (let i = 0; i < 8; i++) {
-          const a = (i / 8) * TAU;
-          ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(a) * 22.5, cy + Math.sin(a) * 22.5);
-          ctx.lineTo(cx + Math.cos(a) * 25.5, cy + Math.sin(a) * 25.5);
-          ctx.stroke();
-        }
+        ctx.moveTo(9, -7); ctx.bezierCurveTo(22, -9, 12, 11, 19, 15);
+        ctx.quadraticCurveTo(8, 15, 8, 3); ctx.closePath();
+        paint(ctx, locks, ink, 1.5);
         ctx.restore();
       }
+    } else {
+      shape(ctx, rock ? [-13,-3,-17,-10,-10,-9,-12,-15,-5,-12,0,-18,4,-12,12,-15,10,-9,16,-9,12,1]
+        : [-12,-2,-18,-9,-11,-8,-16,-14,-7,-12,-9,-18,1,-13,9,-15,8,-9,13,-6], locks, ink, 1.5);
+    }
+    oval(ctx, 0, -1, 14.5, 13, locks, ink, 1.6);
 
-      if (key === 'hero_gale') {
-        drawArcaneHalo('#0284c7', '#1e3a5f', '#091526', '#38bdf8');
-        // Sweeping wind-blade crescents behind shoulders
-        ctx.strokeStyle = 'rgba(125, 211, 252, 0.72)';
-        ctx.lineWidth = 2.6;
-        ctx.beginPath(); ctx.arc(21, 31, 17, 2.3, 4.1); ctx.stroke();
-        ctx.beginPath(); ctx.arc(43, 31, 17, -0.95, 0.85); ctx.stroke();
-        // Steel pauldrons & crimson battle scarf
-        ctx.fillStyle = '#334155'; ctx.strokeStyle = '#090d16'; ctx.lineWidth = 2.1;
-        ctx.beginPath();
-        ctx.moveTo(11, 53); ctx.quadraticCurveTo(15, 39, 32, 39); ctx.quadraticCurveTo(49, 39, 53, 53);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#ef4444'; ctx.strokeStyle = '#450a0a'; ctx.lineWidth = 1.9;
-        ctx.beginPath();
-        ctx.moveTo(14, 49); ctx.quadraticCurveTo(32, 38, 50, 49);
-        ctx.quadraticCurveTo(41, 57, 23, 57); ctx.closePath();
-        ctx.fill(); ctx.stroke();
-        // Fluttering scarf tail
-        ctx.beginPath();
-        ctx.moveTo(41, 42); ctx.quadraticCurveTo(55, 34, 59, 43); ctx.lineTo(50, 49); ctx.closePath();
-        ctx.fill(); ctx.stroke();
-        // Clockwork azure helmet
-        icoDisk(ctx, 32, 30, 16, '#7dd3fc', '#1e3a5f', '#090d16');
-        // Brass & cyan valkyrie wind-wings
-        ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#090d16'; ctx.lineWidth = 1.7;
-        ctx.beginPath();
-        ctx.moveTo(16, 28); ctx.lineTo(5, 16); ctx.lineTo(12, 34); ctx.closePath();
-        ctx.moveTo(48, 28); ctx.lineTo(59, 16); ctx.lineTo(52, 34); ctx.closePath();
-        ctx.fill(); ctx.stroke();
-        // Forehead wind-gear crest
-        icoGear(ctx, 32, 14, 5.8, 4.0, 6, '#fef08a', '#d97706', 1.8);
-        // Visor & blazing cyan eyes
-        roundRectPath(ctx, 18, 23, 28, 12.5, 5.5);
-        ctx.fillStyle = '#040812'; ctx.fill();
-        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8; ctx.stroke();
-        ctx.fillStyle = '#38bdf8';
-        ctx.beginPath(); ctx.arc(25.5, 29.2, 4.2, 0, TAU); ctx.arc(38.5, 29.2, 4.2, 0, TAU); ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(24.3, 28, 1.7, 0, TAU); ctx.arc(37.3, 28, 1.7, 0, TAU); ctx.fill();
-      } else if (key === 'hero_magma') {
-        drawArcaneHalo('#ea580c', '#571c0e', '#180705', '#f59e0b');
-        // Heavy riveted obsidian pauldrons
-        ctx.fillStyle = '#292524'; ctx.strokeStyle = '#090d16'; ctx.lineWidth = 2.3;
-        ctx.beginPath();
-        ctx.moveTo(8, 53); ctx.lineTo(13, 36); ctx.lineTo(51, 36); ctx.lineTo(56, 53);
-        ctx.quadraticCurveTo(32, 59, 8, 53); ctx.closePath();
-        ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.6; ctx.stroke();
-        // Blazing furnace core gem on chest
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath(); ctx.moveTo(32, 41); ctx.lineTo(38, 48); ctx.lineTo(32, 55); ctx.lineTo(26, 48); ctx.closePath();
-        ctx.fill(); ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 1.6; ctx.stroke();
-        // Forged golden bull horns
-        ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#1c0a04'; ctx.lineWidth = 2.0;
-        ctx.beginPath();
-        ctx.moveTo(18, 23); ctx.quadraticCurveTo(6, 13, 9, 6); ctx.quadraticCurveTo(15, 13, 23, 17); ctx.closePath();
-        ctx.moveTo(46, 23); ctx.quadraticCurveTo(58, 13, 55, 6); ctx.quadraticCurveTo(49, 13, 41, 17); ctx.closePath();
-        ctx.fill(); ctx.stroke();
-        // Heavy iron-magma juggernaut helm
-        icoDisk(ctx, 32, 29, 16.5, '#9a3412', '#1c1917', '#f59e0b');
-        // Molten visor slit
-        roundRectPath(ctx, 18, 23.5, 28, 11, 4.5);
-        ctx.fillStyle = '#140502'; ctx.fill();
-        ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.6; ctx.stroke();
-        const eg = ctx.createRadialGradient(32, 29, 1, 32, 29, 10);
-        eg.addColorStop(0, '#ffffff'); eg.addColorStop(0.35, '#fef08a'); eg.addColorStop(1, '#ea580c');
-        ctx.fillStyle = eg;
-        ctx.beginPath(); ctx.ellipse(32, 29, 9.5, 3.8, 0, 0, TAU); ctx.fill();
-        glint(ctx, 49, 18, 4.5, '#fde047');
-      } else {
-        drawArcaneHalo('#9333ea', '#3b0764', '#0d0620', '#d8b4fe');
-        // Royal arcane mantle & gold trim
-        ctx.fillStyle = '#1e1b4b'; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.0;
-        ctx.beginPath();
-        ctx.moveTo(10, 53); ctx.quadraticCurveTo(32, 35, 54, 53);
-        ctx.quadraticCurveTo(32, 59, 10, 53); ctx.closePath();
-        ctx.fill(); ctx.stroke();
-        // Floating shoulder rune crystals
-        icoGem(ctx, 12, 35, 4.5, 7.5, '#ffffff', '#38bdf8', '#1d4ed8', '#090d16');
-        icoGem(ctx, 52, 35, 4.5, 7.5, '#ffffff', '#e879f9', '#6b21a8', '#090d16');
-        // Astral archmage head
-        icoDisk(ctx, 32, 31, 15.5, '#a855f7', '#1e1b4b', '#f3e8ff');
-        // Floating sovereign 3-spire golden star crown
-        ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#2e1065'; ctx.lineWidth = 1.9;
-        ctx.beginPath();
-        ctx.moveTo(16, 21); ctx.lineTo(18, 9); ctx.lineTo(26, 16);
-        ctx.lineTo(32, 4.5); ctx.lineTo(38, 16); ctx.lineTo(46, 9); ctx.lineTo(48, 21);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        // Starlight eyes
-        roundRectPath(ctx, 19, 25, 26, 11, 5);
-        ctx.fillStyle = '#070412'; ctx.fill();
-        ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 1.5; ctx.stroke();
-        glint(ctx, 25.5, 30.5, 5.2, '#67e8f9');
-        glint(ctx, 38.5, 30.5, 5.2, '#f5d0fe');
-        drawVectorStar(ctx, 32, 48, 6.8, 2.6, 4, 0);
-        ctx.fillStyle = '#fde047'; ctx.fill();
+    // Boots, flared tunic, sleeves and crossed lapels.
+    if (!bust) {
+      for (const side of [-1, 1]) {
+        const foot = 30 + side * stride;
+        oval(ctx, side * 4.6, foot, 3.4, 5, '#302441', ink, 1.4);
+        oval(ctx, side * 4.8, foot + 2.3, 3.9, 2.8, cloth, ink, 1.3);
+        shape(ctx, [side*2,foot, side*7,foot-1], null, gold, 1.4);
       }
+    }
+    const hem = bust ? 21 : 27;
+    shape(ctx, [-7,9,7,9,8,17,11,hem-2,0,hem+1,-11,hem-2,-8,17], cloth, ink, 1.6);
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side, 1);
+      shape(ctx, [5,10,11,10,rock?16:14,14,16,hem-2,9,hem,6,16], frost ? '#d6f7ff' : ink, ink, 1.3);
+      shape(ctx, [8,11,12,10,16,15,10,17], rock ? gold : cloth, silk, 1);
+      shape(ctx, [10,hem-3,15,hem-5], null, frost ? '#539af4' : gold, 1.7);
+      if (!bust) oval(ctx, 12.5, 24 + side * stride * 0.4, 2.5, 2.5, skin, ink, 1.1);
+      shape(ctx, [8,10,1,18,-3,16,5,9], silk, ink, 0.8);
+      ctx.restore();
+    }
+    shape(ctx, [-8,17,0,18,8,17,9,20,0,21,-9,20], ink, gold, 0.9);
+    shape(ctx, [-10,9,0,11,10,8,7,13,0,15,-9,12], silk, ink, 1.2);
+    shape(ctx, [0,12,3.4,15.5,0,20,-3.4,15.5], iris, gold, 1.3);
+    glint(ctx, 0, 15, 2, '#fff');
+
+    // A rounded jaw, blush and two-tone irises with independent gaze.
+    oval(ctx, 0, 1.1, 12.6, 10.6, skin, ink, 1.35);
+    for (const side of [-1, 1]) {
+      const x = side * 5.25 + lookX, y = 3.2 + lookY;
+      oval(ctx, side * 8.6, 6.3, 2.3, 1.1, '#fa9e8f');
+      oval(ctx, x, y, 2.85, 3.85, ink);
+      oval(ctx, x, y + 0.7, 2.25, 2.75, powered ? '#ffb01b' : iris);
+      oval(ctx, x, y - 0.5, 1.25, 2.15, ink);
+      oval(ctx, x - 0.85, y - 1.4, 1.1, 1.15, '#fff');
+      oval(ctx, x + 0.85, y + 1.9, 0.65, 0.68, '#fff');
+      shape(ctx, [x-side*2.3,y-(rock||powered?1:2.4),x+side*1.2,y-3.5,x+side*3.4,y-3.8], null, ink, 1.35);
+    }
+    ctx.beginPath();
+    ctx.moveTo(-1.7, 7.6); ctx.quadraticCurveTo(0, frost ? 8.5 : 9.6, 1.8, rock ? 7 : 7.6);
+    paint(ctx, null, '#984e49', 0.95);
+
+    // Swept fringe and temple locks leave the eyes clear at play size.
+    ctx.beginPath();
+    ctx.moveTo(-12, 7); ctx.bezierCurveTo(-21,-12,-5,-16,4,-13);
+    ctx.quadraticCurveTo(18,-11,12,8);
+    ctx.lineTo(9,-2); ctx.quadraticCurveTo(5,-3,3,-7);
+    if (frost) {
+      ctx.lineTo(2,0); ctx.lineTo(-1,-3); ctx.lineTo(-7,-1); ctx.lineTo(-7,-5);
+    } else if (rock) {
+      ctx.lineTo(0,0); ctx.lineTo(-3,-6); ctx.lineTo(-8,-2);
+    } else {
+      ctx.quadraticCurveTo(1,-1,-5,0); ctx.lineTo(-3,-4); ctx.lineTo(-9,-1);
+    }
+    ctx.closePath(); paint(ctx, locks, ink, 1.25);
+    ctx.beginPath(); ctx.moveTo(-10,-7); ctx.quadraticCurveTo(-7,-11,-3,-10);
+    paint(ctx, null, frost ? '#fff' : rgba(shine, 0.9), 1.8);
+    if (frost) {
+      ctx.translate(10, -6);
+      for (let i = -2; i <= 2; i++) {
+        ctx.save(); ctx.rotate(i * 0.68);
+        shape(ctx, [0,1,-2.4,-3,0,-8,2.4,-3], i%2 ? '#59d6ff' : '#dcfbff', '#23669e', 0.85);
+        ctx.restore();
+      }
+      oval(ctx, 0, 0, 2.1, 2.1, '#fff', gold, 1.1);
+      shape(ctx, [3,2,3,8], null, gold, 1.2);
+      glint(ctx, 3, 8, 2.6, '#98ffff');
+    } else if (rock) {
+      for (const side of [-1, 1]) {
+        ctx.save(); ctx.scale(side, 1);
+        shape(ctx, [8,-6,14,-10,17,-15,17,-6,12,-2], gold, ink, 1.4);
+        shape(ctx, [10,-6,15,-8,12,-4], '#cf6110');
+        ctx.restore();
+      }
+      shape(ctx, [0,-13,4,-9,0,-5,-4,-9], '#ff891f', gold, 1.45);
+    } else if (thunder) {
+      shape(ctx, [-10,-9,-11,-16,-4,-12,0,-18,4,-12,11,-16,9,-9,0,-7], gold, ink, 1.3);
+      shape(ctx, [0,-15,3,-10,0,-6,-3,-10], '#b949ff', '#fff6ce', 1);
+      icoBolt(ctx, -12, -3, 0.4, '#ffda83', '#fff', ink);
+    } else {
+      shape(ctx, [9,-4,12,-12,19,-16,16,-9,20,-10,14,-4], '#e9fff3', ink, 1.2);
+      shape(ctx, [10,-4,16,-11], null, '#18ae94', 1.3);
+      oval(ctx, 10, -4, 2.2, 2.2, iris, gold, 1.35);
+    }
+    ctx.restore();
+  }
+
+  function buildHeroBustSprite(key) {
+    return makeOffscreen(64, 64, function (ctx) {
+      ctx.translate(32, 30);
+      const color = ICON_FALLBACK_COLORS[key][1];
+      backlight(ctx, 31, color, 0.8);
+      oval(ctx, 0, 0, 26, 26, rgba(TRIAL_STYLES[key].ink, 0.76), color, 2);
+      if (key === 'hero_frost') icoSnowflake(ctx, 0, 0, 28, '#9be9ff', '#fff');
+      else {
+        drawVectorStar(ctx, 0, 0, 29, 20, 8, 0);
+        paint(ctx, null, rgba(color, 0.72), 1.2);
+      }
+      ctx.scale(1.38, 1.38);
+      drawTrialFigure(ctx, key, true, -0.35, 0, 0, false);
     });
   }
 
+  function drawTrialIcon(ctx, key) {
+    const [base, light] = ICON_FALLBACK_COLORS[key];
+    const edge = '#14253e';
+    ctx.save();
+    ctx.translate(24, 24);
+    backlight(ctx, 24, base, 0.82);
+    const enamel = ctx.createLinearGradient(-8, -16, 8, 15);
+    enamel.addColorStop(0, '#fff');
+    enamel.addColorStop(0.36, light);
+    enamel.addColorStop(1, base);
+    if (key === 'el_pyro') {
+      icoFlame(ctx, 0, 2, 1.2, base, light, '#fff7b2');
+      glint(ctx, 11, -10, 4.3, '#ffe88b');
+    } else if (key === 'el_cryo') {
+      icoSnowflake(ctx, 0, 0, 18, light, '#fff');
+      shape(ctx, [0,-9,8,0,0,9,-8,0], enamel, edge, 1.4);
+      glint(ctx, 0, 0, 5, '#fff');
+    } else if (key === 'el_electro') {
+      oval(ctx, 0, 0, 14, 14, null, edge, 4.8);
+      oval(ctx, 0, 0, 14, 14, null, light, 2.5);
+      icoBolt(ctx, 0, 0, 1.28, enamel, '#fff', '#361768');
+    } else if (key === 'el_anemo') {
+      for (let i = 0; i < 3; i++) {
+        ctx.rotate(TAU / 3);
+        ctx.beginPath();
+        ctx.moveTo(0, -3); ctx.bezierCurveTo(11,-22,23,-5,19,6);
+        ctx.quadraticCurveTo(17,-3,10,-4); ctx.quadraticCurveTo(16,0,14,6);
+        ctx.quadraticCurveTo(8,-2,0,-3); ctx.closePath();
+        paint(ctx, enamel, edge, 1.6);
+      }
+      oval(ctx, 0, 0, 4.8, 4.8, '#fff', base, 2);
+    } else if (key === 'el_geo') {
+      shape(ctx, [0,-20,18,-4,12,11,0,20,-12,11,-18,-4], enamel, edge, 2);
+      shape(ctx, [-15,-4,0,7,15,-4,11,9,0,17,-11,9], '#a95c13');
+      shape(ctx, [0,-12,10,-3,0,6,-10,-3], base, '#fff5c8', 2.2);
+      shape(ctx, [0,-8,5,-3,0,1], '#fff4a8');
+    } else if (key === 'ui_settings') {
+      icoGear(ctx, 0, 0, 19.5, 15, 8, light, base, 9);
+      oval(ctx, 0, 0, 11, 11, null, '#fff3c9', 2);
+      icoDisk(ctx, 0, 0, 5.6, '#fff', '#6587b3', edge);
+    } else {
+      const burst = key === 'ui_burst';
+      drawVectorStar(ctx, 0, 0, 21, burst ? 7 : 12, burst ? 8 : 12, 0);
+      paint(ctx, enamel, edge, 1.6);
+      if (burst) {
+        oval(ctx, 0, 0, 15, 15, null, '#ffdf85', 1.7);
+        glint(ctx, 0, 0, 15, '#fff');
+      } else {
+        icoDisk(ctx, 0, 0, 10.5, '#fff', base, '#9d590c');
+        glint(ctx, -2, -2, 6.5, '#fff');
+      }
+    }
+    ctx.restore();
+  }
+
   function buildIconSprite(key) {
-    if (key === 'hero_gale' || key === 'hero_magma' || key === 'hero_astral') {
+    if (key === 'hero_gale' || key === 'hero_magma' || key === 'hero_astral' || key === 'hero_frost') {
       return buildHeroBustSprite(key);
     }
     return makeOffscreen(48, 48, function (ctx) {
@@ -10487,6 +11039,16 @@ SOFTWARE.
       ctx.lineCap = 'round';
 
       switch (key) {
+        case 'el_anemo':
+        case 'el_geo':
+        case 'el_pyro':
+        case 'el_cryo':
+        case 'el_electro':
+        case 'el_solar':
+        case 'ui_burst':
+        case 'ui_settings':
+          drawTrialIcon(ctx, key);
+          break;
         // ---------- Resources & Stats ----------
         case 'res_wood': {
           // Grounded golden-ring timber log with tiny sprout leaves
@@ -10679,103 +11241,6 @@ SOFTWARE.
           ctx.strokeStyle = '#78350f';
           ctx.lineWidth = 1.6;
           ctx.stroke();
-          break;
-        }
-
-        // ---------- Three Hero Portraits ----------
-        case 'hero_gale': {
-          icoRoundBg(ctx, '#1e3a5f', '#0a1628', '#38bdf8');
-          // Flowing red scarf base
-          ctx.fillStyle = '#ef4444';
-          ctx.strokeStyle = '#450a0a';
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          ctx.moveTo(9, 41); ctx.quadraticCurveTo(24, 30, 39, 41);
-          ctx.lineTo(42, 46); ctx.lineTo(6, 46); ctx.closePath();
-          ctx.fill(); ctx.stroke();
-          // Scarf fluttering tail
-          ctx.beginPath();
-          ctx.moveTo(28, 34); ctx.quadraticCurveTo(38, 28, 43, 34); ctx.lineTo(37, 39); ctx.closePath();
-          ctx.fill(); ctx.stroke();
-          // Clockwork helm
-          icoDisk(ctx, 24, 23, 13, '#60a5fa', '#1e3a5f', '#090d16');
-          // Golden wind-wings
-          ctx.fillStyle = '#38bdf8';
-          ctx.beginPath();
-          ctx.moveTo(12, 20); ctx.lineTo(4, 13); ctx.lineTo(9, 25); ctx.closePath();
-          ctx.moveTo(36, 20); ctx.lineTo(44, 13); ctx.lineTo(39, 25); ctx.closePath();
-          ctx.fill(); ctx.strokeStyle = '#090d16'; ctx.lineWidth = 1.4; ctx.stroke();
-          // Goggle visor
-          roundRectPath(ctx, 13, 17, 22, 10, 4.5);
-          ctx.fillStyle = '#050811'; ctx.fill();
-          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5; ctx.stroke();
-          ctx.fillStyle = '#7dd3fc';
-          ctx.beginPath();
-          ctx.arc(19, 22, 3.3, 0, TAU);
-          ctx.arc(29, 22, 3.3, 0, TAU);
-          ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(18, 21, 1.3, 0, TAU);
-          ctx.arc(28, 21, 1.3, 0, TAU);
-          ctx.fill();
-          // Brass top key
-          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(24, 10); ctx.lineTo(24, 6); ctx.stroke();
-          ctx.beginPath(); ctx.ellipse(24, 6, 4.5, 2.2, 0, 0, TAU); ctx.stroke();
-          break;
-        }
-        case 'hero_magma': {
-          icoRoundBg(ctx, '#451a12', '#170606', '#f59e0b');
-          // Heavy obsidian pauldrons
-          ctx.fillStyle = '#292524'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          ctx.moveTo(5, 45); ctx.lineTo(9, 30); ctx.lineTo(39, 30); ctx.lineTo(43, 45);
-          ctx.closePath(); ctx.fill(); ctx.stroke();
-          // Horned iron helm
-          ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = '#290d04'; ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(13, 18); ctx.lineTo(6, 7); ctx.lineTo(17, 13); ctx.closePath();
-          ctx.moveTo(35, 18); ctx.lineTo(42, 7); ctx.lineTo(31, 13); ctx.closePath();
-          ctx.fill(); ctx.stroke();
-          icoDisk(ctx, 24, 23, 13, '#7c2d12', '#1c1917', '#f59e0b');
-          // Single blazing molten cyclops eye slit
-          roundRectPath(ctx, 13, 18, 22, 9, 4);
-          ctx.fillStyle = '#1c0a04'; ctx.fill();
-          ctx.fillStyle = '#f97316';
-          ctx.beginPath(); ctx.ellipse(24, 22.5, 7, 3.2, 0, 0, TAU); ctx.fill();
-          ctx.fillStyle = '#fef08a';
-          ctx.beginPath(); ctx.arc(24, 22.5, 3, 0, TAU); ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.arc(23, 21.5, 1.1, 0, TAU); ctx.fill();
-          // Glowing lava chest crack
-          ctx.fillStyle = '#facc15';
-          ctx.beginPath(); ctx.moveTo(24, 34); ctx.lineTo(28, 39); ctx.lineTo(24, 44); ctx.lineTo(20, 39); ctx.closePath(); ctx.fill();
-          break;
-        }
-        case 'hero_astral': {
-          icoRoundBg(ctx, '#3b0764', '#0f0824', '#c084fc');
-          // Collar cape
-          ctx.fillStyle = '#1d4ed8'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(7, 45); ctx.quadraticCurveTo(24, 29, 41, 45); ctx.closePath();
-          ctx.fill(); ctx.stroke();
-          // Astral mage head
-          icoDisk(ctx, 24, 24, 12.5, '#a855f7', '#1e1b4b', '#e9d5ff');
-          // Floating purple-gold star crown
-          ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#3b0764'; ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(12, 16); ctx.lineTo(14, 7); ctx.lineTo(20, 12);
-          ctx.lineTo(24, 4); ctx.lineTo(28, 12); ctx.lineTo(34, 7); ctx.lineTo(36, 16);
-          ctx.closePath(); ctx.fill(); ctx.stroke();
-          // Glowing rune eyes
-          roundRectPath(ctx, 14, 19, 20, 9, 4);
-          ctx.fillStyle = '#090517'; ctx.fill();
-          glint(ctx, 19, 23.5, 4, '#67e8f9');
-          glint(ctx, 29, 23.5, 4, '#e9d5ff');
-          // Star pendant
-          drawVectorStar(ctx, 24, 38, 5.5, 2.2, 4, 0);
-          ctx.fillStyle = '#fde047'; ctx.fill();
           break;
         }
 
@@ -11959,6 +12424,42 @@ SOFTWARE.
     ctx.fill();
   }
 
+  function drawTrialSeal(ctx, key, rim, t) {
+    const ink = TRIAL_STYLES[key].ink;
+    ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.rotate(t * 0.85);
+    oval(ctx, 0, 0, 23, 23, rgba(ink, 0.58), rim, 2.2);
+    oval(ctx, 0, 0, 18.5, 18.5, null, rgba(rim, 0.75), 1.5);
+    if (key === 'hero_frost') {
+      shape(ctx, [0,-25,22,12,-22,12,0,-25,0,25,-22,-12,22,-12,0,25], null, rim, 1.8);
+      icoSnowflake(ctx, 0, 0, 24, rim, '#fff');
+    } else if (key === 'hero_magma') {
+      for (let i = 0; i < 4; i++) {
+        ctx.rotate(Math.PI / 2);
+        shape(ctx, [-12,-12,0,-26,12,-12,0,-6], '#ad510f', rim, 1.7);
+        shape(ctx, [0,-22,5,-16,0,-11,-5,-16], '#ffec9e');
+      }
+    } else if (key === 'hero_astral') {
+      for (let i = 0; i < 3; i++) {
+        ctx.rotate(TAU / 3);
+        oval(ctx, 0, -20, 7.2, 7.2, ink, '#f2d6ff', 1.6);
+        oval(ctx, -1.6, -21, 3.1, 3.1, rim);
+        ctx.beginPath();
+        ctx.moveTo(-4,-21); ctx.quadraticCurveTo(-2,-13,5,-20);
+        ctx.quadraticCurveTo(0,-18,1,-22); ctx.closePath();
+        paint(ctx, rim);
+      }
+    } else {
+      for (let i = 0; i < 3; i++) {
+        ctx.rotate(TAU / 3);
+        ctx.beginPath();
+        ctx.moveTo(-14,-4); ctx.quadraticCurveTo(-11,-28,14,-21);
+        ctx.quadraticCurveTo(-5,-20,-14,-4);
+        paint(ctx, '#d1fff0', rim, 1.6);
+      }
+    }
+  }
+
   function drawPlayerAndRings(ctx, player, time, vfxState) {
     if (!player) return;
     initArt();
@@ -12064,205 +12565,81 @@ SOFTWARE.
     ctx.ellipse(px, py + 15, 17, 8.5, 0, 0, TAU);
     ctx.fill();
 
-    const heroes = window.GameData && window.GameData.HEROES;
-    const hero = heroes && heroes[player.heroId || 'gale'];
-    const palette = hero && hero.palette || { shell: '#1e3a5f', rim: '#38bdf8', eye: '#7dd3fc', scarf: '#ef4444' };
-    const astral = player.heroId === 'astral', magma = player.heroId === 'magma';
-
-    // 4. Forked silk pennant, cut from the same cloth as the collar.
-    const trailAngle = speed > 8 ? Math.atan2(-vy, -vx) : facing + Math.PI;
-    const scarfLen = clamp(22 + speed * 0.08 + (dashing ? 18 : 0), 22, 48);
+    const hero = window.GameData?.HEROES?.[player.heroId || 'gale'];
+    const key = hero?.iconKey || (player.heroId === 'frost_maiden' ? 'hero_frost' : 'hero_' + (player.heroId || 'gale'));
+    const styleKey = TRIAL_STYLES[key] ? key : 'hero_gale';
+    const rim = hero?.palette?.rim || ICON_FALLBACK_COLORS[styleKey][1];
+    const powered = dashing || feverActive;
+    const run = clamp(speed / 195, 0, 1);
+    const step = Math.sin(t * 14) * run;
     ctx.save();
-    ctx.translate(px, py + 1);
-    ctx.rotate(trailAngle);
-
-    const wave1 = Math.sin(t * (10 + speed * 0.04)) * 5.5;
-    const wave2 = Math.cos(t * (10 + speed * 0.04)) * 7.5;
-
-    ctx.beginPath();
-    ctx.moveTo(4, -5);
-    ctx.quadraticCurveTo(scarfLen * 0.48, -7 + wave1, scarfLen, -6 + wave2);
-    ctx.lineTo(scarfLen - 6, wave2 * 0.9);
-    ctx.lineTo(scarfLen + 2, 7 + wave2);
-    ctx.quadraticCurveTo(scarfLen * 0.48, 7 + wave1, 4, 5);
-    ctx.closePath();
-
-    const scarfGrad = ctx.createLinearGradient(0, 0, scarfLen, 0);
-    scarfGrad.addColorStop(0, astral ? '#312e81' : magma ? '#9f1239' : '#881337');
-    scarfGrad.addColorStop(0.72, palette.scarf);
-    scarfGrad.addColorStop(1, astral ? '#cffafe' : magma ? '#fef08a' : '#fca55d');
-    ctx.fillStyle = scarfGrad;
-    ctx.fill();
-    ctx.lineWidth = 1.8;
-    ctx.strokeStyle = astral ? '#141437' : '#280707';
-    ctx.stroke();
-    if (astral || magma) {
-      glint(ctx, scarfLen * 0.76, wave1 * 0.36 + wave2 * 0.56, 3.6, '#fffbeb');
-      for (let i = 0; i < 3; i++) {
-        const u = (t * 1.9 + i / 3) % 1;
-        glint(ctx, scarfLen + 14 * u, wave2 * (1 - u) + Math.cos(i * 3 + t * 5) * 7,
-          3.4 * (1 - u), astral ? '#a5f3fc' : '#fbbf24');
-      }
-    }
+    ctx.translate(px, py + 16);
+    ctx.scale(1, 0.48);
+    drawTrialSeal(ctx, styleKey, rim, t);
     ctx.restore();
 
-    // 5. Arcane Clockwork Spinner Hero Chassis & Expressive Face
     ctx.save();
-    const bob = Math.sin(t * 9) * (speed > 10 ? 1.8 : 0.9);
-    ctx.translate(px, py + bob);
-
-    if (astral) {
-      for (let i = 0; i < 3; i++) {
-        const a = t * 2.8 + i * TAU / 3;
-        glint(ctx, Math.cos(a) * 23, Math.sin(a) * 19, 3.5 + Math.sin(a), i ? '#e9d5ff' : '#67e8f9');
-      }
-    }
-    // Lower spinning sawtooth gear skirt
-    ctx.save();
-    ctx.translate(0, 7);
-    ctx.scale(1, 0.58);
-    ctx.rotate(t * (feverActive || dashing ? 18 : 9));
-    ctx.beginPath();
-    const cogs = 10;
-    for (let k = 0; k < cogs * 2; k++) {
-      const a = (k / (cogs * 2)) * TAU;
-      const r = k % 2 === 0 ? 19 : 15;
-      if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-      else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-    }
-    ctx.closePath();
-    ctx.fillStyle = astral ? '#cbd5e1' : magma ? '#be4515' : '#26789e';
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = '#1c1917';
-    ctx.stroke();
-    ctx.restore();
-
-    // Domed Obsidian-Bronze Torso / Hood
-    ctx.beginPath();
-    ctx.arc(0, -1, 15.5, 0, TAU);
-    const bodyGrad = ctx.createRadialGradient(-5, -7, 2, 0, -1, 16);
-    bodyGrad.addColorStop(0, astral ? '#825cc3' : magma ? '#9e4924' : '#3e739d');
-    bodyGrad.addColorStop(0.65, palette.shell);
-    bodyGrad.addColorStop(1, '#020617');
-    ctx.fillStyle = bodyGrad;
-    ctx.fill();
-    ctx.lineWidth = 2.6;
-    ctx.strokeStyle = feverActive || dashing ? '#fde047' : palette.rim;
-    ctx.stroke();
-
-    // Silhouettes remain distinct under the golden FEVER treatment.
-    for (let side = -1; side <= 1; side += 2) {
+    ctx.translate(px, py - 10 + Math.sin(t * 5) * 0.65 - Math.abs(step) * 1.7);
+    ctx.rotate(clamp(vx * 0.00055, -0.17, 0.17));
+    ctx.lineJoin = 'round';
+    const style = TRIAL_STYLES[styleKey];
+    const silk = hero?.palette?.scarf || style.shine;
+    // Split panels share the shoulder anchor but flutter out of phase.
+    for (const side of [-1, 1]) {
       ctx.save();
-      ctx.scale(side, 1);
+      ctx.translate(side * 5, 9);
+      const swish = Math.sin(t * 7 + side * 1.4) * (2 + run * 4);
+      const dx = side * (19 + run * 2) + swish - clamp(vx * 0.09, -28, 28);
+      const dy = 15 - clamp(vy * 0.1, -17, 35) + side * swish * 0.6;
+      const fold = ctx.createLinearGradient(0, 0, dx, dy);
+      fold.addColorStop(0, style.ink);
+      fold.addColorStop(0.64, style.cloth);
+      fold.addColorStop(1, silk);
       ctx.beginPath();
-      ctx.moveTo(11, -7);
-      if (magma) {
-        ctx.lineTo(15, -11); ctx.lineTo(18, -18); ctx.lineTo(20, -7);
-        ctx.lineTo(16, 1); ctx.lineTo(12, -1);
-      } else if (astral) {
-        ctx.lineTo(17, -15); ctx.lineTo(16, -4); ctx.lineTo(12, 0);
-      } else {
-        ctx.lineTo(22, -11); ctx.lineTo(18, -5); ctx.lineTo(21, -5); ctx.lineTo(13, 0);
-      }
+      ctx.moveTo(-side * 4, 0);
+      ctx.quadraticCurveTo(dx * 0.48, dy * 0.8 + 6, dx, dy);
+      ctx.lineTo(dx - side * 3, dy - 5);
+      ctx.lineTo(dx + side * 3, dy - 9);
+      ctx.quadraticCurveTo(dx * 0.54, dy * 0.4 - 7, side * 3, -3);
       ctx.closePath();
-      ctx.fillStyle = palette.rim;
-      ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#111827'; ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(12, -6); ctx.lineTo(magma ? 17 : 16, magma ? -11 : -8);
-      ctx.strokeStyle = astral ? '#f5f3ff' : magma ? '#fef3c7' : '#e0f2fe';
-      ctx.stroke();
+      paint(ctx, fold, style.ink, 1.35);
+      shape(ctx, [dx,dy-8,dx-side*5,dy-5,dx-side*3,dy], null, '#ffdf95', 1.15);
       ctx.restore();
     }
-    if (astral) glint(ctx, 0, -11, 4.5, '#f5f3ff');
-
-    // Collar scarf wrap
-    ctx.beginPath();
-    ctx.ellipse(0, 7.5, 13.5, 4.8, 0, 0, Math.PI);
-    ctx.fillStyle = palette.scarf;
-    ctx.fill();
-    ctx.lineWidth = 1.6;
-    ctx.strokeStyle = astral ? '#20143f' : '#280707';
-    ctx.stroke();
-
-    // Glowing arcane chest core gem
-    ctx.fillStyle = feverActive || dashing ? '#fef08a' : palette.rim;
-    ctx.beginPath();
-    ctx.arc(0, 8.5, 3.2, 0, TAU);
-    ctx.fill();
-
-    // Dark visor recess + Expressive Glowing Eyes!
-    const lookX = clamp(Math.cos(facing) * 2.8, -3, 3);
-    const lookY = clamp(Math.sin(facing) * 1.8, -2, 2);
-
-    roundRectPath(ctx, -10.5 + lookX * 0.4, -7.5 + lookY * 0.4, 21, 10.5, 5);
-    ctx.fillStyle = '#050811';
-    ctx.fill();
-
-    const eyeCol = feverActive || dashing ? '#fef08a' : palette.eye;
-    ctx.fillStyle = eyeCol;
-    ctx.strokeStyle = eyeCol;
-
-    if (dashing || feverActive) {
-      // Determined fierce battle-squint eyes (> < / angled glowing slits!)
-      ctx.lineWidth = 2.6;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      // Left fierce slant
-      ctx.moveTo(-6.8 + lookX, -4.4 + lookY);
-      ctx.lineTo(-2.0 + lookX, -1.8 + lookY);
-      ctx.lineTo(-6.2 + lookX, -0.6 + lookY);
-      // Right fierce slant
-      ctx.moveTo(6.8 + lookX, -4.4 + lookY);
-      ctx.lineTo(2.0 + lookX, -1.8 + lookY);
-      ctx.lineTo(6.2 + lookX, -0.6 + lookY);
-      ctx.stroke();
-    } else {
-      // Cute-yet-alert glowing oval eyes
-      ctx.beginPath();
-      ctx.ellipse(-4.5 + lookX, -2.4 + lookY, 2.5, 3.1, 0, 0, TAU);
-      ctx.ellipse(4.5 + lookX, -2.4 + lookY, 2.5, 3.1, 0, 0, TAU);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(-4.0 + lookX, -3.2 + lookY, 1.0, 0, TAU);
-      ctx.arc(5.0 + lookX, -3.2 + lookY, 1.0, 0, TAU);
-      ctx.fill();
-    }
-
-    // Little spinning golden clockwork crown key on top of helmet
-    const keySpin = Math.cos(t * (feverActive ? 14 : 6));
-    ctx.strokeStyle = astral ? '#e2e8f0' : '#facc15';
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.moveTo(0, -16);
-    ctx.lineTo(0, -21);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(0, -23.5, Math.max(1.5, Math.abs(keySpin) * 4.8), 2.8, 0, 0, TAU);
-    ctx.stroke();
-
+    ctx.scale(0.87, 0.87);
+    drawTrialFigure(ctx, styleKey, false, Math.cos(facing) * 0.92, Math.sin(facing) * 0.64, step * 2.3, powered);
     ctx.restore();
 
-    // 6. Wobbling 3D Stacked Wooden Shield-Logs on Hero's Back (`player.shieldBlocks`)
+    // Crystallize shards and wood armour follow separate orbits.
+    const crystals = player.crystalShields ?? player.crystalShield ?? player.crystalShieldBlocks ?? 0;
+    const shardCount = Math.min(10, Array.isArray(crystals) ? crystals.length : Math.ceil(safeNum(crystals, 0)));
+    if (shardCount > 0) {
+      ctx.save();
+      ctx.translate(px, py);
+      oval(ctx, 0, 0, 32, 32, null, 'rgba(255,225,148,0.66)', 1.25);
+      for (let i = 0; i < shardCount; i++) {
+        const a = i * TAU / shardCount - t * 2;
+        const shard = crystals[i];
+        const element = typeof shard === 'string' ? shard : shard?.element || player.crystalElement;
+        const color = window.GameData?.ELEMENTS?.[element]?.color || '#ffcd50';
+        icoGem(ctx, Math.cos(a)*32, Math.sin(a)*32, 4.2, 7, '#fff', color, '#844926', '#fff3be');
+      }
+      ctx.restore();
+    }
+
+    // 6. Tangential wooden shield blocks keep the face unobstructed.
     const blockCount = Array.isArray(player.shieldBlocks)
       ? player.shieldBlocks.length
       : Math.max(0, Math.floor(safeNum(player.shieldBlocks, 0)));
 
     if (blockCount > 0) {
       const visibleBlocks = Math.min(10, blockCount);
-      const backX = px - clamp(vx * 0.03, -6, 6);
-      const backY = py - 15;
-
       for (let i = 0; i < visibleBlocks; i++) {
-        const inertiaX = clamp(-vx * 0.018 * (i + 1), -14, 14) + Math.sin(t * 7 + i * 0.7) * (0.6 + i * 0.25);
-        const bx = backX + inertiaX;
-        const by = backY - i * 5.2;
-
+        const angle = t * 1.65 + i * TAU / visibleBlocks;
         ctx.save();
-        ctx.translate(bx, by);
-        ctx.rotate(clamp(-vx * 0.0008 * (i + 1), -0.25, 0.25));
-
+        ctx.translate(px + Math.cos(angle) * 27, py + Math.sin(angle) * 29);
+        ctx.rotate(angle + Math.PI / 2);
+        ctx.scale(0.76, 0.85);
         // Mini 3D shield-log plank
         roundRectPath(ctx, -8.5, -3.2, 17, 6.4, 2.6);
         const lg = ctx.createLinearGradient(0, -3.2, 0, 3.2);
@@ -12281,8 +12658,9 @@ SOFTWARE.
         ctx.ellipse(6.8, 0, 1.8, 2.6, 0, 0, TAU);
         ctx.fill();
 
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(-1.5, -2.6, 3, 5.2);
+        // Gameplay pools crystal and timber armour into shieldBlocks.
+        shape(ctx, [-3,0,0,-4.6,3,0,0,4.6], rim, '#fff2c6', 1.1);
+        shape(ctx, [-2,0,0,-3,0,1], '#fff');
         ctx.restore();
       }
     }
@@ -14157,6 +14535,7 @@ SOFTWARE.
     drawDrop: drawDrop,
     drawProp: drawProp,
     drawEnemy: drawEnemy,
+    drawEnemyProjectiles: drawEnemyProjectiles,
     drawPlayerAndRings: drawPlayerAndRings,
     drawScreenOverlay: drawScreenOverlay,
     drawChassisPreview: drawChassisPreview
@@ -14336,21 +14715,40 @@ SOFTWARE.
     const extra = waveNum - GD.WAVES.length;
     const isBoss = waveNum % 3 === 2;
     const skyList = ['golden', 'dusk', 'bloodmoon', 'day'];
+    const affixes = GD.ENDLESS_AFFIXES || [];
+    const affix = affixes.length ? affixes[(extra - 1) % affixes.length] : null;
+    const baseHpScale = 3.35 * Math.pow(1.26, extra);
+    const baseSpeedScale = Math.min(1.55, 1.28 + extra * 0.045);
+    const bomberBonus = affix ? affix.bomberChanceBonus || 0 : 0;
     return {
       wave: waveNum,
+      difficultyLabel: affix ? `无尽 · ${affix.name}` : `无尽试炼 ${waveNum}`,
+      affix,
       baseInnerSlots: 4,
       baseOuterSlots: 3,
-      coreReward: 35,
+      coreReward: affix && affix.id === 'iron_trial' ? 45 : 35,
       rarityWeights: { common: 10, rare: 26, epic: 36, legendary: 28 },
-      milestoneHint: '无尽深渊 · 高阶传说神兵爆率拉满！',
+      milestoneHint: affix ? `无尽词缀【${affix.name}】：${affix.desc}` : '无尽深渊 · 高阶传说神兵爆率拉满！',
       name: `无尽第 ${waveNum} 波 · ${isBoss ? '魔神降世 (BOSS)' : '狂暴秘林'}`,
       duration: isBoss ? 68 : 50,
+      hpScale: baseHpScale * (affix ? affix.enemyHpMult || 1 : 1),
+      speedScale: baseSpeedScale * (affix ? affix.enemySpeedMult || 1 : 1),
+      projSpeedMult: (1.24 + Math.min(0.32, extra * 0.05)) * (affix ? affix.projSpeedMult || 1 : 1),
+      eliteAt: isBoss ? undefined : 20,
       treeTarget: Math.min(72, 60 + extra * 2),
       crystalTarget: Math.min(36, 26 + extra * 2),
       shroomTarget: Math.min(18, 12 + extra),
       spawnInterval: Math.max(0.32, 0.56 - extra * 0.035),
       maxEnemies: Math.min(95, 68 + extra * 5),
-      enemyMix: { slime: 0.3, beetle: 0.38, boar: 0.32 },
+      enemyMix: {
+        slime: Math.max(0.08, 0.14 - bomberBonus * 0.35),
+        beetle: 0.16,
+        boar: 0.14,
+        archer: 0.16,
+        bomber: 0.12 + bomberBonus,
+        mage: 0.14,
+        shaman: 0.14
+      },
       bossType: isBoss ? (extra % 2 === 1 ? 'treant_boss' : 'crystal_king') : undefined,
       skyTint: skyList[extra % skyList.length]
     };
@@ -14421,6 +14819,15 @@ SOFTWARE.
       miniSaws: [],
       frostPatches: [],
       soulWisps: [],
+      enemyProjectiles: [],
+      enemyHazards: [],
+      burstEffects: [],
+      burstEnergy: 0,
+      burstBuffTimer: 0,
+      burstBoltTimer: 0,
+      crystallizeCount: 0,
+      eliteSpawned: false,
+      endlessAffix: null,
 
       combo: 0,
       comboTimer: 0,
@@ -14598,7 +15005,7 @@ SOFTWARE.
     g.maxDashCharges = newMaxDash;
     g.dashCharges = Math.min(g.maxDashCharges, g.dashCharges);
 
-    const newMaxShield = (p.heroId === 'magma' ? 6 : 4) + g.upgrades.magnet * 2 + g.blessings.thorn_armor * 2;
+    const newMaxShield = Math.min(10, (p.heroId === 'magma' ? 6 : 4) + g.upgrades.magnet * 2 + g.blessings.thorn_armor * 2);
     p.maxShieldBlocks = newMaxShield;
     p.shieldBlocks = Math.min(p.maxShieldBlocks + (p.synergies.crimson || hasLv3Perk(g, 'vamp') ? 1 : 0), p.shieldBlocks);
   }
@@ -14678,6 +15085,13 @@ SOFTWARE.
     g.miniSaws.length = 0;
     g.frostPatches.length = 0;
     g.soulWisps.length = 0;
+    g.enemyProjectiles.length = 0;
+    g.enemyHazards.length = 0;
+    g.burstEffects.length = 0;
+    g.burstBuffTimer = 0;
+    g.burstBoltTimer = 0;
+    g.eliteSpawned = false;
+    g.endlessAffix = g.waveCfg.affix || null;
     g.frostTimer = 3.2;
     g.boomerangTimer = 0;
     g.laserTimer = 0;
@@ -14954,15 +15368,23 @@ SOFTWARE.
     VFXBus.popup(g.vfxState, cx, cy - 36, '双选秘境倍增门降临!', '#38bdf8', 1.15, false);
   }
 
-  // Enemy & Boss Spawner
-  function spawnEnemy(g, forcedType) {
+  // Enemy & Boss Spawner (V6: 4 new special enemy types + elite aura + difficulty curve)
+  function spawnEnemy(g, forcedType, isElite = false) {
     let type = forcedType;
     if (!type) {
       const mix = g.waveCfg.enemyMix;
       const roll = Math.random();
-      if (roll < mix.slime) type = 'slime';
-      else if (roll < mix.slime + mix.beetle) type = 'beetle';
-      else type = 'boar';
+      const order = ['slime', 'beetle', 'boar', 'archer', 'bomber', 'mage', 'shaman'];
+      let acc = 0;
+      for (let i = 0; i < order.length; i++) {
+        const key = order[i];
+        acc += mix[key] || 0;
+        if (roll < acc) {
+          type = key;
+          break;
+        }
+      }
+      if (!type) type = 'slime';
     }
 
     const isBoss = type === 'treant_boss' || type === 'crystal_king';
@@ -14971,26 +15393,46 @@ SOFTWARE.
     const x = clamp(g.player.x + Math.cos(ang) * dist, -WORLD_HALF + 55, WORLD_HALF - 55);
     const y = clamp(g.player.y + Math.sin(ang) * dist, -WORLD_HALF + 55, WORLD_HALF - 55);
 
-    const waveScale = 1 + (g.waveNum - 1) * 0.22;
+    const hpScale = g.waveCfg.hpScale || (1 + (g.waveNum - 1) * 0.28);
+    const speedScale = g.waveCfg.speedScale || (1 + (g.waveNum - 1) * 0.06);
     let r = 14;
-    let hp = 32 * waveScale;
-    let speed = 64;
+    let hp = 32 * hpScale;
+    let speed = 64 * speedScale;
     let isArmored = false;
     let shieldOrbs = null;
+    let barrierHp = 0;
+    let maxBarrierHp = 0;
 
     if (type === 'loot_goblin') {
       r = 16;
-      hp = 115 * waveScale;
+      hp = 115 * (1 + (g.waveNum - 1) * 0.22);
       speed = 112;
     } else if (type === 'beetle') {
       r = 16;
-      hp = 60 * waveScale;
-      speed = 54;
+      hp = 60 * hpScale;
+      speed = 54 * speedScale;
       isArmored = true;
     } else if (type === 'boar') {
       r = 19;
-      hp = 82 * waveScale;
-      speed = 62;
+      hp = 82 * hpScale;
+      speed = 62 * speedScale;
+    } else if (type === 'archer') {
+      r = 14;
+      hp = 44 * hpScale;
+      speed = 74 * speedScale;
+    } else if (type === 'bomber') {
+      r = 15;
+      hp = 52 * hpScale;
+      speed = 86 * speedScale;
+    } else if (type === 'mage') {
+      r = 16;
+      hp = 68 * hpScale;
+      speed = 56 * speedScale;
+      barrierHp = maxBarrierHp = Math.round(55 * hpScale);
+    } else if (type === 'shaman') {
+      r = 18;
+      hp = 96 * hpScale;
+      speed = 58 * speedScale;
     } else if (type === 'treant_boss') {
       r = 38;
       hp = GD.WAVES[2].bossHp * (g.waveNum > 5 ? 1 + (g.waveNum - 5) * 0.45 : 1);
@@ -15033,11 +15475,20 @@ SOFTWARE.
       }
     }
 
+    if (isElite && !isBoss) {
+      hp *= 2.8;
+      r = Math.round(r * 1.22);
+      if (barrierHp > 0) {
+        barrierHp = maxBarrierHp = Math.round(barrierHp * 1.8);
+      }
+    }
+
     hp = Math.round(hp);
     const enemy = {
       uid: nextUid(),
       type,
       isBoss,
+      isElite: Boolean(isElite && !isBoss),
       impactHeat: 0,
       isArmored,
       x,
@@ -15056,6 +15507,22 @@ SOFTWARE.
       bleedDps: 0,
       frozen: 0,
       stunTimer: 0,
+      aura: '',
+      auraTimer: 0,
+      reactionCd: 0,
+      hasteTimer: 0,
+      barrierHp,
+      maxBarrierHp,
+      aimTimer: type === 'archer' ? 1.4 : 0,
+      aimTelegraph: 0,
+      aimAngle: 0,
+      detonating: false,
+      detonateTimer: 0,
+      detonateProgress: 0,
+      castCooldown: type === 'mage' ? 2.4 : type === 'shaman' ? 2.6 : 4.2,
+      castPulse: 0,
+      phase2Cd: 4.0,
+      shamanToggle: 0,
       chargeState: 'none',
       chargeTimer: 0,
       chargeCooldown: isBoss ? 3.2 : randRange(2.2, 4.2),
@@ -15067,6 +15534,12 @@ SOFTWARE.
       shieldRegenTimer: 15,
       animSeed: Math.random() * 100
     };
+
+    if (enemy.isElite) {
+      g.eliteSpawned = true;
+      showBanner(g, '精英督军降临！击败必爆紫晶与星辉能量', 2.8, 'ui_boss');
+      VFXBus.explosion(g.vfxState, x, y, 68, '#c084fc');
+    }
 
     if (type === 'loot_goblin') {
       enemy.ttl = 12.5;
@@ -15806,6 +16279,256 @@ SOFTWARE.
     }
   }
 
+  // V6 Burst Energy & Elemental Burst (Q Skill)
+  function gainBurstEnergy(g, amount) {
+    if (!g || g.state !== 'playing' || amount <= 0) return;
+    const prev = g.burstEnergy || 0;
+    const star = (meta && meta.heroConstellation && meta.heroConstellation[g.heroId]) || 0;
+    const overclock = (meta && meta.upgrades && meta.upgrades.overclock) || 0;
+    const mult = (1 + overclock * 0.09) * (1 + star * 0.08);
+    g.burstEnergy = Math.min(100, prev + amount * mult);
+    if (prev < 100 && g.burstEnergy >= 100) {
+      VFXBus.popup(g.vfxState, g.player.x, g.player.y - 52, '元素爆发就绪 [Q]!', '#fde047', 1.22, true);
+    }
+  }
+
+  function tryLaunchElementalBurst(g) {
+    if (!g || g.state !== 'playing' || (g.burstEnergy || 0) < 100) return false;
+    const p = g.player;
+    const hero = GD.HEROES[g.heroId] || GD.HEROES.gale;
+    const star = (meta && meta.heroConstellation && meta.heroConstellation[g.heroId]) || 0;
+    const dmgMult = (1 + star * 0.10) * (1 + g.waveNum * 0.08);
+
+    g.burstEnergy = 0;
+    p.invuln = Math.max(p.invuln, 0.85);
+    g.hitStopTimer = Math.max(g.hitStopTimer, 0.04);
+    g.shake = Math.max(g.shake, 10);
+    AudioBus.play('feverStart');
+
+    // Clear enemy projectiles within 140px
+    for (let i = g.enemyProjectiles.length - 1; i >= 0; i--) {
+      const pr = g.enemyProjectiles[i];
+      if (Math.hypot(pr.x - p.x, pr.y - p.y) <= 140) {
+        g.enemyProjectiles.splice(i, 1);
+      }
+    }
+
+    showBanner(g, `${hero.name} · 元素爆发【${hero.burstName}】!`, 2.6, hero.iconKey);
+
+    if (g.heroId === 'gale') {
+      g.burstEffects.push({
+        type: 'anemo_vortex',
+        x: p.x,
+        y: p.y,
+        r: 195,
+        life: 2.6,
+        maxLife: 2.6,
+        tickTimer: 0,
+        dmg: Math.round(42 * dmgMult)
+      });
+      triggerLocalMagneticPull(g, 280);
+      VFXBus.explosion(g.vfxState, p.x, p.y, 175, '#34d399');
+    } else if (g.heroId === 'magma') {
+      g.burstEffects.push({
+        type: 'geo_meteor',
+        x: p.x,
+        y: p.y,
+        r: 195,
+        life: 1.0,
+        maxLife: 1.0
+      });
+      p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + 3);
+      VFXBus.explosion(g.vfxState, p.x, p.y, 195, '#fbbf24');
+      VFXBus.popup(g.vfxState, p.x, p.y - 46, '天星陨落 · 岩盾+3!', '#fde047', 1.35, true);
+      for (let i = g.props.length - 1; i >= 0; i--) {
+        const pr = g.props[i];
+        if (isAlive(pr) && pr.type === 'crystal' && Math.hypot(pr.x - p.x, pr.y - p.y) <= 210) {
+          damageProp(g, pr, pr.hp + 20, { isTruePierce: true });
+        }
+      }
+      for (let i = g.enemies.length - 1; i >= 0; i--) {
+        const e = g.enemies[i];
+        if (!isAlive(e)) continue;
+        if (e.shieldOrbs) {
+          for (let oi = e.shieldOrbs.length - 1; oi >= 0; oi--) {
+            if (Math.hypot(e.shieldOrbs[oi].x - p.x, e.shieldOrbs[oi].y - p.y) <= 210) {
+              damageBossShieldOrb(g, e, oi, 120, null, true);
+            }
+          }
+        }
+        if (Math.hypot(e.x - p.x, e.y - p.y) <= 195 + e.r) {
+          e.stunTimer = Math.max(e.stunTimer, 2.6);
+          applyElementalHit(g, e, 'geo', Math.round(180 * dmgMult));
+          damageEnemy(g, e, Math.round(280 * dmgMult), { isTruePierce: true, isCrit: true, skipReaction: true });
+        }
+      }
+    } else if (g.heroId === 'astral') {
+      g.burstEffects.push({
+        type: 'electro_slash',
+        x: p.x,
+        y: p.y,
+        r: 300,
+        life: 0.9,
+        maxLife: 0.9
+      });
+      g.enemyProjectiles.length = 0;
+      g.burstBuffTimer = 5.0;
+      g.burstBoltTimer = 0.25;
+      VFXBus.explosion(g.vfxState, p.x, p.y, 260, '#c084fc');
+      VFXBus.popup(g.vfxState, p.x, p.y - 46, '无想断雷 · 超频5s!', '#e9d5ff', 1.35, true);
+      for (let i = g.enemies.length - 1; i >= 0; i--) {
+        const e = g.enemies[i];
+        if (!isAlive(e) || Math.hypot(e.x - p.x, e.y - p.y) > 320 + e.r) continue;
+        e.aura = 'electro';
+        e.auraTimer = 4.5;
+        damageEnemy(g, e, Math.round(210 * dmgMult), { isTruePierce: true, isCrit: true, skipReaction: true });
+      }
+    } else if (g.heroId === 'frost_maiden') {
+      g.burstEffects.push({
+        type: 'cryo_lotus',
+        x: p.x,
+        y: p.y,
+        r: 235,
+        life: 1.8,
+        maxLife: 1.8
+      });
+      VFXBus.explosion(g.vfxState, p.x, p.y, 235, '#67e8f9');
+      VFXBus.popup(g.vfxState, p.x, p.y - 46, '绝对冰莲!', '#bae6fd', 1.35, true);
+      for (let i = g.enemies.length - 1; i >= 0; i--) {
+        const e = g.enemies[i];
+        if (!isAlive(e) || Math.hypot(e.x - p.x, e.y - p.y) > 240 + e.r) continue;
+        e.aura = 'cryo';
+        e.auraTimer = 4.5;
+        e.frozen = Math.max(e.frozen, 3.2);
+        e.stunTimer = Math.max(e.stunTimer, 2.0);
+        if (!e.isBoss && e.hp / e.maxHp < 0.40) {
+          damageEnemy(g, e, e.hp + 50, { isTruePierce: true, isCrit: true, skipReaction: true });
+        } else {
+          damageEnemy(g, e, Math.round(190 * dmgMult), { isTruePierce: true, isCrit: true, skipReaction: true });
+        }
+      }
+    }
+    updateHUD(g);
+    return true;
+  }
+
+  function updateBurstEffects(g, dt) {
+    if (g.burstBuffTimer > 0) {
+      g.burstBuffTimer = Math.max(0, g.burstBuffTimer - dt);
+      g.burstBoltTimer -= dt;
+      if (g.burstBoltTimer <= 0) {
+        g.burstBoltTimer = 0.45;
+        const target = nearestTarget(g, g.player, true, 280);
+        if (target) {
+          triggerChainLightning(g, g.player.x, g.player.y, 68, 3, null, false, 290);
+        }
+      }
+    }
+
+    for (let i = g.burstEffects.length - 1; i >= 0; i--) {
+      const fx = g.burstEffects[i];
+      fx.life -= dt;
+      if (fx.type === 'anemo_vortex') {
+        for (let ei = 0; ei < g.enemies.length; ei++) {
+          const e = g.enemies[ei];
+          if (!isAlive(e) || e.isBoss) continue;
+          const dx = fx.x - e.x;
+          const dy = fx.y - e.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 8 && dist <= fx.r + 30) {
+            const pull = Math.min(dist, 210 * dt);
+            e.x = clamp(e.x + (dx / dist) * pull, -WORLD_HALF + 28, WORLD_HALF - 28);
+            e.y = clamp(e.y + (dy / dist) * pull, -WORLD_HALF + 28, WORLD_HALF - 28);
+          }
+        }
+        fx.tickTimer -= dt;
+        if (fx.tickTimer <= 0) {
+          fx.tickTimer = 0.42;
+          for (let ei = g.enemies.length - 1; ei >= 0; ei--) {
+            const e = g.enemies[ei];
+            if (!isAlive(e) || Math.hypot(e.x - fx.x, e.y - fx.y) > fx.r + e.r) continue;
+            applyElementalHit(g, e, 'anemo', fx.dmg);
+            damageEnemy(g, e, fx.dmg, { isTruePierce: true, skipReaction: true });
+          }
+        }
+      }
+      if (fx.life <= 0) g.burstEffects.splice(i, 1);
+    }
+  }
+
+  // V6 Enemy Projectiles & Ground Hazards
+  function spawnEnemyProjectile(g, x, y, vx, vy, r, kind, isHeavy = false) {
+    g.enemyProjectiles.push({
+      x,
+      y,
+      vx,
+      vy,
+      r: r || 6,
+      kind: kind || 'orb',
+      isHeavy: Boolean(isHeavy),
+      life: 4.0,
+      angle: Math.atan2(vy, vx)
+    });
+  }
+
+  function spawnEnemyHazard(g, x, y, r, delay, isHeavy = false) {
+    g.enemyHazards.push({
+      x: clamp(x, -WORLD_HALF + 40, WORLD_HALF - 40),
+      y: clamp(y, -WORLD_HALF + 40, WORLD_HALF - 40),
+      r: r || 54,
+      delay: delay || 1.05,
+      elapsed: 0,
+      progress: 0,
+      isHeavy: Boolean(isHeavy)
+    });
+  }
+
+  function updateEnemyProjectiles(g, dt) {
+    const p = g.player;
+    const parryR = p.outerR * p.ringScale * 0.92;
+    for (let i = g.enemyProjectiles.length - 1; i >= 0; i--) {
+      const pr = g.enemyProjectiles[i];
+      pr.life -= dt;
+      pr.x += pr.vx * dt;
+      pr.y += pr.vy * dt;
+      if (pr.life <= 0 || Math.abs(pr.x) > WORLD_HALF + 40 || Math.abs(pr.y) > WORLD_HALF + 40) {
+        g.enemyProjectiles.splice(i, 1);
+        continue;
+      }
+      const dist = Math.hypot(pr.x - p.x, pr.y - p.y);
+      if (p.dashing && dist <= parryR + pr.r) {
+        g.enemyProjectiles.splice(i, 1);
+        gainBurstEnergy(g, 6);
+        AudioBus.play('clangArmor');
+        VFXBus.crystalHit(g.vfxState, pr.x, pr.y, true);
+        VFXBus.popup(g.vfxState, pr.x, pr.y - 16, '切弹!', '#67e8f9', 1.12, true);
+        continue;
+      }
+      if (!p.dashing && dist <= pr.r + 14) {
+        g.enemyProjectiles.splice(i, 1);
+        hurtPlayer(g, pr.x, pr.y, pr.isHeavy);
+      }
+    }
+  }
+
+  function updateEnemyHazards(g, dt) {
+    const p = g.player;
+    for (let i = g.enemyHazards.length - 1; i >= 0; i--) {
+      const h = g.enemyHazards[i];
+      h.elapsed += dt;
+      h.progress = clamp(h.elapsed / h.delay, 0, 1);
+      if (h.progress >= 1) {
+        g.enemyHazards.splice(i, 1);
+        AudioBus.play('boomShroom');
+        VFXBus.explosion(g.vfxState, h.x, h.y, h.r, '#c084fc');
+        g.shake = Math.max(g.shake, 5);
+        if (Math.hypot(p.x - h.x, p.y - h.y) <= h.r + 12) {
+          hurtPlayer(g, h.x, h.y, h.isHeavy);
+        }
+      }
+    }
+  }
+
   // Boom-Shroom Explosion & Flame Splash
   function detonateBoomShroom(g, shroom) {
     g.hitStopTimer = Math.max(g.hitStopTimer, 0.03);
@@ -16228,6 +16951,7 @@ SOFTWARE.
       const chunkDmg = Math.round(boss.maxHp * 0.04);
       boss.hp = Math.max(1, boss.hp - chunkDmg);
       boss.flash = 0.22;
+      gainBurstEnergy(g, 12);
 
       AudioBus.play('shatterCrystal');
       VFXBus.crystalHit(g.vfxState, ox, oy, true);
@@ -16238,6 +16962,123 @@ SOFTWARE.
       AudioBus.play('clangArmor');
       VFXBus.crystalHit(g.vfxState, orb.x, orb.y, false);
     }
+  }
+
+  // V6 5-Element Reactions (Melt x2.0 / Overload / Superconduct / Swirl / Crystallize)
+  function applyElementalHit(g, e, element, baseDmg) {
+    if (!isAlive(e) || !element) return { extraDmg: 0, reacted: false };
+    const isAura = element === 'pyro' || element === 'cryo' || element === 'electro';
+    const frostBonus = g.heroId === 'frost_maiden' ? 1.3 : 1.0;
+
+    if (!e.aura) {
+      if (isAura) {
+        e.aura = element;
+        e.auraTimer = 4.5;
+      }
+      return { extraDmg: 0, reacted: false };
+    }
+
+    if ((e.reactionCd || 0) > 0) {
+      if (isAura && e.aura === element) e.auraTimer = 4.5;
+      return { extraDmg: 0, reacted: false };
+    }
+
+    const aura = e.aura;
+    if (aura === element) {
+      e.auraTimer = 4.5;
+      return { extraDmg: 0, reacted: false };
+    }
+
+    if ((aura === 'pyro' && element === 'cryo') || (aura === 'cryo' && element === 'pyro')) {
+      e.aura = '';
+      e.auraTimer = 0;
+      e.reactionCd = 0.7;
+      const meltDmg = Math.round(Math.max(18, baseDmg) * frostBonus);
+      VFXBus.popup(g.vfxState, e.x, e.y - e.r - 14, '融化 ×2.0!', '#fb923c', 1.22, true);
+      gainBurstEnergy(g, 3.5);
+      return { extraDmg: meltDmg, reacted: true, reaction: 'melt' };
+    }
+
+    if ((aura === 'pyro' && element === 'electro') || (aura === 'electro' && element === 'pyro')) {
+      e.aura = '';
+      e.auraTimer = 0;
+      e.reactionCd = 0.7;
+      const overloadDmg = Math.round(78 * frostBonus);
+      VFXBus.explosion(g.vfxState, e.x, e.y, 85, '#f472b6');
+      VFXBus.popup(g.vfxState, e.x, e.y - e.r - 14, '超载爆破!', '#f472b6', 1.2, true);
+      gainBurstEnergy(g, 3.5);
+      for (let i = g.enemies.length - 1; i >= 0; i--) {
+        const t = g.enemies[i];
+        if (!isAlive(t) || Math.hypot(t.x - e.x, t.y - e.y) > 85 + t.r) continue;
+        if (!t.isBoss) {
+          t.stunTimer = Math.max(t.stunTimer, 0.35);
+          const ang = Math.atan2(t.y - e.y, t.x - e.x);
+          t.x = clamp(t.x + Math.cos(ang) * 26, -WORLD_HALF + 28, WORLD_HALF - 28);
+          t.y = clamp(t.y + Math.sin(ang) * 26, -WORLD_HALF + 28, WORLD_HALF - 28);
+        }
+        damageEnemy(g, t, overloadDmg, { isTruePierce: true, skipReaction: true });
+      }
+      return { extraDmg: 0, reacted: true, reaction: 'overload' };
+    }
+
+    if ((aura === 'cryo' && element === 'electro') || (aura === 'electro' && element === 'cryo')) {
+      e.aura = '';
+      e.auraTimer = 0;
+      e.reactionCd = 0.7;
+      const scDmg = Math.round(52 * frostBonus);
+      VFXBus.explosion(g.vfxState, e.x, e.y, 95, '#93c5fd');
+      VFXBus.popup(g.vfxState, e.x, e.y - e.r - 14, '超导破甲!', '#93c5fd', 1.2, true);
+      gainBurstEnergy(g, 3.5);
+      for (let i = g.enemies.length - 1; i >= 0; i--) {
+        const t = g.enemies[i];
+        if (!isAlive(t) || Math.hypot(t.x - e.x, t.y - e.y) > 95 + t.r) continue;
+        t.armorShred = Math.max(t.armorShred || 0, 4.0);
+        damageEnemy(g, t, scDmg, { isTruePierce: true, skipReaction: true });
+      }
+      return { extraDmg: 0, reacted: true, reaction: 'superconduct' };
+    }
+
+    if (element === 'anemo' && (aura === 'pyro' || aura === 'cryo' || aura === 'electro')) {
+      e.aura = '';
+      e.auraTimer = 0;
+      e.reactionCd = 0.7;
+      const swirlDmg = Math.round(34 * frostBonus);
+      VFXBus.explosion(g.vfxState, e.x, e.y, 115, '#34d399');
+      VFXBus.popup(g.vfxState, e.x, e.y - e.r - 14, '翠绿扩散!', '#34d399', 1.18, true);
+      gainBurstEnergy(g, 3.5);
+      let hits = 0;
+      for (let i = g.enemies.length - 1; i >= 0 && hits < 5; i--) {
+        const t = g.enemies[i];
+        if (!isAlive(t) || t.uid === e.uid || Math.hypot(t.x - e.x, t.y - e.y) > 115 + t.r) continue;
+        t.aura = aura;
+        t.auraTimer = 4.0;
+        damageEnemy(g, t, swirlDmg, { isTruePierce: true, skipReaction: true });
+        hits++;
+      }
+      return { extraDmg: swirlDmg, reacted: true, reaction: 'swirl' };
+    }
+
+    if (element === 'geo' && (aura === 'pyro' || aura === 'cryo' || aura === 'electro')) {
+      e.aura = '';
+      e.auraTimer = 0;
+      e.reactionCd = 0.7;
+      g.crystallizeCount = (g.crystallizeCount || 0) + 1;
+      gainBurstEnergy(g, 3.5);
+      if (g.crystallizeCount >= 2) {
+        g.crystallizeCount = 0;
+        if (g.player.shieldBlocks < g.player.maxShieldBlocks) {
+          g.player.shieldBlocks++;
+          VFXBus.popup(g.vfxState, e.x, e.y - e.r - 14, '结晶护盾 +1!', '#fbbf24', 1.2, true);
+        } else {
+          VFXBus.popup(g.vfxState, e.x, e.y - e.r - 14, '结晶!', '#fbbf24', 1.1, false);
+        }
+      } else {
+        VFXBus.popup(g.vfxState, e.x, e.y - e.r - 14, '结晶!', '#fbbf24', 1.1, false);
+      }
+      return { extraDmg: 0, reacted: true, reaction: 'crystallize' };
+    }
+
+    return { extraDmg: 0, reacted: false };
   }
 
   function damageEnemy(g, e, rawDmg, opts) {
@@ -16282,6 +17123,26 @@ SOFTWARE.
 
     if (wCfg && wCfg.id === 'vamp' && opts?.slotKey && ++g.vampMeleeHits % 3 === 0) {
       spawnSoulWisp(g, e.x, e.y, true);
+    }
+
+    // V6 Elemental Reaction Hook
+    let reacted = false;
+    if (wCfg && wCfg.element && !opts?.skipReaction) {
+      const reactRes = applyElementalHit(g, e, wCfg.element, dmg);
+      if (reactRes.extraDmg > 0) dmg += reactRes.extraDmg;
+      reacted = reactRes.reacted;
+      if (reactRes.reacted) isCrit = true;
+    }
+
+    // V6 Mage Elemental Barrier (45% damage reduction against non-pierce/non-reaction hits)
+    if (e.barrierHp > 0 && !isPierce && !reacted) {
+      const absorbed = Math.round(dmg * 0.45);
+      dmg = Math.max(1, dmg - absorbed);
+      e.barrierHp = Math.max(0, e.barrierHp - absorbed);
+      if (e.barrierHp === 0) {
+        VFXBus.popup(g.vfxState, e.x, e.y - e.r - 8, '护罩碎裂!', '#67e8f9', 1.18, true);
+        AudioBus.play('shatterCrystal');
+      }
     }
 
     dmg = Math.max(1, Math.round(dmg));
@@ -16335,6 +17196,7 @@ SOFTWARE.
 
     if (killed) {
       g.stats.monstersSlain++;
+      gainBurstEnergy(g, e.isBoss ? 35 : e.isElite ? 12 : 4.5);
       harvestWithVamp(g, e.x, e.y);
 
       if (!opts?.skipSplash && (e.burning > 0 || (wCfg && wCfg.id === 'flame') || g.blessings.fire_splash > 0)) {
@@ -16371,17 +17233,18 @@ SOFTWARE.
     if (melt) steamBurst(g, e);
   }
 
-  function hurtPlayer(g, fromX, fromY) {
+  function hurtPlayer(g, fromX, fromY, isHeavy = false) {
     const p = g.player;
     if (p.invuln > 0 || p.dashing || g.state !== 'playing') return;
 
     if (p.shieldBlocks > 0) {
-      p.shieldBlocks--;
+      const breakAmt = isHeavy ? 2 : 1;
+      p.shieldBlocks = Math.max(0, p.shieldBlocks - breakAmt);
       p.invuln = 0.85;
       AudioBus.play('shieldBlock');
       VFXBus.woodHit(g.vfxState, p.x, p.y, false, true);
-      VFXBus.popup(g.vfxState, p.x, p.y - 32, '木甲抵挡!', '#fbbf24', 1.15, false);
-      g.shake = Math.max(g.shake, 5);
+      VFXBus.popup(g.vfxState, p.x, p.y - 32, isHeavy ? '重击破盾 ×2!' : '木甲抵挡!', isHeavy ? '#f87171' : '#fbbf24', 1.15, isHeavy);
+      g.shake = Math.max(g.shake, isHeavy ? 7 : 5);
 
       const thornLv = g.blessings.thorn_armor;
       const blastR = thornLv > 0 ? 115 : 80;
@@ -16602,13 +17465,15 @@ SOFTWARE.
     const rpmUpgradeMult = (1 + g.upgrades.rpm * 0.22) * (p.heroId === 'gale' ? 1.15 : 1);
     const feverRpmMult = p.feverActive ? 1.75 : 1.0;
     const dashRpmMult = p.dashing ? 2.2 : 1.0;
-    const totalRpmMult = rpmUpgradeMult * (1 + meta.upgrades.overclock * 0.07) * feverRpmMult * dashRpmMult * (p.synergies.crimson ? 1.2 : 1);
+    const burstRpmMult = g.burstBuffTimer > 0 ? 1.45 : 1.0;
+    const totalRpmMult = rpmUpgradeMult * (1 + meta.upgrades.overclock * 0.07) * feverRpmMult * dashRpmMult * burstRpmMult * (p.synergies.crimson ? 1.2 : 1);
 
     p.innerAngle = (p.innerAngle + 5.3 * totalRpmMult * dt) % (Math.PI * 2);
     p.outerAngle = (p.outerAngle - 3.85 * totalRpmMult * dt) % (Math.PI * 2);
 
     updateEncounters(g, dt);
     updateAwakenings(g, dt);
+    updateBurstEffects(g, dt);
     updateGlacialPatches(g, dt);
     updateWeaponMechanics(g, dt);
     updateBladeWaves(g, dt);
@@ -16671,6 +17536,8 @@ SOFTWARE.
 
     updateSplinters(g, dt);
     if (!g.bossDefeatedThisWave || !g.waveCfg.bossType) updateEnemies(g, dt);
+    if (g.state === 'playing') updateEnemyProjectiles(g, dt);
+    if (g.state === 'playing') updateEnemyHazards(g, dt);
     if (g.state === 'playing') updateDrops(g, dt);
     sweepDead(g.props);
     sweepDead(g.enemies);
@@ -16709,6 +17576,10 @@ SOFTWARE.
           spawnEnemy(g);
         }
       }
+    }
+
+    if (!g.eliteSpawned && g.waveCfg.eliteAt && g.waveElapsed >= g.waveCfg.eliteAt) {
+      spawnEnemy(g, 'shaman', true);
     }
 
     if (g.waveCfg.bossType && !g.bossSpawnedThisWave && g.waveElapsed >= 5.5) {
@@ -17111,6 +17982,13 @@ SOFTWARE.
       if (e.frozen > 0) e.frozen = Math.max(0, e.frozen - dt);
       if (e.armorShred > 0) e.armorShred = Math.max(0, e.armorShred - dt);
       if (e.shocked > 0) e.shocked = Math.max(0, e.shocked - dt);
+      if (e.reactionCd > 0) e.reactionCd = Math.max(0, e.reactionCd - dt);
+      if (e.hasteTimer > 0) e.hasteTimer = Math.max(0, e.hasteTimer - dt);
+      if (e.castPulse > 0) e.castPulse = Math.max(0, e.castPulse - dt);
+      if (e.auraTimer > 0) {
+        e.auraTimer = Math.max(0, e.auraTimer - dt);
+        if (e.auraTimer === 0) e.aura = '';
+      }
       if (e.isBoss) e.impactHeat = Math.max(0, e.impactHeat - e.maxHp * 0.028 * dt);
 
       // Saw Bleed DoT (shielded bosses reduce DoT until orbs are shattered)
@@ -17187,11 +18065,149 @@ SOFTWARE.
       }
 
       const chillMult = e.frozen > 0 ? 0.5 : 1.0;
+      const hasteMult = e.hasteTimer > 0 ? 1.3 : 1.0;
+      const projMult = g.waveCfg.projSpeedMult || 1.0;
       const dx = p.x - e.x;
       const dy = p.y - e.y;
       const distToPlayer = Math.hypot(dx, dy) || 1;
 
-      if (e.type === 'boar' || e.isBoss) {
+      // V6 Boss Phase 2 Barrages & Hazards
+      if (e.type === 'treant_boss' && e.hp / e.maxHp < 0.62) {
+        e.phase2Cd -= dt;
+        if (e.phase2Cd <= 0) {
+          e.phase2Cd = 4.2;
+          const baseAng = Math.atan2(dy, dx);
+          for (let k = 0; k < 6; k++) {
+            const a = baseAng + (k / 6) * Math.PI * 2;
+            spawnEnemyProjectile(g, e.x, e.y, Math.cos(a) * 185 * projMult, Math.sin(a) * 185 * projMult, 7, 'thorn', false);
+          }
+          for (let h = 0; h < 2; h++) {
+            spawnEnemyHazard(g, p.x + randRange(-80, 80), p.y + randRange(-80, 80), 56, 1.1, true);
+          }
+          VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '二阶荆棘弹幕!', '#4ade80', 1.18, true);
+        }
+      } else if (e.type === 'crystal_king' && e.hp / e.maxHp < 0.65) {
+        e.phase2Cd -= dt;
+        if (e.phase2Cd <= 0) {
+          e.phase2Cd = 3.8;
+          const baseAng = Math.atan2(dy, dx) + globalTime * 0.6;
+          for (let k = 0; k < 8; k++) {
+            const a = baseAng + (k / 8) * Math.PI * 2;
+            spawnEnemyProjectile(g, e.x, e.y, Math.cos(a) * 205 * projMult, Math.sin(a) * 205 * projMult, 7, 'crystal_bolt', false);
+          }
+          for (let h = 0; h < 3; h++) {
+            spawnEnemyHazard(g, p.x + randRange(-105, 105), p.y + randRange(-105, 105), 54, 1.05, true);
+          }
+          VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '紫晶星陨!', '#c084fc', 1.2, true);
+        }
+      }
+
+      // V6 4 Special Enemy AI Archetypes
+      if (e.type === 'archer') {
+        if (e.aimTelegraph > 0) {
+          e.aimAngle = Math.atan2(dy, dx);
+          e.aimTelegraph -= dt;
+          e.vx = 0;
+          e.vy = 0;
+          if (e.aimTelegraph <= 0) {
+            const spd = 235 * projMult;
+            spawnEnemyProjectile(g, e.x, e.y, Math.cos(e.aimAngle) * spd, Math.sin(e.aimAngle) * spd, 6, 'arrow', false);
+            e.aimTimer = 2.6;
+          }
+        } else {
+          e.aimTimer -= dt;
+          if (e.aimTimer <= 0 && distToPlayer < 320) {
+            e.aimTelegraph = 0.55;
+            e.aimAngle = Math.atan2(dy, dx);
+          } else {
+            let moveX = 0;
+            let moveY = 0;
+            if (distToPlayer > 225) { moveX = dx / distToPlayer; moveY = dy / distToPlayer; }
+            else if (distToPlayer < 165) { moveX = -dx / distToPlayer; moveY = -dy / distToPlayer; }
+            else { moveX = -dy / distToPlayer; moveY = dx / distToPlayer; }
+            const spd = e.speed * chillMult * hasteMult;
+            e.vx = moveX * spd;
+            e.vy = moveY * spd;
+            e.x = clamp(e.x + e.vx * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+            e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+          }
+        }
+      } else if (e.type === 'bomber') {
+        if (!e.detonating && (distToPlayer <= 68 || e.hp / e.maxHp < 0.28)) {
+          e.detonating = true;
+          e.detonateTimer = 0;
+          e.detonateProgress = 0.02;
+        }
+        if (e.detonating) {
+          e.detonateTimer += dt;
+          e.detonateProgress = clamp(e.detonateTimer / 0.68, 0, 1);
+          e.vx *= 0.85;
+          e.vy *= 0.85;
+          if (e.detonateProgress >= 1) {
+            e.dead = true;
+            AudioBus.play('boomShroom');
+            VFXBus.explosion(g.vfxState, e.x, e.y, 76, '#fb7185');
+            if (distToPlayer <= 76 + 14) hurtPlayer(g, e.x, e.y, true);
+            for (let j = g.enemies.length - 1; j >= 0; j--) {
+              const other = g.enemies[j];
+              if (other && other.uid !== e.uid && isAlive(other) && Math.hypot(other.x - e.x, other.y - e.y) <= 76 + other.r) {
+                damageEnemy(g, other, 65, { isTruePierce: true, skipReaction: true });
+              }
+            }
+            continue;
+          }
+        } else {
+          const spd = e.speed * chillMult * hasteMult;
+          e.vx = (dx / distToPlayer) * spd;
+          e.vy = (dy / distToPlayer) * spd;
+          e.x = clamp(e.x + e.vx * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+          e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+        }
+      } else if (e.type === 'mage') {
+        e.castCooldown -= dt;
+        if (e.castCooldown <= 0 && distToPlayer < 330) {
+          e.castCooldown = 3.8;
+          e.castPulse = 0.6;
+          spawnEnemyHazard(g, p.x + p.vx * 0.35, p.y + p.vy * 0.35, 54, 1.05, true);
+        }
+        const desired = 190;
+        const moveSign = distToPlayer > desired + 25 ? 1 : distToPlayer < desired - 30 ? -1 : 0;
+        const spd = e.speed * chillMult * hasteMult;
+        e.vx = moveSign ? (dx / distToPlayer) * spd * moveSign : (-dy / distToPlayer) * spd * 0.5;
+        e.vy = moveSign ? (dy / distToPlayer) * spd * moveSign : (dx / distToPlayer) * spd * 0.5;
+        e.x = clamp(e.x + e.vx * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+        e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+      } else if (e.type === 'shaman') {
+        e.castCooldown -= dt;
+        if (e.castCooldown <= 0 && distToPlayer < 350) {
+          e.castCooldown = 3.6;
+          e.castPulse = 0.65;
+          if ((e.shamanToggle % 2) === 0) {
+            const baseAng = Math.atan2(dy, dx);
+            const spd = 185 * projMult;
+            for (const off of [-0.26, 0, 0.26]) {
+              spawnEnemyProjectile(g, e.x, e.y, Math.cos(baseAng + off) * spd, Math.sin(baseAng + off) * spd, 6.5, 'orb', e.isElite);
+            }
+          } else {
+            for (let j = 0; j < g.enemies.length; j++) {
+              const ally = g.enemies[j];
+              if (isAlive(ally) && Math.hypot(ally.x - e.x, ally.y - e.y) <= 140) {
+                ally.hasteTimer = Math.max(ally.hasteTimer || 0, 3.0);
+              }
+            }
+            VFXBus.explosion(g.vfxState, e.x, e.y, 140, '#f59e0b');
+            VFXBus.popup(g.vfxState, e.x, e.y - e.r - 12, '战吼加速!', '#fbbf24', 1.1, false);
+          }
+          e.shamanToggle++;
+        }
+        const desired = 210;
+        const moveSign = distToPlayer > desired + 25 ? 1 : distToPlayer < desired - 30 ? -1 : 0;
+        const spd = e.speed * chillMult * hasteMult;
+        e.vx = moveSign ? (dx / distToPlayer) * spd * moveSign : (-dy / distToPlayer) * spd * 0.45;
+        e.vy = moveSign ? (dy / distToPlayer) * spd * moveSign : (dx / distToPlayer) * spd * 0.45;
+        e.x = clamp(e.x + e.vx * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+        e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
+      } else if (e.type === 'boar' || e.isBoss) {
         if (e.chargeState === 'none') {
           e.chargeCooldown -= dt;
           if (e.chargeCooldown <= 0 && distToPlayer < (e.isBoss ? 290 : 215)) {
@@ -17267,12 +18283,12 @@ SOFTWARE.
         }
       }
 
-      if (e.chargeState === 'none') {
+      if (e.chargeState === 'none' && !['archer', 'bomber', 'mage', 'shaman'].includes(e.type)) {
         let hopMult = 1.0;
         if (e.type === 'slime') {
           hopMult = 0.65 + 0.65 * Math.max(0, Math.sin(globalTime * 6.5 + e.animSeed));
         }
-        const spd = e.speed * chillMult * hopMult;
+        const spd = e.speed * chillMult * hasteMult * hopMult;
         e.vx = (dx / distToPlayer) * spd;
         e.vy = (dy / distToPlayer) * spd;
         e.x = clamp(e.x + e.vx * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
@@ -17355,8 +18371,8 @@ SOFTWARE.
     if (d.kind === 'wood') {
       g.wood += d.val;
       g.woodCraftCounter += d.val;
-      while (g.woodCraftCounter >= 7) {
-        g.woodCraftCounter -= 7;
+      while (g.woodCraftCounter >= 11) {
+        g.woodCraftCounter -= 11;
         if (p.shieldBlocks < p.maxShieldBlocks) {
           p.shieldBlocks++;
         }
@@ -17417,6 +18433,10 @@ SOFTWARE.
     g.miniSaws.length = 0;
     g.frostPatches.length = 0;
     g.soulWisps.length = 0;
+    g.enemyProjectiles.length = 0;
+    g.enemyHazards.length = 0;
+    g.burstEffects.length = 0;
+    g.burstBuffTimer = 0;
     g.harvestZone = null;
     g.weaponShrine = null;
 
@@ -17445,12 +18465,22 @@ SOFTWARE.
       meta.unlockedWeapons[rewardWeaponId] = true;
       unlockedWeaponName = GD.WEAPONS[rewardWeaponId].name;
     }
+    const rewardHeroId = g.waveCfg.unlockHeroReward;
+    let unlockedHeroName = '';
+    if (rewardHeroId && GD.HEROES[rewardHeroId] && !meta.unlockedHeroes[rewardHeroId]) {
+      meta.unlockedHeroes[rewardHeroId] = true;
+      unlockedHeroName = GD.HEROES[rewardHeroId].name;
+    }
 
     creditCores(g, g.waveCfg.coreReward || 20);
     saveProgress(g);
     AudioBus.play('waveClear');
     VFXBus.popup(g.vfxState, g.player.x, g.player.y - 44, `第 ${g.waveNum} 波肃清!`, '#facc15', 1.4, true);
-    if (unlockedWeaponName) {
+    if (unlockedHeroName && unlockedWeaponName) {
+      showBanner(g, `里程碑解锁：【${unlockedHeroName}】与神兵【${unlockedWeaponName}】已加入星穹圣殿！`, 3.6, GD.HEROES[rewardHeroId].iconKey);
+    } else if (unlockedHeroName) {
+      showBanner(g, `新角色解锁：【${unlockedHeroName}】已可在星穹圣殿切换出战！`, 3.4, GD.HEROES[rewardHeroId].iconKey);
+    } else if (unlockedWeaponName) {
       showBanner(g, `神兵图鉴解锁：【${unlockedWeaponName}】已加入圣殿与战地卡池！`, 3.4, GD.WEAPONS[rewardWeaponId].iconKey);
     } else {
       showBanner(g, `第 ${g.waveNum} 波通关！奖励 原木+${bonusWood} · 紫晶+${bonusCrystal}`, 2.5, 'ui_trophy');
@@ -18067,6 +19097,9 @@ SOFTWARE.
     dom.hudWaveBadge.textContent = g.endless || g.waveNum > 5 ? `无尽第 ${g.waveNum} 波` : `第 ${g.waveNum}/5 波`;
     const shortName = g.waveCfg.name.includes('·') ? g.waveCfg.name.split('·')[1].trim() : g.waveCfg.name;
     dom.hudWaveName.textContent = shortName;
+    if (dom.hudDifficultyTag) {
+      dom.hudDifficultyTag.textContent = g.waveCfg.difficultyLabel || '';
+    }
 
     if (g.waveCfg.bossType && g.waveTimer <= 0 && getActiveBoss(g)) {
       dom.hudTimer.textContent = 'BOSS战';
@@ -18107,6 +19140,14 @@ SOFTWARE.
     if (dom.btnDash && dom.btnDashBadge) {
       dom.btnDashBadge.textContent = `×${fullBars}`;
       dom.btnDash.style.opacity = fullBars >= 1 ? '1' : '0.55';
+    }
+    if (dom.btnBurst && dom.btnBurstBadge) {
+      const energy = Math.floor(clamp(g.burstEnergy || 0, 0, 100));
+      const ready = energy >= 100;
+      dom.btnBurstBadge.textContent = ready ? 'Q 爆发' : `${energy}%`;
+      dom.btnBurst.classList.toggle('is-ready', ready);
+      dom.btnBurst.style.opacity = ready ? '1' : '0.72';
+      dom.btnBurst.style.setProperty?.('--burst-pct', `${energy}%`);
     }
 
     if (p.feverActive) {
@@ -18223,6 +19264,48 @@ SOFTWARE.
 
     window.GameArt?.drawGroundZones?.(ctx, g, time);
 
+    // V6 Enemy Hazard Warning Rings
+    if (g.enemyHazards && g.enemyHazards.length) {
+      for (let i = 0; i < g.enemyHazards.length; i++) {
+        const h = g.enemyHazards[i];
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(192, 132, 252, 0.14)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(216, 180, 254, 0.85)';
+        ctx.setLineDash([6, 5]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.r * h.progress, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.28)';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // V6 Burst Effects (under actors)
+    if (g.burstEffects && g.burstEffects.length) {
+      for (let i = 0; i < g.burstEffects.length; i++) {
+        const fx = g.burstEffects[i];
+        const ratio = clamp(fx.life / fx.maxLife, 0, 1);
+        ctx.save();
+        ctx.globalAlpha = ratio * 0.65;
+        ctx.beginPath();
+        ctx.arc(fx.x, fx.y, fx.r * (fx.type === 'anemo_vortex' ? 1 : 1.08 - ratio * 0.25), 0, Math.PI * 2);
+        const col = fx.type === 'anemo_vortex' ? '#34d399' : fx.type === 'geo_meteor' ? '#fbbf24' : fx.type === 'electro_slash' ? '#c084fc' : '#67e8f9';
+        ctx.strokeStyle = col;
+        ctx.lineWidth = fx.type === 'electro_slash' ? 6 : 4;
+        ctx.stroke();
+        ctx.fillStyle = col;
+        ctx.globalAlpha = ratio * 0.16;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
     for (let i = 0; i < g.enemies.length; i++) {
       const e = g.enemies[i];
       if (!isAlive(e)) continue;
@@ -18317,6 +19400,22 @@ SOFTWARE.
       }
       ctx.restore();
     }
+    if (g.enemyProjectiles && g.enemyProjectiles.length) {
+      if (window.GameArt && GameArt.drawEnemyProjectiles) {
+        GameArt.drawEnemyProjectiles(ctx, g.enemyProjectiles, time);
+      } else {
+        for (let i = 0; i < g.enemyProjectiles.length; i++) {
+          const pr = g.enemyProjectiles[i];
+          ctx.save();
+          ctx.fillStyle = pr.kind === 'arrow' ? '#34d399' : pr.kind === 'thorn' ? '#4ade80' : '#c084fc';
+          ctx.beginPath();
+          ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+
     if (window.GameVFX && GameVFX.drawFront) {
       GameVFX.drawFront(ctx, g.vfxState, activeCam, VIEW_W, VIEW_H);
     }
@@ -18382,12 +19481,22 @@ SOFTWARE.
       favoredWeapon: '',
       unlockedWeapons: {},
       weaponForge: {},
+      unlockedHeroes: {},
+      heroConstellation: {},
       upgrades: {}
     };
     let saved;
     try { saved = JSON.parse(window.localStorage.getItem(META_SAVE_KEY)); } catch (_) {}
     for (const key of ['starCores', 'totalRuns', 'highestWaveCleared']) {
       if (isCount(saved?.[key])) data[key] = saved[key];
+    }
+    for (const hCfg of Object.values(GD.HEROES)) {
+      const hid = hCfg.id;
+      const defaultH = Boolean(hCfg.starterUnlocked);
+      const earnedH = Boolean(hCfg.unlockWave && data.highestWaveCleared >= hCfg.unlockWave);
+      data.unlockedHeroes[hid] = defaultH || earnedH || saved?.unlockedHeroes?.[hid] === true;
+      const starLv = saved?.heroConstellation?.[hid];
+      data.heroConstellation[hid] = isCount(starLv) ? Math.min(3, starLv) : 0;
     }
     for (const wCfg of Object.values(GD.WEAPONS)) {
       const id = wCfg.id;
@@ -18428,7 +19537,7 @@ SOFTWARE.
   }
 
   function renderSanctuary() {
-    for (const container of [dom.metaSlotCards, dom.metaTalentCards, dom.armoryGrid]) {
+    for (const container of [dom.metaSlotCards, dom.metaTalentCards, dom.armoryGrid, dom.heroSanctuaryGrid]) {
       if (container) container.innerHTML = '';
     }
 
@@ -18552,6 +19661,53 @@ SOFTWARE.
 
       card.appendChild(actionRow);
       if (dom.armoryGrid) dom.armoryGrid.appendChild(card);
+    }
+
+    // V6 Hero Sanctuary Unlocks & Constellations
+    if (dom.heroSanctuaryGrid) {
+      for (const hero of Object.values(GD.HEROES)) {
+        const hid = hero.id;
+        const isUnlocked = Boolean(meta.unlockedHeroes[hid]);
+        const star = meta.heroConstellation[hid] || 0;
+        const costs = hero.constellationCosts || [12, 24, 40];
+        const card = document.createElement('div');
+        card.className = 'sanctuary-card' + (isUnlocked ? '' : ' opacity-85');
+        card.dataset.heroId = hid;
+        const pips = [0, 1, 2].map(i => `<span class="forge-pip${i < star ? ' is-filled' : ''}"></span>`).join('');
+        card.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="hero-avatar-box">${artIcon(hero.iconKey, 40)}</span>
+            <div class="min-w-0 flex-1">
+              <b class="block truncate">${hero.name}</b>
+              <span class="text-xs text-[var(--muted-foreground)]">${hero.tag} · ${hero.burstName}</span>
+            </div>
+          </div>
+          <div class="card-tag-row">
+            <span class="forge-rank-pips" title="命之座 ${star}/3">${pips}</span>
+            <span class="text-xs text-[#fde68a]">${isUnlocked ? `命座 ${star}/3` : '未解锁'}</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-snug">${isUnlocked ? `每星：爆发伤害+10% · 充能速度+8%` : (hero.unlockHint || '通关第3章免费解锁')}</p>
+        `;
+        if (!isUnlocked) {
+          purchaseButton(
+            card,
+            hero.metaUnlockCost || 18,
+            `${artIcon('ui_unlock', 13)}<span>祈愿解锁 · ${hero.metaUnlockCost || 18}</span>${artIcon('res_core', 12)}`,
+            () => { meta.unlockedHeroes[hid] = true; initHeroCards(); },
+            'btn-forge'
+          );
+        } else {
+          const nextCost = star < 3 ? costs[star] : 0;
+          purchaseButton(
+            card,
+            nextCost,
+            star < 3 ? `<span>激活命座 · ${nextCost}</span>${artIcon('res_core', 12)}` : '<span>命之座已满</span>',
+            () => { meta.heroConstellation[hid] = Math.min(3, (meta.heroConstellation[hid] || 0) + 1); },
+            'btn-forge'
+          );
+        }
+        dom.heroSanctuaryGrid.appendChild(card);
+      }
     }
   }
 
@@ -18788,6 +19944,7 @@ SOFTWARE.
 
   function chooseHero(id, persist = true) {
     if (!validHero(id) || (game && game.state !== 'start')) return;
+    if (meta && meta.unlockedHeroes && meta.unlockedHeroes[id] === false) id = 'gale';
     selectedHeroId = id;
     if (!game || game.player.heroId !== id) {
       game = createFreshGame(id);
@@ -18808,11 +19965,15 @@ SOFTWARE.
   }
 
   function initHeroCards() {
+    if (!dom.heroSelectRow) return;
+    dom.heroSelectRow.innerHTML = '';
     for (const hero of Object.values(GD.HEROES)) {
+      const locked = Boolean(meta && meta.unlockedHeroes && !meta.unlockedHeroes[hero.id]);
       const card = document.createElement('button');
       card.type = 'button';
       card.dataset.heroId = hero.id;
-      card.setAttribute('aria-label', hero.name + '，' + hero.desc);
+      if (locked) card.classList.add('is-locked');
+      card.setAttribute('aria-label', hero.name + '，' + (locked ? (hero.unlockHint || '未解锁') : hero.desc));
       const starters = [...(hero.startInner || []), ...(hero.startOuter || [])];
       const previewIcons = starters.map(st => {
         const wCfg = GD.WEAPONS[st.id];
@@ -18820,8 +19981,17 @@ SOFTWARE.
         const url = window.GameArt && GameArt.getWeaponIconURL ? GameArt.getWeaponIconURL(st.id, GD.LEVEL_CONFIG[st.level || 1].visualTier) : '';
         return url ? `<img src="${url}" alt="" draggable="false" />` : artIcon(wCfg.iconKey, 16);
       }).join('');
-      card.innerHTML = `<small>${hero.tag}</small><span class="hero-avatar-box">${artIcon(hero.iconKey, 48)}</span><b>${hero.name}</b><span class="hero-weapon-preview">${previewIcons}</span>`;
-      card.addEventListener('click', () => chooseHero(hero.id));
+      const lockBadge = locked ? `<span class="hero-lock-pill" aria-hidden="true">${artIcon('ui_lock', 12)}</span>` : '';
+      card.innerHTML = `<small>${hero.tag}</small><span class="hero-avatar-box">${artIcon(hero.iconKey, 48)}${lockBadge}</span><b>${hero.name}</b><span class="hero-weapon-preview">${previewIcons}</span>`;
+      card.addEventListener('click', () => {
+        if (locked) {
+          renderSanctuary();
+          dom.sanctuaryOverlay.classList.remove('hidden');
+          dom.sanctuaryOverlay.scrollTop = 0;
+          return;
+        }
+        chooseHero(hero.id);
+      });
       dom.heroSelectRow.appendChild(card);
     }
     chooseHero(loadProgress().selectedHeroId, false);
@@ -18940,6 +20110,10 @@ SOFTWARE.
         e.preventDefault();
         AudioBus.init();
         tryLaunchCometDash(game);
+      } else if ((e.code === 'KeyQ' || e.code === 'KeyE') && game && game.state === 'playing') {
+        e.preventDefault();
+        AudioBus.init();
+        tryLaunchElementalBurst(game);
       }
     });
 
@@ -18955,6 +20129,16 @@ SOFTWARE.
       AudioBus.init();
       tryLaunchCometDash(game);
     });
+    if (dom.btnBurst) {
+      dom.btnBurst.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+      });
+      dom.btnBurst.addEventListener('click', (e) => {
+        e.stopPropagation();
+        AudioBus.init();
+        tryLaunchElementalBurst(game);
+      });
+    }
 
     dom.btnStart.addEventListener('click', startNewRun);
     dom.btnRestart.addEventListener('click', startNewRun);
@@ -19236,7 +20420,8 @@ SOFTWARE.
     }
 
     for (const id of ['startCoreCount', 'metaCoreCount', 'btnOpenSanctuary', 'btnEndToSanctuary', 'btnCloseSanctuary',
-      'sanctuaryOverlay', 'metaSlotCards', 'metaTalentCards', 'armoryGrid', 'endCoreReward', 'btnRerollDraft', 'wsStageMilestone']) {
+      'sanctuaryOverlay', 'metaSlotCards', 'metaTalentCards', 'armoryGrid', 'endCoreReward', 'btnRerollDraft', 'wsStageMilestone',
+      'hudDifficultyTag', 'btnBurst', 'btnBurstBadge', 'heroSanctuaryGrid']) {
       dom[id] = document.getElementById(id);
     }
     hydrateStaticArtIcons();
@@ -19257,6 +20442,18 @@ SOFTWARE.
     init,
     startNewRun,
     getState: () => game
+  };
+
+  window.testHooks = {
+    tryLaunchElementalBurst,
+    updateEnemyProjectiles,
+    updateEnemyHazards,
+    applyElementalHit,
+    spawnEnemy,
+    spawnEnemyProjectile,
+    spawnEnemyHazard,
+    getGame: () => game,
+    setMeta: (m) => { meta = m; }
   };
 
   if (document.readyState === 'loading') {
