@@ -58,7 +58,7 @@ SOFTWARE.
   </style>
   <style>
     /* =====================================================================
-       V9.6 Astral Reliquary Unified Visual System
+       V9.7 Astral Reliquary Unified Visual System
        Scoped CSS variables, >=12px readable text, 0 emoji/symbol pictographs.
        ===================================================================== */
     *, *::before, *::after { box-sizing: border-box; }
@@ -84,6 +84,8 @@ SOFTWARE.
         linear-gradient(162deg, rgba(28, 40, 74, .92) 0%, rgba(12, 19, 44, .95) 56%, rgba(8, 12, 30, .97) 100%);
       --scrim: radial-gradient(ellipse at 50% 44%, rgba(14, 24, 52, .48) 0%, rgba(7, 12, 28, .82) 68%, rgba(4, 7, 18, .94) 100%);
       --shine: inset 0 1px 0 rgba(255, 249, 224, .22), inset 0 -1px 0 rgba(7, 12, 30, .65);
+      --spark-cut: polygon(50% 0, 63% 36%, 100% 50%, 63% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%);
+      --gilt-rim: linear-gradient(135deg, #ffe5ac, #9b673a 25%, #604632 48%, #d4a559 76%, #fff1bd);
       --display: "STZhongsong", "Songti SC", "SimSun", serif;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -121,7 +123,8 @@ SOFTWARE.
       button:enabled:hover { filter: brightness(1.12); }
     }
     small, .text-xs { font-size: 12px; }
-    .hidden, [hidden] { display: none !important; }
+    .hidden { display: none !important; }
+    [hidden] { display: none !important; }
     .ui-svg, .art-icon, .art-icon-fallback, [data-art-icon] {
       display: inline-block;
       flex: none;
@@ -142,7 +145,7 @@ SOFTWARE.
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
       margin: 2px 0;
     }
@@ -182,6 +185,37 @@ SOFTWARE.
       box-shadow: 0 0 0 1px rgba(232, 199, 134, .26), 0 18px 86px rgba(2, 4, 22, .78);
     }
 
+    /* Stationary orbital chart behind the shell. The rails consume no arena space. */
+    .sky-chart { display: none; }
+    @media (min-width: 520px) {
+      .sky-chart {
+        display: block;
+        position: fixed;
+        inset: 0;
+        width: 100%; height: 100%;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse at 22% 42%, #3f84b72e, transparent 36%),
+          radial-gradient(ellipse at 83% 68%, #8665c12b, transparent 40%),
+          radial-gradient(ellipse at center, transparent 42%, #030619ad);
+      }
+      #gameShell {
+        box-shadow:
+          0 0 0 1px #e1bc7d, 0 0 0 4px #101528, 0 0 0 5px #8a6b48,
+          0 0 0 7px #0c1124, 0 0 32px #ffce762b, 0 12px 84px 24px #030619bd;
+      }
+      #gameShell::after {
+        content: "";
+        position: absolute; inset: 0; z-index: 60;
+        pointer-events: none;
+        background:
+          linear-gradient(#ffecb4, #ecb96a26 22%, #ffda914d 76%, #ffecb4) left / 1px 100%,
+          linear-gradient(#ffecb4, #ecb96a26 22%, #ffda914d 76%, #ffecb4) right / 1px 100%,
+          var(--gilt-rim) top / 100% 1px, var(--gilt-rim) bottom / 100% 1px;
+        background-repeat: no-repeat;
+      }
+    }
+
     /* Compact 46px Starlight Header Bar */
     #topBar {
       display: flex;
@@ -191,7 +225,8 @@ SOFTWARE.
       padding: var(--safe-top) 6px 0 12px;
       gap: 8px;
       position: relative;
-      background: linear-gradient(112deg, rgba(24, 36, 68, .96), rgba(13, 21, 46, .97) 75%);
+      background: radial-gradient(80% 180% at 14% -60%, #49608980, transparent),
+        linear-gradient(112deg, #192647, #0e162f 75%);
       box-shadow: var(--shine), 0 3px 14px rgba(3, 6, 22, .45);
       z-index: 2;
     }
@@ -207,25 +242,35 @@ SOFTWARE.
       flex: 1;
       min-width: 0;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       row-gap: 4px;
     }
     #topBar:has(#bossHud:not(.hidden)) #chapterProgressWrap { display: none; }
     .hud-line { display: flex; gap: 6px; align-items: center; font-size: 12px; line-height: 18px; white-space: nowrap; }
-    #hudWaveBadge {
-      color: #fff2c9;
-      font-weight: 800;
-      padding: 0 7px;
+    #hudWaveBadge, #bossShieldText {
+      flex: none;
+      padding: 0 8px;
+      border: 1px solid transparent;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(232, 179, 88, .28), rgba(138, 86, 38, .28));
-      box-shadow: inset 0 0 0 1px rgba(255, 224, 163, .38);
+      color: #fff1c3;
+      font-weight: 800;
+      text-shadow: 0 1px 2px #160d22;
+      background: linear-gradient(#755131, #422b24 65%, #563524) padding-box, var(--gilt-rim) border-box;
+      box-shadow: var(--shine), 0 2px 4px #04071e70;
+    }
+    #bossShieldText {
+      margin-left: auto;
+      color: #f5e1ff;
+      background: linear-gradient(#594082, #342452 65%, #442760) padding-box,
+        linear-gradient(125deg, #f0dfff, #a471df 38%, #7653af 64%, #e5bbff) border-box;
     }
     #hudWaveName, #bossNameText { overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
-    #hudTimer, #bossShieldText { margin-left: auto; color: var(--aqua); font-weight: 700; }
-    #hudTimer { font-size: 13px; text-shadow: 0 0 8px rgba(143, 245, 236, .28); }
+    #hudTimer { margin-left: auto; color: var(--aqua); font-weight: 700; font-size: 13px; text-shadow: 0 0 8px #8ff5ec47; }
     #bossNameText { color: #ffe3b8; }
     #bossShieldText:empty { display: none; }
     .meter {
       position: relative;
+      contain: layout paint;
       height: 5px;
       border-radius: 20px;
       overflow: hidden;
@@ -235,34 +280,56 @@ SOFTWARE.
     .meter::after {
       content: "";
       position: absolute;
-      inset: 0 0 55% 0;
-      background: linear-gradient(180deg, rgba(255, 255, 255, .28), transparent);
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(#ffffff70, #ffffff1a 42%, transparent 48%, #020d343b);
       pointer-events: none;
     }
     .meter > div {
+      position: relative;
+      overflow: hidden;
       width: 0%;
       height: 100%;
       border-radius: inherit;
-      transition: width .12s ease-out;
+    }
+    .meter > div::after {
+      content: "";
+      position: absolute; inset: 0 0 0 auto;
+      width: 24px;
+      background: radial-gradient(ellipse at 90% 48%, #fffef1 0 7%, #fff6ca96 18%, transparent 68%);
+      animation: tip-light 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes tip-light {
+      from { opacity: .55; transform: translateX(-3px); }
+      to { opacity: 1; transform: translateX(1px); }
     }
     #hudChapterBar { background: linear-gradient(90deg, #f3be68, #ffe5a4 40%, #71ede0); }
     #bossHpBar { width: 100%; background: linear-gradient(90deg, #e2435e, #ff8558 68%, #ffd78c); }
-    .hud-actions { display: flex; flex: none; gap: 2px; }
+    .hud-actions { display: flex; flex: none; gap: 4px; }
     .hud-icon-btn {
-      width: clamp(34px, 9.2vw, 38px);
-      height: 36px;
+      position: relative;
+      width: 34px; height: 34px;
       display: grid;
       place-items: center;
       color: #e2e9ff;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, .04);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+      border-radius: 12px;
+      background: linear-gradient(155deg, #d8ecff21, #739bea0a 72%);
+      box-shadow: inset 0 1px #eef7ff30, inset 0 0 0 1px #c0d6ff1c, 0 2px 4px #060a214d;
+    }
+    .hud-icon-btn::before {
+      content: ""; position: absolute; inset: -4px -2px;
+      border-radius: inherit;
+    }
+    .hud-icon-btn:enabled:active {
+      transition-duration: 65ms;
+      transform: translateY(1px) scale(.93);
+      box-shadow: inset 0 2px 5px #02051c99, inset 0 0 0 1px #ffe0a34d;
     }
     .hud-icon-btn:focus-visible { outline-offset: -3px; }
     .hud-icon-btn.is-muted { color: #9eaac6; background: rgba(255, 112, 112, .08); }
     .hud-icon-btn .mute-slash, .hud-icon-btn.is-muted .wave-arc { display: none; }
     .hud-icon-btn.is-muted .mute-slash { display: inline; stroke: #ffa798; }
-    #btnPause { color: var(--gold); }
+    #btnPause { color: var(--gold); background: linear-gradient(155deg, #f9c77238, #e097420d); }
     #gameShell:has(#startOverlay:not(.hidden)) #btnPause { display: none; }
 
     /* Arena Viewport */
@@ -286,34 +353,45 @@ SOFTWARE.
     #hudVitalsOverlay {
       pointer-events: none;
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 8px;
+      left: 8px;
       z-index: 10;
       display: grid;
       justify-items: start;
       gap: 5px;
-      padding: 6px 9px;
+      padding: 6px 8px;
       border-radius: 14px;
-      background: radial-gradient(ellipse at 0% 0%, rgba(10, 17, 40, .52), rgba(10, 17, 40, .14) 75%, transparent);
+      background: radial-gradient(ellipse at 12% 8%, #08112eb8, #0a112831 74%, transparent);
       filter: drop-shadow(0 2px 3px rgba(4, 7, 28, .75));
     }
     #hudHearts, #hudShieldPips, #hudDashPips { display: flex; align-items: center; gap: 3px; }
     #hudHearts:empty, #hudShieldPips:empty, #hudDashPips:empty { display: none; }
     .heart-icon {
+      position: relative;
       display: inline-flex;
       width: 20px;
       height: 19px;
       color: #ff5b7c;
-      filter: drop-shadow(0 1px 2px rgba(255, 80, 120, .35));
+      filter: drop-shadow(0 1px 0 #4b102d) drop-shadow(0 0 3px #ff497979);
+    }
+    .heart-icon:not(.is-empty, .is-lost)::after {
+      content: ""; position: absolute; top: 5px; left: 5px;
+      width: 4px; height: 2px; border-radius: 50%;
+      background: #fff3eb; transform: rotate(-28deg);
     }
     .heart-icon > :is(img, svg) { width: 100%; height: 100%; }
     .heart-icon.is-empty, .heart-icon.is-lost { opacity: .34; filter: grayscale(1); }
     .shield-pip {
+      position: relative;
       display: block;
-      width: 13px; height: 13px;
+      width: 15px; height: 16px;
       clip-path: polygon(50% 0, 100% 24%, 86% 75%, 50% 100%, 14% 75%, 0 24%);
-      background: linear-gradient(130deg, #fff8cc 22%, #f0b96e 28% 58%, #b36e3e 66%);
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .55));
+      background: linear-gradient(125deg, #ffffdd 20%, #ffd891 42%, #ad6536 72%, #ffe6a5);
+    }
+    .shield-pip:not(.is-empty)::after {
+      content: ""; position: absolute; inset: 2px; clip-path: inherit;
+      background: conic-gradient(from 0deg at 50% 45%, #ffe198 65deg, #c17b40 65deg 180deg,
+        #efa948 180deg 292deg, #fffae1 292deg);
     }
     .shield-pip.is-empty { background: #363f57; opacity: .7; }
     #hudDashPips { width: 92px; height: 6px; margin-top: 1px; }
@@ -322,11 +400,22 @@ SOFTWARE.
       background: rgba(8, 15, 36, .84);
       box-shadow: 0 0 0 1px rgba(210, 248, 255, .42);
     }
-    #hudDashPips > * > *, .dash-pip.is-full, .dash-pip.is-ready, .dash-pip.is-filled {
+    #hudDashPips > * > * {
       display: block; height: 100%; border-radius: inherit;
-      background: linear-gradient(90deg, #8ff5ec, #e4fffb);
       box-shadow: 0 0 6px rgba(143, 245, 236, .45);
     }
+    /* The charge renderer writes percentage widths through the style API. */
+    .dash-pip:has(> span:is([style*="width: 100%"], [style*="width:100%"], [style*="width:100.0%"], [style*="width: 100.0%"])) {
+      position: relative;
+      --ready-glint: "";
+      box-shadow: 0 0 0 1px #ffe5a5b3, 0 0 7px #54eee791;
+    }
+    .dash-pip::after {
+      content: var(--ready-glint, none); position: absolute; inset: 0;
+      background: linear-gradient(105deg, #63fff9, #fffce1 62%, #ffcd74);
+      animation: dash-light 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes dash-light { from { opacity: .1; } to { opacity: .78; } }
 
     /* Bottom XP Hairline Strip */
     #xpFooter {
@@ -335,19 +424,26 @@ SOFTWARE.
       z-index: 10;
       pointer-events: none;
       height: calc(20px + var(--safe-bottom));
-      padding: 0 9px var(--safe-bottom);
+      padding: 0 8px var(--safe-bottom);
       display: flex;
       align-items: center;
       gap: 8px;
       background: linear-gradient(transparent, rgba(8, 14, 38, .76) 80%);
     }
     #hudLevel {
-      padding: 1px 7px;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 0 8px 0 5px;
       color: #fff4ce;
       font-size: 12px; font-weight: 800; line-height: 16px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(28, 42, 78, .94), rgba(14, 22, 48, .96));
-      box-shadow: inset 0 0 0 1px rgba(255, 220, 146, .48), 0 1px 4px rgba(0, 0, 0, .5);
+      border: 1px solid transparent;
+      background: linear-gradient(#344568, #121c3c) padding-box, var(--gilt-rim) border-box;
+      box-shadow: var(--shine), 0 1px 4px #0008;
+    }
+    #hudLevel::before {
+      content: ""; width: 12px; height: 14px;
+      clip-path: var(--spark-cut);
+      background: linear-gradient(120deg, #fff6cc 42%, #e8ac54 60%, #fff8d2);
     }
     #xpFooter .meter { flex: 1; height: 6px; box-shadow: 0 0 0 1px rgba(178, 215, 255, .32), inset 0 1px 2px rgba(0, 0, 0, .85); }
     #hudXpBar { background: linear-gradient(90deg, #6b96ff, #6ff2ea); box-shadow: 0 0 8px rgba(112, 237, 246, .55); }
@@ -373,8 +469,8 @@ SOFTWARE.
       border-radius: 999px;
       border: 1px solid var(--line);
       background: linear-gradient(160deg, rgba(26, 38, 70, .86), rgba(12, 19, 44, .92));
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       box-shadow: var(--shine), 0 6px 18px rgba(4, 8, 28, .45);
     }
     #onboardingToast {
@@ -390,7 +486,7 @@ SOFTWARE.
     }
     @keyframes banner-rise {
       from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: none; }
+      to { opacity: 1; transform: translateY(0); }
     }
     #onboardingToast::before {
       content: "";
@@ -456,7 +552,7 @@ SOFTWARE.
       text-shadow: 0 2px 14px rgba(255, 92, 40, .62);
     }
     @keyframes arrival {
-      from { opacity: .1; transform: translateY(-10px) scaleY(.88); clip-path: inset(0 32%); }
+      from { opacity: .1; transform: translateY(-8px) scaleY(.88); clip-path: inset(0 32%); }
       to { opacity: 1; transform: none; clip-path: inset(0); }
     }
 
@@ -507,13 +603,13 @@ SOFTWARE.
       max-width: 422px;
       min-height: 100%;
       flex: none;
-      padding: clamp(14px, 3.8dvh, 40px) 0;
+      padding: clamp(14px, 2.6dvh, 36px) 0;
       display: flex; flex-direction: column; align-items: center;
-      justify-content: space-evenly; gap: clamp(14px, 2.8dvh, 26px);
+      justify-content: space-evenly; gap: clamp(14px, 2dvh, 26px);
     }
     .game-mark { position: relative; color: #fff0be; }
     .orbit-emblem {
-      width: auto; height: clamp(82px, 14.5dvh, 144px);
+      width: auto; height: clamp(82px, 13.5dvh, 144px);
       display: block; margin: 0 auto -4px;
       filter: drop-shadow(0 6px 14px rgba(9, 19, 48, .65));
     }
@@ -550,52 +646,76 @@ SOFTWARE.
       position: relative;
       min-width: 0;
       display: flex; flex-direction: column; align-items: center;
-      padding: 8px 3px 7px;
+      padding: 12px 3px 8px;
       gap: 4px;
       border-radius: 16px;
       border: 1px solid rgba(219, 228, 255, .24);
-      background: linear-gradient(165deg, rgba(40, 58, 94, .82), rgba(14, 24, 52, .92) 82%);
+      background: radial-gradient(100% 54% at 50% 36%, color-mix(in srgb, var(--aura) 17%, transparent), transparent),
+        linear-gradient(165deg, #273a5de6, #0e1834f5 82%);
       box-shadow: var(--shine), 0 5px 14px rgba(5, 11, 32, .38);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     #heroSelectRow > :nth-child(2) { --aura: #ffb47a; }
     #heroSelectRow > :nth-child(3) { --aura: #c4a2ff; }
     #heroSelectRow > :nth-child(4) { --aura: #85d5ff; }
     #heroSelectRow > [aria-pressed="true"] {
-      border-color: #ffe7a8;
-      background: linear-gradient(155deg, rgba(102, 78, 52, .88), rgba(34, 44, 72, .92) 56%, rgba(44, 34, 62, .96));
-      box-shadow: inset 0 0 0 1.5px rgba(255, 210, 128, .35), inset 0 2px 14px rgba(255, 228, 160, .24), 0 8px 20px rgba(255, 188, 72, .24);
+      border-color: transparent;
+      background: linear-gradient(165deg, #55402e, #233453 57%, #312235) padding-box,
+        linear-gradient(120deg, #edab58 10%, #fff6c3 26%, #ca8838 42%, #ffdfa2 60%, #fffde6 70%, #e2a34b 83%) border-box;
+      background-size: auto, 270% 100%;
+      box-shadow: inset 0 2px 16px #ffe4a042, 0 0 0 1px #f8c473, 0 6px 20px #ffbc4838;
       transform: translateY(-4px);
+      animation: gilt-pass 5.6s ease-in-out infinite alternate;
     }
+    @keyframes gilt-pass { from { background-position: 0 0, 0 0; } to { background-position: 0 0, 100% 0; } }
+    #heroSelectRow > [aria-pressed="true"]::before {
+      content: ""; position: absolute; inset: 3px; pointer-events: none;
+      border: 1px solid #ffe2a68c; border-radius: 12px;
+    }
+    #heroSelectRow > [aria-pressed="true"]::after {
+      content: ""; position: absolute; top: -4px; left: calc(50% - 4px);
+      width: 8px; height: 8px; transform: rotate(45deg);
+      border: 1px solid #ffefbf; background: linear-gradient(135deg, #fff6c9, var(--aura) 58%, #267d93);
+      box-shadow: 0 0 0 2px #76512e, 0 0 12px #ffce76;
+    }
+    #heroSelectRow > button:enabled:active { transform: translateY(-1px) scale(.97); }
     #heroSelectRow > [aria-pressed="true"] b { color: var(--gold); }
     #heroSelectRow small { font-weight: 700; font-size: 12px; color: var(--aura); line-height: 16px; }
     #heroSelectRow b { font-size: 15px; line-height: 20px; }
+    .hero-avatar-box, .weapon-icon-box { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
     .hero-avatar-box {
       display: inline-grid;
       place-items: center;
       position: relative;
       flex: none;
-      width: 48px; height: 48px;
+      width: 56px; height: 56px;
       border-radius: 50%;
       background: radial-gradient(closest-side, rgba(161, 223, 255, .28), transparent);
     }
     #heroSelectRow .hero-avatar-box {
-      width: min(100%, clamp(50px, 7.8dvh, 72px)); height: auto; aspect-ratio: 1;
-      background: radial-gradient(closest-side, color-mix(in srgb, var(--aura) 40%, transparent), transparent 76%);
+      width: min(100%, 88px); height: auto; aspect-ratio: 1;
+      background: radial-gradient(closest-side, color-mix(in srgb, var(--aura) 38%, transparent), transparent 98%);
     }
-    #heroSelectRow .hero-avatar-box > :is(img, svg) {
+    .hero-avatar-box > :is(img, svg) {
       width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(8, 12, 35, .66));
+    }
+    .hero-avatar-box::before {
+      content: ""; position: absolute; inset: 6%;
+      border: 1px solid color-mix(in srgb, var(--aura, #a7dfff) 28%, transparent);
+      border-radius: 50%;
+      box-shadow: inset 0 0 12px #a0eaff1a;
     }
     .hero-weapon-preview {
       display: flex; gap: 3px; justify-content: center; align-items: center;
-      min-height: 24px;
-      padding: 2px 5px;
+      height: 26px;
+      min-width: 26px;
+      padding: 2px;
       border-radius: 999px;
-      background: rgba(6, 11, 28, .58);
-      box-shadow: inset 0 0 0 1px rgba(255, 226, 160, .2);
+      background: radial-gradient(closest-side at 50% 70%, #556385, #0a1128);
+      box-shadow: inset 0 0 0 1px #ffe2a059, 0 1px #ffffff26;
     }
-    .hero-weapon-preview img { width: 21px; height: 21px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .6)); }
+    .hero-weapon-preview img { width: 22px; height: 22px; object-fit: contain; filter: drop-shadow(0 1px 2px #0009); }
     #heroSelectRow .is-locked .hero-avatar-box > img, .is-locked .hero-weapon-preview {
       filter: grayscale(.78); opacity: .58;
     }
@@ -607,20 +727,26 @@ SOFTWARE.
       background: #10172e; color: var(--gold); font-size: 12px;
     }
     #heroDescription {
-      margin: 10px auto 0;
-      padding: 7px 14px;
+      position: relative;
+      margin: 14px auto 0;
+      padding: 8px 21px;
       max-width: 100%;
-      border-radius: 999px;
+      border-radius: 16px;
       border: 1px solid rgba(232, 200, 142, .26);
-      background: rgba(12, 20, 44, .68);
+      background: linear-gradient(100deg, #24365bc4, #101931d6 50%, #24365bc4);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       box-shadow: var(--shine);
       color: #eef5ff;
       font-size: 13px; line-height: 1.45;
-      text-wrap: pretty;
+      text-wrap: balance;
     }
-    .start-actions { display: grid; justify-items: center; width: min(100%, 318px); gap: 11px; }
+    #heroDescription::before, #heroDescription::after {
+      content: ""; position: absolute; top: calc(50% - 6px); left: 8px;
+      width: 8px; height: 12px; clip-path: var(--spark-cut); background: var(--gold);
+    }
+    #heroDescription::after { left: auto; right: 8px; }
+    .start-actions { display: grid; justify-items: center; width: min(100%, 318px); gap: 12px; }
     .action, #btnResumeSave, #btnContinueEndless {
       width: 100%; min-height: 44px; padding: 8px 16px;
       font-size: 15px; font-weight: 700;
@@ -634,32 +760,50 @@ SOFTWARE.
       color: #46250e; font-weight: 900;
       border-color: #ffedb6;
       background: linear-gradient(180deg, #ffedba 0%, #ffcf6f 52%, #eb993d 100%);
-      box-shadow: inset 0 2px 1px rgba(255, 248, 212, .72), inset 0 -3px rgba(196, 102, 36, .48), 0 4px 0 #7f4121, 0 10px 24px rgba(4, 10, 34, .62);
+      box-shadow: inset 0 2px 1px rgba(255, 248, 212, .72), inset 0 -3px rgba(196, 102, 36, .48), 0 4px 0 #7f4121, 0 12px 24px rgba(4, 10, 34, .62);
       text-shadow: 0 1px rgba(255, 244, 198, .55);
     }
-    #btnStart { min-height: 54px; font-size: 20px; letter-spacing: .12em; border-radius: 18px; }
-    #btnStart::after {
+    #btnStart {
+      min-height: 54px; font-size: 20px; letter-spacing: .1em; border-radius: 18px;
+      background: radial-gradient(ellipse at 50% -24%, #fffde4ad, transparent 68%),
+        linear-gradient(#ffeeb9, #ffd079 48%, #f8b854 51%, #ee993c);
+    }
+    #btnStart .btn-cta-inline { gap: 8px; }
+    #btnStart img { width: 22px; height: 22px; }
+    #btnStart::before, #btnOpenSanctuary::before {
+      content: ""; position: absolute; inset: 3px; z-index: -1;
+      border: 1px solid #a05b245e; border-radius: 14px;
+      box-shadow: inset 0 1px #fffce899, 0 1px #fff3c385;
+    }
+    #btnStart::after, #btnOpenSanctuary::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: -1;
       background: linear-gradient(110deg, transparent 36%, rgba(255, 250, 224, .56) 48%, transparent 60%);
       transform: translateX(-100%);
-      animation: glint 4.8s ease-in-out infinite;
+      animation: glint 4.8s ease-in-out 2;
     }
     @keyframes glint { 0%, 66% { transform: translateX(-100%); } 94%, 100% { transform: translateX(100%); } }
+    #btnStart:enabled:active {
+      transform: translateY(3px) scale(.99);
+      box-shadow: inset 0 2px 4px #9a551b5e, 0 1px #7f4121;
+    }
     #btnResumeSave { border-color: rgba(143, 245, 236, .52); color: #cbfff8; font-size: 14px; }
     #btnOpenSanctuary, #btnRerollDraft {
-      width: auto; min-height: 42px; border-radius: 999px;
-      padding: 6px 16px;
+      position: relative; overflow: hidden; isolation: isolate;
+      width: auto; min-height: 44px; border-radius: 999px;
+      padding: 6px 20px;
       color: var(--gold); font-size: 14px;
-      border: 1px solid rgba(238, 206, 146, .4);
-      background: linear-gradient(155deg, rgba(28, 42, 76, .84), rgba(14, 22, 48, .92));
-      box-shadow: var(--shine), 0 4px 12px rgba(4, 9, 28, .38);
+      border: 1px solid transparent;
+      background: linear-gradient(#304469, #172445 55%, #101a36) padding-box, var(--gilt-rim) border-box;
+      box-shadow: var(--shine), 0 2px #080e23, 0 5px 12px #04091c61;
     }
+    #btnOpenSanctuary::before { border-color: #ffdf9d40; border-radius: inherit; box-shadow: inset 0 1px #f4fbff14; }
+    #btnOpenSanctuary::after { opacity: .28; animation-delay: 1.6s; }
     .core-pill {
       font-size: 13px; font-weight: 800; gap: 4px;
-      border-radius: 999px; padding: 3px 9px;
+      border-radius: 999px; padding: 3px 8px;
       color: #fff0bd;
       background: rgba(6, 12, 34, .65);
       box-shadow: inset 0 0 0 1px rgba(255, 220, 146, .28);
@@ -676,6 +820,7 @@ SOFTWARE.
       margin: auto 0;
       flex: none;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
       padding: 24px 18px 20px;
       border-radius: 24px;
@@ -696,6 +841,22 @@ SOFTWARE.
       border: 1px solid rgba(255, 224, 163, .12);
       pointer-events: none;
     }
+    .corner-stars {
+      position: absolute; inset: 12px; pointer-events: none;
+      display: grid; grid-template-columns: auto auto;
+      place-content: space-between;
+      filter: drop-shadow(0 0 3px #ffce705c);
+    }
+    .corner-stars i {
+      width: 8px; height: 8px;
+      background: #ffda92bd; clip-path: var(--spark-cut);
+    }
+    .star-crown {
+      display: block;
+      width: 36px; height: 36px;
+      color: #ffdc91;
+      filter: drop-shadow(0 1px 1px #231435) drop-shadow(0 0 6px #ffbf546b);
+    }
     .dialog-crest {
       width: 52px;
       height: 52px;
@@ -712,7 +873,7 @@ SOFTWARE.
       font: 800 23px/1.32 var(--display);
       letter-spacing: .04em;
       color: #ffedc2;
-      text-shadow: 0 2px 10px rgba(7, 12, 34, .8);
+      text-shadow: 0 2px 12px rgba(7, 12, 34, .8);
     }
     .dialog-header-stack {
       display: grid;
@@ -729,27 +890,52 @@ SOFTWARE.
     #endSub, #blessingSub { font-size: 13px; color: var(--muted-foreground); }
 
     /* Settlement Reliquary */
+    #endOverlay .dialog-panel {
+      background: radial-gradient(ellipse 64% 24% at 50% 0%, #ffbc5b30, transparent), var(--reliquary-bg);
+    }
+    #endOverlay .star-crown {
+      width: 48px; height: 48px;
+      background: radial-gradient(closest-side, #ffe39963, transparent);
+      filter: drop-shadow(0 0 12px #ffbb5799);
+    }
+    #endTitle { font-size: clamp(18px, 5.3vw, 23px); text-wrap: balance; }
+    #endSub { text-wrap: balance; }
     #endCoreReward {
-      color: #fff0be;
+      color: #fff1c5;
       font-size: 14px;
       font-weight: 800;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(164, 114, 42, .2), rgba(232, 182, 86, .28), rgba(164, 114, 42, .2));
-      box-shadow: inset 0 0 0 1px rgba(255, 220, 146, .42), 0 2px 10px rgba(255, 198, 96, .14);
+      white-space: nowrap;
+      padding: 8px 4px;
+      text-shadow: 0 1px 2px #301c19;
+      border-block: 1px solid transparent;
+      background: linear-gradient(90deg, #1b213a, #664329 50%, #1b213a) padding-box,
+        linear-gradient(90deg, #22263e, #d69853 24%, #ffedab 50%, #d69853 76%, #22263e) border-box;
+      box-shadow: inset 0 1px #fff4cb24, 0 4px 14px #070b2438;
+    }
+    #endCoreReward::before, #endCoreReward::after {
+      content: ""; height: 1px; flex: 1; max-width: 44px;
+      background: linear-gradient(90deg, transparent, #ffdc8e);
+    }
+    #endCoreReward::after { transform: rotate(180deg); }
+    #endCoreReward img { width: 20px; height: 20px; filter: drop-shadow(0 0 4px #ffda7f8c); }
+    #endCoreReward:empty { display: none; }
+    #endStats img {
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px #121b36, 0 0 0 4px #dcbb7759, 0 3px 8px #0006;
     }
     #endStats, .end-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     #endStats > * {
-      display: flex; align-items: center; gap: 9px;
-      background: linear-gradient(155deg, rgba(16, 26, 56, .82), rgba(9, 15, 36, .88));
+      display: flex; align-items: center; gap: 12px;
+      background: radial-gradient(ellipse 72% 120% at 0 0, #637fb34a, transparent),
+        linear-gradient(155deg, #17254b, #0b132e);
       border-radius: 14px;
-      padding: 9px 12px;
+      padding: 8px 14px;
       text-align: left;
-      box-shadow: inset 0 0 0 1px rgba(202, 220, 255, .12), inset 0 1px rgba(255, 245, 210, .08);
+      box-shadow: inset 0 0 0 1px #cadcff21, inset 0 1px #fff5d22b, 0 3px 6px #040a222e;
     }
     #endStats small { display: block; color: var(--muted-foreground); font-size: 12px; }
-    #endStats b { font-size: 16px; color: #fff8e8; }
-    .end-actions { gap: 10px 8px; }
+    #endStats b { display: block; font-size: 17px; line-height: 1.3; color: #fff8e8; }
+    .end-actions { gap: 12px 8px; }
     .end-actions .action { padding-inline: 8px; }
     #btnContinueEndless, #btnPlayAgain { grid-column: 1 / -1; }
     #btnContinueEndless {
@@ -769,16 +955,25 @@ SOFTWARE.
     }
     #blessingOverlay header {
       display: grid;
-      gap: 5px;
+      gap: 3px;
       justify-items: center;
       padding-bottom: 2px;
     }
-    #blessingCards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    #blessingTitle { text-wrap: balance; }
+    #blessingTitle:has(span) { font-size: clamp(18px, 5.2vw, 22px); }
+    #blessingSub { color: #d1dcf2; text-wrap: balance; }
+    #blessingCards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
     #blessingCards .draft-card { animation: card-enter .28s cubic-bezier(.22, 1, .36, 1) backwards; }
     #blessingCards .draft-card:nth-child(1) { animation-delay: 0ms; }
     #blessingCards .draft-card:nth-child(2) { animation-delay: 55ms; }
     #blessingCards .draft-card:nth-child(3) { animation-delay: 110ms; }
-    #btnRerollDraft { justify-self: center; margin-top: 2px; }
+    #btnRerollDraft { justify-self: center; gap: 8px; min-width: 58%; }
+    #btnRerollDraft::before, #btnRerollDraft::after {
+      content: ""; width: 8px; height: 12px; margin-inline: 3px;
+      background: var(--gilt-rim); clip-path: var(--spark-cut);
+    }
+    #btnRerollDraft img { width: 18px; height: 18px; }
+    #btnRerollDraft:disabled { opacity: .72; filter: saturate(.32); }
 
     /* Rarity Tokens & Relic Cards */
     .rarity-common { --tint: #9fe6ce; --wash: rgba(34, 72, 78, .92); --glow: rgba(116, 224, 192, .18); }
@@ -797,11 +992,16 @@ SOFTWARE.
     }
     .draft-card {
       width: 100%;
-      min-height: clamp(106px, 15.5dvh, 138px);
-      padding: 13px 14px;
+      min-height: clamp(112px, 15.5dvh, 138px);
+      padding: 12px;
       text-align: left;
       position: relative;
       overflow: hidden;
+      background:
+        radial-gradient(ellipse 48% 114% at 8% 12%, var(--glow), transparent) padding-box,
+        linear-gradient(115deg, var(--wash), #101a36 63%, #101831) padding-box,
+        linear-gradient(135deg, #fff9e4, var(--tint) 15%, var(--wash) 47%, var(--tint) 94%) border-box;
+      box-shadow: var(--shine), inset 0 0 0 2px #0b122b70, inset 0 0 14px var(--glow), 0 4px 12px #050a2159;
     }
     .draft-card:is(.rarity-epic, .rarity-legendary)::after {
       content: "";
@@ -810,7 +1010,7 @@ SOFTWARE.
       pointer-events: none;
       background: linear-gradient(112deg, transparent 36%, rgba(255, 244, 208, .12) 49%, transparent 62%);
       transform: translateX(-100%);
-      animation: card-sheen 4.4s ease-in-out infinite;
+      animation: card-sheen 3.2s ease-in-out;
     }
     @keyframes card-sheen {
       0%, 58% { transform: translateX(-100%); }
@@ -818,18 +1018,32 @@ SOFTWARE.
     }
     .draft-card-inner { display: flex; gap: 13px; align-items: center; }
     .draft-card-body { display: grid; min-width: 0; gap: 5px; flex: 1; }
-    .draft-card b { color: #fffaf0; font-size: 17px; letter-spacing: .02em; }
+    .draft-card b { color: #fffaf0; font-size: 17px; line-height: 1.3; letter-spacing: .02em; }
+    .draft-card .mechanic-pill { color: var(--tint); }
+    .draft-card .draft-perk-tray { display: grid; justify-items: start; gap: 3px; }
+    .draft-perk-tray .stat-delta-pill { margin: 0; }
+    .draft-perk-tray .text-xs { color: #e4ebfc; line-height: 1.4; }
     .draft-pedestal-col { display: grid; gap: 7px; justify-items: center; flex: none; }
     .weapon-icon-box {
+      position: relative; isolation: isolate;
       flex: none; display: inline-grid; place-items: center;
-      width: 58px; height: 58px;
-      border-radius: 15px;
+      width: 64px; height: 64px;
       clip-path: polygon(16% 0%, 84% 0%, 100% 16%, 100% 84%, 84% 100%, 16% 100%, 0% 84%, 0% 16%);
-      background: radial-gradient(circle at 50% 48%, var(--wash, rgba(50, 74, 122, .95)), rgba(7, 13, 34, .98) 82%);
-      box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tint, #d8e4ff) 62%, transparent), 0 4px 12px rgba(0, 0, 0, .42);
+      background: conic-gradient(from -22.5deg, #fff9da 45deg, var(--tint) 45deg 90deg, var(--wash) 90deg 135deg,
+        var(--tint) 135deg 180deg, #111935 180deg 225deg, var(--wash) 225deg 270deg, var(--tint) 270deg 315deg, #fffee1 315deg);
     }
-    .draft-card .weapon-icon-box { width: 66px; height: 66px; }
-    .weapon-icon-box img { width: 92%; height: 92%; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(6, 10, 28, .65)); }
+    .weapon-icon-box::before, .weapon-icon-box::after {
+      content: ""; position: absolute; inset: 2px; z-index: -1;
+      clip-path: inherit; background: #090f24;
+    }
+    .weapon-icon-box::after {
+      inset: 4px;
+      background: radial-gradient(circle, var(--glow) 12%, transparent 68%),
+        linear-gradient(150deg, var(--wash), #111936 58%, var(--wash));
+    }
+    .draft-card .weapon-icon-box { width: 68px; height: 68px; }
+    .weapon-icon-box img { width: 90%; height: 90%; object-fit: contain; filter: drop-shadow(0 3px 3px #060a1ca6); }
+    .weapon-icon-box img.art-icon { width: 72%; height: 72%; }
     .card-tag-row { justify-content: flex-start; flex-wrap: wrap; gap: 4px; }
     .rarity-badge, .acquire-badge, .armory-favored-badge, .mechanic-pill, .stat-delta-pill, .armory-mechanic-bar {
       font-size: 12px; font-weight: 700; line-height: 1.38;
@@ -885,12 +1099,12 @@ SOFTWARE.
     @keyframes drawer-in { from { opacity: .4; transform: translateY(18px); } to { opacity: 1; transform: none; } }
     .sanctuary-sticky-header {
       display: flex; align-items: center; gap: 8px;
-      padding: calc(12px + var(--safe-top)) 14px 10px;
+      padding: calc(12px + var(--safe-top)) 14px 8px;
     }
     #sanctuaryTitle { font-size: 21px; white-space: nowrap; }
     #metaCoreCount { margin-left: auto; }
     #btnCloseSanctuary {
-      min-height: 36px; padding: 0 10px 0 6px;
+      min-height: 36px; padding: 0 8px 0 6px;
       display: inline-flex; align-items: center; gap: 2px;
       border-radius: 999px;
       color: #e6eeff; font-weight: 700; font-size: 13px;
@@ -901,26 +1115,29 @@ SOFTWARE.
     /* Segmented Pill Tab Control */
     #sanctuaryTabs {
       display: flex;
+      flex: none;
       gap: 4px;
-      margin: 0 14px 10px;
+      margin: 0 14px 12px;
       padding: 4px;
-      border-radius: 14px;
-      background: rgba(7, 12, 32, .62);
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55), 0 0 0 1px rgba(232, 200, 142, .22);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: linear-gradient(#0a1025, #182443) padding-box, var(--gilt-rim) border-box;
+      box-shadow: inset 0 2px 6px #030719bd, 0 1px #fff5c733, 0 4px 12px #070b253b;
     }
     .sanctuary-tab-btn {
       position: relative;
       flex: 1;
       min-height: 38px;
-      border-radius: 10px;
+      border-radius: inherit;
       color: var(--muted-foreground);
       font-size: 14px;
       font-weight: 700;
     }
     .sanctuary-tab-btn.is-active {
       color: #fff2c4;
-      background: linear-gradient(155deg, rgba(168, 120, 48, .36), rgba(78, 56, 36, .48));
-      box-shadow: inset 0 0 0 1px rgba(255, 224, 158, .48), 0 2px 8px rgba(0, 0, 0, .35);
+      text-shadow: 0 1px 2px #351e17;
+      background: radial-gradient(ellipse at 50% 0, #f0be715e, transparent 72%), linear-gradient(#715035, #483025);
+      box-shadow: inset 0 0 0 1px #f9ce7fb3, inset 0 2px #fff4c569, 0 0 12px #fbb85942, 0 2px 6px #0006;
     }
     .sanctuary-body {
       min-height: 0; flex: 1;
@@ -937,14 +1154,14 @@ SOFTWARE.
     }
     .sanctuary-section-head {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       padding-bottom: 6px;
       border-bottom: 1px solid rgba(255, 224, 163, .16);
     }
     .sanctuary-section-title { color: #fff1cf; font-size: 15px; font-weight: 700; }
     .sanctuary-section-hint { color: var(--muted-foreground); font-size: 12px; }
     #heroSanctuaryGrid, #armoryGrid, #metaSlotCards, #metaTalentCards {
-      display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px;
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
     }
     #metaSlotCards { margin-bottom: 20px; }
     .sanctuary-body :is(.hero-card, .armory-card, .meta-card, .sanctuary-card) {
@@ -955,18 +1172,40 @@ SOFTWARE.
     .sanctuary-body :is(b, strong) { font-size: 15px; color: #f8f6ff; }
     .sanctuary-body p { color: var(--muted-foreground); }
     .sanctuary-body .card-tag-row { gap: 8px; }
-    .armory-mechanic-bar {
-      align-self: flex-start;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(255, 214, 128, .08);
-      box-shadow: inset 0 0 0 1px rgba(255, 214, 128, .22);
+    #heroSanctuaryGrid .hero-avatar-box {
+      width: 56px; height: 56px;
+      background: radial-gradient(closest-side, #7bc7fd52, #162747 86%, #0b152b);
+      box-shadow: inset 0 0 0 1px #fbd79973, 0 3px 7px #060a1c66;
     }
-    .armory-action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    #heroSanctuaryGrid .sanctuary-card > div:first-child { gap: 12px; }
+    #heroSanctuaryGrid .forge-rank-pips, #armoryGrid .forge-rank-pips {
+      gap: 7px; padding: 5px 8px; border-radius: 999px; background: #080f28a6;
+    }
+    #armoryGrid .sanctuary-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 8px;
+    }
+    #armoryGrid .sanctuary-card > :is(div:first-child, p, .armory-action-row) { grid-column: 1 / -1; }
+    #armoryGrid .sanctuary-card > div:first-child { align-items: center; margin-bottom: 2px; }
+    #armoryGrid .armory-favored-badge { flex: none; }
+    #armoryGrid .weapon-icon-box { width: 64px; height: 64px; }
+    .armory-mechanic-bar {
+      align-self: center;
+      padding: 3px 8px;
+      border-radius: 8px;
+      color: var(--tint);
+      background: rgba(6, 12, 34, .48);
+      box-shadow: inset 0 0 0 1px var(--glow);
+    }
+    .armory-action-row {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px; margin-top: 6px;
+    }
     .sanctuary-body button {
       min-height: 40px;
       display: inline-flex; align-items: center; justify-content: center;
-      gap: 5px; padding: 6px 10px;
+      gap: 5px; padding: 6px 8px;
       border-radius: 12px;
       border: 1px solid rgba(238, 206, 146, .38);
       font-size: 13px; font-weight: 700; color: #ffe8b0;
@@ -974,44 +1213,111 @@ SOFTWARE.
       box-shadow: var(--shine);
     }
     .sanctuary-body :is(.meta-buy-btn, .btn-forge) { margin-top: auto; }
-    .armory-action-row button { flex: 1 1 auto; }
+    .armory-action-row button { padding-inline: 4px; }
     .sanctuary-body .btn-favored.is-favored {
       color: var(--aqua);
       border-color: rgba(143, 245, 236, .52);
       background: linear-gradient(160deg, rgba(24, 82, 92, .56), rgba(14, 42, 62, .78));
     }
 
-    @media (min-width: 420px) {
-      #metaSlotCards, #metaTalentCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #metaSlotCards, #metaTalentCards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 8px;
+    }
+    :is(#metaSlotCards, #metaTalentCards) .sanctuary-card {
+      padding: 12px;
+      gap: 8px;
+      border-radius: 15px;
+      background: linear-gradient(152deg, #283d61, #131f40 62%, #101934) padding-box,
+        linear-gradient(140deg, #a2c7f38c, #45527666 50%, #cbab7459) border-box;
+    }
+    :is(#metaSlotCards, #metaTalentCards) b { font-size: 14px; gap: 4px; text-wrap: balance; }
+    :is(#metaSlotCards, #metaTalentCards) p { font-size: 12px; line-height: 1.5; color: #d6e1fb; }
+    .slot-pips-row { gap: 3px; padding: 3px; border-radius: 8px; background: #081026; box-shadow: 0 1px #cfebff30; }
+    .slot-pips-row .slot-pip { flex: 1; background: #223355; box-shadow: inset 0 1px 2px #030817b3; }
+    .slot-pips-row .slot-pip.is-filled {
+      background: linear-gradient(#fffae4, #ffdf86 40%, #e29438 80%, #ffe9a9);
+      box-shadow: 0 0 6px #faba477d;
+    }
+    @media (max-width: 389px) {
+      :is(#metaSlotCards, #metaTalentCards) .sanctuary-card { padding: 12px 8px 8px; }
+      :is(#metaSlotCards, #metaTalentCards) b { font-size: 13px; }
+      .sanctuary-body { padding-inline: 8px; }
+      .sanctuary-body .sanctuary-card { padding: 12px; }
+      .sanctuary-sticky-header { padding-inline: 12px; }
+    }
+    @media (max-width: 335px) {
+      #metaSlotCards, #metaTalentCards { grid-template-columns: minmax(0, 1fr); }
+    }
+    /* Leave room for saved runs, multi-line perks and the optional endless action. */
+    @media (max-height: 790px) {
+      .start-stage { padding: 14px 0; gap: 14px; }
+      .orbit-emblem { height: 96px; }
+      #pauseOverlay, #blessingOverlay, #endOverlay { padding-block: 12px calc(12px + var(--safe-bottom)); }
+      .dialog-panel { gap: 12px; }
+      #blessingOverlay .dialog-panel { padding: 14px 12px; }
+      .draft-card { padding: 8px 12px; }
+      .draft-card-body { gap: 3px; }
+      #endOverlay .dialog-panel { padding-block: 18px; }
     }
     @media (max-height: 735px) {
-      .start-stage { padding: 14px 0; gap: 14px; }
-      .orbit-emblem { height: 84px; }
+      .start-stage { padding: 12px 0; gap: 12px; }
+      .orbit-emblem { height: clamp(68px, 12.5dvh, 90px); }
       .game-mark h1 { font-size: 40px; }
       .game-mark p { font-size: 16px; margin-top: 4px; }
-      #heroSelectRow .hero-avatar-box { width: 50px; }
-      #heroSelectRow > button { gap: 2px; padding-block: 6px; }
-      #heroDescription { margin-top: 8px; padding: 5px 12px; }
+      #bestScore { margin-top: 4px; }
+      #heroSelectRow .hero-avatar-box { width: min(100%, 11.5dvh); }
+      #heroSelectRow > button { gap: 2px; padding-block: 8px 7px; }
+      #heroDescription { margin-top: 12px; padding: 6px 18px; }
       .start-actions { gap: 8px; }
       #btnStart { min-height: 48px; }
-      #blessingOverlay .dialog-panel { padding: 12px 10px; gap: 8px; }
+      #btnResumeSave { min-height: 40px; }
+      #pauseOverlay, #blessingOverlay, #endOverlay { padding-block: 8px calc(8px + var(--safe-bottom)); }
+      #pauseOverlay .dialog-panel { padding: 20px 18px 18px; gap: 12px; }
+      #blessingOverlay .dialog-panel { padding: 12px; }
+      #blessingOverlay header { gap: 2px; padding-bottom: 0; }
+      #blessingOverlay .star-crown { width: 34px; height: 34px; }
+      #blessingTitle:has(span) { font-size: 18px; line-height: 1.25; letter-spacing: .02em; }
+      #blessingSub { font-size: 12px; line-height: 16px; }
+      #blessingOverlay .reliquary-divider { margin-block: 0; }
       #blessingCards, .dialog-panel { gap: 8px; }
-      .draft-card { min-height: 98px; padding: 10px 12px; }
-      .draft-card .weapon-icon-box { width: 54px; height: 54px; }
-      .draft-card-inner { gap: 10px; }
-      .draft-card-body { gap: 3px; }
+      .draft-card { min-height: clamp(108px, 17.5dvh, 124px); padding: 7px 8px; }
+      .draft-card-inner { gap: 8px; }
+      .draft-card-body, .draft-card .draft-perk-tray { gap: 2px; }
+      .draft-card b { font-size: 16px; line-height: 20px; }
+      .draft-card .card-tag-row { gap: 3px; }
+      .draft-card :is(.acquire-badge, .rarity-badge, .stat-delta-pill) { padding: 1px 5px; line-height: 16px; }
+      .draft-perk-tray .text-xs { line-height: 16px; }
+      #btnRerollDraft { min-height: 40px; }
       #endOverlay .dialog-panel { padding: 16px 14px; }
-      #endStats > * { padding: 6px 9px; }
+      #endOverlay .star-crown { width: 40px; height: 40px; }
+      .dialog-header-stack { gap: 4px; }
+      #endCoreReward { padding-block: 6px; }
+      #endStats > * { padding: 6px 12px; }
       .dialog-crest { width: 42px; height: 42px; }
-      .end-actions { margin-top: 2px; }
+      .end-actions { margin-top: 2px; gap: 8px; }
+      .sanctuary-sticky-header { padding-block: calc(8px + var(--safe-top)) 8px; }
+      #sanctuaryTabs { margin-bottom: 6px; }
+    }
+    @media (max-height: 665px) {
+      /* A shrine can add a second title line and extra synergy badges. */
+      #blessingOverlay .dialog-panel { padding-block: 8px; }
+      #blessingOverlay .reliquary-divider { display: none; }
+      #blessingCards { gap: 6px; }
+      .draft-card:has(.card-tag-row > :nth-child(3)) { padding-block: 5px; }
     }
     @media (max-width: 374px) {
       #topBar { padding-inline: 8px 4px; gap: 4px; }
       .hud-line { gap: 4px; }
-      #startOverlay, #blessingOverlay { padding-inline: 10px; }
+      #startOverlay, #blessingOverlay { padding-inline: 12px; }
       #heroSelectRow b { font-size: 14px; }
-      .draft-card .weapon-icon-box { width: 52px; height: 52px; }
+      #heroDescription, #endCoreReward { font-size: 12px; }
+      .draft-card-inner { gap: 8px; }
       .draft-card b { font-size: 16px; }
+      #blessingTitle:has(span) { font-size: 17px; gap: 4px; }
+      #endStats > * { gap: 12px; }
+      #endTitle { font-size: 18px; gap: 4px; }
+      .armory-action-row button { font-size: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *:not(#onboardingToast, #onboardingStepText > span), *::before, *::after {
@@ -1042,6 +1348,35 @@ SOFTWARE.
   </script>
 </head>
 <body>
+  <svg class="sky-chart" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    <defs>
+      <radialGradient id="skyLight">
+        <stop stop-color="#fffbe6"/><stop offset=".09" stop-color="#ffe0a2" stop-opacity=".82"/>
+        <stop offset=".26" stop-color="#efc789" stop-opacity=".24"/><stop offset="1" stop-color="#9ea9ff" stop-opacity="0"/>
+      </radialGradient>
+      <g id="skyStar">
+        <circle r="22" fill="url(#skyLight)"/>
+        <path d="M0-13Q1-1 9 0Q1 1 0 13Q-1 1-9 0Q-1-1 0-13Z" fill="#fff2c7"/>
+      </g>
+    </defs>
+    <g stroke="#b4ccff" stroke-opacity=".13">
+      <circle cx="640" cy="360" r="466"/>
+      <circle cx="640" cy="360" r="474" stroke-dasharray="1 8" stroke-width="4"/>
+      <circle cx="640" cy="360" r="612" stroke-opacity=".07"/>
+      <ellipse cx="640" cy="360" rx="655" ry="182" transform="rotate(-22 640 360)" stroke="#ffe2a2" stroke-opacity=".25"/>
+      <ellipse cx="640" cy="360" rx="648" ry="175" transform="rotate(-22 640 360)" stroke-opacity=".09"/>
+      <path d="M59 266 157 187 217 166 301 92M954 544 1076 601 1151 536 1232 551"/>
+    </g>
+    <g fill="#c1e2ff" opacity=".7">
+      <circle cx="59" cy="266" r="2"/><circle cx="157" cy="187" r="1.5"/><circle cx="301" cy="92" r="2"/>
+      <circle cx="954" cy="544" r="2"/><circle cx="1076" cy="601" r="2"/><circle cx="1232" cy="551" r="1.5"/>
+    </g>
+    <g opacity=".76">
+      <use href="#skyStar" x="217" y="166"/><use href="#skyStar" x="1151" y="536"/>
+      <use href="#skyStar" transform="translate(140 664) scale(.6)"/>
+      <use href="#skyStar" transform="translate(1026 99) scale(.75)"/>
+    </g>
+  </svg>
   <main id="gameShell" aria-label="万刃魔偶 · 星环秘境">
     <header id="topBar">
       <div id="chapterProgressWrap">
@@ -1179,6 +1514,7 @@ SOFTWARE.
       <!-- Pause Reliquary Modal -->
       <div id="pauseOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
         <div class="dialog-panel">
+          <div class="corner-stars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="dialog-header-stack">
             <div class="dialog-crest" aria-hidden="true">
               <svg class="ui-svg ui-svg-lg" viewBox="0 0 24 24">
@@ -1198,7 +1534,16 @@ SOFTWARE.
       <!-- Level-Up 3-Choice Blessing Draft Reliquary -->
       <div id="blessingOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="blessingTitle" aria-describedby="blessingSub">
         <div class="dialog-panel">
+          <div class="corner-stars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <header>
+            <svg class="star-crown" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="15" stroke="currentColor" stroke-opacity=".55"/>
+              <ellipse cx="20" cy="21" rx="19" ry="6" transform="rotate(-18 20 21)" stroke="#a0ede9" stroke-opacity=".8"/>
+              <path d="M7 14 15 20 20 10 25 20 33 14 29 27H11Z" fill="#d39449" stroke="#fff0b4" stroke-linejoin="round"/>
+              <path d="M7 14 15 20 11 27ZM20 10V26L15 20ZM33 14 29 27 25 20Z" fill="#ffea9c"/>
+              <path d="M20 16 24 22 20 28 16 22Z" fill="#76f6eb" stroke="#164d67"/>
+              <path d="M12 30H28M20 1V8M17 5H23" stroke="#ffecb4" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
             <h2 id="blessingTitle">星环赐福</h2>
             <div class="reliquary-divider" aria-hidden="true"><span class="reliquary-diamond"></span></div>
             <p id="blessingSub">选择一项强化，继续战斗</p>
@@ -1216,7 +1561,18 @@ SOFTWARE.
       <!-- Settlement Reliquary Modal -->
       <div id="endOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="endTitle" aria-describedby="endSub">
         <div class="dialog-panel">
+          <div class="corner-stars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <header class="dialog-header-stack">
+            <svg class="star-crown" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+              <circle cx="28" cy="28" r="22" stroke="currentColor" stroke-opacity=".5"/>
+              <circle cx="28" cy="28" r="25" stroke="#ffda88" stroke-dasharray="1 5"/>
+              <path d="M3 20 20 31 28 12 36 31 53 20 42 38H14Z" fill="#b47337" stroke="#ffe8a5" stroke-linejoin="round"/>
+              <path d="M3 20 20 31 14 38ZM53 20 36 31 42 38ZM28 12V36L20 31Z" fill="#ffedb5"/>
+              <path d="M28 17 32 27 41 30 32 33 28 44 24 33 15 30 24 27Z" fill="#ffeba6" stroke="#fff9d4"/>
+              <path d="M28 24 32 30 28 36 24 30Z" fill="#3189a7"/><path d="M28 24V30H24Z" fill="#b4fff7"/>
+              <path d="M15 41 24 43M41 41 32 43" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M28 1 30 6 35 8 30 10 28 15 26 10 21 8 26 6Z" fill="#fff6cc"/>
+            </svg>
             <h2 id="endTitle">冒险结算</h2>
             <div class="reliquary-divider" aria-hidden="true"><span class="reliquary-diamond"></span></div>
             <p id="endSub"></p>
@@ -1749,7 +2105,7 @@ SOFTWARE.
       rarity: 'rare',
       name: '流云羽靴',
       color: '#f59e0b',
-      desc: '回满冲刺，充能加快28%，连斩四个目标可返能'
+      desc: '回满冲刺并提速28%，4连斩可返能'
     },
     {
       id: 'giant_blade',
@@ -1806,7 +2162,7 @@ SOFTWARE.
       iconKey: 'meta_inner_slot',
       category: 'slot',
       name: '内环扩槽',
-      desc: '每级增加1个内环槽，最多5个',
+      desc: '每级内环+1槽（上限5）',
       costs: [20, 55],
       maxLv: 2
     },
@@ -1815,7 +2171,7 @@ SOFTWARE.
       iconKey: 'meta_outer_slot',
       category: 'slot',
       name: '外环扩槽',
-      desc: '每级增加1个外环槽，最多5个',
+      desc: '每级外环+1槽（上限5）',
       costs: [25, 65],
       maxLv: 2
     },
@@ -1824,7 +2180,7 @@ SOFTWARE.
       iconKey: 'meta_furnace',
       category: 'talent',
       name: '初始生命',
-      desc: '第1、3、5级各增加1点初始生命与上限',
+      desc: '1/3/5级各加1点生命上限',
       costs: [12, 22, 36, 52, 75],
       maxLv: 5
     },
@@ -1833,7 +2189,7 @@ SOFTWARE.
       iconKey: 'meta_fortune',
       category: 'talent',
       name: '选卡爆率',
-      desc: '每级提高18%史诗与传说选卡权重',
+      desc: '每级高阶选卡权重+18%',
       costs: [15, 28, 44, 64, 90],
       maxLv: 5
     },
@@ -1842,7 +2198,7 @@ SOFTWARE.
       iconKey: 'meta_overclock',
       category: 'talent',
       name: '转速与充能',
-      desc: '每级转速提高7%，冲刺与大招充能加快9%',
+      desc: '每级转速+7% · 充能+9%',
       costs: [14, 26, 40, 58, 82],
       maxLv: 5
     },
@@ -1868,17 +2224,17 @@ SOFTWARE.
       skyTint: 'day',
       duration: 90,
       bossSpawnAt: 58,
-      eliteAt: 32,
+      eliteAt: 30,
       bossType: 'treant_boss',
       bossVariant: 'ancient_treant',
       bossName: '森冠古树',
-      bossHp: 3200,
+      bossHp: 3400,
       baseInnerSlots: 3,
       baseOuterSlots: 1,
       coreReward: 12,
-      hpScale: 0.9,
-      speedScale: 0.98,
-      projSpeedMult: 1,
+      hpScale: 0.92,
+      speedScale: 0.96,
+      projSpeedMult: 0.94,
       spawnInterval: 0.92,
       maxEnemies: 36,
       rarityWeights: { common: 54, rare: 34, epic: 12, legendary: 0 },
@@ -1892,18 +2248,18 @@ SOFTWARE.
       skyTint: 'golden',
       duration: 96,
       bossSpawnAt: 62,
-      eliteAt: 28,
+      eliteAt: 30,
       bossType: 'crystal_king',
       bossVariant: 'amber_behemoth',
       bossName: '琥珀晶兽',
-      bossHp: 5600,
+      bossHp: 6200,
       unlockWeaponReward: 'vamp',
       baseInnerSlots: 3,
       baseOuterSlots: 2,
       coreReward: 18,
-      hpScale: 1.32,
-      speedScale: 1.06,
-      projSpeedMult: 1,
+      hpScale: 1.36,
+      speedScale: 1.05,
+      projSpeedMult: 1.02,
       spawnInterval: 0.8,
       maxEnemies: 46,
       rarityWeights: { common: 36, rare: 38, epic: 19, legendary: 7 },
@@ -1917,19 +2273,19 @@ SOFTWARE.
       skyTint: 'dusk',
       duration: 102,
       bossSpawnAt: 66,
-      eliteAt: 26,
+      eliteAt: 32,
       bossType: 'treant_boss',
       bossVariant: 'swamp_treant',
       bossName: '腐沼树王',
-      bossHp: 8800,
+      bossHp: 9800,
       unlockWeaponReward: 'boomerang',
       unlockHeroReward: 'frost_maiden',
       baseInnerSlots: 4,
       baseOuterSlots: 2,
       coreReward: 26,
-      hpScale: 1.82,
-      speedScale: 1.14,
-      projSpeedMult: 1.08,
+      hpScale: 1.92,
+      speedScale: 1.13,
+      projSpeedMult: 1.10,
       spawnInterval: 0.72,
       maxEnemies: 54,
       rarityWeights: { common: 25, rare: 37, epic: 26, legendary: 12 },
@@ -1943,17 +2299,17 @@ SOFTWARE.
       skyTint: 'crystal_night',
       duration: 108,
       bossSpawnAt: 70,
-      eliteAt: 24,
+      eliteAt: 34,
       bossType: 'crystal_king',
       bossVariant: 'void_archon',
       bossName: '幽影晶主',
-      bossHp: 12800,
+      bossHp: 14500,
       baseInnerSlots: 4,
       baseOuterSlots: 3,
       coreReward: 34,
-      hpScale: 2.45,
-      speedScale: 1.22,
-      projSpeedMult: 1.16,
+      hpScale: 2.62,
+      speedScale: 1.21,
+      projSpeedMult: 1.17,
       spawnInterval: 0.62,
       maxEnemies: 62,
       rarityWeights: { common: 18, rare: 33, epic: 30, legendary: 19 },
@@ -1967,16 +2323,16 @@ SOFTWARE.
       skyTint: 'bloodmoon',
       duration: 115,
       bossSpawnAt: 72,
-      eliteAt: 22,
+      eliteAt: 34,
       bossType: 'crystal_king',
       bossVariant: 'bloodmoon_colossus',
       bossName: '血月魔像',
-      bossHp: 17500,
+      bossHp: 21000,
       unlockWeaponReward: 'laser',
       baseInnerSlots: 4,
       baseOuterSlots: 4,
       coreReward: 50,
-      hpScale: 3.15,
+      hpScale: 3.45,
       speedScale: 1.28,
       projSpeedMult: 1.24,
       spawnInterval: 0.56,
@@ -9594,243 +9950,456 @@ SOFTWARE.
 
   // Portraits and field characters share a face-centred Q-version chibi space (Original Heroes: 青岚 / 磐石 / 紫鸢 / 霜见)
   const TRIAL_STYLES = {
-    hero_gale:   { ink: '#0d2b2e', hair: '#155e63', shine: '#7ef3d6', iris: '#0d9488', cloth: '#ecfeff' },
-    hero_magma:  { ink: '#2d1a0e', hair: '#78350f', shine: '#fcd34d', iris: '#f59e0b', cloth: '#92400e' },
-    hero_astral: { ink: '#1e0d36', hair: '#4c1d95', shine: '#c4b5fd', iris: '#a855f7', cloth: '#3b0764' },
-    hero_frost:  { ink: '#142d4c', hair: '#bae6fd', shine: '#ffffff', iris: '#0284c7', cloth: '#e0f2fe' }
+    hero_gale:   { ink: '#092f3a', hair: '#087875', shine: '#81ffe0', iris: '#00a292', cloth: '#f1fffa', edge: '#29cbb1' },
+    hero_magma:  { ink: '#281827', hair: '#653139', shine: '#ffbe57', iris: '#f67218', cloth: '#59313b', edge: '#ff902b' },
+    hero_astral: { ink: '#211439', hair: '#562b9c', shine: '#d6aeff', iris: '#9444f3', cloth: '#392166', edge: '#aa83ff' },
+    hero_frost:  { ink: '#183256', hair: '#a8e1ff', shine: '#ffffff', iris: '#127ddb', cloth: '#e5f7ff', edge: '#52c6ff' }
   };
 
-  function drawTrialFigure(ctx, key, bust, lookX, lookY, stride, powered) {
-    const { ink, hair, shine, iris, cloth } = TRIAL_STYLES[key];
-    const frost = key === 'hero_frost', rock = key === 'hero_magma', thunder = key === 'hero_astral', gale = key === 'hero_gale';
-    const gold = '#fde047';
-    const accent = frost ? '#7dd3fc' : rock ? '#f59e0b' : thunder ? '#c084fc' : '#2dd4bf';
-    const skin = rock ? '#ffdbb8' : '#ffe6d1';
+  function resetTrialPaint(ctx) {
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.setLineDash([]);
+    ctx.shadowBlur = 0;
+  }
+
+  // Each segment has an endpoint and optionally one or two preceding control points.
+  function trialCurve(ctx, fill, stroke, width, x, y, ...segments) {
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    for (const p of segments) {
+      if (p.length === 2) ctx.lineTo(p[0], p[1]);
+      else if (p.length === 4) ctx.quadraticCurveTo(...p);
+      else ctx.bezierCurveTo(...p);
+    }
+    if (fill) ctx.closePath();
+    paint(ctx, fill, stroke, width);
+  }
+
+  function trialShade(ctx, top, bottom, light, mid, dark) {
+    const g = ctx.createLinearGradient(0, top, 0, bottom);
+    g.addColorStop(0, light);
+    g.addColorStop(0.55, mid);
+    g.addColorStop(1, dark);
+    return g;
+  }
+
+  function trialHalo(ctx, x, y, r, color, opacity) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, rgba(color, opacity));
+    g.addColorStop(1, rgba(color, 0));
+    oval(ctx, x, y, r, r, g);
+  }
+
+  function trialSnow(ctx, x, y, size) {
     ctx.save();
-    ctx.lineJoin = ctx.lineCap = 'round';
-    const locks = ctx.createLinearGradient(0, -16, 0, 10);
-    locks.addColorStop(0, shine);
-    locks.addColorStop(0.55, hair);
-    locks.addColorStop(1, frost ? '#60a5fa' : ink);
-
-    // 1. Original Back Silhouettes & Hoods/Capes (NO third-party motifs)
-    if (gale) {
-      // 青岚 (wind swordsman): crisp feathered swallowtail scarf tails behind neck
-      for (const side of [-1, 1]) {
-        ctx.save();
-        ctx.scale(side, 1);
-        ctx.beginPath();
-        ctx.moveTo(4, 9);
-        ctx.quadraticCurveTo(18, 6, 22, 16);
-        ctx.lineTo(17, 13);
-        ctx.lineTo(15, 20);
-        ctx.quadraticCurveTo(10, 14, 4, 13);
-        ctx.closePath();
-        paint(ctx, side > 0 ? '#0d9488' : '#14b8a6', ink, 1.8);
-        ctx.restore();
-      }
-      // Twin crisp white feather wings flanking teal travel headband
-      for (const side of [-1, 1]) {
-        ctx.save();
-        ctx.scale(side, 1);
-        shape(ctx, [10, -5, 19, -14, 24, -10, 18, -5, 21, -2, 13, 0], '#f0fdfa', ink, 1.7);
-        shape(ctx, [12, -5, 18, -10, 19, -7, 13, -3], '#99f6e4');
-        ctx.restore();
-      }
-    } else if (rock) {
-      // 磐石 (rock brawler): thick square-angled stone pauldrons framing broad shoulders
-      for (const side of [-1, 1]) {
-        ctx.save();
-        ctx.scale(side, 1);
-        shape(ctx, [7, 6, 17, 7, 19, 15, 13, 19, 7, 15], '#57534e', ink, 2.0);
-        shape(ctx, [9, 8, 15, 9, 16, 13, 11, 14], '#78716c');
-        shape(ctx, [11, 10, 14, 12, 11, 15], '#f59e0b', '#78350f', 1.0);
-        ctx.restore();
-      }
-    } else if (thunder) {
-      // 紫鸢 (thunder mage): deep-violet starlight cape fanning behind torso
-      shape(ctx, [-11, 9, 11, 9, 18, bust ? 22 : 28, 0, bust ? 24 : 30, -18, bust ? 22 : 28], '#2e1065', ink, 2.0);
-      oval(ctx, -9, 17, 1.3, 1.3, '#fde047');
-      oval(ctx, 8, 19, 1.2, 1.2, '#e0f2fe');
-      oval(ctx, -2, 22, 1.1, 1.1, '#c084fc');
-    } else {
-      // 霜见 (ice shrine maiden): sky-blue snowy hood cape & fluffy ears backing head
-      shape(ctx, [-15, 12, 15, 12, 17, bust ? 22 : 27, 0, bust ? 24 : 29, -17, bust ? 22 : 27], '#7dd3fc', ink, 2.0);
-      for (const side of [-1, 1]) {
-        ctx.save();
-        ctx.scale(side, 1);
-        // Fluffy snowy bunny/fox hood ears
-        ctx.beginPath();
-        ctx.moveTo(5, -11);
-        ctx.quadraticCurveTo(10, -27, 17, -23);
-        ctx.quadraticCurveTo(19, -16, 12, -8);
-        ctx.closePath();
-        paint(ctx, '#e0f2fe', ink, 2.0);
-        shape(ctx, [8, -12, 12, -21, 15, -17, 11, -10], '#93c5fd');
-        ctx.restore();
-      }
-    }
-
-    // Main rounded Q-head hair mass (head height ~46-49% of total chibi height!)
-    oval(ctx, 0, -1.5, 14.8, 13.4, locks, ink, 2.1);
-
-    // 2. Compact Chibi Boots, Tunic, Gauntlets & Original Accessories
-    if (!bust) {
-      for (const side of [-1, 1]) {
-        const foot = 29 + side * stride;
-        oval(ctx, side * 4.8, foot, 3.6, 4.6, rock ? '#44403c' : '#1e293b', ink, 1.8);
-        oval(ctx, side * 5.0, foot + 2.0, 4.0, 2.6, rock ? '#b45309' : gale ? '#0f766e' : thunder ? '#5b21b6' : '#0284c7', ink, 1.5);
-      }
-    }
-    const hem = bust ? 21 : 26;
-    // Chibi torso tunic
-    shape(ctx, [-8, 9.5, 8, 9.5, rock ? 11 : 9.5, hem - 2, 0, hem + 1, rock ? -11 : -9.5, hem - 2], cloth, ink, 2.1);
-    // Two-tone cel highlight on left torso
-    shape(ctx, [-7, 10.5, -1, 10.5, -2, hem - 2, -8.5, hem - 2], rgba(accent, 0.28));
-
-    // Arms & signature hand gear
-    for (const side of [-1, 1]) {
-      ctx.save();
-      ctx.scale(side, 1);
-      if (rock) {
-        // Heavy chunky stone gauntlets
-        shape(ctx, [7, 11, 14, 12, 16, 21, 9, 22, 6, 16], '#78716c', ink, 2.0);
-        shape(ctx, [9, 17, 15, 17, 15, 22, 9, 22], '#f59e0b', ink, 1.6);
-      } else if (gale) {
-        shape(ctx, [6, 10, 12, 12, 14, hem - 2, 8, hem - 1], '#0f766e', ink, 1.8);
-        if (!bust) oval(ctx, 11.5, 23 + side * stride * 0.4, 2.6, 2.6, skin, ink, 1.4);
-      } else if (thunder) {
-        shape(ctx, [6, 10, 12, 13, 14, hem - 2, 8, hem - 1], '#4c1d95', ink, 1.8);
-        if (!bust) oval(ctx, 11.5, 23 + side * stride * 0.4, 2.6, 2.6, skin, ink, 1.4);
-      } else {
-        // Snowy fluffy sleeve cuffs
-        shape(ctx, [6, 10, 13, 12, 15, hem - 2, 8, hem - 1], '#38bdf8', ink, 1.8);
-        oval(ctx, 11.5, hem - 2, 3.6, 2.6, '#ffffff', ink, 1.4);
-      }
-      ctx.restore();
-    }
-
-    // Hero-specific chest/waist gear
-    if (gale) {
-      // Teal scarf wrap & wind jade hilt resting at hip
-      shape(ctx, [-10.5, 8.5, 0, 11.5, 10.5, 8.5, 8.5, 13.5, 0, 15.5, -8.5, 13.5], '#14b8a6', ink, 1.8);
-      // Wind jade hilt at right hip
-      ctx.save();
-      ctx.translate(9, 18.5);
-      ctx.rotate(-0.65);
-      roundRectPath(ctx, -2.2, -5.5, 4.4, 10, 1.8);
-      paint(ctx, '#0f766e', ink, 1.4);
-      shape(ctx, [-4.5, -2.5, 4.5, -2.5], null, '#6ee7b7', 2.4);
-      oval(ctx, 0, 5.2, 2.0, 2.0, '#fde047', ink, 1.1);
-      ctx.restore();
-    } else if (rock) {
-      // Molten-gold core belt
-      shape(ctx, [-10, 17, 0, 18.5, 10, 17, 10.5, 21.5, 0, 22.8, -10.5, 21.5], '#44403c', ink, 1.8);
-      oval(ctx, 0, 19.8, 3.8, 3.4, '#f59e0b', '#fef08a', 1.5);
-      glint(ctx, 0, 19.5, 2.8, '#fff7ed');
-    } else if (thunder) {
-      // Starlight cape gold clasp + hovering mini electro orb
-      shape(ctx, [-9.5, 9, 0, 12.2, 9.5, 9, 7, 13.5, 0, 15.2, -7, 13.5], '#5b21b6', ink, 1.7);
-      oval(ctx, 0, 13.2, 2.6, 2.6, '#fde047', ink, 1.2);
-      if (!bust) {
-        oval(ctx, 16.5, 11.5, 3.6, 3.6, '#e879f9', '#f3e8ff', 1.5);
-        glint(ctx, 16.5, 11.5, 3.5, '#ffffff');
-      }
-    } else {
-      // Snowflake bell clasp + tiny frost orb
-      shape(ctx, [-10.5, 9.5, 0, 12.5, 10.5, 9.5, 8.5, 14, 0, 15.8, -8.5, 14], '#ffffff', ink, 1.7);
-      icoSnowflake(ctx, 0, 13.5, 4.2, '#38bdf8', '#ffffff');
-      if (!bust) {
-        oval(ctx, 16.5, 11.5, 3.5, 3.5, '#bae6fd', '#ffffff', 1.5);
-        glint(ctx, 16.5, 11.5, 3.4, '#e0f2fe');
-      }
-    }
-
-    // 3. Big Cute Q-Version Face, Glossy Dual-Highlight Eyes & Expressions
-    oval(ctx, 0, 0.8, 12.8, 11.0, skin, ink, 2.1);
-    for (const side of [-1, 1]) {
-      const x = side * 5.2 + lookX, y = 2.6 + lookY;
-      oval(ctx, side * 8.5, 5.8, 2.2, 1.2, 'rgba(251, 113, 133, 0.56)');
-      // Big glossy chibi eye with dual highlights
-      oval(ctx, x, y, 3.1, 4.0, ink);
-      oval(ctx, x, y + 0.75, 2.35, 2.85, powered ? '#fde047' : iris);
-      oval(ctx, x, y - 0.5, 1.25, 2.1, ink);
-      oval(ctx, x - 0.85, y - 1.55, 1.15, 1.2, '#ffffff');
-      oval(ctx, x + 0.85, y + 1.85, 0.65, 0.68, '#ffffff');
-      // Expressive brow
-      shape(ctx, [x - side * 2.4, y - (rock || gale || powered ? 1.8 : 2.9), x + side * 1.4, y - 4.0, x + side * 3.4, y - 4.2], null, ink, 1.5);
-    }
-    ctx.beginPath();
-    ctx.moveTo(-1.8, 7.6);
-    ctx.quadraticCurveTo(0, gale || rock ? 7.0 : 9.1, 1.8, rock ? 7.0 : 7.6);
-    paint(ctx, null, '#9a4f44', 1.15);
-
-    // 4. Swept Cel Fringe & Original Headgear
-    ctx.beginPath();
-    ctx.moveTo(-12.5, 6.5);
-    ctx.bezierCurveTo(-19.5, -12, -5, -16.5, 4, -13.5);
-    ctx.quadraticCurveTo(17.5, -11.5, 12.5, 7.5);
-    ctx.lineTo(9.5, -2.5);
-    ctx.quadraticCurveTo(5, -3.5, 3, -7.2);
-    if (frost) {
-      ctx.lineTo(2, -0.5); ctx.lineTo(-1, -3.5); ctx.lineTo(-7, -1.2); ctx.lineTo(-7, -5.5);
-    } else if (rock) {
-      ctx.lineTo(0, -1.5); ctx.lineTo(-3, -6.5); ctx.lineTo(-8, -2.5);
-    } else {
-      ctx.quadraticCurveTo(1, -1.5, -5, -0.5); ctx.lineTo(-3, -4.5); ctx.lineTo(-9, -1.2);
-    }
-    ctx.closePath();
-    paint(ctx, locks, ink, 1.85);
-    ctx.beginPath();
-    ctx.moveTo(-8.5, -7.5);
-    ctx.quadraticCurveTo(-5.5, -11.2, -1.5, -10.2);
-    paint(ctx, null, frost ? '#ffffff' : rgba(shine, 0.92), 1.8);
-
-    if (gale) {
-      // Teal-emerald travel headband with centered wind jade gem
-      shape(ctx, [-12.6, -5.8, 0, -9.2, 12.6, -5.8, 12.6, -2.6, 0, -5.8, -12.6, -2.6], '#0d9488', ink, 1.7);
-      shape(ctx, [0, -10.5, 3.0, -6.5, 0, -3.0, -3.0, -6.5], '#6ee7b7', '#ffffff', 1.2);
-    } else if (rock) {
-      // Chunky square-angled amber crystal helm
-      shape(ctx, [-13.5, -4, -12, -15, -5, -18, 5, -18, 12, -15, 13.5, -4, 7.5, -6, 0, -9, -7.5, -6], '#57534e', ink, 2.0);
-      shape(ctx, [-10, -7, -8.5, -14, 0, -16, 0, -9], '#78716c');
-      shape(ctx, [-4, -19.5, 0, -13.5, 4, -19.5, 0, -23], '#f59e0b', ink, 1.6);
-      shape(ctx, [-2, -19.5, 0, -16, 2, -19.5], '#fef08a');
-    } else if (thunder) {
-      // Tilted pointed star-moon wizard hat
-      ctx.save();
-      ctx.translate(1.5, -9);
-      ctx.rotate(0.16);
-      oval(ctx, 0, 1.5, 18.5, 5.2, '#3b0764', ink, 2.0);
-      shape(ctx, [-11.5, 0.5, -3.5, -20, 4.5, -17, 11.5, 0.5], '#4c1d95', ink, 2.0);
-      shape(ctx, [-10.5, -1.2, 0, -3.5, 10.5, -1.2], null, '#fde047', 2.2);
-      // Tiny golden crescent moon charm & star on hat crown
-      oval(ctx, 0.5, -9.5, 3.0, 3.0, '#fde047', ink, 1.0);
-      oval(ctx, 1.7, -10.2, 2.2, 2.2, '#4c1d95');
-      glint(ctx, 5, -16, 3.2, '#fef08a');
-      ctx.restore();
-    } else {
-      // Sky-blue snowy hood trim framing face
-      oval(ctx, 0, -8.5, 12.6, 5.6, '#ffffff', ink, 1.9);
-      oval(ctx, -3, -9.2, 6.2, 2.6, '#e0f2fe');
-      shape(ctx, [0, -13.5, 2.8, -9.2, 0, -5.8, -2.8, -9.2], '#38bdf8', '#ffffff', 1.2);
-    }
+    ctx.translate(x, y);
+    ctx.scale(size / 10, size / 10);
+    icoSnowflake(ctx, 0, 0, 10, '#a5edff', '#fff');
     ctx.restore();
   }
 
-  function buildHeroBustSprite(key) {
-    return makeOffscreen(64, 64, function (ctx) {
-      ctx.translate(32, 30);
-      const color = ICON_FALLBACK_COLORS[key][1];
-      backlight(ctx, 31, color, 0.8);
-      oval(ctx, 0, 0, 26, 26, rgba(TRIAL_STYLES[key].ink, 0.82), color, 2.2);
-      if (key === 'hero_frost') icoSnowflake(ctx, 0, 0, 28, '#9be9ff', '#fff');
-      else {
-        drawVectorStar(ctx, 0, 0, 29, 20, 8, 0);
-        paint(ctx, null, rgba(color, 0.72), 1.2);
+  function drawTrialFace(ctx, key, lookX, lookY, powered, t) {
+    const { ink, iris, shine } = TRIAL_STYLES[key];
+    const rock = key === 'hero_magma', bold = rock || key === 'hero_gale' || powered;
+    const face = trialShade(ctx, -6, 11, '#ec997e', rock ? '#ffd4ac' : '#ffe8d6', '#ffdac3');
+    trialCurve(ctx, face, ink, 2.1, -12.8, 1,
+      [-13,-13,13,-13,12.8,1], [12.6,8,6.3,11.5,0,11.5], [-6.3,11.5,-12.6,8,-12.8,1]);
+    trialCurve(ctx, '#e99074', null, 0, -11,5, [-6,11.9,6,11.9,11,5], [7.5,13.1,-7.5,13.1,-11,5]);
+    trialCurve(ctx, '#ffb89b', null, 0, -11,5, [-6,10.6,6,10.6,11,5], [7.5,12,-7.5,12,-11,5]);
+    const white = trialShade(ctx, -1.8, 5.6, '#9287a7', '#fff7f8', '#ffffff');
+    const gleam = Math.sin(t * 8);
+    const jewel = trialShade(ctx, -1.4, 5.8, powered ? '#8b310a' : ink,
+      powered ? '#ffae18' : iris, powered ? '#fff9ad' : shine);
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side, 1);
+      const x = 5.65 + side * lookX * 0.6, y = 2.15 + lookY * 0.58;
+      ctx.save();
+      ctx.translate(8.3, 6.15);
+      ctx.scale(1, 0.58);
+      trialHalo(ctx, 0, 0, 3.45, '#ff5269', 0.66);
+      ctx.restore();
+      shape(ctx, [8.4,5.9,8.1,6.5], null, '#ffefe5', 0.5);
+      oval(ctx, 5.7, 2.1, 3.95, 4.05, white);
+      oval(ctx, x, y, 3.05, 3.66, jewel, ink, 0.52);
+      shape(ctx, [x,y-2.85,x+1.53,y-0.43,x,y+2.12,x-1.53,y-0.43], powered ? '#702916' : ink);
+      trialCurve(ctx, null, powered ? '#ffffcd' : '#bfffff', 0.74, x-1.94,y+2, [x,y+3.65,x+1.94,y+2]);
+      if (powered) trialCurve(ctx, null, '#fff8bd', 0.58, x-2.65,y+gleam, [x,y+1.5+gleam,x+2.65,y+gleam]);
+      oval(ctx, x-side*1.06, y-1.55, 1.13, 1.22, '#fff');
+      oval(ctx, x+side*1.52, y+1.18, 0.58, 0.62, '#fff');
+      trialCurve(ctx, ink, null, 0, 1.65,1.2, [2.1,-2.1,5.7,-3.5,9,-1.7],
+        [10,-1.4,10.8,-2.55], [10.7,-0.7,9.3,0.1], [9.8,1.6], [8.1,-1.6,3.3,-1.95,1.65,1.2]);
+      trialCurve(ctx, null, ink, rock ? 1.04 : 0.76, 2.5,bold ? -1.92 : -2.7, [5.1,-3.93,8.4,-3.2]);
+      ctx.restore();
+    }
+    oval(ctx, lookX*0.45-0.18, 5.32, 0.54, 0.42, '#fff');
+    trialCurve(ctx, null, '#893c46', 0.94, -1.68,7.1, [0,bold ? 8.1 : 8.85,1.77,rock ? 6.6 : 7]);
+  }
+
+  function drawTrialHair(ctx, key, t) {
+    const { ink, hair, shine, edge } = TRIAL_STYLES[key];
+    const frost = key === 'hero_frost', gale = key === 'hero_gale', astral = key === 'hero_astral';
+    const locks = trialShade(ctx, -12, 10, shine, hair, frost ? '#3187db' : astral ? '#3734ac' : ink);
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side, 1);
+      const wave = Math.sin(t*3.6+side) * 0.7;
+      if (astral) {
+        trialCurve(ctx, locks, ink, 1.55, 10,-5, [19,-6,12,2,16,5], [22,11,13,16,11,10],
+          [15,12,15,8,12,7], [9,5,12,1,10,-5]);
+        trialCurve(ctx, null, '#aa93ff', 1.18, 12.6,-1, [10.6,5,18+wave,5,16.1,9.4]);
+        trialCurve(ctx, null, '#6e5cff', 1, 13.6,11.8, [17,12.7,18,9.3]);
+        trialCurve(ctx, null, '#d7a7ff', 0.68, 15.2,5.1, [17.6,6.5,17.5,8]);
+        glint(ctx,14.2,4.4,1.06,'#fff5c8');
+      } else if (frost) {
+        trialCurve(ctx, locks, ink, 1.38, 10,-6, [18,-3,12,6,15+wave,13.5],
+          [11,12,10,8], [10,3,11,1,10,-6]);
+        trialCurve(ctx, '#86f4ff', null, 0, 11.5,5, [12.6,9,14+wave,11.8], [11,10,11.5,5]);
+        trialCurve(ctx, null, '#fff', 0.97, 12,-3, [13,0,12.2,3]);
+      } else {
+        trialCurve(ctx, locks, ink, 1.5, 9,-6, [17,-7,14,2,17,4+wave],
+          [14.4,4,13.4,2], [14.7,6,11.2,8], [12.1,2,9,-6]);
+        shape(ctx, [11.7,-2,14.8,2,13,1.35,12.4,5.2], edge);
+        trialCurve(ctx, null, shine, 0.63, 12.1,0, [12.8,1.8,12.35,3.6]);
       }
-      ctx.scale(1.36, 1.36);
-      drawTrialFigure(ctx, key, true, -0.35, 0, 0, false);
+      ctx.restore();
+    }
+    const crown = trialShade(ctx, -14, 0, shine, hair, frost ? '#86cafa' : hair);
+    trialCurve(ctx, crown, ink, 1.12, -12.5,0, [-18,-18,13,-20,13.2,-3], [12.9,1],
+      [10,-1,9,-5.2], [8.8,-3.9,7.6,-3.3], [7,-5.9,4.7,-6.7], [4.7,-4,1.1,-1.55],
+      [2,-3.7,1,-5.5], [-1,-2.8,-4.8,-2.55], [-3.5,-4,-3.5,-6], [-7,-3.1,-10,-3.35],
+      [-8.9,-5.3], [-10.2,-3,-12.5,0]);
+    trialCurve(ctx, edge, null, 0, -8.5,-3.9, [-3.6,-6.1,-4,-9], [-2.8,-5.8,-8.5,-3.9]);
+    trialCurve(ctx, shine, null, 0, -3.4,-3.2, [0,-4.8,0.3,-7.8], [1,-4.6,-3.4,-3.2]);
+    trialCurve(ctx, edge, null, 0, 5,-8, [8,-6,7.9,-4.1], [6.3,-5.7,5,-8]);
+    if (astral || frost) {
+      trialCurve(ctx, crown, ink, 0.86, -11,-6, [-7,-11,1,-8,1,-7],
+        [-1,-3,-5.4,-2.7], [-4,-4,-4.1,-5], [-7,-2.3,-10,-2.5], [-8,-4,-8,-5]);
+      trialCurve(ctx, null, shine, 0.73, -7.9,-3.75, [-5.4,-4.35,-4.2,-6.1]);
+    }
+    if (gale) {
+      trialCurve(ctx, crown, ink, 1.7, -13,-7, [-16,-12,-17,-12.6], [-11,-12.1,-8,-14],
+        [-5,-16,0,-14.2], [5,-17,9,-16], [6,-14], [14,-13.5,15,-8], [10,-6], [-11,-6]);
+      trialCurve(ctx, '#20b19b', null, 0, -10,-10, [-3,-15,4,-13], [0,-12,-3,-9]);
+      trialCurve(ctx, null, '#cdfff0', 0.94, -14,-11.8, [-7,-13,-5,-14.1,-1,-13.8]);
+    }
+    // Broken arcs follow the separate planes of the fringe.
+    const band = gale ? -10.35 : -6.45;
+    trialCurve(ctx, rgba(shine,0.84), null, 0, -11,band+2.6, [-6,band-1.9,3,band-2,10,band+1.3],
+      [7,band+1.15], [5,band+0.35], [3,band+1.1], [1,band+0.25], [-3,band+0.4],
+      [-4.5,band+1.55], [-5,band+0.9], [-8,band+2.6], [-8,band+1.63]);
+    if (gale) {
+      trialCurve(ctx, null, '#d2fff2', 0.63, -9.6,-10, [-6,-11.4,-3,-11.4]);
+      trialCurve(ctx, null, '#56e5cb', 0.72, 5,-12.8, [9,-13,11.6,-10.7]);
+    } else {
+      trialCurve(ctx, null, rgba(shine,0.85), 0.59, -9,-3.3, [-6.7,-4.2,-5.8,-4.7]);
+      trialCurve(ctx, null, rgba(shine,0.8), 0.68, 1.65,-2.8, [3,-4.1,3.4,-5.3]);
+    }
+  }
+
+  function drawTrialHeadgear(ctx, key, t, bust) {
+    const { ink, shine } = TRIAL_STYLES[key];
+    const gold = '#ffcf62';
+    if (key === 'hero_gale') {
+      trialCurve(ctx, '#11545a', ink, 1.25, -13,-7.4, [0,-11.6,13,-7.4], [13,-4.1], [0,-8.1,-13,-4.1]);
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.scale(side, 1);
+        shape(ctx, [3,-7.6,6,-6.8,7.2,-7.6,9.4,-6,12,-5.8], null, gold, 0.78);
+        // Two tiers of white vanes, pivoting from the embroidered band.
+        for (let layer = 0; layer < 2; layer++) {
+          ctx.save();
+          ctx.translate(11.5,-4.6);
+          if (bust) ctx.scale(0.67,0.68);
+          ctx.rotate(layer * 0.39);
+          if (layer) ctx.scale(0.78,0.73);
+          trialCurve(ctx, layer ? '#b8f9ed' : '#fffefa', ink, 1.58, 0,0,
+            [1.5,-6,6,-4,10,-9.1], [10,-5,7,-3.6], [9.2,-4], [8.3,-0.7,4.8,-0.6], [6,0.1], [2,2,0,0]);
+          trialCurve(ctx, null, '#56c2bd', 0.85, 1,-0.5, [4,-2.9,7,-4.2]);
+          ctx.restore();
+        }
+        oval(ctx, 12,-4.6,1.45,1.45, gold, ink, 0.93);
+        ctx.restore();
+      }
+      oval(ctx, 0,-7.3,3.97,3.34,'#174957',gold,0.92);
+      shape(ctx, [0,-11.6,3.1,-7.5,0,-3.6,-3.1,-7.5], '#00b794', '#fff2be', 1.05);
+      shape(ctx, [0,-10.5,0,-7.3,-2.2,-7.5], '#fff');
+      shape(ctx, [0,-7.3,2.3,-7.5,0,-4.5], '#87ffe3');
+    } else if (key === 'hero_magma') {
+      shape(ctx, [-15,0,-14,-11,-9,-16,0,-18.7,9,-16,14,-11,15,0,10,-4,0,-6,-10,-4], '#3d3649', ink, 2.15);
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.scale(side, 1);
+        shape(ctx, [0,-18.1,9,-15.6,13.5,-11,6,-12], side < 0 ? '#a39495' : '#655566');
+        shape(ctx, [6,-12,13.5,-11,10,-6,2,-9], side < 0 ? '#655461' : '#272335');
+        shape(ctx, [13.5,-11,14.6,-1.6,11,-5], '#ae5227');
+        shape(ctx, [1,-9.4,6,-8.5,8,-11,7.2,-8.1,12.4,-6.3], null, '#ff982a', 1.12);
+        shape(ctx, [0,-9.1,13.7,-6.6,14.3,-2.2,0,-5.6], '#282539', ink, 1.14);
+        shape(ctx, [2,-6.6,13,-4], null, gold, 0.7);
+        for (const x of [6,11.3]) oval(ctx,x,-8+x*0.2,1.03,1.03,'#ffdc7c',ink,0.64);
+        ctx.restore();
+      }
+      shape(ctx, [-12,-11,-8.7,-15.2,-2.8,-17.1,-7.4,-14.3], '#ffe5a6');
+      shape(ctx, [0,-19.4,5.1,-13.6,3.3,-7.7,0,-5.1,-4.1,-8.7,-5.3,-14], '#c45813', ink, 1.6);
+      shape(ctx, [0,-18.1,3.9,-13.4,0,-7,-4.4,-13.5], '#ff9b21');
+      shape(ctx, [0,-18.1,0.6,-12.5,-4.4,-13.5], '#fff2ae');
+      shape(ctx, [0.6,-12.5,3.9,-13.4,0,-7], '#ffe773');
+      glint(ctx,-2.7,-14.1,1.8,'#fff');
+    } else if (key === 'hero_astral') {
+      ctx.save();
+      ctx.translate(0,-9.8);
+      if (bust) ctx.scale(0.94,0.87);
+      ctx.rotate(-0.12);
+      oval(ctx,0,0,20.6,4.3,'#271349',ink,2.1);
+      trialCurve(ctx, '#7040af', '#d7a6ff', 0.85, -20.2,0, [-14,-6,14,-6,20.2,0], [11,-1,4,3,-10,1.7], [-17,1.3,-20.2,0]);
+      trialCurve(ctx, trialShade(ctx,-15,1,'#9662d9','#542796','#311451'), ink, 1.85, -12,0,
+        [-8,-6,-10,-12,0,-15], [6,-17,10,-13,14,-10], [8,-11,6,-9], [6,-6,12,0], [0,3,-12,0]);
+      trialCurve(ctx, '#33174f', null, 0, -8,-5, [0,-7,6,-9], [1,-4,-8,-5]);
+      trialCurve(ctx, '#a276ef', null, 0, -8,-7, [-5,-15,1,-14.6], [-3,-12,-3,-9]);
+      trialCurve(ctx, null, '#f3d9ff', 0.85, -9,-5, [-7,-13,-0.4,-14.5]);
+      trialCurve(ctx, '#9d4c68', gold, 0.95, -10.7,-2.3, [-2,-1,9,-4], [11,0], [1,2,-11.8,0]);
+      drawVectorStar(ctx,-6.6,-3,3.5,1.7,5);
+      paint(ctx,'#ffe899',ink,0.84);
+      glint(ctx,1,-10.8,1.65,'#fff2b8');
+      glint(ctx,3,-8.5,0.9,shine);
+      ctx.translate(14.7,0.1);
+      ctx.rotate(0.12 + 0.13*Math.sin(t*3));
+      shape(ctx,[0,0,0,5.4],null,gold,0.7);
+      oval(ctx,0,2.7,0.84,0.84,'#fff1af');
+      trialCurve(ctx, '#ffcf5b', ink, 0.85, 0,4.7, [-1.4,7,0.5,9,3.1,7.8], [0.9,12.6,-6.1,7.7,0,4.7]);
+      glint(ctx,1.9,5.7,1.55,'#fff6b5');
+      ctx.restore();
+    } else {
+      const fur = trialShade(ctx,-17,-5,'#fff','#e4f8ff','#99c9f7');
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.scale(side,1);
+        ctx.rotate(side < 0 ? -0.13 : 0.08);
+        if (bust) ctx.scale(1,0.93);
+        trialCurve(ctx, '#ebfbff', ink, 2, 4,-11, [5,-19,9,-26,13,-24], [18,-21,13,-13,9,-10]);
+        trialCurve(ctx, '#81bbf1', null, 0, 7,-13, [8,-20,11,-23,12.4,-21.5], [15,-19,10,-14,9,-13]);
+        trialCurve(ctx, null, '#c9f6ff', 1.1, 9,-15, [13,-21,12,-21]);
+        ctx.restore();
+      }
+      trialCurve(ctx, fur, ink, 1.85, -14,-6, [-15,-19,13,-20,14,-6], [0,-10,-14,-6]);
+      trialCurve(ctx, '#fcffff', ink, 1.55, -14.8,-5, [-16,-10,-11,-10], [-10,-13,-6,-11.7],
+        [-2,-14,1,-12], [6,-13.4,8,-11.4], [13,-12,13,-9], [17,-8,14,-4],
+        [11,-2.6,9,-5.3], [5,-4,3,-6], [0,-4.6,-3.6,-6], [-6.6,-4,-9,-5.3], [-11,-2.3,-14.8,-5]);
+      trialCurve(ctx, null, '#d2eaff', 0.7, -8.5,-9.6, [-7,-10.9,-5.5,-10.1], [-3,-11.9,-1,-10.5]);
+      trialCurve(ctx, null, '#d2eaff', 0.7, 5,-9.9, [6.5,-10.7,7.9,-9], [10,-9.6,11,-8.7]);
+      trialCurve(ctx, '#c7e8ff', null, 0, -14,-6, [-12,-4,-9,-7], [-6,-5.4,-3.7,-7.5],
+        [0,-6,3,-7], [5,-5.2,9,-6.4], [12,-4.6,14,-6], [13,-3,9,-6], [5,-4.4,3,-6.7],
+        [0,-5.4,-3.6,-6.8], [-6,-4.8,-9,-6.2], [-13,-2.9,-14,-6]);
+      shape(ctx, [-13,-3,-10,-7.2,-8.4,-3.7,-11.7,-0.3], '#65d8ff', ink, 0.96);
+      shape(ctx, [-10,-6,-10.5,-3.8,-12.2,-3], '#fff');
+      glint(ctx,-8.6,-4.4,1.65,'#fff');
+    }
+  }
+
+  function drawTrialMantle(ctx, key, t, windX, windY) {
+    const { ink, edge, cloth } = TRIAL_STYLES[key];
+    if (key === 'hero_magma') return;
+    const gale = key === 'hero_gale', astral = key === 'hero_astral';
+    const trim = astral || gale ? '#ffdb7c' : '#e9ffff';
+    const silk = trialShade(ctx, 10, 30, edge, gale ? '#0fa796' : cloth, gale ? '#065c68' : astral ? '#221442' : '#539ada');
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side,1);
+      const flutter = Math.sin(5*t + side*1.4) * (1 + Math.abs(windX)*0.12);
+      const x = (gale ? 21 : 17) - windX * side + flutter;
+      const y = (gale ? 21 : 28) - windY + flutter*1.45;
+      if (gale) {
+        trialCurve(ctx, silk, ink, 1.65, 3,10, [13,10,x-6,y-10,x+2,y-6],
+          [x-3,y-3], [x,y+1], [x-8,y+1,10,14,3,15]);
+        trialCurve(ctx, null, trim, 0.92, 9,13, [x-5,y-4,x-1,y-5], [x-5,y-3], [x-2,y-0.8]);
+      } else {
+        trialCurve(ctx, silk, ink, 1.9, -2,9, [12,8,x-4,y-9,x+1,y-1], [x-4,y+2,0,30], [-2,27]);
+        trialCurve(ctx, null, trim, 1.1, 0,28.5, [x-6,y+0.8,x-1,y-1.5], [x-4,y-6]);
+        if (astral) {
+          glint(ctx,x-3.6,y-3,1.48,trim);
+          oval(ctx,x-5.8,y-4.7,0.55,0.55,'#fff');
+        }
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawTrialBody(ctx, key, bust, stride, t) {
+    const { ink, edge, cloth, shine } = TRIAL_STYLES[key];
+    const gale = key === 'hero_gale', rock = key === 'hero_magma', astral = key === 'hero_astral';
+    const gold = '#ffd36b', trim = key === 'hero_frost' ? '#e2faff' : gold;
+    if (!bust) {
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.translate(side*4.9 + stride*0.38, 30 + side*stride);
+        ctx.scale(side,1);
+        oval(ctx,0,0,3.55,5.7,ink,ink,1.9);
+        oval(ctx,0.8,2.8,rock ? 4.9 : 4.1,3,rock ? '#524251' : cloth,ink,1.75);
+        shape(ctx,[-2.9,-2.3,0,-1.6,2.8,-2.3],null,trim,0.83);
+        trialCurve(ctx, null, edge, 1.28, -2.1,2.1, [0,0.3,3,1.6]);
+        oval(ctx,1.82,2.5,0.94,0.54,rock ? '#b69384' : '#fff');
+        shape(ctx,[-2,4.5,3.8,4.5],null,ink,0.86);
+        ctx.restore();
+      }
+    }
+    shape(ctx, [-7,9,7,9,10.5,26,0,29,-10.5,26], cloth, ink, 2.1);
+    shape(ctx, [-7,11,0,18,7,11,4,26,0,28,-5,26], rock ? '#302834' : astral ? '#6b42b6' : '#1985a1');
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side,1);
+      shape(ctx,[1,27,5.5,13,7.6,15,9.3,25],rock ? '#433846' : cloth,trim,1);
+      ctx.translate(0,-side*stride*0.43);
+      if (rock) {
+        shape(ctx,[7,10,14,7.5,19,10.5,20,16,15,18.5,8,16], '#443c4c',ink,2.05);
+        shape(ctx,[8,10.4,14,8.4,18.3,11,13,12.5], '#928696');
+        shape(ctx,[9,11,13.8,13,18.7,11.6],null,gold,0.94);
+        shape(ctx,[12,9.9,13.6,12.6,12,14,15.5,17],null,'#ff6519',2);
+        shape(ctx,[12,9.9,13.6,12.6,12,14,15.5,17],null,'#fff59a',0.78);
+        shape(ctx,[9,16,17,17,18,21,8,20], '#9b4b25', ink, 1.45);
+        shape(ctx,[9,17.4,17,18.5],null,gold,1.1);
+        shape(ctx,[8,20,15,19,19,21,18,26,13,27,8,25], '#584858', ink, 1.94);
+        for (let j = 0; j < 3; j++) {
+          const x = 10.6+j*2.48;
+          shape(ctx,[x,21,x+2,20.5,x+1.8,24.3,x,24.8], '#887888', ink, 0.7);
+          shape(ctx,[x,21,x+1.5,21],null,'#ffdba0',0.61);
+        }
+        oval(ctx,9.2,22,2,2.65,'#706172',ink,1.05);
+      } else {
+        oval(ctx,11.8,23.8,2.78,3.07,gale ? '#ffceab' : cloth,ink,1.58);
+        trialCurve(ctx, gale ? '#e9fff6' : astral ? '#4e2987' : '#59bcf6', ink, 1.86,
+          6,10, [13.5,11,15.1,21.3], [8.3,23.1], [6,18]);
+        shape(ctx,[8,14,11,16,12.5,21.5,9,22.4],gale ? '#36bfb1' : edge);
+        shape(ctx,[8.6,21,14.4,19.6],null,trim,1.25);
+        trialCurve(ctx,null,rgba(shine,0.94),0.7,10.1,13.2,[12.2,15.6,12.9,18.5]);
+        if (astral) glint(ctx,10.8,17.2,1.34,'#fff9d3');
+        if (!astral && !gale) oval(ctx,11.8,21.6,3.85,2.25,'#fff',ink,1.1);
+      }
+      ctx.restore();
+    }
+    if (gale) {
+      shape(ctx,[-8,18,8,19.3,8.4,22.5,-8.9,21.6], '#105667',ink,1.25);
+      shape(ctx,[-6,19.5,5,20.6],null,gold,0.87);
+      trialCurve(ctx, '#109887', ink, 1.65, -10,8, [0,12,10,8], [9,13.8,2,16.9], [-8,15,-10,8]);
+      trialCurve(ctx, null, '#70ffe0', 1.1, -8,11.8, [-2,15.5,7,12.3]);
+      trialCurve(ctx, null, gold, 0.69, -7,13.8, [-2,16,1.9,16]);
+      shape(ctx,[-7,23,-4.7,24.8,-5.9,24.9,-4,26.1],null,'#12998f',0.81);
+      ctx.save();
+      ctx.translate(8,21);
+      ctx.rotate(-0.87);
+      roundRectPath(ctx,-1.67,-6.7,3.34,10,1.1);
+      paint(ctx,'#0d6968',ink,1.36);
+      shape(ctx,[-1,-5,1,-4,-1,-3,1,-2],null,'#88fddd',0.85);
+      shape(ctx,[-4,0,0,0.9,4,0],null,ink,2.76);
+      shape(ctx,[-4,0,0,0.9,4,0],null,gold,1.45);
+      oval(ctx,0,-6.6,1.67,1.6,'#39f7c4',gold,0.92);
+      ctx.restore();
+      const sway = 1.3*Math.sin(t*5) - stride*0.5;
+      trialCurve(ctx, null, gold, 0.8, 9,21, [10,26,13+sway,26]);
+      shape(ctx,[13+sway,25,17+sway,28,13+sway,29], '#37e9c0',ink,0.75);
+    } else if (rock) {
+      for (let i = -1; i <= 1; i++) {
+        const x = i*6.3, y = 29-Math.abs(i)*1.8;
+        shape(ctx,[x-2.8,20,x+2.8,20,x+3.4,y-2,x,y,x-3.4,y-2], '#56465a', ink, 1.27);
+        shape(ctx,[x-2.5,y-3.5,x,y-1.5,x+2.5,y-3.5],null,gold,0.94);
+      }
+      shape(ctx,[-8,16.4,0,18,8,16.4,8,21,0,22,-8,21], '#322832', ink, 1.55);
+      shape(ctx,[-7,18.3,0,20,7,18.3],null,gold,1.12);
+      trialHalo(ctx,0,19,7,'#ff6d14',0.84);
+      shape(ctx,[-3.8,17,0,15.3,3.8,17,3.2,21,0,23,-3.2,21], '#ed6413',gold,1.25);
+      glint(ctx,0,19,3.48,'#fffac0');
+    } else if (astral) {
+      trialCurve(ctx, '#341856', ink, 1.58, -11,9, [0,12,11,9], [6,18,0,17], [-8,16,-11,9]);
+      trialCurve(ctx, null, gold, 0.85, -9,12, [0,20,9,12]);
+      shape(ctx,[-6,24,-4,20,2,19,5,22,0,24,-4,20],null,'#b898f2',0.45);
+      drawVectorStar(ctx,0,14.7,4.25,2.16,5);
+      paint(ctx,gold,ink,1.05);
+      glint(ctx,-0.45,14,1.7,'#fff');
+      for (const [x,y] of [[-4,20],[2,19],[0,24],[5,22],[-6,24]]) glint(ctx,x,y,1.05,'#fff4af');
+      const y = 12 + Math.sin(t*3.7)*1.36;
+      trialHalo(ctx,18,y,7.8,'#b47aff',0.68);
+      oval(ctx,18,y,3.77,3.77,trialShade(ctx,y-4,y+4,'#ffcaff','#a453fc','#482aaf'),ink,1.17);
+      shape(ctx,[18,y-3,20,y,18,y+3,16,y], '#efe1ff','#fff',0.6);
+      const zap = Math.sin(t*19);
+      shape(ctx,[14,y+1,16,y-1,19,y+zap,21,y-2,23,y-2+zap],null,'#fffbff',0.85);
+      glint(ctx,16.1,y-1.8,1.5,'#fff');
+    } else {
+      trialCurve(ctx,'#fff',ink,1.5,-11,9, [0,12,11,9], [16,15,10,15], [9,19,5,17],
+        [3,20,0,17], [-3,20,-5,17], [-9,19,-10,15], [-16,15,-11,9]);
+      trialCurve(ctx,null,'#92d6ff',1.2,-10,12,[0,19,10,12]);
+      for (const side of [-1,1]) {
+        const x = side*9+Math.sin(t*4+side)*0.74;
+        trialCurve(ctx,null,ink,1.92,side*12,9,[side*8,15,x,19.5]);
+        trialCurve(ctx,null,'#f3ffff',0.94,side*12,9,[side*8,15,x,19.5]);
+        oval(ctx,x,19.7,2.55,2.65,'#fff',ink,1.04);
+        oval(ctx,x+0.42,20.7,1.55,0.82,'#c4eaff');
+      }
+      oval(ctx,0,17,3.23,3.46,trialShade(ctx,14,20,'#fff','#a1c7e2','#eefaff'),ink,1.1);
+      shape(ctx,[-1.8,18.8,0,19,1.8,18.8],null,ink,0.78);
+      trialSnow(ctx,0,14.6,3.94);
+      trialSnow(ctx,-2,24,2.65);
+    }
+  }
+
+  function drawTrialFigure(ctx, key, bust, lookX, lookY, stride, powered, t = 0, windX = 0, windY = 0) {
+    const { ink, hair, shine } = TRIAL_STYLES[key];
+    ctx.save();
+    ctx.lineJoin = ctx.lineCap = 'round';
+    drawTrialMantle(ctx,key,t,windX,windY);
+    drawTrialBody(ctx,key,bust,stride,t);
+    // Bare head spans 25.5 units of a 51-unit figure. Hats extend past the crown.
+    oval(ctx,0,-1.35,14.6,12.65,trialShade(ctx,-14,11,shine,hair,ink),ink,2.12);
+    drawTrialFace(ctx,key,lookX,lookY,powered,t);
+    drawTrialHair(ctx,key,t);
+    drawTrialHeadgear(ctx,key,t,bust);
+    trialCurve(ctx,null,rgba(shine,0.87),0.85,-14,0,[-14.5,-2,-13.8,-4]);
+    ctx.restore();
+    resetTrialPaint(ctx);
+  }
+
+  function buildHeroBustSprite(key) {
+    return makeOffscreen(88, 88, function (ctx) {
+      const { ink, shine, edge } = TRIAL_STYLES[key];
+      const [base, light] = ICON_FALLBACK_COLORS[key];
+      ctx.save();
+      ctx.translate(44,44);
+      const metal = trialShade(ctx,-42,42,'#fffad4','#b77438','#ffeab0');
+      oval(ctx,0,0,42,42,ink,metal,1.65);
+      const nebula = ctx.createRadialGradient(-9,7,2,0,0,38);
+      nebula.addColorStop(0,shine);
+      nebula.addColorStop(0.63,base);
+      nebula.addColorStop(1,ink);
+      oval(ctx,0,0,38,38,nebula);
+      ctx.save();
+      ctx.clip();
+      trialHalo(ctx,22,-13,22,edge,0.84);
+      trialHalo(ctx,-26,9,26,light,0.78);
+      for (let i = 0; i < 56; i++) {
+        const a = 2.4*i, r = 24 + hash2i(i,8,15)*14;
+        glint(ctx,Math.cos(a)*r,Math.sin(a)*r,0.46+hash2i(i,6,11)*1.52,i%3 ? '#fff9d9' : light);
+      }
+      const recess = ctx.createRadialGradient(0,0,28,0,0,38);
+      recess.addColorStop(0,rgba(ink,0));
+      recess.addColorStop(1,rgba(ink,0.63));
+      oval(ctx,0,0,38,38,recess);
+      // Keep the eyes large while leaving room for the folded hat and ears.
+      const [offset, zoom] = key === 'hero_astral' ? [6.7,1.68] : key === 'hero_frost' ? [6.6,1.61]
+        : key === 'hero_magma' ? [0.7,1.82] : [-1.4,1.77];
+      ctx.translate(0,offset);
+      ctx.scale(zoom,zoom);
+      drawTrialFigure(ctx,key,true,-0.35,0,0,false);
+      ctx.restore();
+      oval(ctx,0,0,38,38,null,light,1.1);
+      for (let i = 0; i < 40; i++) {
+        ctx.rotate(TAU/40);
+        if (i%5) shape(ctx,[0,-39.3,0,-40.4],null,rgba(shine,0.76),0.83);
+        else {
+          shape(ctx,[0,-43.6,2.65,-40,0,-36.3,-2.65,-40],base,metal,0.96);
+          glint(ctx,0,-40,1.84,'#fff');
+        }
+      }
+      ctx.restore();
+      resetTrialPaint(ctx);
     });
   }
 
@@ -11337,41 +11906,70 @@ SOFTWARE.
   }
 
   function drawTrialSeal(ctx, key, rim, t) {
-    const ink = TRIAL_STYLES[key].ink;
+    const { ink, shine } = TRIAL_STYLES[key];
+    ctx.save();
     ctx.lineJoin = ctx.lineCap = 'round';
-    ctx.rotate(t * 0.85);
-    oval(ctx, 0, 0, 23, 23, rgba(ink, 0.58), rim, 2.2);
-    oval(ctx, 0, 0, 18.5, 18.5, null, rgba(rim, 0.75), 1.5);
-    if (key === 'hero_frost') {
-      // Fluffy-star frost shrine seal
-      shape(ctx, [0,-25,22,12,-22,12,0,-25,0,25,-22,-12,22,-12,0,25], null, rim, 1.8);
-      icoSnowflake(ctx, 0, 0, 24, rim, '#fff');
-    } else if (key === 'hero_magma') {
-      // Bastion amber crystal crest
-      for (let i = 0; i < 4; i++) {
-        ctx.rotate(Math.PI / 2);
-        shape(ctx, [-11,-11,0,-25,11,-11,0,-6], '#92400e', rim, 1.7);
-        shape(ctx, [0,-21,5,-15,0,-10,-5,-15], '#fef08a');
-      }
-    } else if (key === 'hero_astral') {
-      // Star-moon electro rune seal
-      for (let i = 0; i < 3; i++) {
-        ctx.rotate(TAU / 3);
-        oval(ctx, 0, -20, 6.8, 6.8, ink, '#e9d5ff', 1.6);
-        oval(ctx, -1.4, -20.6, 2.8, 2.8, rim);
-        drawVectorStar(ctx, 0, -20, 5.2, 2.1, 4, 0);
-        paint(ctx, '#fde047');
-      }
-    } else {
-      // Twin-feather wind gale spiral
-      for (let i = 0; i < 3; i++) {
-        ctx.rotate(TAU / 3);
-        ctx.beginPath();
-        ctx.moveTo(-13,-4); ctx.quadraticCurveTo(-10,-27,14,-20);
-        ctx.quadraticCurveTo(-4,-18,-13,-4);
-        paint(ctx, '#ccfbf1', rim, 1.6);
+    trialHalo(ctx,0,0,32,rim,0.46);
+    oval(ctx,0,0,24,24,rgba(ink,0.31),rgba(rim,0.84),1.35);
+    oval(ctx,0,0,18.6,18.6,null,rgba(shine,0.72),0.88);
+    ctx.rotate(t*0.42);
+    const count = key === 'hero_frost' ? 6 : key === 'hero_magma' ? 4 : key === 'hero_astral' ? 5 : 3;
+    for (let i = 0; i < count; i++) {
+      ctx.rotate(TAU/count);
+      ctx.beginPath();
+      ctx.arc(0,0,21.5,0.09,TAU/count-0.09);
+      paint(ctx,null,rgba(rim,0.54),0.76);
+      if (key === 'hero_gale') {
+        trialCurve(ctx,rgba(rim,0.54),null,0,-17,-4,[-11,-24,9,-18],[-7,-18,-17,-4]);
+      } else if (key === 'hero_magma') {
+        shape(ctx,[-5,-16,0,-22.5,5,-16,0,-12,-5,-16],null,rgba(rim,0.78),1.05);
+      } else if (key === 'hero_frost') {
+        shape(ctx,[0,-12,0,-22,-3,-19,0,-22,3,-19],null,rgba(rim,0.73),1.05);
+      } else {
+        drawVectorStar(ctx,0,-18.5,3.3,1.38,4);
+        paint(ctx,rgba(shine,0.8));
       }
     }
+    ctx.rotate(-t*1.16);
+    for (let i = 0; i < 12; i++) {
+      ctx.rotate(TAU/12);
+      if (i%3) oval(ctx,0,-24,0.64,0.83,shine);
+      else glint(ctx,0,-24,2.45+0.55*Math.sin(3*t+i),'#fffae0');
+    }
+    ctx.restore();
+    resetTrialPaint(ctx);
+  }
+
+  function drawTrialMotes(ctx, key, rim, t, run) {
+    const { shine } = TRIAL_STYLES[key];
+    // Fixed phase offsets avoid flicker and keep the centre clear for the face.
+    ctx.save();
+    const alpha = ctx.globalAlpha;
+    for (let i = 0; i < 5; i++) {
+      const phase = (t*(0.34+i*0.023)+i*0.618) % 1;
+      const side = i%2 ? 1 : -1;
+      const x = side*(20 + i*1.5 + Math.sin(phase*TAU+i)*2.4);
+      const y = 17 - phase*(38+i*2);
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.globalAlpha = alpha*(0.45+run*0.09)*Math.sin(phase*Math.PI);
+      ctx.rotate(phase*3.8+i);
+      if (key === 'hero_gale') {
+        trialCurve(ctx,shine,null,0,-2.6,0,[-0.5,-2.2,2.7,0],[0.8,1.8,-2.6,0]);
+      } else if (key === 'hero_magma') {
+        oval(ctx,0,0,0.9,1.85,rim);
+        oval(ctx,0,-0.45,0.48,0.89,'#fff5ae');
+      } else if (key === 'hero_astral') {
+        shape(ctx,[-2,-1,0,0.75,0.6,-0.8,2.3,Math.sin(16*t+i)],null,shine,0.88);
+      } else {
+        trialHalo(ctx,0,0,3.7,rim,0.49);
+        if (i%2) trialSnow(ctx,0,0,2.35);
+        else glint(ctx,0,0,2.43,shine);
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+    resetTrialPaint(ctx);
   }
 
   function drawHeroZones(ctx, g, time) {
@@ -11578,7 +12176,10 @@ SOFTWARE.
   }
 
   function drawPlayerAndRings(ctx, player, time, vfxState) {
-    if (!player) return;
+    if (!player) {
+      if (ctx) resetTrialPaint(ctx);
+      return;
+    }
     initArt();
     const t = safeNum(time, performance.now() * 0.001);
     const px = safeNum(player.x, 0);
@@ -11707,43 +12308,30 @@ SOFTWARE.
     const rim = hero?.palette?.rim || ICON_FALLBACK_COLORS[styleKey][1];
     const powered = dashing || feverActive;
     const run = clamp(speed / 195, 0, 1);
-    const step = Math.sin(t * 14) * run;
+    const cycle = t * 13.4;
+    const step = Math.sin(cycle) * run;
+    const breath = Math.sin(t*3.55) * (1 - 0.72*run);
+    const spring = (0.5 - 0.5*Math.cos(cycle*2)) * run;
+    const lean = clamp(vx / 195, -1, 1);
     ctx.save();
-    ctx.translate(px, py + 16);
-    ctx.scale(1, 0.48);
+    ctx.translate(px, py + 18);
+    ctx.scale(1, 0.44);
     drawTrialSeal(ctx, styleKey, rim, t);
     ctx.restore();
 
     ctx.save();
-    ctx.translate(px, py - 10 + Math.sin(t * 5) * 0.65 - Math.abs(step) * 1.7);
-    ctx.rotate(clamp(vx * 0.00055, -0.17, 0.17));
-    ctx.lineJoin = 'round';
-    const style = TRIAL_STYLES[styleKey];
-    const silk = hero?.palette?.scarf || style.shine;
-    // Dynamic fluttering swallowtail scarf / cape trailing hero motion
-    for (const side of [-1, 1]) {
-      ctx.save();
-      ctx.translate(side * 5, 9);
-      const swish = Math.sin(t * 7 + side * 1.4) * (2 + run * 4);
-      const dx = side * (17 + run * 2) + swish - clamp(vx * 0.09, -28, 28);
-      const dy = 14 - clamp(vy * 0.1, -17, 35) + side * swish * 0.6;
-      const fold = ctx.createLinearGradient(0, 0, dx, dy);
-      fold.addColorStop(0, style.ink);
-      fold.addColorStop(0.64, style.cloth);
-      fold.addColorStop(1, silk);
-      ctx.beginPath();
-      ctx.moveTo(-side * 4, 0);
-      ctx.quadraticCurveTo(dx * 0.48, dy * 0.8 + 6, dx, dy);
-      ctx.lineTo(dx - side * 3, dy - 5);
-      ctx.lineTo(dx + side * 3, dy - 9);
-      ctx.quadraticCurveTo(dx * 0.54, dy * 0.4 - 7, side * 3, -3);
-      ctx.closePath();
-      paint(ctx, fold, style.ink, 1.35);
-      shape(ctx, [dx,dy-8,dx-side*5,dy-5,dx-side*3,dy], null, '#fde047', 1.15);
-      ctx.restore();
-    }
-    ctx.scale(0.87, 0.87);
-    drawTrialFigure(ctx, styleKey, false, Math.cos(facing) * 0.92, Math.sin(facing) * 0.64, step * 2.3, powered);
+    ctx.translate(px, py);
+    drawTrialMotes(ctx, styleKey, rim, t, run);
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(px + lean*1.45, py - 12.5 - breath*0.48 - spring*1.65);
+    ctx.rotate(lean*(dashing ? 0.175 : 0.115) + step*0.019);
+    ctx.scale(0.94, 0.94);
+    const stretch = breath*0.012 + (spring - run*0.5)*0.036;
+    ctx.scale(1 - stretch*0.58, 1 + stretch);
+    drawTrialFigure(ctx, styleKey, false, Math.cos(facing)*0.92, Math.sin(facing)*0.64,
+      step*2.35, powered, t, lean*9.2, clamp(vy*0.043,-5,10) + run*2);
     ctx.restore();
 
     // Crystallize shards and wood armour follow separate orbits.
@@ -14315,8 +14903,6 @@ SOFTWARE.
     const skyList = ['golden', 'dusk', 'crystal_night', 'bloodmoon', 'day'];
     const affixes = GD.ENDLESS_AFFIXES || [];
     const affix = affixes.length ? affixes[(extra - 1) % affixes.length] : null;
-    const baseHpScale = 3.35 * Math.pow(1.26, extra);
-    const baseSpeedScale = Math.min(1.55, 1.28 + extra * 0.045);
     const bomberBonus = affix ? affix.bomberChanceBonus || 0 : 0;
     const bossName = isTreant ? '深渊古树王' : '星穹晶核主';
     return {
@@ -14337,9 +14923,9 @@ SOFTWARE.
       bossVariant,
       bossName,
       bossHp: Math.round(18500 * Math.pow(1.38, extra)),
-      hpScale: baseHpScale * (affix ? affix.enemyHpMult || 1 : 1),
-      speedScale: baseSpeedScale * (affix ? affix.enemySpeedMult || 1 : 1),
-      projSpeedMult: (1.24 + Math.min(0.32, extra * 0.05)) * (affix ? affix.projSpeedMult || 1 : 1),
+      hpScale: 3.45 * Math.pow(1.28, extra) * (affix?.enemyHpMult || 1),
+      speedScale: Math.min(1.52, 1.28 + extra * 0.04) * (affix?.enemySpeedMult || 1),
+      projSpeedMult: Math.min(1.45, 1.24 + extra * 0.035) * (affix?.projSpeedMult || 1),
       treeTarget: Math.min(36, 26 + extra * 2),
       crystalTarget: Math.min(16, 10 + extra),
       shroomTarget: Math.min(10, 6 + extra),
@@ -14356,6 +14942,23 @@ SOFTWARE.
       },
       skyTint: skyList[extra % skyList.length]
     };
+  }
+
+  const CHAPTER_PHASES = {
+    warmup: { id: 'warmup', label: '开场热身', spawnMult: 1.15, maxMult: 0.88 },
+    ramp: { id: 'ramp', label: '战术升温', spawnMult: 1.0, maxMult: 1.0 },
+    elite: { id: 'elite', label: '精英对决', spawnMult: 1.12, maxMult: 0.82 },
+    climax: { id: 'climax', label: '潮涌高潮', spawnMult: 0.76, maxMult: 1.15 },
+    boss: { id: 'boss', label: '首领决战', spawnMult: 1.68, maxMult: 0.45 }
+  };
+
+  function getChapterPhase(g) {
+    if (g.bossSpawnedThisWave && getActiveBoss(g)) return CHAPTER_PHASES.boss;
+    const progress = clamp(g.waveElapsed / Math.max(1, g.waveCfg.bossSpawnAt || 58), 0, 1.5);
+    if (progress < 0.18) return CHAPTER_PHASES.warmup;
+    if (progress < 0.48) return CHAPTER_PHASES.ramp;
+    if (progress < 0.68) return CHAPTER_PHASES.elite;
+    return CHAPTER_PHASES.climax;
   }
 
   // Main DOM bindings & Engine state
@@ -14539,6 +15142,7 @@ SOFTWARE.
       gateTimer: 6.5,
       chestTimer: 11.0,
       bossSpawnedThisWave: false,
+      climaxBannerShown: false,
       bossDefeatedThisWave: false,
 
       workshop: {
@@ -14700,6 +15304,7 @@ SOFTWARE.
     g.waveTimer = g.waveCfg.duration;
     g.waveElapsed = 0;
     g.bossSpawnedThisWave = false;
+    g.climaxBannerShown = false;
     g.bossDefeatedThisWave = false;
     g.bossArrivalTimer = 0;
     if (dom.bossArrivalBanner) dom.bossArrivalBanner.classList.add('hidden');
@@ -15048,8 +15653,17 @@ SOFTWARE.
     const isBoss = type === 'treant_boss' || type === 'crystal_king';
     const ang = randRange(0, Math.PI * 2);
     const dist = isBoss ? 275 : randRange(295, 390);
-    const x = clamp(g.player.x + Math.cos(ang) * dist, -WORLD_HALF + 55, WORLD_HALF - 55);
-    const y = clamp(g.player.y + Math.sin(ang) * dist, -WORLD_HALF + 55, WORLD_HALF - 55);
+    const edge = WORLD_HALF - 55;
+    const dx = Math.cos(ang) * dist;
+    const dy = Math.sin(ang) * dist;
+    let x = clamp(g.player.x + dx, -edge, edge);
+    let y = clamp(g.player.y + dy, -edge, edge);
+    if (!isBoss && ['archer', 'bomber', 'mage', 'shaman'].includes(type) &&
+        Math.hypot(x - g.player.x, y - g.player.y) < 265) {
+      // Reflect clipped components inward to preserve the spawn radius at corners.
+      if (Math.abs(g.player.x + dx) > edge) x = clamp(g.player.x - dx, -edge, edge);
+      if (Math.abs(g.player.y + dy) > edge) y = clamp(g.player.y - dy, -edge, edge);
+    }
 
     const hpScale = g.waveCfg.hpScale || (1 + (g.waveNum - 1) * 0.28);
     const speedScale = g.waveCfg.speedScale || (1 + (g.waveNum - 1) * 0.06);
@@ -15200,6 +15814,7 @@ SOFTWARE.
       bossVariant: isBoss ? (g.waveCfg.bossVariant || (type === 'crystal_king' ? 'void_archon' : 'ancient_treant')) : '',
       chainChargesLeft: 0,
       phase2Cd: 2.6,
+      phase2Announced: false,
       mageToggle: 0,
       shamanToggle: 0,
       chargeState: 'none',
@@ -17765,7 +18380,10 @@ SOFTWARE.
         }
         const xpVal = e.type === 'boar' ? 3 : e.type === 'beetle' ? 2 : 2;
         spawnDrop(g, e.x, e.y, 'xp', xpVal);
-        if (e.type === 'boar' && g.player.hp < g.player.maxHp && Math.random() < 0.16) {
+        if (e.isElite) {
+          if (g.player.hp < g.player.maxHp) spawnDrop(g, e.x, e.y, 'heart', 1);
+          for (let k = 0; k < 3; k++) spawnDrop(g, e.x, e.y, 'xp', 3);
+        } else if (e.type === 'boar' && g.player.hp < g.player.maxHp && Math.random() < 0.16) {
           spawnDrop(g, e.x, e.y, 'heart', 1);
         }
       }
@@ -18193,14 +18811,19 @@ SOFTWARE.
       spawnChestNearPlayer(g);
     }
 
+    const phase = getChapterPhase(g);
+    if (phase.id === 'climax' && !g.climaxBannerShown) {
+      g.climaxBannerShown = true;
+      showBanner(g, '魔潮逼近 · 迎战首领', 2.4, 'ui_swords');
+    }
+
     g.spawnTimer -= dt;
     if (g.spawnTimer <= 0) {
-      g.spawnTimer = g.waveCfg.spawnInterval;
-      if (g.enemies.length < g.waveCfg.maxEnemies) {
-        const packCount = g.waveNum >= 4 ? 2 : 1;
-        for (let k = 0; k < packCount && g.enemies.length < g.waveCfg.maxEnemies; k++) {
-          spawnEnemy(g);
-        }
+      g.spawnTimer = (g.waveCfg.spawnInterval || 0.9) * phase.spawnMult;
+      const effMaxEnemies = Math.max(10, Math.round((g.waveCfg.maxEnemies || 40) * phase.maxMult));
+      const packCount = g.waveNum >= 4 ? 2 : 1;
+      for (let k = 0; k < packCount && g.enemies.length < effMaxEnemies; k++) {
+        spawnEnemy(g);
       }
     }
 
@@ -18619,6 +19242,12 @@ SOFTWARE.
           damageEnemy(g, e, 5, { isTruePierce: true });
           continue;
         }
+      }
+
+      if (e.isBoss && e.hp / e.maxHp < 0.5 && !e.phase2Announced) {
+        e.phase2Announced = true;
+        VFXBus.popup(g.vfxState, e.x, e.y - e.r - 32, '首领狂暴 · 二阶段!', '#ef4444', 1.35, true);
+        g.shake = Math.max(g.shake, 8);
       }
 
       if (e.type === 'loot_goblin') {
@@ -19330,7 +19959,7 @@ SOFTWARE.
       if (p.xp >= p.nextXp && g.state === 'playing') {
         p.xp -= p.nextXp;
         p.level++;
-        p.nextXp = Math.round(16 + (p.level - 1) * 9 + Math.pow(p.level - 1, 1.35) * 3);
+        p.nextXp = Math.round(16 + (p.level - 1) * 8 + Math.pow(p.level - 1, 1.28) * 2.5);
         g.xpFlashTimer = 0.62;
         if (dom.xpFooter) dom.xpFooter.classList.add('is-flash');
         AudioBus.play('levelUp');
@@ -19405,7 +20034,7 @@ SOFTWARE.
 
     if (g.player.hp < g.player.maxHp) g.player.hp++;
     g.player.shieldBlocks = Math.min(g.player.maxShieldBlocks, g.player.shieldBlocks + 2);
-    g.dashCharges = g.maxDashCharges;
+    g.dashCharges = Math.min(g.maxDashCharges, g.dashCharges + 1);
 
     // Chapter Milestone Weapon & Hero Unlocks
     meta.highestWaveCleared = Math.max(meta.highestWaveCleared || 0, g.waveNum);
@@ -21273,7 +21902,8 @@ SOFTWARE.
     updateHUD,
     saveMeta,
     loadMeta,
-    getWaveConfig
+    getWaveConfig,
+    getChapterPhase
   };
 
   if (document.readyState === 'loading') {
