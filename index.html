@@ -10067,7 +10067,7 @@ SOFTWARE.
     ctx.restore();
   }
 
-  function drawTrialFace(ctx, key, lookX, lookY, powered, t) {
+  function drawTrialFace(ctx, key, lookX, lookY, powered, t, bust = false) {
     const { ink, iris, shine } = TRIAL_STYLES[key];
     const daring = key === 'hero_magma', sweet = key === 'hero_frost', witch = key === 'hero_astral';
     const skin = trialShade(ctx,-6,12,'#e9937f',daring ? '#ffcf9e' : '#ffe6cd','#ffcab2');
@@ -10076,7 +10076,9 @@ SOFTWARE.
     trialCurve(ctx,'#9b425031',null,0,-12,2, [-8,-3,-5,-2.5], [-2,-1,-1,0],
       [3,-1,4,-3],[9,-2,12,1],[12,-7,-12,-7]);
     const lash = '#25192f';
-    const jewel = trialShade(ctx,-1.3,5.75,ink,powered ? '#ff9118' : iris,powered ? '#fff69d' : shine);
+    const bPhase = (t + (key.length * 0.73)) % 3.2;
+    const isBlinking = !bust && !powered && bPhase > 3.06;
+    const jewel = isBlinking ? null : trialShade(ctx,-1.3,5.75,ink,powered ? '#ff9118' : iris,powered ? '#fff69d' : shine);
     for (let side = -1; side <= 1; side += 2) {
       const x = side * 5.65, y = 2.05;
       oval(ctx,side*8.55,6.08,2.38,1.14,'#ff648571');
@@ -10089,7 +10091,11 @@ SOFTWARE.
       if (witch && side === 1) {
         trialCurve(ctx,null,lash,1.57,-2.75,0.88,[1,-2.35,3.9,-1.4]);
         trialCurve(ctx,null,lash,0.91,-2.3,0.55,[1,-0.35,2.87,1.39]);
+      } else if (isBlinking) {
+        trialCurve(ctx,null,lash,1.52,-3.1,0.66,[0,2.32,3.68,0.05]);
+        trialCurve(ctx,null,lash,0.93,2.37,0.78,[3.7,1.1,4.32,0.56]);
       } else {
+        if (powered) trialHalo(ctx,0,0,6.6,'#ffbf32',0.72);
         oval(ctx,0,0.08,3.79,3.96,'#fff9f2');
         const dx = side * lookX * 0.57, dy = lookY * 0.44;
         oval(ctx,dx,dy,3.03,3.79,jewel,lash,0.66);
@@ -10117,7 +10123,7 @@ SOFTWARE.
     ctx.restore();
   }
 
-  function drawTrialHair(ctx, key, t) {
+  function drawTrialHair(ctx, key, t, windX, windY) {
     const { ink, hair, shine } = TRIAL_STYLES[key];
     const frost = key === 'hero_frost', witch = key === 'hero_astral', gale = key === 'hero_gale';
     const light = frost ? '#fff' : witch ? '#be80ff' : gale ? '#25f4ff' : '#db7440';
@@ -10127,6 +10133,10 @@ SOFTWARE.
       ctx.save();
       ctx.scale(s,1);
       const wave = Math.sin(t*4+s) * 1.1;
+      // Swing the tips about the roots, leaving the fringe clear of the eyes.
+      ctx.translate(11,-7);
+      ctx.rotate(s*windX*0.017 - windY*0.009);
+      ctx.translate(-11,7);
       if (witch) {
         trialCurve(ctx,locks,ink,1.34,10,-7,[18,-6,12,1,17+wave,5],[22+wave,11,13,15,10.8,9],
           [15,11,15,8,12,6],[9,4,12,0,10,-7]);
@@ -10269,8 +10279,9 @@ SOFTWARE.
       ctx.scale(s,1);
       if (!bust) {
         ctx.save();
-        ctx.translate(4.9+stride*0.72,29+s*stride);
-        ctx.rotate(-s*stride*0.085);
+        // Open the stance on both beats so the lifted boot clears the planted one.
+        ctx.translate(4.9+Math.abs(stride)*0.62+stride*0.22,29+s*stride);
+        ctx.rotate(-s*stride*0.11);
         oval(ctx,0,0,3.58,5.7,ink,ink,1.72);
         oval(ctx,0.95,2.86,fist ? 4.88 : 4.1,3.1,cloth,ink,1.72);
         shape(ctx,[-2.84,-1.91,0,-1.08,2.94,-1.91],null,gold,1.1);
@@ -10339,14 +10350,15 @@ SOFTWARE.
   }
 
   // Raised portrait poses keep the props inside the medallion, away from the eyes.
-  function drawTrialAccessory(ctx, key, bust, stride, t) {
+  function drawTrialAccessory(ctx, key, bust, stride, t, actionPulse = 0) {
     const { ink } = TRIAL_STYLES[key];
     const gold = '#ffcd54';
     ctx.save();
     if (key === 'hero_gale') {
       ctx.translate(bust ? 12.4 : 12.5,bust ? 13.3 : 22-stride*0.68);
-      ctx.rotate(bust ? 0.45 : 0.64);
-      trialHalo(ctx,0,-9,9,'#2aefff',0.63);
+      const gleam = actionPulse * Math.pow(0.5 + 0.5*Math.sin(t*10), 4);
+      ctx.rotate(bust ? 0.45 : 0.64 + Math.sin(t*5)*0.07 - actionPulse*0.21 + stride*0.04);
+      trialHalo(ctx,0,-9,9+3*gleam,'#2aefff',0.63+0.32*actionPulse);
       shape(ctx,[-2.2,-1,-2,-12,0,-17.6,2.2,-12,2.2,-1],'#f5ffff',ink,1.34);
       shape(ctx,[0,-16,1.75,-11.62,1.75,-1,0,-2],'#39d7fb');
       shape(ctx,[-1.2,-1,-0.92,-11,0,-14],null,'#84ffff',1);
@@ -10355,12 +10367,14 @@ SOFTWARE.
       shape(ctx,[-5,-2,-1,0,1,0,5,-2],null,ink,3.55);
       shape(ctx,[-5,-2,-1,0,1,0,5,-2],null,gold,1.99);
       oval(ctx,0,-0.5,1.71,1.68,'#38f6ff',ink,0.93);
-      glint(ctx,-1,-10,2.31,'#fff');
+      glint(ctx,-1,-10-4*gleam,2.31+3.2*gleam,'#fff');
     } else if (key === 'hero_magma') {
       for (let s = -1; s <= 1; s += 2) {
         ctx.save();
-        ctx.translate(s*(bust ? 12.17 : 14),bust ? 11.93+s*0.58 : 19-stride*s*0.86+Math.sin(t*6+s));
-        ctx.rotate(0.18*s);
+        const pump = s*Math.sin(t*6.8)*(1.25+1.75*actionPulse);
+        const heat = actionPulse*(0.68+0.32*Math.cos(t*10+s));
+        ctx.translate(s*(bust ? 12.17 : 14+pump*0.42),bust ? 11.93+s*0.58 : 19-stride*s*0.86-pump);
+        ctx.rotate(s*(bust ? 0.18 : 0.18+pump*0.06));
         if (bust) ctx.scale(0.74,0.74);
         trialHalo(ctx,0,0,12,'#ff680c',0.86);
         shape(ctx,[-8,-3,-6,-8,5,-8,8,-4,7,5,4,9,-5,9,-8,5],'#3c3041',ink,1.96);
@@ -10374,49 +10388,60 @@ SOFTWARE.
         }
         oval(ctx,0,1.13,4.36,4.28,'#e93a0a',ink,1.22);
         oval(ctx,0,1.13,3.55,3.5,'#ff8509',gold,0.85);
+        if (heat > 0) trialHalo(ctx,0,1.13,5+heat*4,'#ffed65',heat);
         shape(ctx,[0,-1.91,2.39,1.24,0,4.12,-2.39,1.24],'#fff898');
+        if (heat > 0) glint(ctx,0,1.13,heat*3.9,'#fff');
         shape(ctx,[-5,6,0,7.45,5,6],null,gold,1.36);
         ctx.restore();
       }
     } else if (key === 'hero_astral') {
-      ctx.translate(bust ? 16.72 : 20.32,bust ? 6.28 : 8+Math.sin(t*4)*1.76);
+      const spark = actionPulse*(0.7+0.3*Math.sin(t*31));
+      ctx.translate(bust ? 16.72 : 20.32,bust ? 6.28 : 8+Math.sin(t*4)*1.76-3.6*actionPulse);
       if (bust) ctx.scale(0.87,0.87);
       ctx.rotate(0.25+Math.sin(t*4)*0.08);
       shape(ctx,[0,1,0,21],null,ink,3.86);
       shape(ctx,[0,1,0,21],null,gold,1.98);
-      trialHalo(ctx,0,0,9,'#d485ff',0.95);
+      trialHalo(ctx,0,0,9+6*spark,'#d485ff',0.95);
       oval(ctx,0,0,5.29,5.29,'#50257e',ink,2.61);
       oval(ctx,0,0,5.29,5.29,null,gold,1.54);
       drawVectorStar(ctx,0,0,6.93,3.11,5);
       paint(ctx,'#ffda5b',ink,0.83);
       shape(ctx,[0,-3.53,2.38,0,0,3.5,-2.38,0],'#c05bff','#fff',0.89);
-      shape(ctx,[3,-2,6,-4,5,-6,7+Math.sin(t*21),-8],null,'#f3dbff',1.17);
+      shape(ctx,[3,-2,6+spark*3,-4,5+spark*2,-6,7+Math.sin(t*21)+spark*5,-8-spark*3],null,'#f3dbff',1.17+spark);
+      if (spark > 0) shape(ctx,[5,1,9,2-spark,8,4,10+4*spark,5],null,'#fff9ce',1.6*spark);
       glint(ctx,-1,-1,1.88,'#fff');
     } else {
-      ctx.translate(bust ? 15.75 : 19+3.5*Math.cos(t*3),bust ? 7.3 : 12+5.73*Math.sin(t*3));
+      const shimmer = actionPulse*(0.65+0.35*Math.sin(t*9));
+      ctx.translate(bust ? 15.75 : 23*Math.cos(t*3),bust ? 7.3 : 19+5.73*Math.sin(t*6));
       ctx.rotate(t*0.63);
-      trialHalo(ctx,0,0,10,'#74faff',0.86);
+      trialHalo(ctx,0,0,10+shimmer*5,'#74faff',0.86+shimmer*0.14);
       oval(ctx,0,0,5.61,5.61,'#7deaff',ink,1.32);
       shape(ctx,[-5,0,-2.91,-4.13,2.38,-4.42,5.1,0,2.59,4.32,-2.14,4.74],'#30b5fa','#ebffff',0.81);
       shape(ctx,[-5,0,-2.91,-4.13,2.38,-4.42,0,0,-2.14,4.74],'#9cffff');
       shape(ctx,[0,0,5,0,2.59,4.32,-2.14,4.74],'#327edd');
       trialSnow(ctx,0,0,3.86);
-      glint(ctx,-2.88,-3.9,2.6,'#fff');
+      glint(ctx,-2.88,-3.9,2.6+shimmer*2.4,'#fff');
     }
     ctx.restore();
   }
 
-  function drawTrialFigure(ctx, key, bust, lookX, lookY, stride, powered, t = 0, windX = 0, windY = 0) {
+  function drawTrialFigure(ctx, key, bust, lookX, lookY, stride, powered, t = 0, windX = 0, windY = 0, actionPulse = 0, headBob = 0) {
     const { ink, hair, shine } = TRIAL_STYLES[key];
     ctx.save();
     ctx.lineJoin = ctx.lineCap = 'round';
+    // The snowball crosses behind the torso on the return half of its orbit.
+    const behind = !bust && key === 'hero_frost' && Math.sin(t*3) < 0;
+    if (behind) drawTrialAccessory(ctx,key,bust,stride,t,actionPulse);
     drawTrialMantle(ctx,key,t,windX,windY);
     drawTrialBody(ctx,key,bust,stride,t,windX,windY);
+    ctx.save();
+    ctx.translate(0,headBob);
     oval(ctx,0,-1.6,14.51,12.73,trialShade(ctx,-14,11,shine,hair,ink),ink,1.75);
-    drawTrialFace(ctx,key,lookX,lookY,powered,t);
-    drawTrialHair(ctx,key,t);
+    drawTrialFace(ctx,key,lookX,lookY,powered,t,bust);
+    drawTrialHair(ctx,key,t,windX,windY);
     drawTrialHeadgear(ctx,key,t,bust,windX,windY);
-    drawTrialAccessory(ctx,key,bust,stride,t);
+    ctx.restore();
+    if (!behind) drawTrialAccessory(ctx,key,bust,stride,t,actionPulse);
     ctx.restore();
   }
 
@@ -12081,28 +12106,6 @@ SOFTWARE.
     ctx.shadowBlur = 0;
   }
 
-  function drawHeroStand(ctx, key, img, tint) {
-    const targetH = 68;
-    const targetW = targetH * (img.naturalWidth / img.naturalHeight);
-    let source = img;
-    if (tint) {
-      // Tint at native resolution. Source-atop keeps the original WebP alpha.
-      const id = key + '_' + tint;
-      if (!SpriteCache[id]) {
-        SpriteCache[id] = makeOffscreen(img.naturalWidth / SPRITE_SCALE, img.naturalHeight / SPRITE_SCALE, (c, w, h) => {
-          c.drawImage(img, 0, 0, w, h);
-          c.globalCompositeOperation = 'source-atop';
-          c.fillStyle = tint === 'ghost' ? 'rgba(45,212,191,0.62)' : 'rgba(255,255,255,0.32)';
-          c.fillRect(0, 0, w, h);
-        });
-      }
-      source = SpriteCache[id].canvas;
-    }
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(source, -targetW * 0.5, 18 - targetH, targetW, targetH);
-  }
-
   function drawHeroAttacks(ctx, g, time) {
     if (!g) return resetTrialPaint(ctx);
     const t = safeNum(time, 0);
@@ -12112,17 +12115,14 @@ SOFTWARE.
       const a = clamp(g.heroAfterimage.life / (g.heroAfterimage.maxLife || 0.72), 0, 1);
       ctx.save();
       ctx.globalAlpha = a * 0.68;
-      const stand = getHeroImage('hero_gale', 'stand');
-      if (stand) {
-        ctx.translate(g.heroAfterimage.x, g.heroAfterimage.y);
-        ctx.scale((g.player?.dashDirX ?? g.player?.vx) < 0 ? -1 : 1, 1);
-        drawHeroStand(ctx, 'hero_gale', stand, 'ghost');
-      } else {
-        ctx.translate(g.heroAfterimage.x, g.heroAfterimage.y - 10);
-        oval(ctx, 0, 8, 16, 22, 'rgba(45, 212, 191, 0.35)', '#6ee7b7', 1.8);
-        ctx.scale(0.8, 0.8);
-        drawTrialFigure(ctx, 'hero_gale', false, 0, 0, 0, true);
-      }
+      ctx.translate(g.heroAfterimage.x, g.heroAfterimage.y - 7);
+      trialHalo(ctx,0,0,36,'#29faff',0.86);
+      ctx.translate(0,24);
+      ctx.scale((g.player?.dashDirX ?? g.player?.vx) < 0 ? -1 : 1, 1);
+      ctx.rotate(0.28);
+      ctx.scale(1.02, 1.02);
+      ctx.translate(0,-35);
+      drawTrialFigure(ctx, 'hero_gale', false, 1, 0, 3.4, true, t, 16, 4, 1);
       ctx.restore();
     }
 
@@ -12381,79 +12381,88 @@ SOFTWARE.
     const key = hero?.iconKey || (TRIAL_STYLES[player.heroId] ? player.heroId :
       player.heroId === 'frost_maiden' ? 'hero_frost' : 'hero_' + (player.heroId || 'gale'));
     const styleKey = TRIAL_STYLES[key] ? key : 'hero_gale';
-    const stand = getHeroImage(styleKey, 'stand');
     const rim = hero?.palette?.rim || ICON_FALLBACK_COLORS[styleKey][1];
     const run = clamp(speed / 195, 0, 1);
+    const idle = run < 0.08 && !dashing;
     const idleX = speed <= 2 && !Number.isFinite(player.facingAngle) ? safeNum(player.facingX,1) : Math.cos(facing);
     const lookX = clamp(safeNum(player.lookX, idleX), -1, 1);
     const lookY = clamp(safeNum(player.lookY, Math.sin(facing)), -1, 1);
+    const dirX = speed > 2 ? vx / speed : Math.cos(facing);
+    const dirY = speed > 2 ? vy / speed : Math.sin(facing);
     const heading = Math.abs(vx) > 8 ? vx : Math.abs(lookX) > 0.06 ? lookX : player.facingX;
-    const facingX = heading < 0 ? -1 : 1;
-    if (!stand) {
-      oval(ctx,px,py+19,16.5,6.3,'rgba(5,12,10,0.40)');
-      oval(ctx,px,py+19,10.8,3.7,'rgba(6,12,20,0.26)');
-    }
+    const facingX = (dashing ? player.dashDirX ?? heading : heading) < 0 ? -1 : 1;
+    const hitFlash = player.hitFlash > 0 || player.flash > 0;
+    const actionPulse = clamp((feverActive ? 0.65 : 0) + (dashing ? 0.8 : 0) +
+      (Math.sin(t * 5.2) * 0.5 + 0.5) * 0.25, 0, 1);
+    const cycle = t * 14.8;
+    const stride = idle ? 0 : Math.sin(cycle) * run;
+    const spring = idle ? 0 : (0.5 - 0.5 * Math.cos(cycle * 2)) * run;
+
     ctx.save();
     ctx.translate(px, py + 18);
     ctx.scale(1, 0.44);
     drawTrialSeal(ctx, styleKey, rim, t);
     ctx.restore();
+    oval(ctx,px,py+19,16.5,6.3,'rgba(5,12,10,0.40)');
+    oval(ctx,px,py+19,10.8,3.7,'rgba(6,12,20,0.26)');
 
     ctx.save();
     ctx.translate(px, py);
-    if (stand) {
+    drawTrialMotes(ctx, styleKey, rim, t, run);
+    if (run > 0.25) {
+      // Two staggered pairs per stride, with no particle objects or color strings to build.
+      const alpha = ctx.globalAlpha;
+      for (let i = 0; i < 4; i++) {
+        const phase = (cycle / TAU + i * 0.5 + (i >> 1) * 0.09) % 1;
+        const trail = (7 + phase * 29) * run;
+        const foot = (i % 2 ? 1 : -1) * (5 + phase * 3);
+        const size = (1.35 + phase * 3.4) * (i < 2 ? 1 : 0.72);
+        ctx.globalAlpha = alpha * 0.48 * run * (1 - phase);
+        oval(ctx,foot - dirX*trail,19 - dirY*trail - phase*6,size*1.5,size,i < 2 ? '#fff1cb' : rim);
+      }
+      ctx.globalAlpha = alpha;
+    }
+    if (dashing) {
       ctx.save();
-      ctx.shadowColor = 'rgba(5,12,20,0.55)';
-      ctx.shadowBlur = 4;
-      oval(ctx, 0, 18, 15, 4.2, 'rgba(5,12,20,0.44)');
+      ctx.rotate(Math.atan2(player.dashDirY ?? dirY, player.dashDirX ?? dirX));
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 4; i++) {
+        const phase = (t * 5 + i * 0.27) % 1;
+        const x = -9 - phase * 26, y = (i - 1.5) * 10;
+        ctx.globalAlpha = 0.86 * Math.sin(phase * Math.PI);
+        ctx.beginPath();
+        ctx.moveTo(x,y);
+        ctx.lineTo(x - 19 - (i % 2) * 12,y);
+        paint(ctx,null,rim,2.8);
+        paint(ctx,null,TRIAL_STYLES[styleKey].shine,1);
+      }
       ctx.restore();
     }
-    drawTrialMotes(ctx, styleKey, rim, t, run);
     ctx.restore();
 
+    // Anchor the squash at the soles, with a separate bob for the head and hat.
+    const breath = Math.sin(t * 3.8);
+    const stretch = (spring - run * 0.5) * 0.14;
+    const sx = idle ? 1 - breath * 0.032 : 1 - stretch * 0.75;
+    const sy = idle ? 1 + breath * 0.042 : 1 + stretch;
+    const sway = Math.sin(t * 1.9) * 0.045;
+    const lean = dashing ? 0.28 : idle ? sway : Math.abs(dirX) * run * 0.15 + stride * 0.025;
+    const windX = Math.sin(t*4.7)*1.35 + Math.sin(t*7.1)*0.56 +
+      (dashing ? 16 : Math.abs(dirX)*run*10.5) + stride*1.7;
+    const windY = Math.cos(t*5.3)*1.45 + clamp(vy*0.045,-7,9) + run*2.4;
     ctx.save();
-    // Mirror only the figure. The world-space rings, shields and attack axes stay fixed.
-    if (stand) {
-      // Pivot at the boots. Apply signed lean in world space before mirroring.
-      if (speed < 18 && !dashing) {
-        const breath = Math.sin(t * 3.4);
-        const idleBob = -breath * 1.6;
-        const sway = Math.sin(t * 1.7) * 0.028;
-        ctx.translate(px, py + 18 + idleBob);
-        ctx.rotate(sway);
-        ctx.scale(1 - breath * 0.025, 1 + breath * 0.036);
-      } else {
-        const runHop = -Math.abs(Math.sin(t * 13.5)) * (dashing ? 4.2 : 3.2);
-        const lean = facingX * (dashing ? 0.16 : 0.075);
-        ctx.translate(px, py + 18 + runHop);
-        ctx.rotate(lean);
-      }
-      // Frost's raised hand and gaze point left in the source artwork.
-      ctx.scale(styleKey === 'hero_frost' ? -facingX : facingX, 1);
-      ctx.translate(0, -18);
-      const hitFlash = player.hitFlash > 0 || player.flash > 0;
-      if (invuln > 0 || hitFlash || feverActive) {
-        ctx.shadowColor = 'rgba(255,213,100,0.86)';
-        ctx.shadowBlur = hitFlash ? 8 : 5;
-      }
-      drawHeroStand(ctx, styleKey, stand, hitFlash ? 'flash' : null);
-    } else {
-      const powered = dashing || feverActive;
-      const cycle = t * 13.4;
-      const step = Math.sin(cycle) * run;
-      const breath = Math.sin(t*3.55) * (1 - 0.72*run);
-      const spring = (0.5 - 0.5*Math.cos(cycle*2)) * run;
-      const lean = dashing ? Math.max(0.38, Math.abs(lookX)) : clamp(Math.abs(vx)/195, 0, 1);
-      ctx.translate(px, py+19-breath*0.65-spring*2.65-(dashing ? 2 : 0));
-      ctx.scale(facingX,1);
-      ctx.rotate(lean*(dashing ? 0.214 : 0.101) + step*0.023);
-      ctx.scale(0.94,0.94);
-      const stretch = breath*0.016 + (spring-run*0.5)*0.052;
-      ctx.scale(1 - stretch*0.58, 1 + stretch);
-      ctx.translate(0,-33.5);
-      drawTrialFigure(ctx,styleKey,false,lookX*facingX,lookY*0.72,
-        step*2.87,powered,t,lean*(dashing ? 13 : 8.8),clamp(vy*0.041,-6,8)+run*1.8);
+    ctx.translate(px, py + 19 - spring * 3.4 - (dashing ? 2 : 0));
+    ctx.rotate(facingX * lean + (hitFlash ? -facingX * 0.14 : 0));
+    ctx.scale(facingX, 1);
+    ctx.scale(1.02, 1.02);
+    ctx.scale(sx, sy);
+    ctx.translate(0,-35.5);
+    if (hitFlash) {
+      ctx.shadowColor = 'rgba(255,220,120,0.85)';
+      ctx.shadowBlur = 7;
     }
+    drawTrialFigure(ctx,styleKey,false,lookX*facingX,lookY*0.72,
+      stride*3.6,dashing || feverActive,t,windX,windY,actionPulse,idle ? -breath*1.1 : -spring*0.65);
     ctx.restore();
 
     // Crystallize shards and wood armour follow separate orbits.
