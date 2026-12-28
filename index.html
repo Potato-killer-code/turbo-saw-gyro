@@ -1389,7 +1389,7 @@ SOFTWARE.
       </div>
       <div id="bossHud" class="hidden">
         <div class="hud-line">
-          <span id="bossNameText">森冠古树</span>
+          <span id="bossNameText">大树王</span>
           <span id="bossShieldText"></span>
         </div>
         <div class="meter"><div id="bossHpBar"></div></div>
@@ -1442,7 +1442,7 @@ SOFTWARE.
         <div class="arrival-band">
           <div id="bossArrivalTitle">首领降临</div>
           <div class="reliquary-divider" aria-hidden="true"><span class="reliquary-diamond"></span></div>
-          <div id="bossArrivalSub">森冠古树</div>
+          <div id="bossArrivalSub">大树王</div>
         </div>
       </div>
       <div id="eventBanner" class="hidden" role="status"><div id="eventBannerInner"></div></div>
@@ -1709,17 +1709,17 @@ SOFTWARE.
   const HEROES = {
     gale: {
       id: 'gale',
-      name: '青岚',
+      name: '疾风',
       element: 'anemo',
       iconKey: 'hero_gale',
       starterUnlocked: true,
-      tag: '疾风剑客',
+      tag: '剑客',
       signatureWeaponId: 'saw',
-      skill1Name: '疾风步',
-      skill2Name: '回风阵',
-      desc: '疾风剑客 · 冲刺留影回斩 · 自动大招【千风回响】',
-      burstName: '千风回响',
-      burstDesc: '风眼卷入魔物与星晶，扩散附着的元素',
+      skill1Name: '疾风闪',
+      skill2Name: '回风斩',
+      desc: '剑客 · 冲刺留影回斩 · 自动大招【旋风斩】',
+      burstName: '旋风斩',
+      burstDesc: '卷入魔物和星晶，扩散元素',
       startInner: [{ id: 'saw', level: 1 }],
       startOuter: [],
       bonusOuterSlot: 0,
@@ -1728,17 +1728,17 @@ SOFTWARE.
     },
     magma: {
       id: 'magma',
-      name: '磐石',
+      name: '铁拳',
       element: 'geo',
       iconKey: 'hero_magma',
       starterUnlocked: true,
-      tag: '岩甲力士',
+      tag: '猛士',
       signatureWeaponId: 'drill',
-      skill1Name: '铁布衫',
-      skill2Name: '崩山冲',
-      desc: '岩甲力士 · 冲刺重击凝甲 · 自动大招【陨星坠】',
-      burstName: '陨星坠',
-      burstDesc: '陨星震晕魔物，凝聚三层岩甲',
+      skill1Name: '重装冲',
+      skill2Name: '裂地拳',
+      desc: '猛士 · 冲刺重击凝甲 · 自动大招【震地锤】',
+      burstName: '震地锤',
+      burstDesc: '震晕魔物，获得三层岩甲',
       startInner: [{ id: 'drill', level: 1 }],
       startOuter: [],
       bonusOuterSlot: 0,
@@ -1747,17 +1747,17 @@ SOFTWARE.
     },
     astral: {
       id: 'astral',
-      name: '紫鸢',
+      name: '雷魔女',
       element: 'electro',
       iconKey: 'hero_astral',
       starterUnlocked: true,
-      tag: '星雷术士',
+      tag: '法师',
       signatureWeaponId: 'thunder',
-      skill1Name: '引雷符',
-      skill2Name: '雷环阵',
-      desc: '星雷术士 · 额外外环刀槽 · 自动大招【万雷引】',
-      burstName: '万雷引',
-      burstDesc: '引雷击碎弹幕，短时间内加快刀环转速',
+      skill1Name: '闪电步',
+      skill2Name: '雷电圈',
+      desc: '法师 · 额外外环刀槽 · 自动大招【落雷阵】',
+      burstName: '落雷阵',
+      burstDesc: '落雷清弹，刀环加速5秒',
       startInner: [{ id: 'thunder', level: 1 }],
       startOuter: [],
       bonusOuterSlot: 1,
@@ -1766,20 +1766,20 @@ SOFTWARE.
     },
     frost_maiden: {
       id: 'frost_maiden',
-      name: '霜见',
+      name: '雪兔',
       element: 'cryo',
       iconKey: 'hero_frost',
       starterUnlocked: false,
       unlockWave: 3,
       metaUnlockCost: 18,
       unlockHint: '通关第3章免费解锁 或 18星核解锁',
-      tag: '霜雪巫女',
+      tag: '冰法',
       signatureWeaponId: 'frost',
-      skill1Name: '踏雪',
-      skill2Name: '冰棘阵',
-      desc: '霜雪巫女 · 元素反应增伤 · 自动大招【极夜霜降】',
-      burstName: '极夜霜降',
-      burstDesc: '霜雪冻结魔物，击碎虚弱的目标',
+      skill1Name: '冰滑步',
+      skill2Name: '寒冰刺',
+      desc: '冰法 · 元素反应增伤 · 自动大招【暴风雪】',
+      burstName: '暴风雪',
+      burstDesc: '冻结魔物，击碎残血目标',
       startInner: [{ id: 'frost', level: 1 }],
       startOuter: [],
       bonusOuterSlot: 0,
@@ -2227,7 +2227,7 @@ SOFTWARE.
       eliteAt: 30,
       bossType: 'treant_boss',
       bossVariant: 'ancient_treant',
-      bossName: '森冠古树',
+      bossName: '大树王',
       bossHp: 3400,
       baseInnerSlots: 3,
       baseOuterSlots: 1,
@@ -2251,7 +2251,7 @@ SOFTWARE.
       eliteAt: 30,
       bossType: 'crystal_king',
       bossVariant: 'amber_behemoth',
-      bossName: '琥珀晶兽',
+      bossName: '巨岩兽',
       bossHp: 6200,
       unlockWeaponReward: 'vamp',
       baseInnerSlots: 3,
@@ -2276,7 +2276,7 @@ SOFTWARE.
       eliteAt: 32,
       bossType: 'treant_boss',
       bossVariant: 'swamp_treant',
-      bossName: '腐沼树王',
+      bossName: '毒沼树王',
       bossHp: 9800,
       unlockWeaponReward: 'boomerang',
       unlockHeroReward: 'frost_maiden',
@@ -2302,7 +2302,7 @@ SOFTWARE.
       eliteAt: 34,
       bossType: 'crystal_king',
       bossVariant: 'void_archon',
-      bossName: '幽影晶主',
+      bossName: '紫晶领主',
       bossHp: 14500,
       baseInnerSlots: 4,
       baseOuterSlots: 3,
@@ -2326,7 +2326,7 @@ SOFTWARE.
       eliteAt: 34,
       bossType: 'crystal_king',
       bossVariant: 'bloodmoon_colossus',
-      bossName: '血月魔像',
+      bossName: '血月魔王',
       bossHp: 21000,
       unlockWeaponReward: 'laser',
       baseInnerSlots: 4,
@@ -7134,7 +7134,7 @@ SOFTWARE.
 
   // ---------- 2. drawDecals ----------
   function drawDecals(ctx, vfxState, cam, viewW, viewH) {
-    if (!vfxState || !Array.isArray(vfxState.decals) || vfxState.decals.length === 0) return;
+    if (!vfxState || !Array.isArray(vfxState.decals) || vfxState.decals.length === 0) return resetTrialPaint(ctx);
     initArt();
 
     withWorldSpace(ctx, cam, viewW, viewH, function (cx, cy, vw, vh) {
@@ -7371,7 +7371,7 @@ SOFTWARE.
   }
 
   function drawGroundZones(ctx, g, time) {
-    if (!g) return;
+    if (!g) return resetTrialPaint(ctx);
     const t = safeNum(time, 0);
     if (g.firePools && g.firePools.length) {
       if (!SpriteCache.firePool) SpriteCache.firePool = buildFirePool();
@@ -7866,10 +7866,11 @@ SOFTWARE.
           progress, h.isHeavy || h.type === 'electro', t);
       }
     }
+    resetTrialPaint(ctx);
   }
 
   function drawBladeWave(ctx, wave, time) {
-    if (!wave || wave.life <= 0) return;
+    if (!wave || wave.life <= 0) return resetTrialPaint(ctx);
     const t = safeNum(time, 0);
     const scale = wave.r / 26;
     const color = wave.color || '#fde047', glow = wave.glow || '#f97316';
@@ -7903,11 +7904,12 @@ SOFTWARE.
       ctx.fillRect(x, y + Math.sin(i + t * 12), 2 + 8 * u, 1.4);
     }
     ctx.restore();
+    resetTrialPaint(ctx);
   }
 
   // ---------- 3. drawGate (Twin Multiplier Laser Portals) ----------
   function drawGate(ctx, gate, time) {
-    if (!gate) return;
+    if (!gate) return resetTrialPaint(ctx);
     const t = safeNum(time, performance.now() * 0.001);
     const gx = safeNum(gate.x, 0);
     const gy = safeNum(gate.y, 0);
@@ -8047,11 +8049,12 @@ SOFTWARE.
     }
 
     ctx.restore();
+    resetTrialPaint(ctx);
   }
 
   // ---------- 4. drawDrop (3D Wood Logs, Faceted Purple Gems, Luminous XP Orbs, Hearts) ----------
   function drawDrop(ctx, drop, time) {
-    if (!drop) return;
+    if (!drop) return resetTrialPaint(ctx);
     const t = safeNum(time, performance.now() * 0.001);
     const dx = safeNum(drop.x, 0);
     const dy = safeNum(drop.y, 0);
@@ -8212,11 +8215,12 @@ SOFTWARE.
     }
 
     ctx.restore();
+    resetTrialPaint(ctx);
   }
 
   // ---------- 5. drawProp (Oak, GoldTree, Crystal, Boomshroom, Chest) ----------
   function drawProp(ctx, prop, time) {
-    if (!prop) return;
+    if (!prop) return resetTrialPaint(ctx);
     initArt();
     const t = safeNum(time, performance.now() * 0.001);
     const px = safeNum(prop.x, 0);
@@ -8427,6 +8431,7 @@ SOFTWARE.
       roundRectPath(ctx, bx + 0.8, by + 0.8, (bw - 1.6) * hpRatio, 2.9, 1.5);
       ctx.fill();
     }
+    resetTrialPaint(ctx);
   }
 
   function drawFlameTongues(ctx, cx, cy, span, t) {
@@ -8475,11 +8480,11 @@ SOFTWARE.
     glint(ctx, 2, -9.5, 4.2 + Math.sin(t * 12), '#ffffff');
     ctx.restore();
     // Plump Q-version violet cloak body (two-tone cel shading)
-    const bodyCol = flash ? '#ffffff' : frozen ? '#7dd3fc' : '#6d28d9';
+    const bodyCol = frozen ? '#7dd3fc' : '#6d28d9';
     oval(ctx, 1, 2.5, 10.5, 9.5, bodyCol, '#1a1026', 2.2);
-    oval(ctx, -1, 0.5, 7.2, 5.8, flash ? '#ffffff' : frozen ? '#bae6fd' : '#8b5cf6');
+    oval(ctx, -1, 0.5, 7.2, 5.8, frozen ? '#bae6fd' : '#8b5cf6');
     // Oversized round cute sprite head (~50% height)
-    oval(ctx, 1.5, -4.5, 10.2, 8.8, flash ? '#ffffff' : frozen ? '#e0f2fe' : '#fef3c7', '#1a1026', 2.2);
+    oval(ctx, 1.5, -4.5, 10.2, 8.8, frozen ? '#e0f2fe' : '#fef3c7', '#1a1026', 2.2);
     // Floppy starry nightcap hat with golden bell tip
     ctx.beginPath();
     ctx.moveTo(-8.5, -6.5);
@@ -8487,7 +8492,11 @@ SOFTWARE.
     ctx.quadraticCurveTo(15, -11, 13.5, -5.5);
     ctx.quadraticCurveTo(3, -10.5, -8.5, -6.5);
     ctx.closePath();
-    paint(ctx, flash ? '#ffffff' : frozen ? '#38bdf8' : '#4c1d95', '#1a1026', 2.0);
+    paint(ctx, frozen ? '#38bdf8' : '#4c1d95', '#1a1026', 2.0);
+    if (flash) {
+      oval(ctx,1,5,8.51,6.31,'rgba(255,255,255,0.29)');
+      oval(ctx,1.5,-5,10.38,9.81,'rgba(255,255,255,0.36)','rgba(255,248,199,0.8)',1.21);
+    }
     // Starry gold hat trim & tip bell
     shape(ctx, [-9, -6.5, 2, -9.8, 12.5, -6], null, '#fde047', 2.2);
     oval(ctx, 13.5, -12.5, 3.1, 3.1, '#fde047', '#78350f', 1.4);
@@ -8524,188 +8533,304 @@ SOFTWARE.
     ctx.restore();
   }
 
+  // Bake painted parts once at four samples per unit. Only moving joints and
+  // effects use live geometry. Tint the isolated alpha, never the world canvas.
+  function monsterPart(w, h, draw, centerX = 0, centerY = 0) {
+    const frames = [];
+    return function (ctx, flash = false, frozen = false) {
+      const index = (flash ? 1 : 0) | (frozen ? 2 : 0);
+      if (!frames[index]) {
+        if (!frames[0]) {
+          frames[0] = makeOffscreen(w*2,h*2,function (c) {
+            c.translate(w-2*centerX,h-2*centerY);
+            c.scale(2,2);
+            c.lineJoin = c.lineCap = 'round';
+            draw(c);
+          });
+        }
+        if (index) {
+          frames[index] = makeOffscreen(w*2,h*2,function (c) {
+            c.drawImage(frames[0].canvas,0,0,w*2,h*2);
+            c.globalCompositeOperation = 'source-atop';
+            if (frozen) {
+              c.fillStyle = 'rgba(96,211,255,0.48)';
+              c.fillRect(0,0,w*2,h*2);
+            }
+            if (flash) {
+              c.fillStyle = 'rgba(255,255,255,0.36)';
+              c.fillRect(0,0,w*2,h*2);
+            }
+          });
+        }
+      }
+      blitCentered(ctx,frames[index],centerX,centerY,0.5);
+    };
+  }
+
+  const beastInk = '#190e26';
+  const ember = monsterPart(28,42,ctx => icoFlame(ctx,0,0,1,'#f3380c','#ff9a15','#fff37b'));
+
+  function drawEmber(ctx,x,y,size) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(size,size);
+    ember(ctx);
+    ctx.restore();
+  }
+
+  // 狂笑熔岩小鬼
+  const paintImp = monsterPart(36,34,ctx => {
+    const lava = trialShade(ctx,-8,11,'#703449','#372035','#210f2b');
+    oval(ctx,0,3,11,9.81,lava,beastInk,1.84);
+    for (let s = -1; s <= 1; s += 2) {
+      ctx.save();
+      ctx.scale(s,1);
+      trialCurve(ctx,'#392339',beastInk,1.51,6,-3,[11,-4,15,-7,13,-13],
+        [18,-8,16,0,9,2]);
+      trialCurve(ctx,null,'#ab5960',1.06,10,-2,[14,-4,14.4,-7.2]);
+      shape(ctx,[9,1,6,3,8,5,6,9],null,'#ff5c13',1.29);
+      shape(ctx,[1,2,8,-1,6,2.7,3,3.2],'#ff9325',beastInk,0.96);
+      shape(ctx,[2,2,6.8,0.42,5.7,2.3],'#fff997');
+      ctx.restore();
+    }
+    trialCurve(ctx,'#ff5624',beastInk,1.03,-7,3.8,[0,7.23,7,3.8],[2,14,-4,11,-7,3.8]);
+    shape(ctx,[-5.53,5.27,-2.3,6,-1.3,7.88,0,6.27,2.15,6,2.6,7.2,3.72,5.92,5.61,5.1,2.6,9,0,8.1,-1.89,9.03],'#ffff71');
+    shape(ctx,[-7,-3,-9,-8,-4,-6,-3,-11,0,-7,5,-11,5,-6,9,-7,6,-2,0,0],'#ff5112',beastInk,1.28);
+    shape(ctx,[-5,-4,-2,-3,0,-6,1,-3,5,-5,3,-2,0,-1],'#ffd339');
+  });
+
+  const paintBomb = monsterPart(28,32,ctx => {
+    roundRectPath(ctx,-4,-13,8,5,1.2);
+    paint(ctx,'#ffa52e',beastInk,1.48);
+    oval(ctx,0,0,10.65,10.38,trialShade(ctx,-10,11,'#97536b','#451e3b','#220f27'),beastInk,1.89);
+    trialCurve(ctx,null,'#ffc279',1.59,-8,-3,[-6,-8,-1,-8.5]);
+    shape(ctx,[-9,0,-4,1,-2,-3,2,-1,5,-5,8,-4,4,0,6,3,1,2,-1,6,-4,3],'#ff5415');
+    shape(ctx,[-8,0,-3,2,0,-1,2,0,5,-3],null,'#ffeb52',1.47);
+    shape(ctx,[1,0,0,4,-3,8],null,'#ff9c16',1.4);
+    trialHalo(ctx,0,1,8,'#ff6913',0.5);
+    glint(ctx,-1,1,2.71,'#fff7b5');
+  });
+
+  // 幽影符文弩手
+  const paintRanger = monsterPart(42,44,ctx => {
+    const cloth = trialShade(ctx,-16,14,'#378475','#123938','#081329');
+    shape(ctx,[-13,5,-17,-7,-10,-10,-6,4],'#76412e',beastInk,1.5);
+    for (let i = 0; i < 3; i++) {
+      const x = -15+i*2.54;
+      shape(ctx,[x,-6,x-3,-14-i],null,'#ffc561',1.08);
+      shape(ctx,[x-2,-10-i,x-4.6,-15-i,x-1,-14-i],'#44ffb4',beastInk,0.65);
+    }
+    trialCurve(ctx,cloth,beastInk,1.78,-8,-3,[-9,5,-11,9,-15,13],[-9,11],[-8,15],[-4,12],
+      [0,17],[4,12],[10,14],[9,10],[14,11],[9,5,8,-3]);
+    shape(ctx,[-11,10,-6,8,-2,11,0,8,4,10,9,7],null,'#49ffbb',1.18);
+    shape(ctx,[-8,2,-4,7,-7,6,-9,9],null,'#a0ffcc',0.78);
+    trialCurve(ctx,cloth,beastInk,1.93,-12,2,[-12,-7,-9,-13,1,-18],[7,-16,13,-8,12,1],
+      [6,7,0,7,-12,2]);
+    trialCurve(ctx,'#070e20','#42a992',1.29,-9.8,0,[-8,-7,0,-11],[9,-8,10,0],[5,6,-6,5,-9.8,0]);
+    shape(ctx,[-5,-12,0,-16,4,-13,0,-14],'#7ad6a1');
+    shape(ctx,[0,-14,2,-11,0,-8.6,-2,-11],'#60ffb8','#092738',0.85);
+    for (let s = -1; s <= 1; s += 2) {
+      trialHalo(ctx,s*4.7,-2,5,'#09ffa2',0.54);
+      shape(ctx,[s*1.34,-1.67,s*8,-4.81,s*6.11,-0.74,s*3,0],'#39ffac');
+      shape(ctx,[s*2.44,-1.63,s*6.72,-3.5,s*5.5,-1.38],'#e1ffde');
+    }
+    shape(ctx,[-10,2,-3,5.6,10,1,7,5,-2,8],'#288979',beastInk,1.05);
+    oval(ctx,-3,5,1.8,1.8,'#41ffc1','#ffc04a',0.93);
+  });
+
+  const paintCrossbow = monsterPart(32,30,ctx => {
+    shape(ctx,[-7,-2,7,-2,10,0,7,2,-7,2],'#aa642c',beastInk,1.4);
+    for (let s = -1; s <= 1; s += 2) {
+      shape(ctx,[1,0,5,s*5,3,s*10,-1,s*12,1,s*6,-3,s*2],'#b77032',beastInk,1.34);
+      shape(ctx,[1,s,3,s*5,1,s*10],null,'#ffde7c',1.05);
+      shape(ctx,[-6,s*2,-3,s*2],null,'#62eabd',1.09);
+    }
+    oval(ctx,1,0,2.86,2.86,'#184443','#ffc965',1.23);
+    shape(ctx,[-1,0,1,-2,3,0,1,2],'#51ffb2');
+    shape(ctx,[6,-3,13,0,6,3,7,0],'#4dfebc',beastInk,1.02);
+  });
+
+  // 虚空魔眼术士
+  const paintSeer = monsterPart(36,44,ctx => {
+    const veil = trialShade(ctx,-18,15,'#9155dc','#452587','#190f3c');
+    trialCurve(ctx,veil,beastInk,1.78,-8,-1,[-8,6,-14,8,-15,14],[-7,11],[0,16],[6,11],
+      [15,14],[12,6,8,-1]);
+    shape(ctx,[-13,12,-6,9,0,13,6,9,13,12],null,'#f9bd5a',1.37);
+    for (let s = -1; s <= 1; s += 2) {
+      glint(ctx,s*8.15,6.7,2.5,'#ffe990');
+      glint(ctx,s*4.53,9.14,1.19,'#faf3ff');
+    }
+    trialCurve(ctx,veil,beastInk,1.89,-12,1,[-13,-6,-9,-15,0,-19],[9,-16,14,-7,12,1],
+      [5,5,0,8],[-6,5,-12,1]);
+    trialCurve(ctx,'#130b26','#db9b47',1.3,-10.54,-1,[-8,-9,0,-13.4],[8,-9,10.54,-1],[0,10,-10.54,-1]);
+    trialHalo(ctx,0,-3.2,12,'#ff7515',0.64);
+    trialCurve(ctx,'#ffb31f','#ffec83',1.13,-9,-3,[0,-14,9,-3],[0,8,-9,-3]);
+    oval(ctx,0,-3,5.38,5.8,'#ffec61','#cc500e',1.1);
+    glint(ctx,0,-14.1,2.63,'#fff4b5');
+  });
+
+  const paintBook = monsterPart(20,16,ctx => {
+    shape(ctx,[-8,-4,0,-1,8,-4,7,4,0,6,-7,4],'#b2386d',beastInk,1.24);
+    for (let s = -1; s <= 1; s += 2) {
+      trialCurve(ctx,'#ffe4aa','#9c5c42',0.84,0,-1,[s*3,-4,s*7,-4],[s*6,2],[s*3,2,0,4]);
+      shape(ctx,[s*2,0,s*5,-1.38],null,'#b85c48',0.81);
+    }
+    glint(ctx,0,-2,3,'#fffde6');
+  });
+
+  const paintTablet = monsterPart(10,14,ctx => {
+    shape(ctx,[-3,-4,1,-5,3,-3,3,4,-2,5,-3,2],'#442478','#140b23',1.4);
+    shape(ctx,[-2,-3,1,-4,2,-3],null,'#ffc866',0.92);
+    shape(ctx,[1,-2,-1,0,1,1,-1,3],null,'#ecadff',1.25);
+  });
+  const barrierHex = [0,-24,19,-11,19,11,0,22,-19,11,-19,-11];
+
+  function drawTablets(ctx,t,front,flash,frozen) {
+    for (let i = 0; i < 3; i++) {
+      const a = t*1.82+i*TAU/3, depth = Math.sin(a);
+      if ((depth > 0) !== front) continue;
+      ctx.save();
+      ctx.translate(Math.cos(a)*17,depth*11-1);
+      ctx.rotate(0.36*Math.cos(a));
+      ctx.scale(1+depth*0.14,1+depth*0.14);
+      paintTablet(ctx,flash,frozen);
+      ctx.restore();
+    }
+  }
+
+  // 炎角图腾祭司
+  const paintPriest = monsterPart(38,48,ctx => {
+    const bone = trialShade(ctx,-15,5,'#fffad5','#f3cf94','#ac6249');
+    const red = trialShade(ctx,-2,16,'#ff852c','#d62930','#63102d');
+    shape(ctx,[-8,-3,8,-3,13,12,0,16,-13,12],red,beastInk,1.75);
+    shape(ctx,[-11,10,0,14,11,10],null,'#ffc651',1.49);
+    for (let s = -1; s <= 1; s += 2) {
+      ctx.save();
+      ctx.scale(s,1);
+      for (let i = 0; i < 3; i++) {
+        ctx.save();
+        ctx.translate(9-i*3.5,-2+i*2.07);
+        ctx.rotate(-0.45+0.22*i);
+        trialCurve(ctx,red,beastInk,1.08,-2,0,[-5,6,0,11],[5,5,2,0]);
+        shape(ctx,[-2,5,0,8,2,5],null,'#ffd456',1.26);
+        ctx.restore();
+      }
+      trialCurve(ctx,'#61283a',beastInk,1.66,5,-10,[11,-12,14,-16,13,-22],
+        [20,-14,14,-6,8,-5]);
+      trialCurve(ctx,null,'#ff8624',1.63,9,-9,[15,-12,14.6,-17]);
+      shape(ctx,[9,-13,13,-9],null,'#ffe18d',1.31);
+      ctx.restore();
+    }
+    shape(ctx,[-11,-9,-6,-14,0,-12,6,-14,11,-9,9,-1,5,0,3,5,-3,5,-5,0,-9,-1],bone,beastInk,1.62);
+    shape(ctx,[-2,-9,0,-15,1,-10,4,-11,0,-5,-4,-11],'#e24921');
+    for (let s = -1; s <= 1; s += 2) {
+      shape(ctx,[s*1.4,-5,s*8.86,-8.2,s*7.38,-2.21,s*3.5,-1.32],beastInk);
+      oval(ctx,s*5.5,-4.49,1.84,1.79,s < 0 ? '#35ffef' : '#ffb119');
+      glint(ctx,s*5.5,-4.49,1.47,'#fffacc');
+      shape(ctx,[s*8,-1,s*4,0,s*3,3],null,'#ce3515',0.95);
+    }
+    shape(ctx,[0,-3,-1.6,0.4,1.6,0.4],beastInk);
+    shape(ctx,[-1,2,-1,5,1,5,1,2],null,beastInk,0.82);
+    oval(ctx,0,8.2,2.25,2.25,'#49fdf0','#ffd65c',1.4);
+  });
+
+  const paintTotem = monsterPart(14,32,ctx => {
+    shape(ctx,[-2,13,-3,-5,3,-5,2,13,0,15],'#823229',beastInk,1.42);
+    shape(ctx,[0,-4,0,11],null,'#ff7321',1.38);
+    oval(ctx,0,-8,5.23,5.23,'#70172a',beastInk,2.48);
+    oval(ctx,0,-8,5.23,5.23,null,'#ffbf37',1.54);
+    shape(ctx,[-4,-4,0,-2,4,-4,3,2,0,5,-3,2],'#a53d26',beastInk,1.22);
+    shape(ctx,[-3,-1,0,1,3,-1],null,'#ffea63',1.06);
+    shape(ctx,[-2,8,2,8],null,'#ffdc61',1.44);
+  });
+
   function drawTrialEnemy(ctx, enemy, t, r, facing, flash, frozen) {
     const { type } = enemy;
-    const ink = '#1a1026';
-    const frost = flash ? '#fff' : frozen ? '#a3eeff' : null;
-    const floatY = Math.sin(t * 4.2) * 2;
-    const atk = clamp(safeNum(enemy.attackAnim, 0), 0, 1);
-    const atkWave = Math.sin(atk * Math.PI);
+    const atk = Math.sin(clamp(safeNum(enemy.attackAnim,0),0,1)*Math.PI);
+    if (frozen) t = 0;
+    const bob = Math.sin(t*4.2)*1.7;
     ctx.save();
-    ctx.scale(r / 16, r / 16);
+    ctx.scale(r/16,r/16);
     ctx.lineCap = ctx.lineJoin = 'round';
     if (type === 'bomber') {
-      // 熔火球怪 — round obsidian-magma bomb creature with glowing lit fuse & panicked glossy eyes
-      const charge = clamp(safeNum(enemy.detonateProgress, 0), 0, 1);
-      const pulse = 1 + charge * 0.28 + atkWave * 0.16 + Math.sin(t * (charge ? 24 : 8)) * (0.04 + charge * 0.05);
-      ctx.scale(facing * pulse, pulse);
-      backlight(ctx, 21, charge > 0.4 || atkWave > 0.2 ? '#ff381c' : '#fb923c', 0.78);
-      // Tiny stubby running feet
-      const step = frozen ? 0 : Math.sin(t * 14) * 2.2;
-      oval(ctx, -5.5 + step, 11.2, 3.2, 2.3, '#451a03', ink, 1.6);
-      oval(ctx, 5.5 - step, 11.2, 3.2, 2.3, '#451a03', ink, 1.6);
-      // Round obsidian-magma bomb body (two-tone cel shading)
-      oval(ctx, 0, 1, 12.6, 11.8, frost || (charge > 0.55 ? '#b91c1c' : '#2b2436'), ink, 2.2);
-      oval(ctx, -2.5, -2.5, 8.6, 7.6, frost || (charge > 0.55 ? '#ef4444' : '#433852'));
-      // Glowing molten belly cracks pulsing brighter while arming
-      shape(ctx, [-6, 5, -2, 8, 3, 5.5, 7, 8], null, charge > 0.2 || atkWave > 0.2 ? '#fef08a' : '#fb923c', 1.8);
-      shape(ctx, [-3, 7, -1, 10], null, '#f97316', 1.4);
-      // Brass fuse cap & sizzling curved fuse rope on top
-      roundRectPath(ctx, -4.5, -13.2, 9, 4.5, 2);
-      paint(ctx, '#f59e0b', ink, 1.7);
-      ctx.beginPath();
-      ctx.moveTo(0, -13.2);
-      ctx.quadraticCurveTo(3, -18.5, 9, -17.5);
-      paint(ctx, null, '#d6b485', 2.4);
-      // Sizzling spark burst at fuse tip
-      const sparkR = 3.8 + charge * 4.5 + atkWave * 3.0 + Math.sin(t * 28) * 1.4;
-      icoFlame(ctx, 9.5, -18, 0.36 + charge * 0.22 + atkWave * 0.14, '#ef4444', '#fb923c', '#fef08a');
-      glint(ctx, 9.5, -18, sparkR, '#ffffff');
-      // Panicked big glossy eyes with dual highlights
-      for (const ex of [-4.2, 4.2]) {
-        oval(ctx, ex, -1.2, 3.6, 4.0, '#ffffff', ink, 1.5);
-        oval(ctx, ex + 0.4, -0.8, 1.5, 1.8, '#1a1026');
-        oval(ctx, ex + 1.0, -1.7, 0.85, 0.85, '#ffffff');
-        oval(ctx, ex - 0.5, 0.2, 0.48, 0.48, '#fde047');
+      const charge = clamp(safeNum(enemy.detonateProgress,0),0,1);
+      const pulse = 1+charge*0.16+atk*0.1+Math.sin(t*(charge ? 24 : 8))*(0.03+charge*0.04);
+      ctx.scale(facing*pulse,pulse);
+      const step = Math.sin(t*14)*2.24;
+      const by = -15.8-Math.abs(step)*0.65-atk*2.1;
+      for (let s = -1; s <= 1; s += 2) {
+        oval(ctx,s*(5.5+step),12+s*step*0.5,3.43,2.4,'#572437',beastInk,1.48);
+        oval(ctx,s*10,by+9,2.49,5.46,'#5a2439',beastInk,1.48);
       }
-      // Flustered wavy mouth
-      ctx.beginPath();
-      ctx.moveTo(-2.6, 4.5);
-      ctx.quadraticCurveTo(0, charge > 0.2 ? 2.5 : 6.2, 2.6, 4.5);
-      paint(ctx, '#7f1d1d', ink, 1.3);
-    } else if (type === 'archer') {
-      // 森灵弓手 — cute Q-version forest sprite archer with leaf hood & wooden bow
-      const aiming = enemy.aimTelegraph > 0;
-      const angle = aiming ? safeNum(enemy.aimAngle, 0) : facing < 0 ? Math.PI : 0;
-      const bob = frozen ? 0 : Math.sin(t * 7.5) * 1.5;
       ctx.save();
-      ctx.scale(Math.cos(angle) < 0 ? -1 : 1, 1);
-      ctx.translate(-atkWave * 2.2, bob);
-      // Leaf tunic & boots
-      oval(ctx, -3.5, 11.5, 2.8, 2.1, '#451a03', ink, 1.5);
-      oval(ctx, 3.5, 11.5, 2.8, 2.1, '#451a03', ink, 1.5);
-      shape(ctx, [-8.5, 10.5, -6.5, 0, 6.5, 0, 8.5, 10.5, 0, 12.2], frost || '#15803d', ink, 2.1);
-      shape(ctx, [-7.5, 9.2, 0, 10.8, 7.5, 9.2], null, '#bef264', 1.7);
-      // Big Q-version sprite head
-      oval(ctx, 0.5, -3.8, 9.2, 8.2, frost || '#fde68a', ink, 2.1);
-      // Pointed leaf hood with tiny side leaf ears
-      shape(ctx, [-10.5, -1, -9.5, -10.5, -3, -17.5, 5.5, -13.5, 10.5, -4, 3, -8.5, -4.5, -8], frost || '#22c55e', ink, 2.0);
-      shape(ctx, [-7, -9.5, -2.5, -15, 2, -10.5], '#86efac');
-      shape(ctx, [-9, -6, -14.5, -9, -10, -2.5], '#4ade80', ink, 1.4);
-      // Big glossy emerald-dark eyes with dual highlights
-      for (const ex of [-2.4, 3.8]) {
-        oval(ctx, ex, -3.2, 2.5, 3.0, '#0f291e');
-        oval(ctx, ex + 0.5, -4.3, 1.0, 1.0, '#ffffff');
-        oval(ctx, ex - 0.6, -2.0, 0.55, 0.55, '#86efac');
-      }
-      oval(ctx, -5.2, -0.4, 1.8, 1.0, 'rgba(251, 146, 60, 0.52)');
-      oval(ctx, 6.6, -0.4, 1.8, 1.0, 'rgba(251, 146, 60, 0.52)');
+      ctx.translate(0,by);
+      paintBomb(ctx,flash,frozen);
+      if (charge > 0) oval(ctx,0,0,10,10,'rgba(255,53,12,0.32)','#ffa014',1.3);
+      ctx.beginPath();
+      ctx.moveTo(0,-13);
+      ctx.quadraticCurveTo(2,-18,8,-16);
+      paint(ctx,null,'#ffcd86',2);
+      drawEmber(ctx,8,-16,0.32+charge*0.22+atk*0.14);
+      glint(ctx,8,-16,3.85+charge*4.5+atk*3+Math.sin(t*28)*1.4,'#fff6bd');
       ctx.restore();
-      // Wooden recurve bow + emerald arrow aimed at target (recoil/draw driven by attackAnim)
-      ctx.rotate(angle);
-      ctx.translate(-atkWave * 2.8, 0);
-      ctx.beginPath();
-      ctx.arc(8, 0, 10.5, -1.05, 1.05);
-      paint(ctx, null, '#78350f', 3.4);
-      ctx.beginPath();
-      ctx.arc(8, 0, 10.5, -1.05, 1.05);
-      paint(ctx, null, '#d97706', 1.6);
-      const stringPull = aiming ? 6.5 : 12.2 - atkWave * 5.2;
-      shape(ctx, [13.2, -9.2, stringPull, 0, 13.2, 9.2], null, '#e2e8f0', 1.2);
-      // Emerald feather arrow
-      shape(ctx, [stringPull + 0.5, 0, 22.5 - atkWave * 3.5, 0], null, '#d6b485', 1.8);
-      shape(ctx, [20 - atkWave * 3.5, -3, 25.5 - atkWave * 3.5, 0, 20 - atkWave * 3.5, 3], '#34d399', '#064e3b', 1.2);
-      if (aiming || atkWave > 0.2) {
-        glint(ctx, 24.5 - atkWave * 2.5, 0, 5.2 + atkWave * 3.5 + Math.sin(t * 22) * 1.8, '#a7f3d0');
-      }
-    } else if (type === 'mage') {
-      // 紫晶蘑菇法师 — cute-menacing purple crystal-cap mushroom wizard with rune staff
-      ctx.translate(0, floatY * 0.7 - atkWave * 2.6);
-      // Plump pale mushroom stem body with tiny wizard sash
-      oval(ctx, -4, 11.2, 3.0, 2.0, '#4c1d95', ink, 1.5);
-      oval(ctx, 4, 11.2, 3.0, 2.0, '#4c1d95', ink, 1.5);
-      oval(ctx, 0, 3.8, 8.8, 8.2, frost || '#ede9fe', ink, 2.1);
-      oval(ctx, -1.5, 2.8, 5.8, 5.4, frost || '#ffffff');
-      // Wizard belt sash
-      shape(ctx, [-8.2, 6.2, 0, 7.6, 8.2, 6.2, 8.2, 8.6, 0, 9.8, -8.2, 8.6], '#4c1d95', ink, 1.5);
-      oval(ctx, 0, 7.8, 2.4, 2.4, '#38bdf8', '#e0f2fe', 1.1);
-      // Big cute-menacing glossy violet eyes under cap shadow
-      for (const ex of [-3.4, 3.4]) {
-        oval(ctx, ex, 1.5, 2.4, 2.9, '#1e1b4b');
-        oval(ctx, ex + 0.5, 0.5, 0.95, 1.0, '#ffffff');
-        oval(ctx, ex - 0.5, 2.6, 0.55, 0.55, '#e879f9');
-      }
-      // Giant flared purple crystal mushroom cap (two-tone cel shading)
-      ctx.beginPath();
-      ctx.moveTo(-15.5, -1.5);
-      ctx.quadraticCurveTo(-15, -17, 0, -18.5);
-      ctx.quadraticCurveTo(15, -17, 15.5, -1.5);
-      ctx.quadraticCurveTo(0, 2.5, -15.5, -1.5);
-      ctx.closePath();
-      paint(ctx, frost || '#6d28d9', ink, 2.3);
-      // Cel lit upper dome
-      oval(ctx, -3, -9.5, 10.2, 6.2, frost || '#9333ea');
-      // Glowing amethyst crystal cap spots & top shard
-      oval(ctx, -7.5, -7.5, 3.0, 2.2, '#e879f9', '#3b0764', 1.1);
-      oval(ctx, 6.8, -6.2, 2.6, 1.9, '#67e8f9', '#0c4a6e', 1.1);
-      oval(ctx, 0.5, -12.8, 2.4, 1.8, '#f5d0fe');
-      shape(ctx, [-2.5, -16.8, 0, -23.5, 2.8, -16.8], '#d8b4fe', ink, 1.5);
-      // Tiny crystal rune staff on side (raises & flares on attackAnim)
+      paintImp(ctx,flash,frozen);
+    } else if (type === 'archer') {
+      const aiming = enemy.aimTelegraph > 0;
+      const angle = aiming ? safeNum(enemy.aimAngle,0) : facing < 0 ? Math.PI : 0;
       ctx.save();
-      ctx.translate(12.5, 1 - atkWave * 5.2);
-      ctx.rotate(0.18 - atkWave * 0.48 + Math.sin(t * 4) * 0.08);
-      shape(ctx, [0, 10, 0, -12], null, '#4c1d95', 3.4);
-      shape(ctx, [0, 10, 0, -12], null, '#c4b5fd', 1.5);
-      icoGem(ctx, 0, -14.5, 3.6, 5.2, '#ffffff', '#e879f9', '#6b21a8', ink);
-      if (atkWave > 0.08) {
-        oval(ctx, 0, -14.5, 9 * atkWave + 2, 9 * atkWave + 2, rgba('#e879f9', 0.36 * atkWave));
-        glint(ctx, 0, -14.5, 5 + 7 * atkWave, '#ffffff');
-      }
+      ctx.scale(Math.cos(angle) < 0 ? -1 : 1,1);
+      ctx.translate(-atk*2.2,bob);
+      paintRanger(ctx,flash,frozen);
+      ctx.restore();
+      // The bow follows world aim, even when the hood is mirrored.
+      ctx.rotate(angle);
+      ctx.translate(aiming ? 15.8-atk*1.8 : 13-atk*2.8,aiming ? 0 : Math.cos(angle)*4);
+      ctx.beginPath();
+      ctx.moveTo(-1,-11);
+      ctx.lineTo(aiming ? -8 : -6-atk*2,0);
+      ctx.lineTo(-1,11);
+      paint(ctx,null,'#93ffd0',1.04);
+      paintCrossbow(ctx,flash,frozen);
+      if (aiming || atk > 0.2) glint(ctx,12,0,5.2+atk*3.5+Math.sin(t*22)*1.8,'#a7f3d0');
+    } else if (type === 'mage') {
+      ctx.translate(0,bob-atk*2.6);
+      drawTablets(ctx,t,false,flash,frozen);
+      paintSeer(ctx,flash,frozen);
+      ctx.save();
+      ctx.translate(Math.sin(t*2)*0.95,-3);
+      ctx.rotate(t*1.54);
+      drawVectorStar(ctx,0,0,4.5,2.42,6);
+      paint(ctx,beastInk);
+      oval(ctx,0,0,1.37,1.37,'#ff9b12');
+      ctx.restore();
+      oval(ctx,-2.41,-5.64,1.12,1.12,'#fff');
+      drawTablets(ctx,t,true,flash,frozen);
+      ctx.save();
+      ctx.translate(facing*7.6,10+Math.sin(t*5.4)*1.2-atk*3.4);
+      ctx.rotate(0.14*Math.sin(t*3));
+      paintBook(ctx,flash,frozen);
+      if (atk > 0.08) glint(ctx,0,-4,2+atk*4,'#ffdaff');
       ctx.restore();
       if (enemy.barrierHp > 0) {
-        const shield = [0, -24, 19, -11, 19, 11, 0, 22, -19, 11, -19, -11];
-        shape(ctx, shield, 'rgba(192, 132, 252, 0.16)', '#7e22ce', 3.2);
-        shape(ctx, shield, 'rgba(243, 232, 255, 0.08)', '#e879f9', 1.5);
-        glint(ctx, 18, -11, 4 + floatY, '#fff');
+        shape(ctx,barrierHex,'rgba(192,132,252,0.16)','#7e22ce',3.2);
+        shape(ctx,barrierHex,'rgba(243,232,255,0.08)','#e879f9',1.5);
+        glint(ctx,18,-11,4+bob,'#fff');
       }
     } else {
-      // 荒原枭面萨满 — tribal owl-mask fantasy shaman with bone rattle & amber aura
-      const breath = Math.sin(t * 5.2) * 0.05;
-      ctx.scale(facing * (1 + breath + atkWave * 0.08), 1 - breath - atkWave * 0.06);
-      // Subtle pulsing amber ritual aura underneath
+      const breath = Math.sin(t*5.2)*0.046;
+      ctx.scale(facing*(1+breath+atk*0.08),1-breath-atk*0.06);
       ctx.save();
-      ctx.translate(0, 13);
-      ctx.scale(1, 0.45);
-      oval(ctx, 0, 0, 17 + atkWave * 5, 17 + atkWave * 5, 'rgba(245, 158, 11, 0.14)', '#f59e0b', 2.2);
-      oval(ctx, 0, 0, 12.5, 12.5, null, '#fde047', 1.1);
+      ctx.translate(0,13);
+      ctx.scale(1,0.45);
+      oval(ctx,0,0,17+atk*5,17+atk*5,'rgba(245,158,11,0.14)','#f59e0b',2.2);
+      oval(ctx,0,0,12.5,12.5,null,'#fde047',1.1);
       ctx.restore();
-      // Layered ochre feather mantle robe
-      shape(ctx, [-11.5, 11.5, -9, -1, 9, -1, 11.5, 11.5, 0, 13.5], frost || '#92400e', ink, 2.2);
-      shape(ctx, [-12, 2, -6, 6, 0, 2, 6, 6, 12, 2, 9, -3, -9, -3], frost || '#d97706', ink, 1.7);
-      // Carved ivory owl mask (large Q-head)
-      oval(ctx, 0, -6.5, 10.6, 9.2, frost || '#fef3c7', ink, 2.2);
-      // Swept owl ear-tuft feathers
-      for (const side of [-1, 1]) {
-        shape(ctx, [side * 5, -13.5, side * 12.5, -20.5, side * 12, -11.5, side * 7.5, -10.5], side > 0 ? '#f59e0b' : '#b45309', ink, 1.6);
-      }
-      // Wooden mask cheek bands & big amber owl eyes
-      for (const side of [-1, 1]) {
-        oval(ctx, side * 4.5, -6.5, 3.8, 3.8, '#451a03', '#b45309', 1.3);
-        oval(ctx, side * 4.5, -6.5, 2.2, 2.4, '#fde047');
-        oval(ctx, side * 4.9, -6.5, 1.0, 1.2, '#1a1026');
-        oval(ctx, side * 5.3, -7.3, 0.65, 0.65, '#ffffff');
-      }
-      // Sharp owl beak
-      shape(ctx, [-2.4, -4.5, 2.4, -4.5, 0, -0.5], '#f59e0b', ink, 1.4);
-      // Tribal bone rattle wand waving beside body (vigorous shake during attackAnim)
-      ctx.save();
-      ctx.translate(12.2, 1.5 - atkWave * 3.8);
-      ctx.rotate(0.32 + Math.sin(t * (atkWave > 0.1 ? 36 : 9)) * (0.24 + atkWave * 0.45));
-      shape(ctx, [0, 10, 0, -8], null, '#e7e5e4', 3.0);
-      oval(ctx, 0, -10.5, 4.6, 4.2, '#fef08a', ink, 1.7);
-      oval(ctx, -1.3, -11.5, 1.2, 1.2, '#ffffff');
-      glint(ctx, 0, -10.5, 4.0 + atkWave * 5.2 + Math.sin(t * 14), '#fef08a');
-      ctx.restore();
+      paintPriest(ctx,flash,frozen);
+      ctx.translate(15.25,1+bob-atk*5.2);
+      ctx.rotate(0.13+Math.sin(t*(atk > 0.1 ? 36 : 7))*(0.09+atk*0.23));
+      paintTotem(ctx,flash,frozen);
+      drawEmber(ctx,0,-10,0.49+0.063*Math.sin(t*16)+atk*0.14);
+      glint(ctx,0,-8,3.5+atk*5+Math.sin(t*14),'#fff5a5');
     }
     ctx.restore();
   }
@@ -8723,7 +8848,7 @@ SOFTWARE.
   };
 
   function drawEnemyProjectiles(ctx, projectiles, time) {
-    if (!Array.isArray(projectiles)) return;
+    if (!Array.isArray(projectiles)) return resetTrialPaint(ctx);
     const t = safeNum(time, 0);
     const ink = '#240f30';
 
@@ -8929,8 +9054,463 @@ SOFTWARE.
     else icoBolt(ctx, x, y, 0.39, tint, '#fff', '#f1ceff');
   }
 
+  // 尖牙果冻怪
+  const paintJelly = monsterPart(34,30,ctx => {
+    const gel = trialShade(ctx,-12,12,'#acff52ee','#24e979ee','#047962f5');
+    trialCurve(ctx,gel,'#053a38',1.83,-13.8,5,[-13,-5,-9,-12,0,-12],
+      [9,-12,12,-5,13.8,5],[15,11,8,13,4,11.5],[1,13,-3,13,-6,11.4],[-11,13,-15,10,-13.8,5]);
+    oval(ctx,0,1,10.9,9.54,'#3ef95d99','#beff715c',1.1);
+    oval(ctx,-1,1,7.74,7.8,trialShade(ctx,-7,9,'#fdff84','#b1ff27','#35db52'));
+    trialCurve(ctx,null,'#e1ffb3',1.5,-10,-4,[-8,-10,0,-10.13]);
+    oval(ctx,3,-9.53,1.43,0.81,'#fcffe0');
+    trialCurve(ctx,null,'#88ffbc',1.14,-11,7,[-9,10,-6,9.24]);
+    trialCurve(ctx,'#290d30','#08604c',0.95,-8,2.28,[-1,5,8.9,1.37],[5,12,-4,11,-8,2.28]);
+    shape(ctx,[-6.97,3.23,-4,4,-4.3,6.32,-2,4.39,1.87,4,1.35,6.48,4.03,3.7,7.6,2.61,5.1,6.89,4.31,4.3,0,4.75,-4,4.78],'#ffffde');
+    shape(ctx,[-3.6,7.14,-1.48,5.98,0.09,8.03,2.36,6,3.9,7.14,0,8.52],'#fff3ba');
+    for (let s = -1; s <= 1; s += 2) {
+      ctx.save();
+      ctx.translate(s*5.3,-1.37);
+      ctx.rotate(-s*0.31);
+      oval(ctx,0,0,3,3.53,'#282139');
+      oval(ctx,0,0.34,1.81,2.46,'#ffab0c');
+      oval(ctx,0,0.92,1.16,1.57,'#ffef58');
+      oval(ctx,-0.68,-0.7,0.71,0.81,'#fff');
+      shape(ctx,[-s*2.4,-1.5,s*3.2,-3.45],null,'#212137',1.14);
+      ctx.restore();
+    }
+  });
+
+  const paintFeelers = monsterPart(10,10,ctx => {
+    trialHalo(ctx,0,0,5,'#aaff1a',0.81);
+    oval(ctx,0,0,2.61,2.61,'#aaff34','#0c6546',1.14);
+    oval(ctx,-0.65,-0.83,1.12,1.06,'#fffbc2');
+  });
+
+  function drawJelly(ctx,t,flash,frozen) {
+    for (let s = -1; s <= 1; s += 2) {
+      const dx = s*8.45+Math.sin(t*8+s)*1.52, dy = -15.14+Math.cos(t*9+s)*1.61;
+      ctx.beginPath();
+      ctx.moveTo(s*4,-9);
+      ctx.quadraticCurveTo(s*5,-13,dx,dy);
+      paint(ctx,null,'#094835',2.8);
+      paint(ctx,null,'#7cf748',1.19);
+      ctx.save();
+      ctx.translate(dx,dy);
+      paintFeelers(ctx,flash,frozen);
+      ctx.restore();
+    }
+    paintJelly(ctx,flash,frozen);
+    for (let i = 0; i < 3; i++) {
+      const x = (i === 0 ? -10 : i === 1 ? 10 : 0)+Math.sin(t*3.1+i)*0.69;
+      const y = (i === 2 ? -6 : 2)+Math.cos(t*3+i*2)*1.54;
+      const r = i === 0 ? 1.51 : 1.03;
+      oval(ctx,x,y,r,r,'#caffa760','#edffe8c9',0.52);
+      oval(ctx,x-0.35,y-0.48,0.47,0.37,'#fff');
+    }
+  }
+
+  // 晶甲巨钳虫
+  const paintShell = monsterPart(36,40,ctx => {
+    const shell = trialShade(ctx,-12,12,'#8f73dc','#422d78','#140f31');
+    for (let i = -1; i <= 1; i++) {
+      ctx.save();
+      ctx.translate(-4+i*6,-9);
+      ctx.rotate(0.38*i);
+      icoGem(ctx,0,0,3.62,i ? 6.21 : 9,'#ffe8e5','#fa45d5','#64148c','#411442');
+      shape(ctx,[-2.5,-3.6,0,-5,2.1,-2.71],null,'#ffcc68',0.98);
+      ctx.restore();
+    }
+    shape(ctx,[-14,-3,-8,-10,2,-11,11,-6,13,4,6,11,-7,11,-14,5],shell,beastInk,1.92);
+    shape(ctx,[-13,-2,-7,-9,0,-10,-5,-5],'#c6bdff');
+    shape(ctx,[-13,-2,-6,-5,-1,0,-4,8,-11,6],'#4c398b',beastInk,1.1);
+    shape(ctx,[-12,-1,-6,-4,-2,0,-7,-1],'#9983e3');
+    shape(ctx,[-6,-5,0,-10,7,-7,8,-1,2,3,-2,1],shell,'#ecae51',1.15);
+    shape(ctx,[-5,-5,0,-9,6,-7,1,-6],'#d4bcff');
+    shape(ctx,[-4,8,-1,1,6,4,4,9,-2,10],'#261d51','#c1884e',0.94);
+    shape(ctx,[0,2,5,-3,12,-3,14,3,9,9,3,9],'#241733',beastInk,1.26);
+    shape(ctx,[1,2,5,-2,12,-2,8,0,6,4],'#8363bf');
+    shape(ctx,[2,2,6,4,5,7,3,6],'#ff4eaf','#ffcc45',0.79);
+    shape(ctx,[8,4,12,1,11,5,9,6],'#ff4eaf','#ffcc45',0.79);
+    glint(ctx,-7,-7,2.54,'#fff');
+  });
+
+  const paintClaw = monsterPart(26,26,ctx => {
+    trialCurve(ctx,'#f68212',beastInk,1.56,-1,-3,[5,-6,10,-4,11,4],
+      [6,0,4,1],[5,4],[1,2],[-2,3]);
+    shape(ctx,[-1,-2,4,-4,9,-1,4,-1,1,1],'#ffda46');
+    shape(ctx,[1,-2,4,-3,7,-1.8],null,'#fff1b1',1.02);
+    shape(ctx,[-3,-2,0,-4,2,0,0,3,-3,2],'#5e478b',beastInk,1.11);
+  });
+
+  function drawCarapace(ctx,t,attack,flash,frozen) {
+    for (let i = 0; i < 3; i++) {
+      const x = i*6-10, step = Math.sin(t*14+i*2.12);
+      ctx.beginPath();
+      ctx.moveTo(x,5);
+      ctx.lineTo(x-4+step*1.71,10+step);
+      ctx.lineTo(x-3+step*2.7,15-Math.max(0,step)*3);
+      paint(ctx,null,beastInk,3.61);
+      paint(ctx,null,'#8461b7',1.63);
+      oval(ctx,x-4+step*1.71,10+step,1.61,1.58,'#eaaa48',beastInk,0.83);
+    }
+    paintShell(ctx,flash,frozen);
+    const snap = 0.31+Math.sin(t*6.3)*0.29-attack*0.4;
+    for (let s = -1; s <= 1; s += 2) {
+      ctx.save();
+      ctx.translate(10,s*5.63+3);
+      ctx.scale(1.15,-s*1.18);
+      ctx.rotate(-snap);
+      paintClaw(ctx,flash,frozen);
+      ctx.restore();
+    }
+  }
+
+  // 铁面烈焰狂猪
+  const paintBoar = monsterPart(48,40,ctx => {
+    const steel = trialShade(ctx,-11,10,'#abb8bf','#596077','#312d45');
+    const hide = trialShade(ctx,-11,11,'#65505a','#342639','#201427');
+    trialCurve(ctx,hide,beastInk,1.93,-17,2,[-18,-13,-1,-14,10,-7],[20,1,11,12,0,12],[-12,12,-16,8,-17,2]);
+    trialCurve(ctx,'#584057',null,0,-15,2,[-12,-10,1,-11],[-9,-7,-8,4,-15,2]);
+    shape(ctx,[-2,-6,-9,-14,-2,-13,2,-9,10,-12,16,-13,13,-5],'#753d45',beastInk,1.68);
+    shape(ctx,[-6,-8,1,-11,7,-9,12,-11,17,-5,15,6,10,11,0,10,-5,4],steel,beastInk,1.86);
+    shape(ctx,[-5,-7,1,-10,6,-8,2,-7,-3,-4],'#d2c7c3');
+    shape(ctx,[6,-8,11,-9,14,-6,9,-7,7,-1],'#8595ab');
+    shape(ctx,[1,-10,3,-6,1,-4,5,0],null,'#24172d',1.37);
+    shape(ctx,[1,-10,3,-6,1,-4,5,0],null,'#ff7926',0.57);
+    for (let s = -1; s <= 1; s += 2) {
+      ctx.save();
+      ctx.translate(6,0);
+      ctx.scale(s,1);
+      shape(ctx,[0,0,8,-4,7,0,2,2],'#ff4c18',beastInk,1.35);
+      shape(ctx,[1,0,7,-2.78,5.41,0],'#fff26a');
+      oval(ctx,8,-5,1.11,1.12,'#e6d1a4','#372436',0.81);
+      ctx.restore();
+    }
+    oval(ctx,7,5.64,7.21,4.72,'#754355',beastInk,1.52);
+    oval(ctx,7,4.63,6.1,2.86,'#ab645e');
+    for (let s = -1; s <= 1; s += 2) {
+      oval(ctx,7+s*2.8,5.17,1.31,1.85,'#240e23');
+      ctx.save();
+      ctx.translate(6+s*7,7);
+      ctx.scale(s,s < 0 ? 1.08 : 0.88);
+      trialCurve(ctx,'#ffe4a2',beastInk,1.44,-1,-1,[6,-2,8,-6,9,-11],[12,-3,7,4,0,4]);
+      trialCurve(ctx,'#fffbe0',null,0,1,0,[7,-2,8,-7],[7,0,2,1.8]);
+      shape(ctx,[0,-1.5,2,3.44],null,'#d68c21',1.81);
+      ctx.restore();
+    }
+  });
+
+  const paintMane = monsterPart(48,42,ctx => {
+    trialCurve(ctx,trialShade(ctx,-18,0,'#ffdf39','#ff7118','#c0261c'),beastInk,1.51,8,-7,
+      [0,-17,-4,-12,-13,-19],[-12,-15,-9,-13],[-17,-12,-21,-16],[-20,-10,-16,-8],
+      [-21,-8,-22,-9],[-20,0,-11,1],[-12,-4,-4,-8,8,-7]);
+    trialCurve(ctx,'#fff062',null,0,2,-9,[-5,-12,-6,-10,-10,-13],[-8,-10],
+      [-13,-9,-18,-12],[-15,-8,-10,-6],[-9,-9,-5,-9,2,-9]);
+  });
+
+  function drawWarBoar(ctx,t,rage,flash,frozen) {
+    const step = Math.sin(t*(rage ? 18 : 13));
+    for (let s = -1; s <= 1; s += 2) {
+      const x = -2+s*(8+3*step), y = 11-s*step*1.54;
+      oval(ctx,x,y-1,4.31,5.36,'#453244',beastInk,1.42);
+      roundRectPath(ctx,x-3.63,y+0.48,8,4.4,1.24);
+      paint(ctx,'#211529',beastInk,1.21);
+      oval(ctx,x,y+0.83,3.55,0.87,'#ee9f45');
+    }
+    ctx.save();
+    ctx.scale(rage ? 1.27 : 1.08,1.11+Math.sin(t*12)*0.092+(rage ? 0.19 : 0));
+    paintMane(ctx,flash,frozen);
+    ctx.restore();
+    paintBoar(ctx,flash,frozen);
+    if (rage) {
+      glint(ctx,1,-1,3.71,'#ffbe32');
+      glint(ctx,10,-1,3.71,'#ffbe32');
+    }
+    for (let i = 0; i < 3; i++) {
+      const phase = t*(rage ? 2.72 : 1.5)+i*0.33;
+      const u = phase-Math.floor(phase);
+      const size = (1.07+u*2.32)*(rage ? 1.31 : 1);
+      ctx.save();
+      ctx.globalAlpha *= (1-u)*0.73;
+      oval(ctx,11+12*u,5+Math.sin(u*4+i)*1.82-u*u*6,size*1.32,size,'#ffe6db');
+      ctx.restore();
+    }
+  }
+
+  // 大树王 / 毒沼树王. Each palette owns a trunk, a moving crown and a pair of root fists.
+  function makeTreant(swamp) {
+    const ink = swamp ? '#091f22' : '#271422';
+    const wood = swamp ? '#35614b' : '#99502d', bark = swamp ? '#224337' : '#5a2c26';
+    const rim = swamp ? '#91b443' : '#df9251', leaf = swamp ? '#669c21' : '#16885b';
+    const tip = swamp ? '#d5fa38' : '#85e75b', glow = swamp ? '#d3ff23' : '#41ffbe';
+    const crown = monsterPart(104,58,ctx => {
+      for (let s = -1; s <= 1; s += 2) {
+        ctx.save();
+        ctx.scale(s,1);
+        for (let k = 0; k < 3; k++) {
+          ctx.save();
+          ctx.translate(30-k*11,-24-k*7);
+          ctx.rotate(0.32-k*0.18);
+          trialCurve(ctx,trialShade(ctx,-12,12,tip,leaf,swamp ? '#284c24' : '#074b42'),ink,1.98,
+            -16,5,[-19,-2,-12,-6,-9,-6],[-7,-14,2,-13,5,-8],[13,-11,15,-4,14,0],
+            [20,2,16,10,12,10],[5,15,-7,11,-16,5]);
+          trialCurve(ctx,tip,null,0,-10,-3,[-4,-11,4,-10,7,-5],[2,-6,1,-3],[-3,-6,-10,-3]);
+          shape(ctx,[1,4,6,0,6,2,12,0,8,6,4,7],leaf);
+          ctx.restore();
+        }
+        shape(ctx,[5,-16,16,-28,17,-43,22,-34,31,-39,29,-48,35,-41,43,-43,36,-34,25,-28,36,-28,26,-22,18,-22,12,-13],bark,ink,2.3);
+        shape(ctx,[13,-22,20,-30,18,-38,23,-31,34,-36,29,-32,21,-27,20,-22],rim);
+        shape(ctx,[30,-45,35,-39,40,-41,34,-37],wood);
+        if (swamp) {
+          trialCurve(ctx,null,'#8ab82d',2.31,24,-25,[24,-7,34,-10,34,-25],[35,-8,41,-2,41,-20]);
+          for (let k = 0; k < 3; k++) {
+            const x = 23+6*k, y = -33+k*4;
+            oval(ctx,x,y+2,1.63,4.18,'#e7eba1',ink,0.85);
+            trialCurve(ctx,'#bde539',ink,1.23,x-5,y,[x-3,y-7,x+4,y-7,x+5,y],[x,y+3,x-5,y]);
+            oval(ctx,x-1,y-2,1.13,0.91,'#fffbc9');
+          }
+        }
+        ctx.restore();
+      }
+    },0,-26);
+    const trunk = monsterPart(70,78,ctx => {
+      trialCurve(ctx,trialShade(ctx,-25,32,rim,wood,bark),ink,2.49,-24,-19,
+        [-14,-31,-7,-22],[-1,-33],[7,-23],[18,-27],[25,-15],[21,4,21,19,30,28],
+        [18,26],[18,33],[7,28],[0,33],[-7,28],[-21,32],[-18,25],[-30,29],[-20,16,-22,5,-24,-19]);
+      for (let s = -1; s <= 1; s += 2) {
+        ctx.save();
+        ctx.scale(s,1);
+        shape(ctx,[8,-20,16,-23,12,-14,21,-17,19,-5,15,1,20,12,15,21,17,28,10,23,12,13,7,7,8,-6],bark);
+        shape(ctx,[20,-13,18,-3,21,4,18,10,15,0],rim);
+        shape(ctx,[17,4,13,12,15,18,9,25,11,30,5,25,8,16,5,8],ink);
+        shape(ctx,[2,29,4,21,7,24,12,19,8,26],rim);
+        shape(ctx,[16,11,23,25,18,20,19,24,15,21],wood);
+        shape(ctx,[1,-11,8,-16,15,-15,21,-21,17,-11,4,-6],ink);
+        shape(ctx,[1,-12,6,-19,15,-18,19,-22,15,-15,7,-14],rim);
+        shape(ctx,[2,-9,17,-13,12,-4,6,-4],ink);
+        trialHalo(ctx,10,-8,10,glow,0.49);
+        shape(ctx,[4,-8,15,-11.4,11,-6,6,-5.8],glow);
+        shape(ctx,[6,-7.4,12,-9,10,-7],'#fffee0');
+        ctx.restore();
+      }
+      shape(ctx,[-15,-2,-8,1,-4,-0.8,0,2,5,-0.5,8,1,15,-2,10,5,5,4,0,7,-4,4,-9,5],ink);
+      shape(ctx,[-12,0,-9,3,-8,1,-5,3,-2,2,0,4,4,1,7,3,12,0],null,glow,1.13);
+      shape(ctx,[-4,-18,0,-25,4,-18,0,-11],bark,ink,1.14);
+      shape(ctx,[0,-23,1,-17,-1,-14],null,rim,1.03);
+      trialHalo(ctx,0,16,16,glow,0.74);
+      icoGem(ctx,0,16,7.42,9.8,'#fffdd0',glow,swamp ? '#5eaa17' : '#058265',ink);
+      shape(ctx,[-6,14,0,7,6,14],null,'#eeffbc',1.13);
+    });
+    const fist = monsterPart(38,50,ctx => {
+      trialCurve(ctx,trialShade(ctx,-20,17,rim,wood,bark),ink,2.37,-12,-10,
+        [-15,-17,-6,-21,4,-19],[14,-18,16,-6,13,3],[17,13,7,17,0,19],[-13,15,-16,6,-12,-10]);
+      shape(ctx,[-11,-10,-5,-13,0,-9,9,-14,13,-8,7,-3,-1,-5,-7,0],bark);
+      shape(ctx,[-11,-13,-4,-18,6,-17,11,-13,6,-14,1,-10,-5,-12,-8,-8],leaf,ink,1.18);
+      shape(ctx,[-8,-14,-5,-17,4,-16,0,-13],tip);
+      for (let i = -1; i <= 1; i++) {
+        const x = i*7;
+        trialCurve(ctx,wood,ink,1.69,x-3.61,2,[x,-4,x+3.8,1],[x+5,11,x,17-i],[x-3.65,15,x-3.61,2]);
+        shape(ctx,[x-2,5,x,1,x+2,2,x,6,x+1,12],rim);
+      }
+      shape(ctx,[-13,-3,-5,1,-4,7,-10,9,-15,4],wood,ink,1.7);
+    });
+    return { crown,trunk,fist,bark,ink,rim,glow };
+  }
+
+  const woodKing = makeTreant(false), swampKing = makeTreant(true);
+  const barkSplit = [23,-13,18,-7,20,-1,15,4,18,10,12,18,15,24];
+  const rootSplit = [-11,-6,-6,-2,-9,3,-3,7,-2,13];
+
+  function drawTreant(ctx,swamp,t,phase,flash,frozen) {
+    const p = swamp ? swampKing : woodKing;
+    const sway = Math.sin(t*(phase ? 5.63 : 2.97));
+    ctx.save();
+    ctx.translate(sway*1.92,0);
+    ctx.rotate(sway*0.043);
+    p.crown(ctx,flash,frozen);
+    ctx.restore();
+    for (let s = -1; s <= 1; s += 2) {
+      ctx.save();
+      ctx.scale(s,1);
+      ctx.translate(24,-5);
+      ctx.rotate(sway*s*0.24);
+      oval(ctx,5,2,11.3,13.8,p.bark,p.ink,2.2);
+      oval(ctx,8,7,8.3,8,p.rim,p.ink,1.8);
+      if (phase) {
+        drawEmber(ctx,9,-16,0.86+0.16*Math.sin(t*13+s));
+        drawEmber(ctx,16,-10,0.51+0.09*Math.sin(t*17+s));
+      }
+      ctx.translate(12,16+s*sway*4.5);
+      ctx.rotate(-0.16+s*sway*0.14);
+      p.fist(ctx,flash,frozen);
+      if (phase) shape(ctx,rootSplit,null,'#ffad23',1.86);
+      ctx.restore();
+    }
+    p.trunk(ctx,flash,frozen);
+    glint(ctx,-2,13,4.6+1.7*Math.sin(t*7),'#fffde3');
+    if (swamp) {
+      for (let i = 0; i < 6; i++) {
+        const u = (t*0.71+i*0.38)%1, x = (i%2 ? -1 : 1)*(28+Math.sin(i+u*4)*7);
+        oval(ctx,x,-23-u*20,2.47-u,2.47-u,'#c7ff356b','#e6ff6e',0.83);
+      }
+    }
+    if (!phase) return;
+    for (let s = -1; s <= 1; s += 2) {
+      ctx.save();
+      ctx.scale(s,1);
+      shape(ctx,barkSplit,null,'#e63c13',3.9);
+      shape(ctx,barkSplit,null,'#ffce38',1.45);
+      glint(ctx,9,-8,4.7+sway,'#fffca3');
+      for (let k = 0; k < 3; k++) {
+        const x = 6+k*12, y = -37+k*3, u = (t*1.65+k*0.42+s*0.2+1)%1;
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.rotate(0.37+k*0.14);
+        drawEmber(ctx,0,0,0.64+0.16*Math.sin(t*13+k+s));
+        shape(ctx,[-4,4,1,-12,3,3],'#bf1e19','#ffad1b',1.19);
+        ctx.restore();
+        glint(ctx,x+u*7,y-u*16,2.9-u*2.4,'#ffdf52');
+      }
+      ctx.restore();
+    }
+  }
+
+  // 巨岩兽 / 紫晶领主 / 血月魔王
+  function makeColossus(ink,base,plate,edge,gem,light) {
+    const torso = monsterPart(74,100,ctx => {
+      const metal = trialShade(ctx,-28,28,plate,base,ink);
+      shape(ctx,[-26,-15,-19,-29,0,-35,19,-29,26,-15,21,18,0,30,-21,18],metal,ink,2.71);
+      shape(ctx,[-20,-21,0,-15,20,-21,17,-9,0,-4,-17,-9],ink);
+      for (let s = -1; s <= 1; s += 2) {
+        ctx.save();
+        ctx.scale(s,1);
+        shape(ctx,[1,-24,12,-29,20,-28,28,-43,29,-25,20,-17,12,-17,4,-12],metal,ink,2.31);
+        shape(ctx,[11,-26,20,-26,27,-39,24,-26,18,-22],edge);
+        shape(ctx,[5,-20,13,-24,18,-22,4,-15],plate);
+        shape(ctx,[2,-16,18,-21,14,-12,6,-10],gem);
+        shape(ctx,[4,-15,16,-19,12,-14,7,-12],light);
+        shape(ctx,[3,-7,12,-10,22,-16,33,-14,25,3,18,8,11,5],metal,ink,2.2);
+        shape(ctx,[6,-6,21,-14,30,-13,17,-7,13,0],plate);
+        shape(ctx,[13,1,19,-5,29,-11,23,0,18,5],base);
+        shape(ctx,[8,-5,15,-5,21,-10,29,-12],null,edge,1.6);
+        shape(ctx,[10,7,25,3,21,14,8,22,0,25],metal,ink,1.73);
+        shape(ctx,[12,9,22,6,17,12,11,14],plate);
+        shape(ctx,[7,20,19,13,13,22,2,28],base,edge,1.27);
+        ctx.restore();
+      }
+      shape(ctx,[-10,-27,-7,-38,0,-32,7,-38,10,-27,0,-16],metal,ink,1.78);
+      shape(ctx,[-7,-29,0,-43,7,-29,0,-20],gem,edge,1.71);
+      shape(ctx,[-5,-29,0,-41,0,-27],light);
+      shape(ctx,[0,-27,6,-29,0,-21],plate);
+      shape(ctx,[-12,4,0,-4,12,4,10,17,0,25,-10,17],ink,edge,1.48);
+    });
+    const core = monsterPart(34,34,ctx => {
+      trialHalo(ctx,0,0,16,gem,0.94);
+      icoGem(ctx,0,0,8.65,11.36,'#fff',gem,base,light);
+      shape(ctx,[-7,-2,0,-9,0,1,6,-2,0,8,0,2],light);
+    });
+    const fist = monsterPart(34,44,ctx => {
+      const metal = trialShade(ctx,-16,14,plate,base,ink);
+      shape(ctx,[-12,-8,-8,-17,6,-19,14,-10,12,6,4,15,-10,11],metal,ink,2.22);
+      shape(ctx,[-10,-9,-7,-15,6,-17,11,-10,3,-8,-2,-4],plate);
+      shape(ctx,[-10,-9,0,-5,11,-11,7,-3,1,0],base,edge,1.13);
+      shape(ctx,[-4,-11,0,-16,5,-12,0,-7],gem,light,1.04);
+      for (let i = -1; i <= 1; i++) {
+        const x = i*7, y = 5-i*2;
+        shape(ctx,[x-3.8,y-3,x+1,y-5,x+4,y-3,x+4,y+6,x,y+9,x-3.8,y+6],metal,ink,1.58);
+        shape(ctx,[x-3,y-2,x+1,y-4,x+3,y-2,x,y+1],plate);
+        shape(ctx,[x-2,y+2,x+1,y+1],null,edge,1.1);
+      }
+      shape(ctx,[-13,-3,-7,-4,-4,3,-9,8,-14,4],plate,ink,1.62);
+    });
+    const wing = monsterPart(56,68,ctx => {
+      for (let i = 2; i >= 0; i--) {
+        ctx.save();
+        ctx.rotate(i*0.42);
+        shape(ctx,[1,0,8,-24,14,-21,27,-42,24,-14,19,-15,14,-3],gem,ink,1.9);
+        shape(ctx,[2,-1,10,-18,13,-14,25,-38,17,-10],light);
+        shape(ctx,[7,-1,24,-26,20,-12,14,-4],base);
+        shape(ctx,[8,-22,14,-19,26,-40],null,edge,1.38);
+        ctx.restore();
+      }
+    },25,-18);
+    const shard = monsterPart(18,34,ctx => icoGem(ctx,0,0,6,12,light,gem,base,ink));
+    return { torso, core, fist, wing, shard, gem, light, edge, ink };
+  }
+
+  const amberBeast = makeColossus('#1e1424','#472438','#a86849','#ffcb55','#ff8515','#fff39b');
+  const voidArchon = makeColossus('#100b2a','#2b1e66','#765ac1','#cf9aff','#b337ff','#f7d9ff');
+  const bloodKing = makeColossus('#180d23','#3a172e','#743247','#ffbb4f','#f31b3e','#ffe59e');
+
+  function drawColossus(ctx,variant,t,phase,flash,frozen) {
+    const p = variant === 'amber_behemoth' ? amberBeast : variant === 'bloodmoon_colossus' ? bloodKing : voidArchon;
+    const pulse = Math.sin(t*(phase ? 10.3 : 6.21));
+    ctx.translate(0,-3+Math.sin(t*(phase ? 5.6 : 3.4))*3.1);
+    for (let i = -1; i <= 1; i++) {
+      ctx.save();
+      ctx.translate(i*10,28+Math.sin(t*5+i)*2.35);
+      ctx.rotate(-i*0.24+Math.sin(t*3+i)*0.08);
+      if (i) ctx.scale(0.63,0.68);
+      p.shard(ctx,flash,frozen);
+      ctx.restore();
+    }
+    for (let s = -1; s <= 1; s += 2) {
+      ctx.save();
+      ctx.scale(s,1);
+      const wave = Math.sin(t*3.5+s*1.37);
+      if (phase) {
+        ctx.save();
+        ctx.translate(19,-6);
+        ctx.rotate(-0.06+wave*0.13);
+        p.wing(ctx,flash,frozen);
+        ctx.restore();
+      }
+      ctx.translate(39+4*Math.cos(t*3.5+s*1.37),8+6.2*wave);
+      ctx.rotate(wave*0.19);
+      oval(ctx,0,-16,8.31,4.72,p.ink,p.edge,1.3);
+      ctx.translate(0,3+pulse*1.19);
+      p.fist(ctx,flash,frozen);
+      if (phase) {
+        ctx.beginPath();
+        ctx.moveTo(-8,13);
+        ctx.lineTo(-17,4+pulse*3);
+        ctx.lineTo(-13,-2);
+        ctx.lineTo(-17,-12+4*wave);
+        ctx.lineTo(0,-21);
+        ctx.lineTo(13+pulse*3,-13);
+        ctx.lineTo(12,-4);
+        ctx.lineTo(17,4);
+        paint(ctx,null,p.gem,3.84);
+        paint(ctx,null,p.light,1.28);
+        glint(ctx,0,-12,4+wave,p.light);
+      }
+      ctx.restore();
+    }
+    p.torso(ctx,flash,frozen);
+    ctx.save();
+    ctx.translate(0,10);
+    const scale = 0.96+pulse*(phase ? 0.12 : 0.06);
+    ctx.scale(scale,scale);
+    p.core(ctx,flash,frozen);
+    glint(ctx,-2,-4,4.79+pulse*2.28,'#fff');
+    ctx.restore();
+    if (phase) {
+      ctx.beginPath();
+      ctx.moveTo(-29,-35);
+      ctx.lineTo(-19,-39+4*pulse);
+      ctx.lineTo(-15,-35);
+      ctx.lineTo(-5,-45-pulse*2);
+      ctx.lineTo(4,-42);
+      ctx.lineTo(12,-46+pulse*3);
+      ctx.lineTo(19,-37);
+      ctx.lineTo(28,-41);
+      paint(ctx,null,p.gem,3.42);
+      paint(ctx,null,p.light,1.34);
+    }
+  }
+
   function drawEnemy(ctx, enemy, time) {
-    if (!enemy) return;
+    if (!enemy) return resetTrialPaint(ctx);
     const t = safeNum(time, performance.now() * 0.001);
     const ex = safeNum(enemy.x, 0);
     const ey = safeNum(enemy.y, 0);
@@ -9004,7 +9584,7 @@ SOFTWARE.
       const pulse = clamp(safeNum(enemy.castPulse, 0), 0, 1);
       const radius = er * (1.3 + (t * 0.85 % 1));
       if (pulse > 0 && enemy.shamanToggle % 2 === 0) {
-        const wave = 140 * (1 - pulse / 0.68);
+        const wave = 140 * Math.max(0, 1 - pulse / 0.68);
         oval(ctx, ex, ey, wave, wave, null, rgba('#ffce56', pulse), 3);
       }
       oval(ctx, ex, ey+er*0.5, radius, radius*0.53, 'rgba(255,164,56,0.09)', rgba('#ffbc40', 0.7 + pulse), 2);
@@ -9178,202 +9758,48 @@ SOFTWARE.
     const hitFlash = safeNum(enemy.flash, enemy.flash ? 1 : 0) > 0;
     const isFrozen = Boolean(enemy.frozen && (enemy.frozen === true || enemy.frozen > 0));
 
+    const motion = isFrozen ? 0 : t+seed;
+    ctx.save();
+    ctx.lineJoin = ctx.lineCap = 'round';
     if (special) {
-      drawTrialEnemy(ctx, enemy, t + seed, er, facingX, hitFlash, isFrozen);
+      drawTrialEnemy(ctx,enemy,motion,er,facingX,hitFlash,isFrozen);
     } else if (type === 'loot_goblin') {
-      ctx.scale(facingX * er / 16, er / 16);
-      drawLootGoblin(ctx, t, hitFlash, isFrozen);
+      ctx.scale(facingX*er/16,er/16);
+      drawLootGoblin(ctx,t,hitFlash,isFrozen);
     } else if (type === 'slime') {
-      // 草原史莱姆 — bouncy emerald jelly slime with windup squash & leap arc
-      const bounce = isFrozen ? 0 : Math.sin(t * 8.5 + seed);
-      let sx = 1 + bounce * 0.08;
-      let sy = 1 - bounce * 0.10;
-      let airOffset = -Math.max(0, -bounce) * 3.0;
+      const bounce = isFrozen ? 0 : Math.sin(t*8.5+seed);
+      let sx = 1+bounce*0.09, sy = 1-bounce*0.11;
+      let airOffset = -Math.max(0,-bounce)*3;
       if (enemy.leapState === 'windup') {
-        const wp = clamp(safeNum(enemy.leapProgress, 0.3), 0, 1);
-        sx = 1.24 + wp * 0.16;
-        sy = 0.74 - wp * 0.10;
+        const wp = clamp(safeNum(enemy.leapProgress,0.3),0,1);
+        sx = 1.24+wp*0.16;
+        sy = 0.74-wp*0.10;
         airOffset = 3.5;
       } else if (enemy.leapState === 'leaping') {
-        const lp = clamp(safeNum(enemy.leapProgress, 0.5), 0, 1);
+        const lp = clamp(safeNum(enemy.leapProgress,0.5),0,1);
         sx = 0.88;
         sy = 1.18;
-        airOffset = -Math.sin(lp * Math.PI) * 18;
+        airOffset = -Math.sin(lp*Math.PI)*18;
       }
-      ctx.save();
-      ctx.scale(facingX * sx * er / 14, sy * er / 14);
-      ctx.translate(0, airOffset);
-      // Tiny bouncy leaf sprout on top
-      shape(ctx, [0, -10.5, 0, -15.5], null, '#15803d', 2.0);
-      shape(ctx, [0, -14, -5.5, -18, -1.5, -11], '#4ade80', '#064e3b', 1.4);
-      shape(ctx, [0, -14, 5.5, -17.5, 2, -11], '#86efac', '#064e3b', 1.4);
-      // Plump dome jelly silhouette (two-tone cel shading)
-      ctx.beginPath();
-      ctx.moveTo(-12.5, 7);
-      ctx.bezierCurveTo(-13.5, -8.5, -6, -12, 0, -12);
-      ctx.bezierCurveTo(6, -12, 13.5, -8.5, 12.5, 7);
-      ctx.quadraticCurveTo(0, 11.5, -12.5, 7);
-      ctx.closePath();
-      paint(ctx, hitFlash ? '#fff' : isFrozen ? '#7dd3fc' : '#10b981', '#064e3b', 2.2);
-      // Cel highlight cap
-      oval(ctx, -2.5, -4.5, 7.6, 4.8, hitFlash ? '#fff' : isFrozen ? '#bae6fd' : '#6ee7b7');
-      oval(ctx, -6.2, -6.8, 2.2, 1.4, '#ffffff');
-      // Big glossy eyes with dual highlights
-      for (const ex of [-4.2, 4.2]) {
-        oval(ctx, ex, 1.5, 2.5, 3.0, '#052e16');
-        oval(ctx, ex + 0.6, 0.5, 1.0, 1.0, '#ffffff');
-        oval(ctx, ex - 0.5, 2.6, 0.55, 0.55, '#a7f3d0');
-      }
-      oval(ctx, -7.5, 4.2, 2.0, 1.1, 'rgba(251, 113, 133, 0.55)');
-      oval(ctx, 7.5, 4.2, 2.0, 1.1, 'rgba(251, 113, 133, 0.55)');
-      ctx.restore();
+      ctx.scale(facingX*sx*er/14,sy*er/14);
+      ctx.translate(0,airOffset);
+      drawJelly(ctx,motion,hitFlash,isFrozen);
     } else if (type === 'beetle') {
-      // 甲壳甲虫 — chubby bronze-indigo horned beetle with glossy dome shell
-      const scuttle = isFrozen ? 0 : Math.sin(t * 14 + seed) * 1.4;
-      ctx.save();
-      ctx.scale(facingX * er / 16, er / 16);
-      // Scuttling legs
-      for (const side of [-1, 1]) {
-        for (let k = -1; k <= 1; k++) {
-          shape(ctx, [side * 8, k * 4.2, side * 14.5, k * 5.2 + (k % 2 ? scuttle : -scuttle)], null, '#1e1b4b', 2.4);
-        }
-      }
-      // Rounded bronze-indigo carapace shell (two-tone cel shading)
-      oval(ctx, -1, 1, 12.2, 10.6, hitFlash ? '#fff' : isFrozen ? '#38bdf8' : '#312e81', '#0f172a', 2.2);
-      oval(ctx, -3, -2, 8.2, 6.2, hitFlash ? '#fff' : isFrozen ? '#bae6fd' : '#4f46e5');
-      shape(ctx, [-12, 1, 8, 1], null, '#f59e0b', 1.8);
-      // Curved amber horn crest
-      shape(ctx, [8, -4, 17, -11, 16, -2, 9, 2], '#f59e0b', '#451a03', 1.9);
-      shape(ctx, [11, -4, 15.5, -8.5, 14.5, -4], '#fef08a');
-      // Glossy front eyes
-      for (const ey of [-3.6, 3.6]) {
-        oval(ctx, 7.2, ey, 2.5, 2.2, '#fde047', '#0f172a', 1.3);
-        oval(ctx, 7.9, ey - 0.5, 1.0, 1.0, '#1a1026');
-        oval(ctx, 8.3, ey - 1.0, 0.55, 0.55, '#ffffff');
-      }
-      ctx.restore();
+      ctx.scale(facingX*er/16,er/16);
+      drawCarapace(ctx,motion,Math.sin(atkA*Math.PI),hitFlash,isFrozen);
     } else if (type === 'boar') {
-      // 獠牙野猪 — chunky brown-amber wild boar with curled ivory tusks & angry glossy eyes
-      const gallop = isFrozen ? 0 : Math.sin(t * 13 + seed);
-      ctx.save();
-      ctx.scale(facingX * (1 + gallop * 0.06) * er / 18, (1 - gallop * 0.05) * er / 18);
-      // Stubby hooves
-      for (const hx of [-7, 5]) {
-        oval(ctx, hx + gallop * (hx < 0 ? 2 : -2), 11.5, 3.4, 2.8, '#3b1c06', '#1a0c04', 1.6);
-      }
-      // Spiky dark mohawk bristles on back
-      shape(ctx, [-10, -7, -6, -15, -1, -9, 3, -15, 7, -8], '#451a03', '#1a0c04', 1.6);
-      // Chunky plump boar body (two-tone cel shading)
-      oval(ctx, -1, 1, 14.2, 11.4, hitFlash ? '#fff' : isFrozen ? '#0284c7' : '#92400e', '#1a0c04', 2.3);
-      oval(ctx, -3, -2.5, 9.8, 6.8, hitFlash ? '#fff' : isFrozen ? '#7dd3fc' : '#b45309');
-      // Big pink snout & curled ivory tusks
-      oval(ctx, 11.5, 3.2, 5.2, 4.4, '#f59e0b', '#1a0c04', 1.9);
-      oval(ctx, 10.5, 2.5, 1.0, 1.4, '#451a03');
-      oval(ctx, 13.0, 2.5, 1.0, 1.4, '#451a03');
-      shape(ctx, [9.5, 6.2, 16.5, 2.5, 14.2, 9.2], '#fef3c7', '#451a03', 1.6);
-      // Angry glossy eyes with dual highlights
-      oval(ctx, 6.5, -2.6, 2.8, 3.0, '#1a0c04');
-      oval(ctx, 7.2, -3.7, 1.0, 1.0, '#ffffff');
-      oval(ctx, 6.0, -1.5, 0.55, 0.55, '#fde047');
-      shape(ctx, [2.5, -6.5, 9.5, -4.2], null, '#1a0c04', 2.2);
-      ctx.restore();
+      const rage = enemy.isElite || enemy.chargeState === 'charging' || telegraph > 0;
+      const gallop = isFrozen ? 0 : Math.sin(t*13+seed);
+      ctx.scale(facingX*(1+gallop*0.06)*er/18,(1-gallop*0.05)*er/18);
+      drawWarBoar(ctx,motion,rage,hitFlash,isFrozen);
     } else if (type === 'treant_boss') {
-      // 森冠古树王 — imposing Q-boss ancient treant king with 2-phase fiery core cracks when hpRatio < 0.5
-      const sway = Math.sin(t * (isPhase2 ? 6.4 : 3.2) + seed);
-      const pulse = isPhase2 ? 1.06 + Math.sin(t * 10) * 0.04 : 1.0;
-      ctx.save();
-      ctx.scale((er / 36) * pulse, (er / 36) * pulse);
-      // Huge leafy canopy crown behind head (flares crimson-gold in Phase 2)
-      const leafMain = isPhase2 ? '#9a3412' : '#15803d';
-      const leafLight = isPhase2 ? '#fb923c' : '#4ade80';
-      for (const [lx, ly, lr, col] of [
-        [-22, -20, 15, leafMain], [22, -20, 15, leafMain],
-        [-12, -30, 14, leafLight], [12, -30, 14, leafLight],
-        [0, -34, 17, isPhase2 ? '#f59e0b' : '#22c55e']
-      ]) {
-        oval(ctx, lx + sway * 1.4, ly, lr, lr * 0.85, hitFlash ? '#fff' : col, '#052e16', 2.4);
-      }
-      // Flared golden-amber thorns emerging in Phase 2
-      if (isPhase2) {
-        for (const side of [-1, 1]) {
-          shape(ctx, [side * 16, -24, side * 32, -46, side * 26, -18], '#fde047', '#7f1d1d', 2.0);
-          shape(ctx, [side * 24, -4, side * 40, -14, side * 30, 10], '#fb7185', '#450a0a', 1.9);
-        }
-      }
-      // Thick gnarled wooden arms with mossy knuckles
-      for (const side of [-1, 1]) {
-        shape(ctx, [side * 20, -2, side * 35, 6 + sway * side * 2, side * 31, 24, side * 19, 18], hitFlash ? '#fff' : '#78350f', '#271204', 2.6);
-        oval(ctx, side * 29, 4, 8, 6, isPhase2 ? '#ea580c' : '#22c55e', '#1a0c04', 1.9);
-      }
-      // Massive Q-version barrel trunk body (two-tone cel shading)
-      shape(ctx, [-24, 24, -27, -14, -18, -22, 18, -22, 27, -14, 24, 24, 0, 29], hitFlash ? '#fff' : '#78350f', '#271204', 2.8);
-      shape(ctx, [-18, 20, -20, -12, 6, -16, 2, 22], hitFlash ? '#fff' : '#92400e');
-      // Ancient glowing sap core (turns fiery crimson-gold with jagged cracks in Phase 2)
-      oval(ctx, 0, 10, 9.5, 11.5, isPhase2 ? '#fef08a' : '#86efac', isPhase2 ? '#ef4444' : '#064e3b', 2.4);
-      glint(ctx, 0, 9, isPhase2 ? 12 + Math.sin(t * 14) * 2.5 : 7, isPhase2 ? '#fff7ed' : '#dcfce7');
-      if (isPhase2) {
-        shape(ctx, [-18, 12, -8, 10, -14, 18], null, '#fde047', 2.4);
-        shape(ctx, [18, 12, 8, 10, 15, 19], null, '#fb923c', 2.4);
-        shape(ctx, [-6, -18, 0, -10, 6, -18], null, '#fde047', 2.2);
-      }
-      // Expressive glowing boss eyes & bushy brows
-      for (const side of [-1, 1]) {
-        oval(ctx, side * 10, -7, 6.2, 6.8, '#1a0c04');
-        oval(ctx, side * 10, -7, 4.4, 4.6, isPhase2 ? '#ff4d4d' : '#fef08a');
-        oval(ctx, side * 10 + 1.5, -8.5, 1.8, 1.8, '#ffffff');
-      }
-      // Timber crown crest
-      shape(ctx, [-12, -24, -7, -37, 0, -29, 7, -37, 12, -24], isPhase2 ? '#fde047' : '#d97706', '#271204', 2.0);
-      ctx.restore();
+      ctx.scale(er/36,er/36);
+      drawTreant(ctx,enemy.bossVariant === 'swamp_treant',motion,isPhase2,hitFlash,isFrozen);
     } else {
-      // 紫晶魔像王 — imposing Q-boss amethyst crystal golem king with 2-phase flare when hpRatio < 0.5
-      const hover = Math.sin(t * (isPhase2 ? 5.6 : 3.4)) * 4.0;
-      const pulse = isPhase2 ? 1.07 + Math.sin(t * 11) * 0.04 : 1.0;
-      ctx.save();
-      ctx.translate(0, hover - 4);
-      ctx.scale((er / 40) * pulse, (er / 40) * pulse);
-      // Floating crystal wing-shards flanking torso (flare wider in Phase 2)
-      for (const side of [-1, 1]) {
-        const spread = isPhase2 ? 1.18 : 1.0;
-        ctx.save();
-        ctx.scale(side, 1);
-        ctx.rotate(-0.14 + Math.sin(t * 4.8) * 0.12);
-        shape(ctx, [16 * spread, -8, 38 * spread, -26, 44 * spread, -4, 30 * spread, 12, 18 * spread, 8],
-          hitFlash ? '#fff' : isPhase2 ? '#db2777' : '#7e22ce', isPhase2 ? '#fde047' : '#c084fc', 2.5);
-        shape(ctx, [21 * spread, -5, 36 * spread, -16, 38 * spread, -3, 24 * spread, 6], 'rgba(245, 208, 254, 0.42)');
-        ctx.restore();
-      }
-      // Broad obsidian-amethyst Q-boss golem body (two-tone cel shading)
-      shape(ctx, [-26, 20, -30, -14, -18, -32, 18, -32, 30, -14, 26, 20, 0, 29], hitFlash ? '#fff' : '#2e1065', '#0f0524', 2.8);
-      shape(ctx, [-22, 15, -24, -12, 4, -26, 2, 22], hitFlash ? '#fff' : '#4c1d95');
-      // Giant amethyst crown crystals (flare golden-magenta in Phase 2)
-      for (let c = -1; c <= 1; c++) {
-        const tipY = (c === 0 ? -52 : -44) - (isPhase2 ? 9 : 0);
-        shape(ctx, [c * 14 - 6, -30, c * 17, tipY, c * 14 + 6, -30],
-          isPhase2 ? (c === 0 ? '#fde047' : '#fb7185') : (c === 0 ? '#e879f9' : '#67e8f9'), '#0f0524', 2.1);
-      }
-      // Radiant chest crystal core + Phase 2 jagged fissure cracks
-      icoGem(ctx, 0, 9, 10.5, 13, '#ffffff', isPhase2 ? '#fb7185' : '#e879f9', isPhase2 ? '#be123c' : '#6b21a8', '#fde047');
-      glint(ctx, 0, 8, isPhase2 ? 14 + Math.sin(t * 14) * 3 : 9 + Math.sin(t * 9) * 2, isPhase2 ? '#fef08a' : '#fae8ff');
-      if (isPhase2) {
-        shape(ctx, [-20, 8, -9, 7, -15, 19], null, '#fde047', 2.6);
-        shape(ctx, [20, 8, 9, 7, 16, 18], null, '#fb7185', 2.6);
-        shape(ctx, [-8, -24, 0, -14, 9, -24], null, '#fde047', 2.2);
-      }
-      // Expressive glowing visor boss eyes
-      roundRectPath(ctx, -19, -20, 38, 13, 6);
-      ctx.fillStyle = '#0f0722';
-      ctx.fill();
-      ctx.strokeStyle = isPhase2 ? '#fde047' : '#c084fc';
-      ctx.lineWidth = 2.1;
-      ctx.stroke();
-      const eyeX = Math.sin(t * 2.8) * 3.5;
-      for (const side of [-1, 1]) {
-        oval(ctx, side * 9 + eyeX * 0.4, -13.5, 4.4, 3.8, isPhase2 ? '#fde047' : '#67e8f9', '#ffffff', 1.2);
-        oval(ctx, side * 9 + eyeX * 0.4 + 1.2, -14.8, 1.3, 1.3, '#ffffff');
-      }
-      ctx.restore();
+      ctx.scale(er/40,er/40);
+      drawColossus(ctx,enemy.bossVariant,motion,isPhase2,hitFlash,isFrozen);
     }
+    ctx.restore();
 
     if (enemy.burning && (enemy.burning === true || enemy.burning > 0)) {
       drawFlameTongues(ctx, 0, -er * 0.25, er * 0.75, t + seed);
@@ -9444,7 +9870,11 @@ SOFTWARE.
       }
     }
 
-    const headTop = ey - er * (special ? 1.6 : type === 'loot_goblin' ? 1.4 : 1.1);
+    // Leave room for the overhead bomb as it swells and the fuse flares.
+    const height = type === 'bomber'
+      ? 2.53 + 0.97*clamp(safeNum(enemy.detonateProgress,0),0,1) + 0.64*Math.sin(atkA*Math.PI)
+      : special || isBoss ? 1.6 : type === 'loot_goblin' || type === 'slime' ? 1.4 : 1.23;
+    const headTop = ey - er*height;
     if (enemy.isElite) {
       ctx.save();
       ctx.translate(ex, headTop - 4 + Math.sin(t * 4));
@@ -9948,15 +10378,16 @@ SOFTWARE.
     ctx.restore();
   }
 
-  // Portraits and field characters share a face-centred Q-version chibi space (Original Heroes: 青岚 / 磐石 / 紫鸢 / 霜见)
+  // Shared portrait and field silhouettes: 疾风 / 铁拳 / 雷魔女 / 雪兔
   const TRIAL_STYLES = {
-    hero_gale:   { ink: '#092f3a', hair: '#087875', shine: '#81ffe0', iris: '#00a292', cloth: '#f1fffa', edge: '#29cbb1' },
-    hero_magma:  { ink: '#281827', hair: '#653139', shine: '#ffbe57', iris: '#f67218', cloth: '#59313b', edge: '#ff902b' },
-    hero_astral: { ink: '#211439', hair: '#562b9c', shine: '#d6aeff', iris: '#9444f3', cloth: '#392166', edge: '#aa83ff' },
-    hero_frost:  { ink: '#183256', hair: '#a8e1ff', shine: '#ffffff', iris: '#127ddb', cloth: '#e5f7ff', edge: '#52c6ff' }
+    hero_gale:   { ink: '#122441', hair: '#067aca', shine: '#77fff7', iris: '#008dce', cloth: '#143469', edge: '#13cced' },
+    hero_magma:  { ink: '#29192a', hair: '#743331', shine: '#ffca67', iris: '#f87513', cloth: '#363143', edge: '#ff771c' },
+    hero_astral: { ink: '#241638', hair: '#6936bd', shine: '#ebcaff', iris: '#a235f5', cloth: '#311764', edge: '#aa6aff' },
+    hero_frost:  { ink: '#203557', hair: '#edfaff', shine: '#ffffff', iris: '#008de0', cloth: '#a4e1ff', edge: '#42baff' }
   };
 
   function resetTrialPaint(ctx) {
+    if (!ctx) return;
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
     ctx.setLineDash([]);
@@ -10001,344 +10432,341 @@ SOFTWARE.
 
   function drawTrialFace(ctx, key, lookX, lookY, powered, t) {
     const { ink, iris, shine } = TRIAL_STYLES[key];
-    const rock = key === 'hero_magma', bold = rock || key === 'hero_gale' || powered;
-    const face = trialShade(ctx, -6, 11, '#ec997e', rock ? '#ffd4ac' : '#ffe8d6', '#ffdac3');
-    trialCurve(ctx, face, ink, 2.1, -12.8, 1,
-      [-13,-13,13,-13,12.8,1], [12.6,8,6.3,11.5,0,11.5], [-6.3,11.5,-12.6,8,-12.8,1]);
-    trialCurve(ctx, '#e99074', null, 0, -11,5, [-6,11.9,6,11.9,11,5], [7.5,13.1,-7.5,13.1,-11,5]);
-    trialCurve(ctx, '#ffb89b', null, 0, -11,5, [-6,10.6,6,10.6,11,5], [7.5,12,-7.5,12,-11,5]);
-    const white = trialShade(ctx, -1.8, 5.6, '#9287a7', '#fff7f8', '#ffffff');
-    const gleam = Math.sin(t * 8);
-    const jewel = trialShade(ctx, -1.4, 5.8, powered ? '#8b310a' : ink,
-      powered ? '#ffae18' : iris, powered ? '#fff9ad' : shine);
-    for (const side of [-1, 1]) {
+    const daring = key === 'hero_magma', sweet = key === 'hero_frost', witch = key === 'hero_astral';
+    const skin = trialShade(ctx,-6,12,'#e9937f',daring ? '#ffcf9e' : '#ffe6cd','#ffcab2');
+    trialCurve(ctx,skin,ink,1.45,-13,-1, [-13,-14,13,-14,13,-1],
+      [13,5.8,10.5,8.1,5.6,10.3], [1.2,12.4,-1.2,12.4,-5.6,10.3], [-10.5,8.1,-13,5.8,-13,-1]);
+    trialCurve(ctx,'#9b425031',null,0,-12,2, [-8,-3,-5,-2.5], [-2,-1,-1,0],
+      [3,-1,4,-3],[9,-2,12,1],[12,-7,-12,-7]);
+    const lash = '#25192f';
+    const jewel = trialShade(ctx,-1.3,5.75,ink,powered ? '#ff9118' : iris,powered ? '#fff69d' : shine);
+    for (let side = -1; side <= 1; side += 2) {
+      const x = side * 5.65, y = 2.05;
+      oval(ctx,side*8.55,6.08,2.38,1.14,'#ff648571');
+      oval(ctx,side*8.95,5.77,0.7,0.32,'#ffe5d5');
       ctx.save();
-      ctx.scale(side, 1);
-      const x = 5.65 + side * lookX * 0.6, y = 2.15 + lookY * 0.58;
-      ctx.save();
-      ctx.translate(8.3, 6.15);
-      ctx.scale(1, 0.58);
-      trialHalo(ctx, 0, 0, 3.45, '#ff5269', 0.66);
-      ctx.restore();
-      shape(ctx, [8.4,5.9,8.1,6.5], null, '#ffefe5', 0.5);
-      oval(ctx, 5.7, 2.1, 3.95, 4.05, white);
-      oval(ctx, x, y, 3.05, 3.66, jewel, ink, 0.52);
-      shape(ctx, [x,y-2.85,x+1.53,y-0.43,x,y+2.12,x-1.53,y-0.43], powered ? '#702916' : ink);
-      trialCurve(ctx, null, powered ? '#ffffcd' : '#bfffff', 0.74, x-1.94,y+2, [x,y+3.65,x+1.94,y+2]);
-      if (powered) trialCurve(ctx, null, '#fff8bd', 0.58, x-2.65,y+gleam, [x,y+1.5+gleam,x+2.65,y+gleam]);
-      oval(ctx, x-side*1.06, y-1.55, 1.13, 1.22, '#fff');
-      oval(ctx, x+side*1.52, y+1.18, 0.58, 0.62, '#fff');
-      trialCurve(ctx, ink, null, 0, 1.65,1.2, [2.1,-2.1,5.7,-3.5,9,-1.7],
-        [10,-1.4,10.8,-2.55], [10.7,-0.7,9.3,0.1], [9.8,1.6], [8.1,-1.6,3.3,-1.95,1.65,1.2]);
-      trialCurve(ctx, null, ink, rock ? 1.04 : 0.76, 2.5,bold ? -1.92 : -2.7, [5.1,-3.93,8.4,-3.2]);
+      ctx.translate(x,y);
+      ctx.scale(side,1);
+      trialCurve(ctx,null,lash,daring ? 1.13 : 0.79,-2.72,sweet ? -4.9 : -4.03,
+        [0,-5.7,2.32,sweet ? -4.1 : -5.22]);
+      if (witch && side === 1) {
+        trialCurve(ctx,null,lash,1.57,-2.75,0.88,[1,-2.35,3.9,-1.4]);
+        trialCurve(ctx,null,lash,0.91,-2.3,0.55,[1,-0.35,2.87,1.39]);
+      } else {
+        oval(ctx,0,0.08,3.79,3.96,'#fff9f2');
+        const dx = side * lookX * 0.57, dy = lookY * 0.44;
+        oval(ctx,dx,dy,3.03,3.79,jewel,lash,0.66);
+        oval(ctx,dx,dy-0.66,1.88,2.41,ink);
+        trialCurve(ctx,null,powered ? '#ffffd8' : '#ccffff',0.85,dx-1.95,dy+2.03,[dx,dy+3.83,dx+1.95,dy+1.96]);
+        trialCurve(ctx,lash,null,0,-3.78,-0.45,[-3.37,-3.78,0,-5.36,3.3,-3.33],
+          [4.32,-2.94,4.88,-3.66],[4.77,-2,3.76,-1.86],[3.91,-0.32],[2,-3.97,-1.84,-3.93,-3.78,-0.45]);
+        oval(ctx,dx-side*1.05,dy-1.56,1.17,1.21,'#fff');
+        oval(ctx,dx+side*1.5,dy+1.07,0.58,0.62,'#fff');
+      }
       ctx.restore();
     }
-    oval(ctx, lookX*0.45-0.18, 5.32, 0.54, 0.42, '#fff');
-    trialCurve(ctx, null, '#893c46', 0.94, -1.68,7.1, [0,bold ? 8.1 : 8.85,1.77,rock ? 6.6 : 7]);
+    ctx.save();
+    ctx.translate(lookX*0.6,7.1);
+    if (daring) {
+      trialCurve(ctx,'#fffdf4','#722f3f',0.84,-3,-0.26,[0,0.7,3.25,-1],[2.45,2.56,-1.74,2.91,-3,-0.26]);
+    } else if (sweet) {
+      trialCurve(ctx,'#ad3555','#733047',0.78,-1.98,-0.14,[0,0.43,1.98,-0.14],[1.51,2.97,-1.51,2.97,-1.98,-0.14]);
+      oval(ctx,0,1.25,1.11,0.61,'#ff9c92');
+    } else if (witch) {
+      trialCurve(ctx,null,'#79294e',0.98,-2.25,0,[-1.3,1.5,0,0.45],[1.43,1.36,2.45,-0.68]);
+    } else {
+      trialCurve(ctx,null,'#773044',1.02,-2.38,-0.12,[0,2.4,2.83,-0.72]);
+    }
+    ctx.restore();
   }
 
   function drawTrialHair(ctx, key, t) {
-    const { ink, hair, shine, edge } = TRIAL_STYLES[key];
-    const frost = key === 'hero_frost', gale = key === 'hero_gale', astral = key === 'hero_astral';
-    const locks = trialShade(ctx, -12, 10, shine, hair, frost ? '#3187db' : astral ? '#3734ac' : ink);
-    for (const side of [-1, 1]) {
+    const { ink, hair, shine } = TRIAL_STYLES[key];
+    const frost = key === 'hero_frost', witch = key === 'hero_astral', gale = key === 'hero_gale';
+    const light = frost ? '#fff' : witch ? '#be80ff' : gale ? '#25f4ff' : '#db7440';
+    const shade = frost ? '#83b6ed' : witch ? '#371877' : gale ? '#124197' : '#401c2b';
+    const locks = trialShade(ctx,-11,10,light,hair,shade);
+    for (let s = -1; s <= 1; s += 2) {
       ctx.save();
-      ctx.scale(side, 1);
-      const wave = Math.sin(t*3.6+side) * 0.7;
-      if (astral) {
-        trialCurve(ctx, locks, ink, 1.55, 10,-5, [19,-6,12,2,16,5], [22,11,13,16,11,10],
-          [15,12,15,8,12,7], [9,5,12,1,10,-5]);
-        trialCurve(ctx, null, '#aa93ff', 1.18, 12.6,-1, [10.6,5,18+wave,5,16.1,9.4]);
-        trialCurve(ctx, null, '#6e5cff', 1, 13.6,11.8, [17,12.7,18,9.3]);
-        trialCurve(ctx, null, '#d7a7ff', 0.68, 15.2,5.1, [17.6,6.5,17.5,8]);
-        glint(ctx,14.2,4.4,1.06,'#fff5c8');
+      ctx.scale(s,1);
+      const wave = Math.sin(t*4+s) * 1.1;
+      if (witch) {
+        trialCurve(ctx,locks,ink,1.34,10,-7,[18,-6,12,1,17+wave,5],[22+wave,11,13,15,10.8,9],
+          [15,11,15,8,12,6],[9,4,12,0,10,-7]);
+        trialCurve(ctx,null,'#cf90ff',1.28,13.6,-2,[12,4,18+wave,5,16+wave,9.1]);
+        glint(ctx,14.4,4,1.54,'#fff1c8');
       } else if (frost) {
-        trialCurve(ctx, locks, ink, 1.38, 10,-6, [18,-3,12,6,15+wave,13.5],
-          [11,12,10,8], [10,3,11,1,10,-6]);
-        trialCurve(ctx, '#86f4ff', null, 0, 11.5,5, [12.6,9,14+wave,11.8], [11,10,11.5,5]);
-        trialCurve(ctx, null, '#fff', 0.97, 12,-3, [13,0,12.2,3]);
+        trialCurve(ctx,locks,ink,1.27,9,-7,[17,-4,12,7,15+wave,12],
+          [11,11,10.6,7.2],[10,3,11,0,9,-7]);
+        trialCurve(ctx,null,'#fff',1.28,12,-2,[13,3,11.5,5,13,8.6]);
       } else {
-        trialCurve(ctx, locks, ink, 1.5, 9,-6, [17,-7,14,2,17,4+wave],
-          [14.4,4,13.4,2], [14.7,6,11.2,8], [12.1,2,9,-6]);
-        shape(ctx, [11.7,-2,14.8,2,13,1.35,12.4,5.2], edge);
-        trialCurve(ctx, null, shine, 0.63, 12.1,0, [12.8,1.8,12.35,3.6]);
+        trialCurve(ctx,locks,ink,1.27,9,-8,[16,-10,14,-1,17.2,1.5],
+          [15.4,2,13.8,1],[14.6,4,11.35,6.63],[12,0,9,-8]);
+        trialCurve(ctx,null,light,0.92,12.6,-4,[12,-1,14,0]);
       }
       ctx.restore();
     }
-    const crown = trialShade(ctx, -14, 0, shine, hair, frost ? '#86cafa' : hair);
-    trialCurve(ctx, crown, ink, 1.12, -12.5,0, [-18,-18,13,-20,13.2,-3], [12.9,1],
-      [10,-1,9,-5.2], [8.8,-3.9,7.6,-3.3], [7,-5.9,4.7,-6.7], [4.7,-4,1.1,-1.55],
-      [2,-3.7,1,-5.5], [-1,-2.8,-4.8,-2.55], [-3.5,-4,-3.5,-6], [-7,-3.1,-10,-3.35],
-      [-8.9,-5.3], [-10.2,-3,-12.5,0]);
-    trialCurve(ctx, edge, null, 0, -8.5,-3.9, [-3.6,-6.1,-4,-9], [-2.8,-5.8,-8.5,-3.9]);
-    trialCurve(ctx, shine, null, 0, -3.4,-3.2, [0,-4.8,0.3,-7.8], [1,-4.6,-3.4,-3.2]);
-    trialCurve(ctx, edge, null, 0, 5,-8, [8,-6,7.9,-4.1], [6.3,-5.7,5,-8]);
-    if (astral || frost) {
-      trialCurve(ctx, crown, ink, 0.86, -11,-6, [-7,-11,1,-8,1,-7],
-        [-1,-3,-5.4,-2.7], [-4,-4,-4.1,-5], [-7,-2.3,-10,-2.5], [-8,-4,-8,-5]);
-      trialCurve(ctx, null, shine, 0.73, -7.9,-3.75, [-5.4,-4.35,-4.2,-6.1]);
+    const crown = trialShade(ctx,-18,0,light,hair,shade);
+    if (gale || key === 'hero_magma') {
+      trialCurve(ctx,crown,ink,1.57,-13.7,-4,[-17,-7,-17,-11],[-13,-9,-10,-11],
+        [-16,-13,-15.8,-17],[-11,-14,-7.2,-15],[-9,-18,-8.5,-20.2],[-4,-16,-1,-16.8],
+        [2,-20,7,-20.4],[5,-18,5,-16],[10,-17,13,-15.7],[10,-14,10,-13],
+        [14,-13,17,-10],[14,-10,14,-4],[0,-7,-13.7,-4]);
+      trialCurve(ctx,light,null,0,-12,-14,[-8,-12,-2,-15],[-6,-11,-12,-14]);
+      trialCurve(ctx,null,light,1.15,0,-14.1,[3,-17,5,-17.9]);
     }
-    if (gale) {
-      trialCurve(ctx, crown, ink, 1.7, -13,-7, [-16,-12,-17,-12.6], [-11,-12.1,-8,-14],
-        [-5,-16,0,-14.2], [5,-17,9,-16], [6,-14], [14,-13.5,15,-8], [10,-6], [-11,-6]);
-      trialCurve(ctx, '#20b19b', null, 0, -10,-10, [-3,-15,4,-13], [0,-12,-3,-9]);
-      trialCurve(ctx, null, '#cdfff0', 0.94, -14,-11.8, [-7,-13,-5,-14.1,-1,-13.8]);
-    }
-    // Broken arcs follow the separate planes of the fringe.
-    const band = gale ? -10.35 : -6.45;
-    trialCurve(ctx, rgba(shine,0.84), null, 0, -11,band+2.6, [-6,band-1.9,3,band-2,10,band+1.3],
-      [7,band+1.15], [5,band+0.35], [3,band+1.1], [1,band+0.25], [-3,band+0.4],
-      [-4.5,band+1.55], [-5,band+0.9], [-8,band+2.6], [-8,band+1.63]);
-    if (gale) {
-      trialCurve(ctx, null, '#d2fff2', 0.63, -9.6,-10, [-6,-11.4,-3,-11.4]);
-      trialCurve(ctx, null, '#56e5cb', 0.72, 5,-12.8, [9,-13,11.6,-10.7]);
-    } else {
-      trialCurve(ctx, null, rgba(shine,0.85), 0.59, -9,-3.3, [-6.7,-4.2,-5.8,-4.7]);
-      trialCurve(ctx, null, rgba(shine,0.8), 0.68, 1.65,-2.8, [3,-4.1,3.4,-5.3]);
-    }
+    trialCurve(ctx,locks,ink,1.04,-12.7,0,[-16,-16,14,-18,13.1,-2.5],[12,1],
+      [10.4,-1,9.1,-4.13],[8.5,-3.3,7.25,-3.1],[6,-5.34,4.63,-6.15],
+      [4.12,-3.21,0.15,-1.16],[0.85,-3.57,0.03,-5.1],[-1.25,-3.32,-5.1,-2.8],
+      [-3.72,-4.5,-3.86,-6],[-7.1,-2.8,-10,-3.26],[-9.3,-5.2],[-11,-2,-12.7,0]);
+    trialCurve(ctx,light,null,0,-9,-4,[-5,-6,-4.3,-9],[-4.3,-5.2,-9,-4]);
+    trialCurve(ctx,light,null,0,0.96,-2.5,[2,-5,1.6,-8],[4.1,-5.7,0.96,-2.5]);
+    trialCurve(ctx,light,null,0,5.4,-7.6,[8.4,-6,8.4,-3.88],[7.5,-5.68,5.4,-7.6]);
+    const band = gale || key === 'hero_magma' ? -12.4 : -6.6;
+    trialCurve(ctx,gale ? '#acffff' : frost ? '#fff' : witch ? shine : '#ffb46b',null,0,-11,band+2.1,
+      [-7,band-1.56,1,band-2.1,9,band+0.5],[3,band-0.2,1,band+0.39],[-1,band-0.08],
+      [-5.8,band+1.16],[-6,band+0.42],[-11,band+2.1]);
   }
 
-  function drawTrialHeadgear(ctx, key, t, bust) {
-    const { ink, shine } = TRIAL_STYLES[key];
+  function drawTrialHeadgear(ctx, key, t, bust, windX, windY) {
+    const { ink } = TRIAL_STYLES[key];
     const gold = '#ffcf62';
     if (key === 'hero_gale') {
-      trialCurve(ctx, '#11545a', ink, 1.25, -13,-7.4, [0,-11.6,13,-7.4], [13,-4.1], [0,-8.1,-13,-4.1]);
-      for (const side of [-1, 1]) {
-        ctx.save();
-        ctx.scale(side, 1);
-        shape(ctx, [3,-7.6,6,-6.8,7.2,-7.6,9.4,-6,12,-5.8], null, gold, 0.78);
-        // Two tiers of white vanes, pivoting from the embroidered band.
-        for (let layer = 0; layer < 2; layer++) {
-          ctx.save();
-          ctx.translate(11.5,-4.6);
-          if (bust) ctx.scale(0.67,0.68);
-          ctx.rotate(layer * 0.39);
-          if (layer) ctx.scale(0.78,0.73);
-          trialCurve(ctx, layer ? '#b8f9ed' : '#fffefa', ink, 1.58, 0,0,
-            [1.5,-6,6,-4,10,-9.1], [10,-5,7,-3.6], [9.2,-4], [8.3,-0.7,4.8,-0.6], [6,0.1], [2,2,0,0]);
-          trialCurve(ctx, null, '#56c2bd', 0.85, 1,-0.5, [4,-2.9,7,-4.2]);
-          ctx.restore();
-        }
-        oval(ctx, 12,-4.6,1.45,1.45, gold, ink, 0.93);
-        ctx.restore();
-      }
-      oval(ctx, 0,-7.3,3.97,3.34,'#174957',gold,0.92);
-      shape(ctx, [0,-11.6,3.1,-7.5,0,-3.6,-3.1,-7.5], '#00b794', '#fff2be', 1.05);
-      shape(ctx, [0,-10.5,0,-7.3,-2.2,-7.5], '#fff');
-      shape(ctx, [0,-7.3,2.3,-7.5,0,-4.5], '#87ffe3');
+      trialCurve(ctx,'#045574',ink,1.03,-13.63,-8.8,[0,-12.16,13.63,-8.8],[13.14,-5.05],[0,-8.84,-13.14,-5.05]);
+      trialCurve(ctx,null,'#27f8f3',1.02,-13,-7.83,[0,-11.12,13,-7.83]);
+      shape(ctx,[-4,-8,0,-6,5,-9.2,0,-8],gold);
+      trialCurve(ctx,'#13cbe4',ink,0.81,-10,-10.6,[-7.8,-9,-8.8,-5.2],[-5,-8.62,-6.3,-11]);
+      trialCurve(ctx,null,'#bcffff',0.84,-9.6,-10.8,[-8.26,-9.7,-8.14,-8.74]);
     } else if (key === 'hero_magma') {
-      shape(ctx, [-15,0,-14,-11,-9,-16,0,-18.7,9,-16,14,-11,15,0,10,-4,0,-6,-10,-4], '#3d3649', ink, 2.15);
-      for (const side of [-1, 1]) {
+      trialCurve(ctx,null,ink,4.16,-14,-6.74,[0,-11.4,14,-6.74]);
+      trialCurve(ctx,null,'#ec7b23',1.56,-14,-6.74,[0,-11.4,14,-6.74]);
+      for (let s = -1; s <= 1; s += 2) {
         ctx.save();
-        ctx.scale(side, 1);
-        shape(ctx, [0,-18.1,9,-15.6,13.5,-11,6,-12], side < 0 ? '#a39495' : '#655566');
-        shape(ctx, [6,-12,13.5,-11,10,-6,2,-9], side < 0 ? '#655461' : '#272335');
-        shape(ctx, [13.5,-11,14.6,-1.6,11,-5], '#ae5227');
-        shape(ctx, [1,-9.4,6,-8.5,8,-11,7.2,-8.1,12.4,-6.3], null, '#ff982a', 1.12);
-        shape(ctx, [0,-9.1,13.7,-6.6,14.3,-2.2,0,-5.6], '#282539', ink, 1.14);
-        shape(ctx, [2,-6.6,13,-4], null, gold, 0.7);
-        for (const x of [6,11.3]) oval(ctx,x,-8+x*0.2,1.03,1.03,'#ffdc7c',ink,0.64);
+        ctx.translate(s*6.23,-8.3);
+        ctx.rotate(s*0.13);
+        roundRectPath(ctx,-5.52,-4.26,11.04,8.52,3.92);
+        paint(ctx,'#563243',ink,1.46);
+        roundRectPath(ctx,-4.53,-3.34,9.06,6.68,3.02);
+        paint(ctx,trialShade(ctx,-3.3,3.3,'#8e271a','#ff7610','#ffdf3b'),gold,0.98);
+        trialCurve(ctx,'#fff3be',null,0,-3.6,-0.21,[-3.46,-2.7,-0.65,-2.5],[1,-2.32],[-2.16,0.48]);
+        oval(ctx,2.43,1.4,0.97,0.57,'#fff5c9');
         ctx.restore();
       }
-      shape(ctx, [-12,-11,-8.7,-15.2,-2.8,-17.1,-7.4,-14.3], '#ffe5a6');
-      shape(ctx, [0,-19.4,5.1,-13.6,3.3,-7.7,0,-5.1,-4.1,-8.7,-5.3,-14], '#c45813', ink, 1.6);
-      shape(ctx, [0,-18.1,3.9,-13.4,0,-7,-4.4,-13.5], '#ff9b21');
-      shape(ctx, [0,-18.1,0.6,-12.5,-4.4,-13.5], '#fff2ae');
-      shape(ctx, [0.6,-12.5,3.9,-13.4,0,-7], '#ffe773');
-      glint(ctx,-2.7,-14.1,1.8,'#fff');
     } else if (key === 'hero_astral') {
       ctx.save();
-      ctx.translate(0,-9.8);
-      if (bust) ctx.scale(0.94,0.87);
-      ctx.rotate(-0.12);
-      oval(ctx,0,0,20.6,4.3,'#271349',ink,2.1);
-      trialCurve(ctx, '#7040af', '#d7a6ff', 0.85, -20.2,0, [-14,-6,14,-6,20.2,0], [11,-1,4,3,-10,1.7], [-17,1.3,-20.2,0]);
-      trialCurve(ctx, trialShade(ctx,-15,1,'#9662d9','#542796','#311451'), ink, 1.85, -12,0,
-        [-8,-6,-10,-12,0,-15], [6,-17,10,-13,14,-10], [8,-11,6,-9], [6,-6,12,0], [0,3,-12,0]);
-      trialCurve(ctx, '#33174f', null, 0, -8,-5, [0,-7,6,-9], [1,-4,-8,-5]);
-      trialCurve(ctx, '#a276ef', null, 0, -8,-7, [-5,-15,1,-14.6], [-3,-12,-3,-9]);
-      trialCurve(ctx, null, '#f3d9ff', 0.85, -9,-5, [-7,-13,-0.4,-14.5]);
-      trialCurve(ctx, '#9d4c68', gold, 0.95, -10.7,-2.3, [-2,-1,9,-4], [11,0], [1,2,-11.8,0]);
-      drawVectorStar(ctx,-6.6,-3,3.5,1.7,5);
-      paint(ctx,'#ffe899',ink,0.84);
-      glint(ctx,1,-10.8,1.65,'#fff2b8');
-      glint(ctx,3,-8.5,0.9,shine);
-      ctx.translate(14.7,0.1);
-      ctx.rotate(0.12 + 0.13*Math.sin(t*3));
-      shape(ctx,[0,0,0,5.4],null,gold,0.7);
-      oval(ctx,0,2.7,0.84,0.84,'#fff1af');
-      trialCurve(ctx, '#ffcf5b', ink, 0.85, 0,4.7, [-1.4,7,0.5,9,3.1,7.8], [0.9,12.6,-6.1,7.7,0,4.7]);
-      glint(ctx,1.9,5.7,1.55,'#fff6b5');
+      ctx.translate(0,-10);
+      ctx.rotate(-0.11);
+      if (bust) ctx.scale(0.96,0.94);
+      oval(ctx,0,0,21.7,4.47,'#381762',ink,1.59);
+      trialCurve(ctx,'#7943c6','#ffc563',0.9,-21.2,-0.25,[-14,-6.28,15,-6.52,21.2,0.04],[9,2.8,-13,2.4,-21.2,-0.25]);
+      trialCurve(ctx,trialShade(ctx,-18,0,'#b075ed','#582698','#271249'),ink,1.55,-12.7,0,
+        [-9,-7,-7,-17,2,-18.63],[8,-19.4,12,-15.7,15.24,-12.53],[8,-14.4,6.9,-11.4],
+        [7.8,-6.32,12.7,0],[0,2.8,-12.7,0]);
+      trialCurve(ctx,'#9563df',null,0,-9,-5,[-6,-15,1,-17.36],[-3,-13,-3.4,-7.2]);
+      trialCurve(ctx,'#421e52',gold,0.87,-10.96,-5.1,[0,-2.95,10.25,-5.42],[12.55,0],[0,2.4,-12.55,0]);
+      roundRectPath(ctx,-2.7,-5.74,8.4,6.88,1.24);
+      paint(ctx,'#47247b',gold,1.83);
+      shape(ctx,[1.42,-2.35,5.2,-2.35],null,'#fff3a3',1.23);
+      trialHalo(ctx,-8.9,-3,7,'#cb69ff',0.94);
+      drawVectorStar(ctx,-8.9,-3,4.95,2.42,5);
+      paint(ctx,'#c478ff','#fff1a7',1.14);
+      glint(ctx,-9.4,-3.44,2.46,'#fff');
+      glint(ctx,1,-12.27,1.75,'#ffe994');
+      glint(ctx,3.8,-9.2,0.95,'#fff');
       ctx.restore();
     } else {
-      const fur = trialShade(ctx,-17,-5,'#fff','#e4f8ff','#99c9f7');
-      for (const side of [-1, 1]) {
+      for (let s = -1; s <= 1; s += 2) {
         ctx.save();
-        ctx.scale(side,1);
-        ctx.rotate(side < 0 ? -0.13 : 0.08);
-        if (bust) ctx.scale(1,0.93);
-        trialCurve(ctx, '#ebfbff', ink, 2, 4,-11, [5,-19,9,-26,13,-24], [18,-21,13,-13,9,-10]);
-        trialCurve(ctx, '#81bbf1', null, 0, 7,-13, [8,-20,11,-23,12.4,-21.5], [15,-19,10,-14,9,-13]);
-        trialCurve(ctx, null, '#c9f6ff', 1.1, 9,-15, [13,-21,12,-21]);
+        ctx.translate(s*6.8,-12.5);
+        ctx.rotate(0.23*s + Math.sin(t*5+s)*0.074 - windX*0.016 + s*windY*0.01);
+        if (bust) ctx.scale(0.91,0.81);
+        if (s < 0) ctx.scale(-1,0.89);
+        trialCurve(ctx,'#c2ebff',ink,1.47,-3.75,1,[-5,-6,-3,-18,2.1,-18],
+          [6.44,-18,8,-13,6.7,-10.1],[5.5,-8.3,4.23,-10.4],[3.2,-6,4.65,-1.2]);
+        trialCurve(ctx,'#ff9db9',null,0,-1.88,-1,[-2.85,-9,0,-16,2.3,-15.21],
+          [4.08,-14,1.51,-10,2,-2]);
+        trialCurve(ctx,null,'#fff',1.25,-2.97,-8,[-1.7,-17,2.8,-16.64]);
         ctx.restore();
       }
-      trialCurve(ctx, fur, ink, 1.85, -14,-6, [-15,-19,13,-20,14,-6], [0,-10,-14,-6]);
-      trialCurve(ctx, '#fcffff', ink, 1.55, -14.8,-5, [-16,-10,-11,-10], [-10,-13,-6,-11.7],
-        [-2,-14,1,-12], [6,-13.4,8,-11.4], [13,-12,13,-9], [17,-8,14,-4],
-        [11,-2.6,9,-5.3], [5,-4,3,-6], [0,-4.6,-3.6,-6], [-6.6,-4,-9,-5.3], [-11,-2.3,-14.8,-5]);
-      trialCurve(ctx, null, '#d2eaff', 0.7, -8.5,-9.6, [-7,-10.9,-5.5,-10.1], [-3,-11.9,-1,-10.5]);
-      trialCurve(ctx, null, '#d2eaff', 0.7, 5,-9.9, [6.5,-10.7,7.9,-9], [10,-9.6,11,-8.7]);
-      trialCurve(ctx, '#c7e8ff', null, 0, -14,-6, [-12,-4,-9,-7], [-6,-5.4,-3.7,-7.5],
-        [0,-6,3,-7], [5,-5.2,9,-6.4], [12,-4.6,14,-6], [13,-3,9,-6], [5,-4.4,3,-6.7],
-        [0,-5.4,-3.6,-6.8], [-6,-4.8,-9,-6.2], [-13,-2.9,-14,-6]);
-      shape(ctx, [-13,-3,-10,-7.2,-8.4,-3.7,-11.7,-0.3], '#65d8ff', ink, 0.96);
-      shape(ctx, [-10,-6,-10.5,-3.8,-12.2,-3], '#fff');
-      glint(ctx,-8.6,-4.4,1.65,'#fff');
+      trialCurve(ctx,trialShade(ctx,-18,-4,'#d6fbff','#7cd3ff','#3881d8'),ink,1.68,-15.16,-4.3,
+        [-17.2,-22.1,15.7,-22.1,15.16,-4.3],[0,-9.3,-15.16,-4.3]);
+      trialCurve(ctx,'#f9ffff',ink,1.28,-15,-3.7,[-18,-8,-13,-10],[-12,-13,-8,-11.67],
+        [-6,-14.3,-3,-12.9],[0,-15,4,-12.6],[8,-14,10,-11.56],[14,-12,14,-9],
+        [18,-8,15,-3.7],[12,-2.1,10,-6.1],[7,-5.23,5,-7.7],[2,-6.2,0,-7.73],
+        [-3,-6.4,-5,-7.7],[-7,-5.23,-10,-6.1],[-12,-2.1,-15,-3.7]);
+      trialSnow(ctx,-10,-8.3,3.46);
     }
   }
 
   function drawTrialMantle(ctx, key, t, windX, windY) {
-    const { ink, edge, cloth } = TRIAL_STYLES[key];
     if (key === 'hero_magma') return;
-    const gale = key === 'hero_gale', astral = key === 'hero_astral';
-    const trim = astral || gale ? '#ffdb7c' : '#e9ffff';
-    const silk = trialShade(ctx, 10, 30, edge, gale ? '#0fa796' : cloth, gale ? '#065c68' : astral ? '#221442' : '#539ada');
-    for (const side of [-1, 1]) {
-      ctx.save();
-      ctx.scale(side,1);
-      const flutter = Math.sin(5*t + side*1.4) * (1 + Math.abs(windX)*0.12);
-      const x = (gale ? 21 : 17) - windX * side + flutter;
-      const y = (gale ? 21 : 28) - windY + flutter*1.45;
+    const { ink, edge, cloth } = TRIAL_STYLES[key];
+    const gale = key === 'hero_gale', witch = key === 'hero_astral';
+    const silk = trialShade(ctx,6,29,edge,gale ? '#03b5e7' : cloth,gale ? '#1659a3' : witch ? '#281251' : '#5893e1');
+    for (let s = -1; s <= 1; s += 2) {
+      const flutter = Math.sin(t*6+s*1.72) * (1.5+windX*0.13);
       if (gale) {
-        trialCurve(ctx, silk, ink, 1.65, 3,10, [13,10,x-6,y-10,x+2,y-6],
-          [x-3,y-3], [x,y+1], [x-8,y+1,10,14,3,15]);
-        trialCurve(ctx, null, trim, 0.92, 9,13, [x-5,y-4,x-1,y-5], [x-5,y-3], [x-2,y-0.8]);
+        const x = -24-windX+s*3, y = 13+s*6+flutter-windY*0.8;
+        trialCurve(ctx,silk,ink,1.36,-4,10,[-13,6,x+9,y+4,x,y-4],[x+2.9,y],[x-2,y+3.6],
+          [x+10,y+8,-14,10,-5,15]);
+        trialCurve(ctx,null,'#d5ffff',1.46,-11,10,[-17,9,x+8,y+5,x+2,y+1.6]);
       } else {
-        trialCurve(ctx, silk, ink, 1.9, -2,9, [12,8,x-4,y-9,x+1,y-1], [x-4,y+2,0,30], [-2,27]);
-        trialCurve(ctx, null, trim, 1.1, 0,28.5, [x-6,y+0.8,x-1,y-1.5], [x-4,y-6]);
-        if (astral) {
-          glint(ctx,x-3.6,y-3,1.48,trim);
-          oval(ctx,x-5.8,y-4.7,0.55,0.55,'#fff');
-        }
-      }
-      ctx.restore();
-    }
-  }
-
-  function drawTrialBody(ctx, key, bust, stride, t) {
-    const { ink, edge, cloth, shine } = TRIAL_STYLES[key];
-    const gale = key === 'hero_gale', rock = key === 'hero_magma', astral = key === 'hero_astral';
-    const gold = '#ffd36b', trim = key === 'hero_frost' ? '#e2faff' : gold;
-    if (!bust) {
-      for (const side of [-1, 1]) {
         ctx.save();
-        ctx.translate(side*4.9 + stride*0.38, 30 + side*stride);
-        ctx.scale(side,1);
-        oval(ctx,0,0,3.55,5.7,ink,ink,1.9);
-        oval(ctx,0.8,2.8,rock ? 4.9 : 4.1,3,rock ? '#524251' : cloth,ink,1.75);
-        shape(ctx,[-2.9,-2.3,0,-1.6,2.8,-2.3],null,trim,0.83);
-        trialCurve(ctx, null, edge, 1.28, -2.1,2.1, [0,0.3,3,1.6]);
-        oval(ctx,1.82,2.5,0.94,0.54,rock ? '#b69384' : '#fff');
-        shape(ctx,[-2,4.5,3.8,4.5],null,ink,0.86);
+        ctx.scale(s,1);
+        const x = 16-s*windX*0.78+flutter, y = 27-windY+flutter;
+        trialCurve(ctx,silk,ink,1.8,-2,9,[12,8,x-4,y-9,x+1,y-1],[x-3,y+3,x-6,y+1],
+          [x-8,y+4,5,30],[1,32,-3,27]);
+        trialCurve(ctx,null,witch ? '#ffdb7c' : '#fff9e7',1.42,0,28,[5,29,x-6,y-0.74],[x-4,y+0.6,x-1,y-1.59]);
+        if (witch) glint(ctx,x-4,y-4,2.31,'#ffedb4');
         ctx.restore();
       }
     }
-    shape(ctx, [-7,9,7,9,10.5,26,0,29,-10.5,26], cloth, ink, 2.1);
-    shape(ctx, [-7,11,0,18,7,11,4,26,0,28,-5,26], rock ? '#302834' : astral ? '#6b42b6' : '#1985a1');
-    for (const side of [-1, 1]) {
+  }
+
+  function drawTrialBody(ctx, key, bust, stride, t, windX, windY) {
+    const { ink, edge, cloth } = TRIAL_STYLES[key];
+    const gale = key === 'hero_gale', fist = key === 'hero_magma', witch = key === 'hero_astral';
+    const gold = '#ffcf68', cream = '#fff9e9';
+    for (let s = -1; s <= 1; s += 2) {
       ctx.save();
-      ctx.scale(side,1);
-      shape(ctx,[1,27,5.5,13,7.6,15,9.3,25],rock ? '#433846' : cloth,trim,1);
-      ctx.translate(0,-side*stride*0.43);
-      if (rock) {
-        shape(ctx,[7,10,14,7.5,19,10.5,20,16,15,18.5,8,16], '#443c4c',ink,2.05);
-        shape(ctx,[8,10.4,14,8.4,18.3,11,13,12.5], '#928696');
-        shape(ctx,[9,11,13.8,13,18.7,11.6],null,gold,0.94);
-        shape(ctx,[12,9.9,13.6,12.6,12,14,15.5,17],null,'#ff6519',2);
-        shape(ctx,[12,9.9,13.6,12.6,12,14,15.5,17],null,'#fff59a',0.78);
-        shape(ctx,[9,16,17,17,18,21,8,20], '#9b4b25', ink, 1.45);
-        shape(ctx,[9,17.4,17,18.5],null,gold,1.1);
-        shape(ctx,[8,20,15,19,19,21,18,26,13,27,8,25], '#584858', ink, 1.94);
-        for (let j = 0; j < 3; j++) {
-          const x = 10.6+j*2.48;
-          shape(ctx,[x,21,x+2,20.5,x+1.8,24.3,x,24.8], '#887888', ink, 0.7);
-          shape(ctx,[x,21,x+1.5,21],null,'#ffdba0',0.61);
-        }
-        oval(ctx,9.2,22,2,2.65,'#706172',ink,1.05);
-      } else {
-        oval(ctx,11.8,23.8,2.78,3.07,gale ? '#ffceab' : cloth,ink,1.58);
-        trialCurve(ctx, gale ? '#e9fff6' : astral ? '#4e2987' : '#59bcf6', ink, 1.86,
-          6,10, [13.5,11,15.1,21.3], [8.3,23.1], [6,18]);
-        shape(ctx,[8,14,11,16,12.5,21.5,9,22.4],gale ? '#36bfb1' : edge);
-        shape(ctx,[8.6,21,14.4,19.6],null,trim,1.25);
-        trialCurve(ctx,null,rgba(shine,0.94),0.7,10.1,13.2,[12.2,15.6,12.9,18.5]);
-        if (astral) glint(ctx,10.8,17.2,1.34,'#fff9d3');
-        if (!astral && !gale) oval(ctx,11.8,21.6,3.85,2.25,'#fff',ink,1.1);
+      ctx.scale(s,1);
+      if (!bust) {
+        ctx.save();
+        ctx.translate(4.9+stride*0.72,29+s*stride);
+        ctx.rotate(-s*stride*0.085);
+        oval(ctx,0,0,3.58,5.7,ink,ink,1.72);
+        oval(ctx,0.95,2.86,fist ? 4.88 : 4.1,3.1,cloth,ink,1.72);
+        shape(ctx,[-2.84,-1.91,0,-1.08,2.94,-1.91],null,gold,1.1);
+        trialCurve(ctx,null,edge,1.37,-2.23,2.11,[0,0.3,3,1.6]);
+        oval(ctx,1.82,2.5,0.94,0.54,cream);
+        ctx.restore();
+      }
+      ctx.translate(0,-s*stride*0.65);
+      oval(ctx,11.78,23.5,2.96,3.43,gale ? '#ffceab' : cloth,ink,1.5);
+      trialCurve(ctx,gale ? '#f1fdff' : cloth,ink,1.6,5,9,[13,9,15.1,21.3],[8.32,23.1],[5,18]);
+      shape(ctx,[8,14,11,16,12.5,21.5,9,22.4],edge);
+      shape(ctx,[8.6,21,14.4,19.6],null,gold,1.24);
+      if (witch) glint(ctx,10.8,17.2,1.86,cream);
+      ctx.restore();
+    }
+    shape(ctx,[-7,9,7,9,10.5,26,0,29,-10.5,26],cloth,ink,1.73);
+    shape(ctx,[-7,11,0,18,7,11,4,26,0,28,-5,26],fist ? '#282331' : witch ? '#683cb0' : '#1762a0');
+    for (let s = -1; s <= 1; s += 2) {
+      ctx.save();
+      ctx.scale(s,1);
+      shape(ctx,[1,26,4,12,8,11,9.53,24.45],gale ? '#f4fdff' : fist ? '#ff7019' : cloth,gold,1);
+      if (fist) {
+        oval(ctx,5.83,15.3,1.21,1.21,gold,ink,0.62);
+        oval(ctx,6.64,20.7,1.21,1.21,gold,ink,0.62);
       }
       ctx.restore();
     }
     if (gale) {
-      shape(ctx,[-8,18,8,19.3,8.4,22.5,-8.9,21.6], '#105667',ink,1.25);
-      shape(ctx,[-6,19.5,5,20.6],null,gold,0.87);
-      trialCurve(ctx, '#109887', ink, 1.65, -10,8, [0,12,10,8], [9,13.8,2,16.9], [-8,15,-10,8]);
-      trialCurve(ctx, null, '#70ffe0', 1.1, -8,11.8, [-2,15.5,7,12.3]);
-      trialCurve(ctx, null, gold, 0.69, -7,13.8, [-2,16,1.9,16]);
-      shape(ctx,[-7,23,-4.7,24.8,-5.9,24.9,-4,26.1],null,'#12998f',0.81);
-      ctx.save();
-      ctx.translate(8,21);
-      ctx.rotate(-0.87);
-      roundRectPath(ctx,-1.67,-6.7,3.34,10,1.1);
-      paint(ctx,'#0d6968',ink,1.36);
-      shape(ctx,[-1,-5,1,-4,-1,-3,1,-2],null,'#88fddd',0.85);
-      shape(ctx,[-4,0,0,0.9,4,0],null,ink,2.76);
-      shape(ctx,[-4,0,0,0.9,4,0],null,gold,1.45);
-      oval(ctx,0,-6.6,1.67,1.6,'#39f7c4',gold,0.92);
-      ctx.restore();
-      const sway = 1.3*Math.sin(t*5) - stride*0.5;
-      trialCurve(ctx, null, gold, 0.8, 9,21, [10,26,13+sway,26]);
-      shape(ctx,[13+sway,25,17+sway,28,13+sway,29], '#37e9c0',ink,0.75);
-    } else if (rock) {
-      for (let i = -1; i <= 1; i++) {
-        const x = i*6.3, y = 29-Math.abs(i)*1.8;
-        shape(ctx,[x-2.8,20,x+2.8,20,x+3.4,y-2,x,y,x-3.4,y-2], '#56465a', ink, 1.27);
-        shape(ctx,[x-2.5,y-3.5,x,y-1.5,x+2.5,y-3.5],null,gold,0.94);
-      }
-      shape(ctx,[-8,16.4,0,18,8,16.4,8,21,0,22,-8,21], '#322832', ink, 1.55);
-      shape(ctx,[-7,18.3,0,20,7,18.3],null,gold,1.12);
-      trialHalo(ctx,0,19,7,'#ff6d14',0.84);
-      shape(ctx,[-3.8,17,0,15.3,3.8,17,3.2,21,0,23,-3.2,21], '#ed6413',gold,1.25);
-      glint(ctx,0,19,3.48,'#fffac0');
-    } else if (astral) {
-      trialCurve(ctx, '#341856', ink, 1.58, -11,9, [0,12,11,9], [6,18,0,17], [-8,16,-11,9]);
-      trialCurve(ctx, null, gold, 0.85, -9,12, [0,20,9,12]);
-      shape(ctx,[-6,24,-4,20,2,19,5,22,0,24,-4,20],null,'#b898f2',0.45);
-      drawVectorStar(ctx,0,14.7,4.25,2.16,5);
-      paint(ctx,gold,ink,1.05);
-      glint(ctx,-0.45,14,1.7,'#fff');
-      for (const [x,y] of [[-4,20],[2,19],[0,24],[5,22],[-6,24]]) glint(ctx,x,y,1.05,'#fff4af');
-      const y = 12 + Math.sin(t*3.7)*1.36;
-      trialHalo(ctx,18,y,7.8,'#b47aff',0.68);
-      oval(ctx,18,y,3.77,3.77,trialShade(ctx,y-4,y+4,'#ffcaff','#a453fc','#482aaf'),ink,1.17);
-      shape(ctx,[18,y-3,20,y,18,y+3,16,y], '#efe1ff','#fff',0.6);
-      const zap = Math.sin(t*19);
-      shape(ctx,[14,y+1,16,y-1,19,y+zap,21,y-2,23,y-2+zap],null,'#fffbff',0.85);
-      glint(ctx,16.1,y-1.8,1.5,'#fff');
+      shape(ctx,[-8,19,8,20.3,8.4,23.5,-8.9,22.6],'#14254e',ink,1.24);
+      shape(ctx,[-6,20.5,5,21.6],null,gold,1.04);
+      trialCurve(ctx,'#1dcdf1',ink,1.57,-11,8,[0,12,10,8],[9,14,1.7,17],[-8,15,-11,8]);
+      trialCurve(ctx,null,'#e1ffff',1.62,-8,11.8,[-2,15.5,7,12.3]);
+    } else if (fist) {
+      shape(ctx,[-8,22,8,22,9,25,0,27,-9,25],'#2d2534',ink,1.3);
+      shape(ctx,[-4,21,0,20,4,21,3,25,0,26,-3,25],'#ff8718',gold,1.33);
+      trialCurve(ctx,'#ff6713',ink,1.38,-9,9,[0,10,9,9],[6,15,0,17],[-6,15,-9,9]);
+      shape(ctx,[-5,13,0,15,5,13],null,gold,1.23);
+    } else if (witch) {
+      trialCurve(ctx,'#49208e',ink,1.52,-11,9,[0,12,11,9],[6,18,0,17],[-8,16,-11,9]);
+      trialCurve(ctx,null,gold,1.15,-9,12,[0,20,9,12]);
+      drawVectorStar(ctx,0,14.51,4.08,2.16,5);
+      paint(ctx,gold,ink,0.97);
+      glint(ctx,-0.45,14,1.87,'#fff');
+      glint(ctx,-3,22,2,cream);
+      glint(ctx,3,20,1.18,cream);
     } else {
-      trialCurve(ctx,'#fff',ink,1.5,-11,9, [0,12,11,9], [16,15,10,15], [9,19,5,17],
-        [3,20,0,17], [-3,20,-5,17], [-9,19,-10,15], [-16,15,-11,9]);
-      trialCurve(ctx,null,'#92d6ff',1.2,-10,12,[0,19,10,12]);
-      for (const side of [-1,1]) {
-        const x = side*9+Math.sin(t*4+side)*0.74;
-        trialCurve(ctx,null,ink,1.92,side*12,9,[side*8,15,x,19.5]);
-        trialCurve(ctx,null,'#f3ffff',0.94,side*12,9,[side*8,15,x,19.5]);
-        oval(ctx,x,19.7,2.55,2.65,'#fff',ink,1.04);
-        oval(ctx,x+0.42,20.7,1.55,0.82,'#c4eaff');
+      trialCurve(ctx,cream,ink,1.5,-11,9,[0,12,11,9],[16,15,10,15],[9,19,5,17],
+        [3,20,0,17],[-3,20,-5,17],[-9,19,-10,15],[-16,15,-11,9]);
+      for (let s = -1; s <= 1; s += 2) {
+        const x = s*10+Math.sin(t*5+s)*1.53-windX*0.32, y = 19.5-windY*0.4+Math.cos(t*6+s);
+        trialCurve(ctx,null,ink,2.24,s*12,8,[s*9,15,x,y]);
+        trialCurve(ctx,null,cream,1.08,s*12,8,[s*9,15,x,y]);
+        oval(ctx,x,y,3.64,3.78,'#fff',ink,1.13);
+        trialCurve(ctx,'#b9e5ff',null,0,x-3,y,[x,y+3,x+3,y],[x+1.86,y+4.42,x-2.46,y+4.42,x-3,y]);
+        ctx.save();
+        ctx.scale(s,1);
+        shape(ctx,[0,14,5,20,2,19,1,21],'#b21c4c',ink,0.76);
+        trialCurve(ctx,'#ee3255',ink,1.07,0,14,[7,8,7,13],[8,19,0,15]);
+        shape(ctx,[1,14,5,12.53],null,'#ff9b84',0.86);
+        ctx.restore();
       }
-      oval(ctx,0,17,3.23,3.46,trialShade(ctx,14,20,'#fff','#a1c7e2','#eefaff'),ink,1.1);
-      shape(ctx,[-1.8,18.8,0,19,1.8,18.8],null,ink,0.78);
-      trialSnow(ctx,0,14.6,3.94);
-      trialSnow(ctx,-2,24,2.65);
+      oval(ctx,0,14.4,2.22,2.18,gold,ink,0.8);
+      glint(ctx,-0.4,13.93,1.51,'#fff');
+      trialSnow(ctx,0,24,3.05);
     }
+  }
+
+  // Raised portrait poses keep the props inside the medallion, away from the eyes.
+  function drawTrialAccessory(ctx, key, bust, stride, t) {
+    const { ink } = TRIAL_STYLES[key];
+    const gold = '#ffcd54';
+    ctx.save();
+    if (key === 'hero_gale') {
+      ctx.translate(bust ? 12.4 : 12.5,bust ? 13.3 : 22-stride*0.68);
+      ctx.rotate(bust ? 0.45 : 0.64);
+      trialHalo(ctx,0,-9,9,'#2aefff',0.63);
+      shape(ctx,[-2.2,-1,-2,-12,0,-17.6,2.2,-12,2.2,-1],'#f5ffff',ink,1.34);
+      shape(ctx,[0,-16,1.75,-11.62,1.75,-1,0,-2],'#39d7fb');
+      shape(ctx,[-1.2,-1,-0.92,-11,0,-14],null,'#84ffff',1);
+      roundRectPath(ctx,-1.52,0,3.04,7.5,0.81);
+      paint(ctx,'#195374',ink,1.2);
+      shape(ctx,[-5,-2,-1,0,1,0,5,-2],null,ink,3.55);
+      shape(ctx,[-5,-2,-1,0,1,0,5,-2],null,gold,1.99);
+      oval(ctx,0,-0.5,1.71,1.68,'#38f6ff',ink,0.93);
+      glint(ctx,-1,-10,2.31,'#fff');
+    } else if (key === 'hero_magma') {
+      for (let s = -1; s <= 1; s += 2) {
+        ctx.save();
+        ctx.translate(s*(bust ? 12.17 : 14),bust ? 11.93+s*0.58 : 19-stride*s*0.86+Math.sin(t*6+s));
+        ctx.rotate(0.18*s);
+        if (bust) ctx.scale(0.74,0.74);
+        trialHalo(ctx,0,0,12,'#ff680c',0.86);
+        shape(ctx,[-8,-3,-6,-8,5,-8,8,-4,7,5,4,9,-5,9,-8,5],'#3c3041',ink,1.96);
+        shape(ctx,[-7,-3,-5,-7,4,-7,7,-3,4,-1,-4,-1],'#935046');
+        shape(ctx,[-7,1,-4,3,0,1,5,4,7,2],null,'#ff6417',2.83);
+        shape(ctx,[-7,1,-4,3,0,1,5,4,7,2],null,'#fff18a',0.93);
+        for (let k = -1; k <= 1; k++) {
+          roundRectPath(ctx,k*4.23-1.96,-8.21,3.92,5.1,1);
+          paint(ctx,'#645063',ink,0.93);
+          shape(ctx,[k*4.23-1.27,-7,k*4.23+1.08,-7],null,'#ffb54e',1.05);
+        }
+        oval(ctx,0,1.13,4.36,4.28,'#e93a0a',ink,1.22);
+        oval(ctx,0,1.13,3.55,3.5,'#ff8509',gold,0.85);
+        shape(ctx,[0,-1.91,2.39,1.24,0,4.12,-2.39,1.24],'#fff898');
+        shape(ctx,[-5,6,0,7.45,5,6],null,gold,1.36);
+        ctx.restore();
+      }
+    } else if (key === 'hero_astral') {
+      ctx.translate(bust ? 16.72 : 20.32,bust ? 6.28 : 8+Math.sin(t*4)*1.76);
+      if (bust) ctx.scale(0.87,0.87);
+      ctx.rotate(0.25+Math.sin(t*4)*0.08);
+      shape(ctx,[0,1,0,21],null,ink,3.86);
+      shape(ctx,[0,1,0,21],null,gold,1.98);
+      trialHalo(ctx,0,0,9,'#d485ff',0.95);
+      oval(ctx,0,0,5.29,5.29,'#50257e',ink,2.61);
+      oval(ctx,0,0,5.29,5.29,null,gold,1.54);
+      drawVectorStar(ctx,0,0,6.93,3.11,5);
+      paint(ctx,'#ffda5b',ink,0.83);
+      shape(ctx,[0,-3.53,2.38,0,0,3.5,-2.38,0],'#c05bff','#fff',0.89);
+      shape(ctx,[3,-2,6,-4,5,-6,7+Math.sin(t*21),-8],null,'#f3dbff',1.17);
+      glint(ctx,-1,-1,1.88,'#fff');
+    } else {
+      ctx.translate(bust ? 15.75 : 19+3.5*Math.cos(t*3),bust ? 7.3 : 12+5.73*Math.sin(t*3));
+      ctx.rotate(t*0.63);
+      trialHalo(ctx,0,0,10,'#74faff',0.86);
+      oval(ctx,0,0,5.61,5.61,'#7deaff',ink,1.32);
+      shape(ctx,[-5,0,-2.91,-4.13,2.38,-4.42,5.1,0,2.59,4.32,-2.14,4.74],'#30b5fa','#ebffff',0.81);
+      shape(ctx,[-5,0,-2.91,-4.13,2.38,-4.42,0,0,-2.14,4.74],'#9cffff');
+      shape(ctx,[0,0,5,0,2.59,4.32,-2.14,4.74],'#327edd');
+      trialSnow(ctx,0,0,3.86);
+      glint(ctx,-2.88,-3.9,2.6,'#fff');
+    }
+    ctx.restore();
   }
 
   function drawTrialFigure(ctx, key, bust, lookX, lookY, stride, powered, t = 0, windX = 0, windY = 0) {
@@ -10346,60 +10774,44 @@ SOFTWARE.
     ctx.save();
     ctx.lineJoin = ctx.lineCap = 'round';
     drawTrialMantle(ctx,key,t,windX,windY);
-    drawTrialBody(ctx,key,bust,stride,t);
-    // Bare head spans 25.5 units of a 51-unit figure. Hats extend past the crown.
-    oval(ctx,0,-1.35,14.6,12.65,trialShade(ctx,-14,11,shine,hair,ink),ink,2.12);
+    drawTrialBody(ctx,key,bust,stride,t,windX,windY);
+    oval(ctx,0,-1.6,14.51,12.73,trialShade(ctx,-14,11,shine,hair,ink),ink,1.75);
     drawTrialFace(ctx,key,lookX,lookY,powered,t);
     drawTrialHair(ctx,key,t);
-    drawTrialHeadgear(ctx,key,t,bust);
-    trialCurve(ctx,null,rgba(shine,0.87),0.85,-14,0,[-14.5,-2,-13.8,-4]);
+    drawTrialHeadgear(ctx,key,t,bust,windX,windY);
+    drawTrialAccessory(ctx,key,bust,stride,t);
     ctx.restore();
-    resetTrialPaint(ctx);
   }
 
   function buildHeroBustSprite(key) {
-    return makeOffscreen(88, 88, function (ctx) {
+    return makeOffscreen(88,88,function (ctx) {
       const { ink, shine, edge } = TRIAL_STYLES[key];
-      const [base, light] = ICON_FALLBACK_COLORS[key];
       ctx.save();
       ctx.translate(44,44);
-      const metal = trialShade(ctx,-42,42,'#fffad4','#b77438','#ffeab0');
-      oval(ctx,0,0,42,42,ink,metal,1.65);
-      const nebula = ctx.createRadialGradient(-9,7,2,0,0,38);
-      nebula.addColorStop(0,shine);
-      nebula.addColorStop(0.63,base);
-      nebula.addColorStop(1,ink);
-      oval(ctx,0,0,38,38,nebula);
+      const metal = trialShade(ctx,-43,43,'#fff7be','#ba6a24','#ffe18a');
+      oval(ctx,0,0,42.63,42.63,metal,'#552c26',0.94);
+      oval(ctx,0,0,40.55,40.55,ink,'#fff2b0',0.66);
+      const sky = ctx.createRadialGradient(-7,9,1,0,0,40);
+      sky.addColorStop(0,shine);
+      sky.addColorStop(0.63,edge);
+      sky.addColorStop(1,ink);
+      oval(ctx,0,0,38.83,38.83,sky);
       ctx.save();
       ctx.clip();
-      trialHalo(ctx,22,-13,22,edge,0.84);
-      trialHalo(ctx,-26,9,26,light,0.78);
-      for (let i = 0; i < 56; i++) {
-        const a = 2.4*i, r = 24 + hash2i(i,8,15)*14;
-        glint(ctx,Math.cos(a)*r,Math.sin(a)*r,0.46+hash2i(i,6,11)*1.52,i%3 ? '#fff9d9' : light);
+      for (let i = 0; i < 17; i++) {
+        const a = i*2.4, r = 27+hash2i(i,8,15)*11;
+        const x = Math.cos(a)*r, y = Math.sin(a)*r, size = 1.3+hash2i(i,6,11)*4.8;
+        trialHalo(ctx,x,y,size*1.54,'#fff',0.6);
+        oval(ctx,x,y,size*0.49,size*0.49,'#ffffff4a');
       }
-      const recess = ctx.createRadialGradient(0,0,28,0,0,38);
-      recess.addColorStop(0,rgba(ink,0));
-      recess.addColorStop(1,rgba(ink,0.63));
-      oval(ctx,0,0,38,38,recess);
-      // Keep the eyes large while leaving room for the folded hat and ears.
-      const [offset, zoom] = key === 'hero_astral' ? [6.7,1.68] : key === 'hero_frost' ? [6.6,1.61]
-        : key === 'hero_magma' ? [0.7,1.82] : [-1.4,1.77];
-      ctx.translate(0,offset);
+      const tall = key === 'hero_frost' || key === 'hero_astral';
+      const zoom = tall ? 1.49 : 1.71;
+      ctx.translate(0,tall ? 7.3 : 1.2);
       ctx.scale(zoom,zoom);
-      drawTrialFigure(ctx,key,true,-0.35,0,0,false);
+      drawTrialFigure(ctx,key,true,-0.28,0,0,false);
       ctx.restore();
-      oval(ctx,0,0,38,38,null,light,1.1);
-      for (let i = 0; i < 40; i++) {
-        ctx.rotate(TAU/40);
-        if (i%5) shape(ctx,[0,-39.3,0,-40.4],null,rgba(shine,0.76),0.83);
-        else {
-          shape(ctx,[0,-43.6,2.65,-40,0,-36.3,-2.65,-40],base,metal,0.96);
-          glint(ctx,0,-40,1.84,'#fff');
-        }
-      }
+      oval(ctx,0,0,38.83,38.83,null,'#ffd773',1.15);
       ctx.restore();
-      resetTrialPaint(ctx);
     });
   }
 
@@ -11728,7 +12140,7 @@ SOFTWARE.
   }
 
   function drawBoomerangs(ctx, boomerangs, time) {
-    if (!Array.isArray(boomerangs) || boomerangs.length === 0) return;
+    if (!Array.isArray(boomerangs) || boomerangs.length === 0) return resetTrialPaint(ctx);
     initArt();
     const t = safeNum(time, performance.now() * 0.001);
 
@@ -11836,6 +12248,7 @@ SOFTWARE.
       glint(ctx, 0, 0, Math.max(3, br * 0.28), tier === 3 ? '#fef08a' : '#ffffff');
       ctx.restore();
     }
+    resetTrialPaint(ctx);
   }
 
   // Two cubic arcs share the tail tip. Tangent handles approximate a circular
@@ -11937,7 +12350,6 @@ SOFTWARE.
       else glint(ctx,0,-24,2.45+0.55*Math.sin(3*t+i),'#fffae0');
     }
     ctx.restore();
-    resetTrialPaint(ctx);
   }
 
   function drawTrialMotes(ctx, key, rim, t, run) {
@@ -11969,11 +12381,10 @@ SOFTWARE.
       ctx.restore();
     }
     ctx.restore();
-    resetTrialPaint(ctx);
   }
 
   function drawHeroZones(ctx, g, time) {
-    if (!g) return;
+    if (!g) return resetTrialPaint(ctx);
     const t = safeNum(time, 0);
     // Hero Skill 2 Domains: emerald wind-circle & violet star-diamond domain
     if (Array.isArray(g.heroDomains) && g.heroDomains.length) {
@@ -12011,7 +12422,7 @@ SOFTWARE.
         ctx.restore();
       }
     }
-    if (!Array.isArray(g.heroZones) || !g.heroZones.length) return;
+    if (!Array.isArray(g.heroZones) || !g.heroZones.length) return resetTrialPaint(ctx);
     for (let i = 0; i < g.heroZones.length; i++) {
       const z = g.heroZones[i];
       const p = clamp(safeNum(z.progress, 0), 0, 1);
@@ -12030,7 +12441,7 @@ SOFTWARE.
   }
 
   function drawHeroAttacks(ctx, g, time) {
-    if (!g) return;
+    if (!g) return resetTrialPaint(ctx);
     const t = safeNum(time, 0);
 
     // 1. Gale Dash Afterimage
@@ -12299,11 +12710,13 @@ SOFTWARE.
     // 3. Hero Ground Shadow
     ctx.fillStyle = 'rgba(5, 12, 10, 0.40)';
     ctx.beginPath();
-    ctx.ellipse(px, py + 15, 17, 8.5, 0, 0, TAU);
+    ctx.ellipse(px, py + 19, 16.5, 6.3, 0, 0, TAU);
     ctx.fill();
+    oval(ctx,px,py+19,10.8,3.7,'rgba(6,12,20,0.26)');
 
     const hero = window.GameData?.HEROES?.[player.heroId || 'gale'];
-    const key = hero?.iconKey || (player.heroId === 'frost_maiden' ? 'hero_frost' : 'hero_' + (player.heroId || 'gale'));
+    const key = hero?.iconKey || (TRIAL_STYLES[player.heroId] ? player.heroId :
+      player.heroId === 'frost_maiden' ? 'hero_frost' : 'hero_' + (player.heroId || 'gale'));
     const styleKey = TRIAL_STYLES[key] ? key : 'hero_gale';
     const rim = hero?.palette?.rim || ICON_FALLBACK_COLORS[styleKey][1];
     const powered = dashing || feverActive;
@@ -12312,7 +12725,12 @@ SOFTWARE.
     const step = Math.sin(cycle) * run;
     const breath = Math.sin(t*3.55) * (1 - 0.72*run);
     const spring = (0.5 - 0.5*Math.cos(cycle*2)) * run;
-    const lean = clamp(vx / 195, -1, 1);
+    const idleX = speed <= 2 && !Number.isFinite(player.facingAngle) ? safeNum(player.facingX,1) : Math.cos(facing);
+    const lookX = clamp(safeNum(player.lookX, idleX), -1, 1);
+    const lookY = clamp(safeNum(player.lookY, Math.sin(facing)), -1, 1);
+    const heading = Math.abs(vx) > 8 ? vx : Math.abs(lookX) > 0.06 ? lookX : player.facingX;
+    const facingX = heading < 0 ? -1 : 1;
+    const lean = dashing ? Math.max(0.38, Math.abs(lookX)) : clamp(Math.abs(vx)/195, 0, 1);
     ctx.save();
     ctx.translate(px, py + 18);
     ctx.scale(1, 0.44);
@@ -12325,13 +12743,16 @@ SOFTWARE.
     ctx.restore();
 
     ctx.save();
-    ctx.translate(px + lean*1.45, py - 12.5 - breath*0.48 - spring*1.65);
-    ctx.rotate(lean*(dashing ? 0.175 : 0.115) + step*0.019);
-    ctx.scale(0.94, 0.94);
-    const stretch = breath*0.012 + (spring - run*0.5)*0.036;
+    // Mirror only the figure. The world-space rings, shields and attack axes stay fixed.
+    ctx.translate(px, py+19-breath*0.65-spring*2.65-(dashing ? 2 : 0));
+    ctx.scale(facingX,1);
+    ctx.rotate(lean*(dashing ? 0.214 : 0.101) + step*0.023);
+    ctx.scale(0.94,0.94);
+    const stretch = breath*0.016 + (spring-run*0.5)*0.052;
     ctx.scale(1 - stretch*0.58, 1 + stretch);
-    drawTrialFigure(ctx, styleKey, false, Math.cos(facing)*0.92, Math.sin(facing)*0.64,
-      step*2.35, powered, t, lean*9.2, clamp(vy*0.043,-5,10) + run*2);
+    ctx.translate(0,-33.5);
+    drawTrialFigure(ctx,styleKey,false,lookX*facingX,lookY*0.72,
+      step*2.87,powered,t,lean*(dashing ? 13 : 8.8),clamp(vy*0.041,-6,8)+run*1.8);
     ctx.restore();
 
     // Crystallize shards and wood armour follow separate orbits.
@@ -13286,7 +13707,7 @@ SOFTWARE.
   }
 
   function drawFront(ctx, vfxState, cam, viewW, viewH) {
-    if (!vfxState) return;
+    if (!vfxState) return resetTrialPaint(ctx);
 
     withWorldSpace(ctx, cam, viewW, viewH, function (cx, cy, vw, vh) {
       const pad = 110;
@@ -14904,7 +15325,7 @@ SOFTWARE.
     const affixes = GD.ENDLESS_AFFIXES || [];
     const affix = affixes.length ? affixes[(extra - 1) % affixes.length] : null;
     const bomberBonus = affix ? affix.bomberChanceBonus || 0 : 0;
-    const bossName = isTreant ? '深渊古树王' : '星穹晶核主';
+    const bossName = isTreant ? '深渊树王' : '星核魔王';
     return {
       wave: waveNum,
       chapter: `无尽${waveNum}`,
@@ -15848,7 +16269,7 @@ SOFTWARE.
     if (isBoss) {
       g.bossSpawnedThisWave = true;
       g.bossArrivalTimer = 2.4;
-      const bossName = g.waveCfg.bossName || (type === 'crystal_king' ? '星穹晶主' : '森冠古树');
+      const bossName = g.waveCfg.bossName || (type === 'crystal_king' ? '紫晶领主' : '大树王');
       if (dom.bossArrivalTitle) dom.bossArrivalTitle.textContent = '首领降临';
       if (dom.bossArrivalSub) dom.bossArrivalSub.textContent = bossName;
       if (dom.bossArrivalBanner) dom.bossArrivalBanner.classList.remove('hidden');
@@ -16599,7 +17020,7 @@ SOFTWARE.
   }
 
   // =========================================================================
-  // V9 Original Hero Combat Kits (青岚 / 磐石 / 紫鸢 / 霜见)
+  // V9 Original Hero Combat Kits (疾风 / 铁拳 / 雷魔女 / 雪兔)
   // =========================================================================
   function computeHeroLoadout(g) {
     const p = g.player;
@@ -16798,7 +17219,7 @@ SOFTWARE.
     });
     AudioBus.play('shatterCrystal');
     VFXBus.explosion(g.vfxState, e.x, e.y, 92, '#f472b6');
-    VFXBus.popup(g.vfxState, e.x, e.y - e.r - 16, '花印爆破!', '#f9a8d4', 1.24, true);
+    VFXBus.popup(g.vfxState, e.x, e.y - e.r - 16, '雷印爆破!', '#f9a8d4', 1.24, true);
     accelerateDashCharge(g, 0.3);
     gainBurstEnergy(g, 4);
     g.laserTimer = Math.max(0.05, (g.laserTimer || 0) - 0.25);
@@ -16845,7 +17266,7 @@ SOFTWARE.
       }
     }
 
-    // 霜见 passive periodic skill: 冰棘阵 (frost_prison)
+    // 雪兔 passive periodic skill: 寒冰刺 (frost_prison)
     if (g.heroId === 'frost_maiden') {
       g.heroSpecialTimer -= dt;
       if (g.heroSpecialTimer <= 0) {
@@ -16886,7 +17307,7 @@ SOFTWARE.
     const baseDmg = crit ? Math.round(loadout.atkDmg * 1.75) : loadout.atkDmg;
 
     if (g.heroId === 'gale') {
-      // 青岚: 3-stage semi-lunar sword arc + 4-mark piercing flying swords
+      // 疾风: 3-stage semi-lunar sword arc + 4-mark piercing flying swords
       const step = g.heroComboStep % 3;
       g.heroComboStep = (step + 1) % 3;
       const radius = Math.round((step === 2 ? 118 : step === 1 ? 102 : 96) * loadout.rangeMult);
@@ -16909,7 +17330,7 @@ SOFTWARE.
           g.swordMarks = 0;
           const swordCount = 4 + Math.floor(loadout.weapons.length / 2);
           AudioBus.play('bladeWave');
-          VFXBus.popup(g.vfxState, p.x, p.y - 44, '侠客行 · 飞剑!', '#67e8f9', 1.18, true);
+          VFXBus.popup(g.vfxState, p.x, p.y - 44, '飞剑齐射!', '#67e8f9', 1.18, true);
           const enemies = g.enemies.filter(isAlive).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y));
           for (let k = 0; k < swordCount; k++) {
             const tgt = enemies[k % Math.max(1, enemies.length)];
@@ -16933,7 +17354,7 @@ SOFTWARE.
       }
       g.heroAttackTimer = 0.36 / loadout.atkSpd;
     } else if (g.heroId === 'magma') {
-      // 磐石: 2x sweeping rock staff + 3rd strike guaranteed-crit Heavy Slam!
+      // 铁拳: 2x sweeping rock staff + 3rd strike guaranteed-crit Heavy Slam!
       const step = g.heroComboStep % 3;
       g.heroComboStep = (step + 1) % 3;
       if (step < 2) {
@@ -16951,7 +17372,7 @@ SOFTWARE.
         AudioBus.play('chopWood', 0.9);
         applyHeroDamageToArc(g, aim, 1.25, radius, baseDmg, wCfg, { isCrit: crit, slotKey: 'wukong' });
       } else {
-        // 擎天重砸!
+        // 暴击重砸!
         const reach = Math.round(148 * loadout.rangeMult);
         const sx = clamp(p.x + Math.cos(aim) * (reach * 0.72), -WORLD_HALF + 28, WORLD_HALF - 28);
         const sy = clamp(p.y + Math.sin(aim) * (reach * 0.72), -WORLD_HALF + 28, WORLD_HALF - 28);
@@ -16997,7 +17418,7 @@ SOFTWARE.
       }
       g.heroAttackTimer = (step === 2 ? 0.62 : 0.50) / loadout.atkSpd;
     } else if (g.heroId === 'astral') {
-      // 紫鸢: Returning astral orb + 4-mark true damage bloom
+      // 雷魔女: Returning astral orb + 4-mark true damage bloom
       const orbCount = loadout.weapons.length >= 3 ? 2 : 1;
       AudioBus.play('boomerangThrow');
       for (let i = 0; i < orbCount; i++) {
@@ -17020,7 +17441,7 @@ SOFTWARE.
       }
       g.heroAttackTimer = 0.62 / loadout.atkSpd;
     } else {
-      // 霜见: Piercing Ice Shard fan volley
+      // 雪兔: Piercing Ice Shard fan volley
       const shardCount = loadout.weapons.length >= 3 ? 4 : 3;
       AudioBus.play('bladeWave');
       for (let i = 0; i < shardCount; i++) {
@@ -17138,7 +17559,7 @@ SOFTWARE.
         g.heroZones.splice(i, 1);
         AudioBus.play('shatterCrystal');
         VFXBus.explosion(g.vfxState, z.x, z.y, z.r, '#67e8f9');
-        VFXBus.popup(g.vfxState, z.x, z.y - 22, '冰棘阵!', '#bae6fd', 1.18, true);
+        VFXBus.popup(g.vfxState, z.x, z.y - 22, '寒冰刺!', '#bae6fd', 1.18, true);
         for (let ei = g.enemies.length - 1; ei >= 0; ei--) {
           const e = g.enemies[ei];
           if (!isAlive(e) || Math.hypot(e.x - z.x, e.y - z.y) > z.r + e.r) continue;
@@ -17161,7 +17582,7 @@ SOFTWARE.
     g.shake = Math.max(g.shake, 5.5);
 
     if (g.heroId === 'gale') {
-      // 青岚【回风阵】：风域画圈清弹破甲减速 + 0.5s无敌
+      // 疾风【回风斩】：风域画圈清弹破甲减速 + 0.5s无敌
       p.invuln = Math.max(p.invuln, 0.5);
       g.heroDomains.push({ kind: 'libai_circle', x: p.x, y: p.y, r: 132, life: 2.2, maxLife: 2.2 });
       for (let i = g.enemyProjectiles.length - 1; i >= 0; i--) {
@@ -17171,7 +17592,7 @@ SOFTWARE.
       }
       AudioBus.play('bladeWave');
       VFXBus.explosion(g.vfxState, p.x, p.y, 132, '#38d9c0');
-      VFXBus.popup(g.vfxState, p.x, p.y - 44, '回风阵!', '#67e8f9', 1.24, true);
+      VFXBus.popup(g.vfxState, p.x, p.y - 44, '回风斩!', '#67e8f9', 1.24, true);
       for (let i = g.enemies.length - 1; i >= 0; i--) {
         const e = g.enemies[i];
         if (!isAlive(e) || Math.hypot(e.x - p.x, e.y - p.y) > 132 + e.r) continue;
@@ -17180,7 +17601,7 @@ SOFTWARE.
         damageEnemy(g, e, Math.round(loadout.atkDmg * 1.9), { weaponCfg: GD.WEAPONS.saw, isTruePierce: true, isCrit: true, slotKey: 'skill2' });
       }
     } else if (g.heroId === 'magma') {
-      // 磐石【崩山冲】：+2岩甲 + 2.5s移速 + 前方暴击重砸眩晕
+      // 铁拳【裂地拳】：+2岩甲 + 2.5s移速 + 前方暴击重砸眩晕
       p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + 2);
       g.wukongHasteTimer = 2.5;
       const aim = p.facingAngle || 0;
@@ -17189,7 +17610,7 @@ SOFTWARE.
       g.heroSlashes.push({ kind: 'staff_slam', x: p.x, y: p.y, sx, sy, angle: aim, radius: 155, slamR: 86, life: 0.36, maxLife: 0.36 });
       AudioBus.play('boomShroom');
       VFXBus.explosion(g.vfxState, sx, sy, 86, '#fbbf24');
-      VFXBus.popup(g.vfxState, p.x, p.y - 44, '崩山冲 · 岩甲+2!', '#fde047', 1.24, true);
+      VFXBus.popup(g.vfxState, p.x, p.y - 44, '裂地拳 · 岩甲+2!', '#fde047', 1.24, true);
       for (let i = g.enemies.length - 1; i >= 0; i--) {
         const e = g.enemies[i];
         if (!isAlive(e) || Math.hypot(e.x - sx, e.y - sy) > 86 + e.r) continue;
@@ -17197,11 +17618,11 @@ SOFTWARE.
         damageEnemy(g, e, Math.round(loadout.atkDmg * 2.2), { weaponCfg: GD.WEAPONS.drill, isCrit: true, isTruePierce: true, slotKey: 'skill2' });
       }
     } else if (g.heroId === 'astral') {
-      // 紫鸢【雷环阵】：展开雷星法阵 + 齐射6枚追踪电光
+      // 雷魔女【雷电圈】：展开雷星法阵 + 齐射6枚追踪电光
       g.heroDomains.push({ kind: 'diaochan_domain', x: p.x, y: p.y, r: 138, life: 4.5, maxLife: 4.5 });
       AudioBus.play('boomerangThrow');
       VFXBus.explosion(g.vfxState, p.x, p.y, 128, '#f472b6');
-      VFXBus.popup(g.vfxState, p.x, p.y - 44, '雷环阵!', '#f9a8d4', 1.24, true);
+      VFXBus.popup(g.vfxState, p.x, p.y - 44, '雷电圈!', '#f9a8d4', 1.24, true);
       const petalDmg = Math.round(loadout.atkDmg * 0.95);
       for (let i = 0; i < 6; i++) {
         const a = (i / 6) * Math.PI * 2;
@@ -17222,9 +17643,9 @@ SOFTWARE.
         });
       }
     } else {
-      // 霜见【冰棘阵】：在敌群召唤双联冰晶法阵
+      // 雪兔【寒冰刺】：在敌群召唤双联冰晶法阵
       AudioBus.play('shatterCrystal');
-      VFXBus.popup(g.vfxState, p.x, p.y - 44, '冰棘阵 · 双阵!', '#bae6fd', 1.24, true);
+      VFXBus.popup(g.vfxState, p.x, p.y - 44, '寒冰刺 · 双阵!', '#bae6fd', 1.24, true);
       const t1 = findHeroAimTarget(g, 300, true);
       const bx = t1 ? t1.x : p.x + Math.cos(p.facingAngle || 0) * 120;
       const by = t1 ? t1.y : p.y + Math.sin(p.facingAngle || 0) * 120;
@@ -17308,7 +17729,7 @@ SOFTWARE.
       });
       p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + 3);
       VFXBus.explosion(g.vfxState, p.x, p.y, 195, '#fbbf24');
-      VFXBus.popup(g.vfxState, p.x, p.y - 46, '陨星坠 · 岩盾+3!', '#fde047', 1.35, true);
+      VFXBus.popup(g.vfxState, p.x, p.y - 46, '震地锤 · 岩盾+3!', '#fde047', 1.35, true);
       for (let i = g.props.length - 1; i >= 0; i--) {
         const pr = g.props[i];
         if (isAlive(pr) && pr.type === 'crystal' && Math.hypot(pr.x - p.x, pr.y - p.y) <= 210) {
@@ -17344,7 +17765,7 @@ SOFTWARE.
       g.burstBuffTimer = 5.0;
       g.burstBoltTimer = 0.25;
       VFXBus.explosion(g.vfxState, p.x, p.y, 260, '#c084fc');
-      VFXBus.popup(g.vfxState, p.x, p.y - 46, '万雷引 · 加速5s!', '#e9d5ff', 1.35, true);
+      VFXBus.popup(g.vfxState, p.x, p.y - 46, '落雷阵 · 加速5s!', '#e9d5ff', 1.35, true);
       for (let i = g.enemies.length - 1; i >= 0; i--) {
         const e = g.enemies[i];
         if (!isAlive(e) || Math.hypot(e.x - p.x, e.y - p.y) > 320 + e.r) continue;
@@ -17362,7 +17783,7 @@ SOFTWARE.
         maxLife: 1.8
       });
       VFXBus.explosion(g.vfxState, p.x, p.y, 235, '#67e8f9');
-      VFXBus.popup(g.vfxState, p.x, p.y - 46, '极夜霜降!', '#bae6fd', 1.35, true);
+      VFXBus.popup(g.vfxState, p.x, p.y - 46, '暴风雪!', '#bae6fd', 1.35, true);
       for (let i = g.enemies.length - 1; i >= 0; i--) {
         const e = g.enemies[i];
         if (!isAlive(e) || Math.hypot(e.x - p.x, e.y - p.y) > 240 + e.r) continue;
@@ -18633,7 +19054,7 @@ SOFTWARE.
             maxLife: 0.32
           });
           applyHeroDamageAlongLine(g, ax, ay, p.x, p.y, 26, Math.round(loadout.atkDmg * 1.45), GD.WEAPONS.saw);
-          VFXBus.popup(g.vfxState, p.x, p.y - 40, '醉影回斩!', '#38d9c0', 1.15, true);
+          VFXBus.popup(g.vfxState, p.x, p.y - 40, '疾风闪 · 回斩!', '#38d9c0', 1.15, true);
           g.heroAfterimage = null;
         } else if (g.heroId === 'magma') {
           g.heroComboStep = 2;
@@ -20760,7 +21181,7 @@ SOFTWARE.
     if (boss && dom.bossHud) {
       dom.bossHud.classList.remove('hidden');
       if (dom.bossNameText) {
-        dom.bossNameText.textContent = g.waveCfg.bossName || (boss.type === 'crystal_king' ? '星穹晶主' : '森冠古树');
+        dom.bossNameText.textContent = g.waveCfg.bossName || (boss.type === 'crystal_king' ? '紫晶领主' : '大树王');
       }
       if (dom.bossShieldText) {
         const orbCount = boss.shieldOrbs ? boss.shieldOrbs.length : 0;
