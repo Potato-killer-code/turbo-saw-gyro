@@ -2999,7 +2999,7 @@ body button:disabled:not(.is-locked) {
           </section>
           <section class="sanctuary-section" data-section="talents" aria-label="天赋">
             <section id="enginePanel" aria-label="星核引擎"></section>
-            <div class="sanctuary-section-head"><h3 class="sanctuary-section-title">刀环扩展</h3></div>
+            <div class="sanctuary-section-head"><h3 class="sanctuary-section-title">武器装配</h3></div>
             <div id="metaSlotCards"></div>
             <div class="sanctuary-section-head"><h3 class="sanctuary-section-title">永久天赋</h3></div>
             <div id="metaTalentCards"></div>
@@ -3095,7 +3095,7 @@ body button:disabled:not(.is-locked) {
       signatureWeaponId: 'saw',
       skill1Name: '疾风闪',
       skill2Name: '回风斩',
-      desc: '剑客 · 冲刺留影回斩 · 自动大招【旋风斩】',
+      desc: '穿透飞剑 · 分光齐射 · 折返再斩',
       burstName: '旋风斩',
       burstDesc: '卷入魔物和经验珠，扩散元素',
       startInner: [{ id: 'saw', level: 1 }],
@@ -3114,9 +3114,9 @@ body button:disabled:not(.is-locked) {
       signatureWeaponId: 'drill',
       skill1Name: '重装冲',
       skill2Name: '裂地拳',
-      desc: '猛士 · 冲刺重击凝甲 · 自动大招【震地锤】',
+      desc: '裂地重拳 · 岩柱推进 · 连环余震',
       burstName: '震地锤',
-      burstDesc: '震晕魔物，获得三层岩甲',
+      burstDesc: '震晕魔物，获得两层岩甲',
       startInner: [{ id: 'drill', level: 1 }],
       startOuter: [],
       bonusOuterSlot: 0,
@@ -3133,9 +3133,9 @@ body button:disabled:not(.is-locked) {
       signatureWeaponId: 'thunder',
       skill1Name: '闪电步',
       skill2Name: '雷电圈',
-      desc: '法师 · 额外外环刀槽 · 自动大招【落雷阵】',
+      desc: '锁定落雷 · 电弧跳跃 · 雷印引爆',
       burstName: '落雷阵',
-      burstDesc: '落雷清弹，刀环加速5秒',
+      burstDesc: '落雷清弹，攻速提升5秒',
       startInner: [{ id: 'thunder', level: 1 }],
       startOuter: [],
       bonusOuterSlot: 1,
@@ -3155,7 +3155,7 @@ body button:disabled:not(.is-locked) {
       signatureWeaponId: 'frost',
       skill1Name: '冰滑步',
       skill2Name: '寒冰刺',
-      desc: '冰法 · 元素反应增伤 · 自动大招【暴风雪】',
+      desc: '扇射冰锥 · 碎冰分裂 · 冰牢冻结',
       burstName: '暴风雪',
       burstDesc: '冻结魔物，击碎残血目标',
       startInner: [{ id: 'frost', level: 1 }],
@@ -3492,70 +3492,6 @@ body button:disabled:not(.is-locked) {
       name: '巨刃星环',
       color: '#f43f5e',
       desc: '刀环范围提高15%，武器伤害提高20%'
-    },
-    {
-      id: 'tether_add',
-      iconKey: 'wpn_boomerang',
-      rarity: 'epic',
-      name: '增生灵链',
-      color: '#34d399',
-      desc: '御刃灵链+1条，同时锁定更多目标'
-    },
-    {
-      id: 'tether_split',
-      iconKey: 'wpn_saw',
-      rarity: 'epic',
-      name: '灵链分裂',
-      color: '#38bdf8',
-      desc: '命中向周围分叉+1条副链抓附近怪'
-    },
-    {
-      id: 'tether_chain',
-      iconKey: 'wpn_thunder',
-      rarity: 'epic',
-      name: '连锁传导',
-      color: '#c084fc',
-      desc: '每条灵链顺次多串联+1只附近怪'
-    },
-    {
-      id: 'tether_range',
-      iconKey: 'wpn_laser',
-      rarity: 'rare',
-      name: '延伸索敌',
-      color: '#67e8f9',
-      desc: '索敌圈与灵链射程+22%，更早输出'
-    },
-    {
-      id: 'tether_pull',
-      iconKey: 'bls_rapid_charge',
-      rarity: 'rare',
-      name: '疾速牵引',
-      color: '#fbbf24',
-      desc: '灵链攻速+28%，拉扯聚怪入刀环'
-    },
-    {
-      id: 'tether_bowl',
-      iconKey: 'wpn_drill',
-      rarity: 'legendary',
-      name: '聚魂撞飞',
-      color: '#f97316',
-      desc: '拉近目标后高速撞出，沿途爆炸击飞'
-    },
-    {
-      id: 'tether_heal',
-      iconKey: 'wpn_vamp',
-      rarity: 'rare',
-      name: '噬魂回春',
-      color: '#4ade80',
-      desc: '灵链命中积攒回血或回甲，可叠加'
-    },
-    {
-      id: 'tether_claw',
-      iconKey: 'bls_crit_wind',
-      rarity: 'common',
-      name: '利刃撕裂',
-      color: '#fb7185',
-      desc: '灵链伤害+55%，残血目标必暴击'
     }
   ];
 
@@ -3639,8 +3575,8 @@ body button:disabled:not(.is-locked) {
       id: 'overclock',
       iconKey: 'meta_overclock',
       category: 'talent',
-      name: '转速与充能',
-      desc: '每级转速+7% · 充能+9%',
+      name: '攻速与充能',
+      desc: '每级攻速+6% · 充能+9%',
       costs: [14, 26, 40, 58, 82],
       maxLv: 5
     },
@@ -8268,43 +8204,6 @@ body button:disabled:not(.is-locked) {
     }
   };
 
-  // A world-anchored field keeps movement legible without hiding any projectiles.
-  const fieldColors={
-    day:['#20565c','#123949','#95fce7'],
-    golden:['#775232','#442c32','#ffdb90'],
-    dusk:['#185165','#142e48','#78dcff'],
-    crystal_night:['#483976','#211d45','#ceaeff'],
-    bloodmoon:['#663046','#301830','#ffa072']
-  };
-  function drawHuntingGround(ctx,cam,w,h,sky) {
-    const [center,edge,mark]=fieldColors[sky]||fieldColors.day;
-    const r=Math.hypot(w,h)*.55/cam.zoom;
-    const half=window.GameData.WORLD_HALF || 760;
-    const x0=Math.max(-half,cam.x-r), y0=Math.max(-half,cam.y-r);
-    const x1=Math.min(half,cam.x+r), y1=Math.min(half,cam.y+r);
-    ctx.save();
-    ctx.fillStyle='#091524';
-    ctx.fillRect(cam.x-r,cam.y-r,r*2,r*2);
-    const bg=ctx.createRadialGradient(cam.x,cam.y,0,cam.x,cam.y,r);
-    bg.addColorStop(0,center);bg.addColorStop(1,edge);
-    ctx.fillStyle=bg;
-    ctx.fillRect(x0,y0,x1-x0,y1-y0);
-    ctx.beginPath();
-    const cell=56;
-    for(let x=Math.ceil(x0/cell)*cell;x<x1;x+=cell){ctx.moveTo(x,y0);ctx.lineTo(x,y1);}
-    for(let y=Math.ceil(y0/cell)*cell;y<y1;y+=cell){ctx.moveTo(x0,y);ctx.lineTo(x1,y);}
-    ctx.strokeStyle=mark+'14'; ctx.lineWidth=1; ctx.stroke();
-    ctx.fillStyle=mark+'55';
-    for(let x=Math.ceil(x0/cell)*cell;x<x1;x+=cell)for(let y=Math.ceil(y0/cell)*cell;y<y1;y+=cell) {
-      const s=(x%(cell*3)===0 && y%(cell*3)===0)?3:1;
-      ctx.beginPath();ctx.moveTo(x,y-s*1.5);ctx.lineTo(x+s,y);ctx.lineTo(x,y+s*1.5);ctx.lineTo(x-s,y);ctx.fill();
-    }
-    ctx.strokeStyle=mark;ctx.lineWidth=3;ctx.strokeRect(-half,-half,half*2,half*2);
-    ctx.strokeStyle=mark+'70';ctx.setLineDash([4,6]);ctx.lineWidth=1.5;
-    ctx.strokeRect(-half+8,-half+8,half*2-16,half*2-16);
-    ctx.restore();
-  }
-
   // ---------- 1. drawWorldBackground ----------
   function drawWorldBackground(ctx, cam, viewW, viewH, skyTint, time) {
     initArt();
@@ -11105,18 +11004,6 @@ body button:disabled:not(.is-locked) {
 
     ctx.save();
 
-    if(enemy.bowlingTimer>0 || enemy.hook?.launch) {
-      const a=Math.atan2(enemy.bowlingVy||0,enemy.bowlingVx||1);
-      ctx.save();ctx.translate(ex,ey);ctx.rotate(a);
-      if(enemy.bowlingTimer>0) {
-        for(const n of [-1,0,1]) {
-          ctx.fillStyle=n?'#ffb342bd':'#ffed95dd';
-          ctx.beginPath();ctx.moveTo(0,er*n*.8-5);ctx.lineTo(-er*(n?2.8:4.2),er*n*.6);ctx.lineTo(0,er*n*.8+5);ctx.fill();
-        }
-      }
-      ctx.strokeStyle='#ffe484';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,er*1.5,0,TAU);ctx.stroke();
-      ctx.restore();
-    }
     if (enemy.affinity) {
       ctx.save();
       ctx.translate(ex,ey+er*.56);
@@ -11310,66 +11197,6 @@ body button:disabled:not(.is-locked) {
     ctx.beginPath();
     ctx.ellipse(ex, ey + er * 0.75, er * 0.98, er * 0.46, 0, 0, TAU);
     ctx.fill();
-
-    // 3b. Bowling-Ball Comet Shock Aura (when monster is launched outward)
-    const bowlingT = safeNum(enemy.bowlingTimer, 0);
-    if (bowlingT > 0) {
-      const bAngle = Math.atan2(safeNum(enemy.bowlingVy, 0), safeNum(enemy.bowlingVx, 1));
-      const bCol = enemy.bowlingColor || '#fb923c';
-      const bPulse = 0.5 + 0.5 * Math.sin(t * 28 + seed);
-      const fade = clamp(bowlingT / 0.25, 0.45, 1);
-      ctx.save();
-      ctx.translate(ex, ey);
-      ctx.globalCompositeOperation = 'lighter';
-
-      ctx.save();
-      ctx.rotate(bAngle);
-      const coneLen = er * 3.4 + 26;
-      const cg = ctx.createLinearGradient(er * 0.6, 0, -coneLen, 0);
-      cg.addColorStop(0, rgba('#fef08a', 0.68 * fade));
-      cg.addColorStop(0.38, rgba(bCol, 0.46 * fade));
-      cg.addColorStop(1, rgba(bCol, 0));
-      ctx.fillStyle = cg;
-      ctx.beginPath();
-      ctx.moveTo(er * 0.5, -er * 0.95);
-      ctx.lineTo(-coneLen, -er * 1.48);
-      ctx.lineTo(-coneLen * 0.78, 0);
-      ctx.lineTo(-coneLen, er * 1.48);
-      ctx.lineTo(er * 0.5, er * 0.95);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.strokeStyle = rgba('#fff7ed', 0.72 * fade);
-      ctx.lineWidth = 2.0;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-er * 0.4, -er * 0.62);
-      ctx.lineTo(-coneLen * 0.72, -er * 0.92);
-      ctx.moveTo(-er * 0.4, er * 0.62);
-      ctx.lineTo(-coneLen * 0.72, er * 0.92);
-      ctx.stroke();
-
-      ctx.strokeStyle = rgba('#fef08a', 0.85 * fade);
-      ctx.lineWidth = 3.0;
-      ctx.beginPath();
-      ctx.arc(er * 0.15, 0, er * 1.18, -1.05, 1.05);
-      ctx.stroke();
-      ctx.restore();
-
-      const rimR = er * (1.22 + bPulse * 0.14);
-      ctx.strokeStyle = rgba(bCol, 0.72 * fade);
-      ctx.lineWidth = 4.6;
-      ctx.beginPath();
-      ctx.arc(0, 0, rimR, 0, TAU);
-      ctx.stroke();
-      ctx.strokeStyle = rgba('#fef08a', 0.94 * fade);
-      ctx.lineWidth = 1.9;
-      ctx.beginPath();
-      ctx.arc(0, 0, rimR, 0, TAU);
-      ctx.stroke();
-
-      ctx.restore();
-    }
 
     // 4. Monster / Boss Body Animation & Art (with spawnAnim, hitSquash & attackAnim)
     const spawnU = typeof enemy.spawnAnim === 'number' && Number.isFinite(enemy.spawnAnim)
@@ -14166,6 +13993,7 @@ body button:disabled:not(.is-locked) {
     if (!Array.isArray(g.heroZones) || !g.heroZones.length) return resetTrialPaint(ctx);
     for (let i = 0; i < g.heroZones.length; i++) {
       const z = g.heroZones[i];
+      if(z.kind!=='frost_prison')continue;
       const p = clamp(safeNum(z.progress, 0), 0, 1);
       ctx.save();
       ctx.translate(z.x, z.y);
@@ -14179,233 +14007,6 @@ body button:disabled:not(.is-locked) {
     ctx.globalCompositeOperation = 'source-over';
     ctx.setLineDash([]);
     ctx.shadowBlur = 0;
-  }
-
-  function drawSpiritTethers(ctx, g, time) {
-    if (!g) return;
-    const tethers = Array.isArray(g.spiritTethers) ? g.spiritTethers : null;
-    const chains = Array.isArray(g.tetherChains) ? g.tetherChains : null;
-    if ((!tethers || tethers.length === 0) && (!chains || chains.length === 0)) return;
-    const t = safeNum(time, 0);
-
-    if (tethers && tethers.length > 0) {
-      for (let i = 0; i < tethers.length; i++) {
-        const th = tethers[i];
-        if (!th) continue;
-        const sx = safeNum(th.sx, 0);
-        const sy = safeNum(th.sy, 0);
-        const tx = safeNum(th.tx, sx);
-        const ty = safeNum(th.ty, sy);
-        const dx = tx - sx;
-        const dy = ty - sy;
-        const len = Math.hypot(dx, dy);
-        if (len < 2) continue;
-
-        const u = clamp(safeNum(th.progress, 1), 0, 1);
-        if (u <= 0.01) continue;
-
-        const nx = -dy / len;
-        const ny = dx / len;
-        const phase = th.phase || 'latch';
-        const isFork = Boolean(th.isFork);
-        const widthScale = clamp(safeNum(th.width, 1), 0.45, 2.6);
-        const color = th.color || '#2dd4bf';
-        const glowCol = th.glow || color;
-
-        const baseCtrlX = safeNum(th.ctrlX, (sx + tx) * 0.5);
-        const baseCtrlY = safeNum(th.ctrlY, (sy + ty) * 0.5);
-        const wigAmp = (phase === 'extend' ? 11 : phase === 'retract' ? 9 : 6.5) * (isFork ? 0.78 : 1.0);
-        const wig = Math.sin(t * 22 + i * 2.13) * wigAmp + Math.sin(t * 37 + i * 4.07) * (wigAmp * 0.32);
-        const cx = baseCtrlX + nx * wig;
-        const cy = baseCtrlY + ny * wig;
-
-        const steps = 10;
-        const pts = [];
-        let ex = sx;
-        let ey = sy;
-        for (let s = 0; s <= steps; s++) {
-          const p = (s / steps) * u;
-          const omt = 1 - p;
-          const ripple = Math.sin(p * Math.PI * 2.0 - t * 18 + i * 1.7) * Math.sin(p * Math.PI) * (isFork ? 2.6 : 3.8);
-          const px = omt * omt * sx + 2 * omt * p * cx + p * p * tx + nx * ripple;
-          const py = omt * omt * sy + 2 * omt * p * cy + p * p * ty + ny * ripple;
-          pts.push(px, py);
-          if (s === steps) {
-            ex = px;
-            ey = py;
-          }
-        }
-
-        const traceCurve = function () {
-          ctx.beginPath();
-          ctx.moveTo(pts[0], pts[1]);
-          for (let k = 2; k < pts.length; k += 2) {
-            ctx.lineTo(pts[k], pts[k + 1]);
-          }
-        };
-
-        const alphaScale = phase === 'retract' ? clamp(0.45 + u * 0.55, 0.25, 1) : 1;
-        const outerW = (isFork ? 6.2 : 8.5) * widthScale;
-        const midW = (isFork ? 3.2 : 4.4) * widthScale;
-        const coreW = (isFork ? 1.3 : 1.9) * widthScale;
-
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-
-        ctx.globalCompositeOperation = 'lighter';
-        traceCurve();
-        ctx.strokeStyle = rgba(glowCol, 0.34 * alphaScale);
-        ctx.lineWidth = outerW;
-        ctx.stroke();
-
-        ctx.globalCompositeOperation = 'source-over';
-        traceCurve();
-        ctx.strokeStyle = rgba(color, 0.94 * alphaScale);
-        ctx.lineWidth = midW;
-        ctx.stroke();
-
-        ctx.globalCompositeOperation = 'lighter';
-        traceCurve();
-        ctx.strokeStyle = rgba('#ffffff', 0.90 * alphaScale);
-        ctx.lineWidth = coreW;
-        ctx.stroke();
-
-        if (phase === 'latch') {
-          const baseR = Math.max(12, safeNum(th.targetR, 16) + 5);
-          const pulse = 1 + Math.sin(t * 16 + i * 1.4) * 0.1;
-          const lr = baseR * pulse;
-          ctx.globalCompositeOperation = 'source-over';
-          ctx.strokeStyle = rgba(glowCol, 0.36);
-          ctx.lineWidth = 4.2;
-          ctx.beginPath();
-          ctx.arc(tx, ty, lr, 0, TAU);
-          ctx.stroke();
-
-          ctx.strokeStyle = rgba(color, 0.92);
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          ctx.arc(tx, ty, lr, 0, TAU);
-          ctx.stroke();
-
-          ctx.save();
-          ctx.translate(tx, ty);
-          ctx.rotate(t * 3.8 + i);
-          ctx.setLineDash([5, 7]);
-          ctx.strokeStyle = rgba('#ffffff', 0.72);
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.arc(0, 0, Math.max(8, lr - 3), 0, TAU);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.restore();
-        }
-
-        const prevX = pts.length >= 4 ? pts[pts.length - 4] : sx;
-        const prevY = pts.length >= 4 ? pts[pts.length - 3] : sy;
-        const tipAngle = Math.atan2(ey - prevY, ex - prevX);
-        const tipScale = (isFork ? 0.85 : 1.05) * widthScale;
-
-        ctx.save();
-        ctx.translate(ex, ey);
-        ctx.rotate(tipAngle);
-        ctx.globalCompositeOperation = 'lighter';
-        oval(ctx, 0, 0, 9.5 * tipScale, 9.5 * tipScale, rgba(glowCol, 0.42 * alphaScale));
-        const barbAngles = [-0.72, 0, 0.72];
-        for (let b = 0; b < barbAngles.length; b++) {
-          const ba = barbAngles[b];
-          const blen = (b === 1 ? 10.5 : 8.0) * tipScale;
-          const bw = (b === 1 ? 2.8 : 2.1) * tipScale;
-          ctx.save();
-          ctx.rotate(ba);
-          shape(ctx, [-2 * tipScale, 0, blen * 0.35, -bw, blen, 0, blen * 0.35, bw],
-            b === 1 ? '#ffffff' : rgba(color, 0.96 * alphaScale),
-            rgba(glowCol, 0.65 * alphaScale), 0.9);
-          ctx.restore();
-        }
-        glint(ctx, 0, 0, 5.2 * tipScale, '#ffffff');
-        ctx.restore();
-
-        ctx.restore();
-      }
-    }
-
-    if (chains && chains.length > 0) {
-      for (let i = 0; i < chains.length; i++) {
-        const ch = chains[i];
-        if (!ch) continue;
-        const life = safeNum(ch.life, 0);
-        if (life <= 0) continue;
-        const maxLife = Math.max(0.01, safeNum(ch.maxLife, 0.25));
-        const ratio = clamp(life / maxLife, 0, 1);
-
-        const x1 = safeNum(ch.x1, 0);
-        const y1 = safeNum(ch.y1, 0);
-        const x2 = safeNum(ch.x2, 0);
-        const y2 = safeNum(ch.y2, 0);
-        const dx = x2 - x1;
-        const dy = y2 - y1;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 2) continue;
-
-        const nx = -dy / dist;
-        const ny = dx / dist;
-        const color = ch.color || '#67e8f9';
-        const segs = clamp(Math.round(dist / 22), 3, 8);
-        const flick = Math.floor(t * 28) + i * 7;
-
-        const pts = [x1, y1];
-        for (let s = 1; s < segs; s++) {
-          const f = s / segs;
-          const jitter = (hash2i(s, flick, 913) - 0.5) * 18 * Math.sin(f * Math.PI);
-          pts.push(x1 + dx * f + nx * jitter, y1 + dy * f + ny * jitter);
-        }
-        pts.push(x2, y2);
-
-        const traceArc = function () {
-          ctx.beginPath();
-          ctx.moveTo(pts[0], pts[1]);
-          for (let k = 2; k < pts.length; k += 2) {
-            ctx.lineTo(pts[k], pts[k + 1]);
-          }
-        };
-
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-
-        ctx.globalCompositeOperation = 'lighter';
-        traceArc();
-        ctx.strokeStyle = rgba(color, 0.45 * ratio);
-        ctx.lineWidth = (6.8 * ratio) + 2.2;
-        ctx.stroke();
-
-        traceArc();
-        ctx.strokeStyle = rgba(color, 0.92 * ratio);
-        ctx.lineWidth = (2.8 * ratio) + 1.0;
-        ctx.stroke();
-
-        traceArc();
-        ctx.strokeStyle = rgba('#ffffff', 0.96 * ratio);
-        ctx.lineWidth = (1.3 * ratio) + 0.5;
-        ctx.stroke();
-
-        const endR = 5.5 + (1 - ratio) * 7.5;
-        ctx.strokeStyle = rgba(color, 0.85 * ratio);
-        ctx.lineWidth = 1.6 * ratio + 0.5;
-        ctx.beginPath();
-        ctx.arc(x1, y1, endR, 0, TAU);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(x2, y2, endR, 0, TAU);
-        ctx.stroke();
-
-        glint(ctx, x1, y1, 4.2 * ratio + 1.4, '#ffffff');
-        glint(ctx, x2, y2, 4.2 * ratio + 1.4, '#ffffff');
-
-        ctx.restore();
-      }
-    }
   }
 
   function drawHeroAttacks(ctx, g, time) {
@@ -14489,6 +14090,17 @@ body button:disabled:not(.is-locked) {
         ctx.strokeStyle = '#fde047';
         ctx.lineWidth = 7 * ratio + 2;
         ctx.stroke();
+      } else if (sk === 'crag') {
+        ctx.translate(s.x,s.y);
+        const r=s.radius, h=Math.sin(ratio*Math.PI)*r*.72;
+        ctx.globalAlpha=Math.min(1,ratio*2.2);
+        oval(ctx,0,0,r*(1.1-.6*ratio),r*(.86-.48*ratio),'rgba(255,138,28,.13)','#ffbd4b',2.6);
+        for(let k=-1;k<=1;k++){
+          const dx=k*r*.34,y=4+Math.abs(k)*5,peak=y-h*(k?.66:1);
+          shape(ctx,[dx-12,y,dx-9,peak+7,dx+3,peak,dx+12,peak+9,dx+14,y],'#a8461b','#58291c',1.8);
+          shape(ctx,[dx-12,y,dx-9,peak+7,dx+3,peak,dx,y],'#ffb121','#ffdf69',1.4);
+          shape(ctx,[dx-9,peak+7,dx+3,peak,dx+12,peak+9,dx,peak+13],'#fff4b5');
+        }
       } else if (sk === 'staff_slam') {
         ctx.globalAlpha = ratio;
         ctx.beginPath();
@@ -14526,7 +14138,8 @@ body button:disabled:not(.is-locked) {
       ctx.translate(pr.x, pr.y);
       ctx.rotate(pr.angle || 0);
       if (pk === 'sword') {
-        // Gale wind-feather blade projectile
+        ctx.scale(1.28,1+Math.max(0,pr.r-10)*.07);
+        shape(ctx,[-64,0,-2,-5,12,0,-2,5],pr.returning?'#ffe68e99':'#21ffce9c');
         shape(ctx, [-26, 0, 4, -3.5, 16, 0, 4, 3.5], 'rgba(110, 231, 183, 0.55)');
         shape(ctx, [-12, -2.5, 14, -2.5, 22, 0, 14, 2.5, -12, 2.5], '#ecfeff', '#0d9488', 1.6);
         shape(ctx, [-8, -6, -5, -6, -5, 6, -8, 6], '#fde047', '#78350f', 1.1);
@@ -14546,7 +14159,7 @@ body button:disabled:not(.is-locked) {
         shape(ctx, [-12, 0, 0, -5, 11, 0, 0, 5], '#c084fc', '#f5f3ff', 1.4);
         shape(ctx, [-5, 0, 2, -2.2, 7, 0, 2, 2.2], '#fde047');
       } else if (pk === 'ice_shard') {
-        // Piercing frost shard
+        ctx.scale(pr.fragment?.78:1.34,pr.fragment?.78:1.34);
         shape(ctx, [-20, 0, 0, -3.5, 0, 3.5], 'rgba(103, 232, 249, 0.45)');
         shape(ctx, [-10, -4.5, 14, 0, -10, 4.5, -6, 0], '#bae6fd', '#0284c7', 1.6);
         shape(ctx, [-6, -2, 10, 0, -6, 2], '#ffffff');
@@ -14591,63 +14204,6 @@ body button:disabled:not(.is-locked) {
     const interRingSpan = Math.max(22, effOuterR - effInnerR);
 
     ctx.save();
-
-    // 0. Crisp Dotted Lock-On Range Circle (clean ground layer behind weapon rings)
-    const tetherRange = safeNum(player.tetherRange, 0);
-    if (tetherRange > 40) {
-      const LOCK_RIM_BY_HERO = {
-        gale: '#2dd4bf',
-        magma: '#fbbf24',
-        astral: '#c084fc',
-        frost_maiden: '#67e8f9'
-      };
-      const hid = player.heroId || 'gale';
-      const fallbackHero = window.GameData?.HEROES?.[hid];
-      const fallbackKey = fallbackHero?.iconKey || (TRIAL_STYLES[hid] ? hid : hid === 'frost_maiden' ? 'hero_frost' : 'hero_' + hid);
-      const lockRim = LOCK_RIM_BY_HERO[hid] || fallbackHero?.palette?.rim || (ICON_FALLBACK_COLORS[fallbackKey] ? ICON_FALLBACK_COLORS[fallbackKey][1] : '#2dd4bf');
-      const hasLock = Math.max(0, Math.floor(safeNum(player.tetherActiveCount, 0))) > 0;
-
-      ctx.save();
-      // Subtle soft outer fill wash
-      ctx.beginPath();
-      ctx.arc(px, py, tetherRange, 0, TAU);
-      ctx.fillStyle = rgba(lockRim, hasLock ? 0.045 : 0.02);
-      ctx.fill();
-
-      // Rotating dashed outer circle
-      ctx.setLineDash([8, 7]);
-      ctx.lineDashOffset = -t * 12;
-      ctx.strokeStyle = rgba(lockRim, hasLock ? 0.95 : 0.76);
-      ctx.lineWidth = hasLock ? 2.1 : 1.7;
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Crisp subtle inner hairline ring at tetherRange - 3
-      if (tetherRange > 46) {
-        ctx.beginPath();
-        ctx.arc(px, py, tetherRange - 3, 0, TAU);
-        ctx.strokeStyle = rgba(lockRim, hasLock ? 0.22 : 0.14);
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-
-      // 4 delicate cardinal crosshair ticks pointing inward (8px)
-      ctx.strokeStyle = rgba(lockRim, hasLock ? 0.72 : 0.42);
-      ctx.lineWidth = 1.6;
-      ctx.lineCap = 'round';
-      for (let k = 0; k < 4; k++) {
-        const a = k * (Math.PI * 0.5);
-        const ca = Math.cos(a);
-        const sa = Math.sin(a);
-        ctx.beginPath();
-        ctx.moveTo(px + ca * tetherRange, py + sa * tetherRange);
-        ctx.lineTo(px + ca * (tetherRange - 8), py + sa * (tetherRange - 8));
-        ctx.stroke();
-      }
-
-      ctx.setLineDash([]);
-      ctx.restore();
-    }
 
     // 1. FEVER / Comet Dash Ground Aura & Expanding Ring Glow
     if (feverActive || dashing) {
@@ -14723,14 +14279,6 @@ body button:disabled:not(.is-locked) {
       }
       ctx.restore();
     }
-
-    // 2. RESTORED Counter-Rotating Orbiting Weapon Rings (inner CW +1, outer CCW -1)
-    const innerWeapons = Array.isArray(player.innerWeapons) ? player.innerWeapons : [];
-    const outerWeapons = Array.isArray(player.outerWeapons) ? player.outerWeapons : [];
-    const innerAngle = safeNum(player.innerAngle, t * 2.2);
-    const outerAngle = safeNum(player.outerAngle, -t * 1.45);
-    drawWeaponRingLayer(ctx, px, py, effInnerR, innerAngle, innerWeapons, 1, t, feverActive, dashing, interRingSpan);
-    drawWeaponRingLayer(ctx, px, py, effOuterR, outerAngle, outerWeapons, -1, t, feverActive, dashing, interRingSpan);
 
     // Hurt invulnerability blink (never blink invisible during dash!)
     if (!dashing && invuln > 0 && Math.floor(t * 22) % 2 === 0) {
@@ -17231,7 +16779,6 @@ body button:disabled:not(.is-locked) {
     getWeaponIconURL: getWeaponIconURL,
     getIconURL: getIconURL,
     iconHTML: iconHTML,
-    drawHuntingGround,
     drawWorldBackground: drawWorldBackground,
     drawGroundZones: drawGroundZones,
     drawBladeWave: drawBladeWave,
@@ -17243,7 +16790,6 @@ body button:disabled:not(.is-locked) {
     drawEnemy: drawEnemy,
     drawEnemyProjectiles: drawEnemyProjectiles,
     drawHeroZones: drawHeroZones,
-    drawSpiritTethers,
     drawHeroAttacks: drawHeroAttacks,
     drawPlayerAndRings: drawPlayerAndRings,
     drawScreenOverlay: drawScreenOverlay,
@@ -17728,12 +17274,6 @@ body button:disabled:not(.is-locked) {
       blueBuffTimer: 0,
       wukongHasteTimer: 0,
       heroDomains: [],
-      spiritTethers: [],
-      tetherChains: [],
-      tetherTimer: 0.25,
-      tetherSeq: 0,
-      tetherHealCounter: 0,
-      tetherLatchCounter: 0,
       lastSubWave: 1,
       eliteSpawnedCount: 0,
       rouletteActive: false,
@@ -17783,8 +17323,6 @@ body button:disabled:not(.is-locked) {
         ringScale: 1.0,
         innerAngle: 0,
         outerAngle: 0,
-        tetherRange: 178,
-        tetherActiveCount: 0,
         innerWeapons: hero.startInner.map(startingWeapon),
         outerWeapons: hero.startOuter.map(startingWeapon),
         level: 1,
@@ -18006,6 +17544,9 @@ body button:disabled:not(.is-locked) {
     g.contract = { ...contracts[(waveNum - 1) % contracts.length], count: 0,
       bonus: Math.round(5*rewardScale(waveNum)), done: false, paid: false };
     g.waveCfg = chapterDifficulty(waveNum,g.realm);
+    if(!isInitial && waveNum>1 && meta.favoredWeapon && !findEquippedWeapon(g,meta.favoredWeapon)) {
+      acquireOrUpgradeWeapon(g,meta.favoredWeapon,'outer',true);
+    }
     g.nextNumber = 0;
     g.vitalFocus = null;
     g.focusTime = 0;
@@ -18038,23 +17579,15 @@ body button:disabled:not(.is-locked) {
     g.eliteSpawned = false;
     g.eliteSpawnedCount = 0;
     g.lastSubWave = 1;
-    g.spiritTethers = [];
-    g.tetherChains = [];
-    g.tetherTimer = 0.25;
-    g.tetherSeq = 0;
-    g.arcQueue = [];
     g.autoRewardTime = 0;
     g.levelReady = false;
     g.draftCooldown = waveNum>1 ? 6 : 0;
     g.lastShieldProc = -3;
     g.burstRecovery = 0;
     g.numberQuota = 14;
-    g.siphonDelay = 0;
-    g.tetherHealCounter = 0;
-    g.tetherLatchCounter = 0;
+    g.recoveryHits = g.nextRecovery = 0;
     g.rouletteActive = false;
     g.rouletteHits = [];
-    g.player.tetherActiveCount = 0;
     g.endlessAffix = g.waveCfg.affix || null;
     g.heroAttackTimer = 0.12;
     g.heroComboStep = 0;
@@ -18087,7 +17620,7 @@ body button:disabled:not(.is-locked) {
     }
 
     if (isInitial) {
-      g.props = [];
+      g.props = [makeProp(g, 'oak', 86, 18), makeProp(g, 'oak', -86, -18)];
       g.drops = [];
     } else {
       g.props = g.props.filter((pr) => isAlive(pr) && (pr.type !== 'boomshroom' || !pr.fuseLit));
@@ -18177,11 +17710,47 @@ body button:disabled:not(.is-locked) {
   }
 
   function populatePropsToTargets(g, initialSpread) {
-    // Keep weapon interactions on the perimeter. The central field stays clear.
-    if(!initialSpread)return;
-    for(const side of [-1,1]) {
-      g.props.push(makeProp(g,'crystal',side*(WORLD_HALF-75),side*230));
-      g.props.push(makeProp(g,'goldtree',-side*220,side*(WORLD_HALF-75)));
+    const forestryMult = 1 + g.upgrades.forestry * 0.16;
+    const treeTarget = Math.min(11, Math.max(4, Math.round((g.waveCfg.treeTarget || 22) * 0.32 * forestryMult)));
+    const crystalTarget = Math.min(5, Math.max(2, Math.round((g.waveCfg.crystalTarget || 10) * 0.32 * forestryMult)));
+    const shroomTarget = Math.min(4, Math.max(2, Math.round((g.waveCfg.shroomTarget || 6) * 0.40 * forestryMult)));
+
+    let trees = 0;
+    let crystals = 0;
+    let shrooms = 0;
+    for (let i = 0; i < g.props.length; i++) {
+      if (!isAlive(g.props[i])) continue;
+      const t = g.props[i].type;
+      if (t === 'oak' || t === 'goldtree') trees++;
+      else if (t === 'crystal') crystals++;
+      else if (t === 'boomshroom') shrooms++;
+    }
+
+    const goldChance = 0.18 + g.upgrades.forestry * 0.065;
+    const maxPerStep = initialSpread ? 120 : g.waveNum === 1 ? 1 : 4;
+    let spawned = 0;
+
+    while (trees < treeTarget && spawned < maxPerStep) {
+      const spot = findFreePropSpot(g, !initialSpread);
+      if (!spot) break;
+      const tType = Math.random() < goldChance ? 'goldtree' : 'oak';
+      g.props.push(makeProp(g, tType, spot.x, spot.y));
+      trees++;
+      spawned++;
+    }
+    while (crystals < crystalTarget && spawned < maxPerStep) {
+      const spot = findFreePropSpot(g, !initialSpread);
+      if (!spot) break;
+      g.props.push(makeProp(g, 'crystal', spot.x, spot.y));
+      crystals++;
+      spawned++;
+    }
+    while (shrooms < shroomTarget && spawned < maxPerStep) {
+      const spot = findFreePropSpot(g, !initialSpread);
+      if (!spot) break;
+      g.props.push(makeProp(g, 'boomshroom', spot.x, spot.y));
+      shrooms++;
+      spawned++;
     }
   }
 
@@ -18417,7 +17986,7 @@ body button:disabled:not(.is-locked) {
       enemy.bounceTimer = 0;
       g.goblinSpawned = true;
       AudioBus.play('goblinAlert');
-      showBanner(g, '秘境精灵出没！追击夺取武器', 2.4, 'ui_goblin');
+      showBanner(g, '秘境精灵出没！追击获得专属强化', 2.4, 'ui_goblin');
     }
     g.enemies.push(enemy);
 
@@ -18627,108 +18196,6 @@ body button:disabled:not(.is-locked) {
     for (const prop of g.props) {
       if (isAlive(prop) && hits(prop)) damageProp(g, prop, damage, { isTruePierce: true });
     }
-  }
-
-  // Differentiated Weapon Mechanics Update (drill lunge, flame cleave swing, frost patches, thunder sentinel)
-  function updateWeaponMechanics(g, dt) {
-    const p = g.player;
-    const giantDmgMult = 1 + g.blessings.giant_blade * 0.2;
-    const feverDmgMult = p.feverActive ? 1.35 : 1.0;
-
-    function processRing(weapons, baseRadius, baseAngle) {
-      const n = weapons.length;
-      for (let i = 0; i < n; i++) {
-        const w = weapons[i];
-        const wCfg = GD.WEAPONS[w.id] || GD.WEAPONS.saw;
-        const lvCfg = GD.LEVEL_CONFIG[w.level || 1];
-        const fm = getWeaponForgeMults(wCfg);
-        const effR = baseRadius + (wCfg.orbitOffset || 0);
-        const ang = baseAngle + (i / n) * Math.PI * 2;
-        const wx = p.x + Math.cos(ang) * effR;
-        const wy = p.y + Math.sin(ang) * effR;
-
-        if (w.id === 'drill') {
-          w.lungeCd = Math.max(0, (w.lungeCd || 0) - dt);
-          if ((w.lungeAnim || 0) > 0) {
-            w.lungeAnim = Math.max(0, w.lungeAnim - dt);
-            const prog = 1 - w.lungeAnim / 0.24;
-            w.lungeOffset = w.lungeAnim > 0 ? Math.sin(prog * Math.PI) * (wCfg.lungeReach || 26) : 0;
-          } else {
-            w.lungeOffset = 0;
-          }
-
-          if (w.lungeCd <= 0) {
-            const reach = baseRadius + 42;
-            const ux = Math.cos(ang);
-            const uy = Math.sin(ang);
-            let found = false;
-            for (let pi = 0; pi < g.props.length; pi++) {
-              const pr = g.props[pi];
-              if (!isAlive(pr) || pr.type !== 'crystal') continue;
-              const dx = pr.x - p.x;
-              const dy = pr.y - p.y;
-              const dist = Math.hypot(dx, dy);
-              if (dist <= reach + pr.r && (dx * ux + dy * uy) / (dist || 1) >= 0.72) {
-                found = true;
-                break;
-              }
-            }
-            if (!found) {
-              for (let ei = 0; ei < g.enemies.length; ei++) {
-                const e = g.enemies[ei];
-                if (!isAlive(e)) continue;
-                const isPriority = e.isArmored || e.type === 'boar' || e.isBoss || (e.shieldOrbs && e.shieldOrbs.some(isAlive));
-                if (!isPriority) continue;
-                const dx = e.x - p.x;
-                const dy = e.y - p.y;
-                const dist = Math.hypot(dx, dy);
-                if (dist <= reach + e.r && (dx * ux + dy * uy) / (dist || 1) >= 0.72) {
-                  found = true;
-                  break;
-                }
-              }
-            }
-            if (found) {
-              w.lungeAnim = 0.24;
-              w.lungeCd = (wCfg.lungeCooldown || 0.85) * lvCfg.cdMult;
-              w.lungeOffset = Math.max(8, Math.sin(0.18 * Math.PI) * (wCfg.lungeReach || 26));
-              AudioBus.play('chopWood', 0.74);
-            }
-          }
-        } else if (w.id === 'flame') {
-          w.swingOffset = Math.sin(globalTime * (wCfg.swingFreq || 5.5) + i * 1.7) * (wCfg.swingAmp || 0.52);
-        } else if (w.id === 'frost') {
-          w.patchTimer = (w.patchTimer ?? 0.3) - dt;
-          if (w.patchTimer <= 0) {
-            const nearEnemy = nearestTarget(g, { x: wx, y: wy }, true, 150);
-            if (nearEnemy) {
-              const patchR = lvCfg.lv >= 3 ? 56 : 46;
-              g.frostPatches.push({ x: wx, y: wy, r: patchR, life: 2.1, maxLife: 2.1 });
-              if (g.frostPatches.length > 8) g.frostPatches.shift();
-              VFXBus.explosion(g.vfxState, wx, wy, patchR, '#38bdf8');
-              w.patchTimer = (wCfg.patchInterval || 1.45) * lvCfg.cdMult;
-            } else {
-              w.patchTimer = 0.15;
-            }
-          }
-        } else if (w.id === 'thunder') {
-          w.arcTimer = Math.max(0, (w.arcTimer ?? 0) - dt);
-          if (w.arcTimer <= 0) {
-            const arcRange = wCfg.arcRange || 195;
-            const target = nearestTarget(g, { x: wx, y: wy }, true, arcRange);
-            if (target) {
-              const arcDmg = Math.round(wCfg.baseDmg * lvCfg.dmgMult * fm.dmgMult * feverDmgMult * giantDmgMult * 0.85);
-              const chains = (wCfg.chainCount || 4) + (lvCfg.lv >= 3 ? 2 : 0);
-              triggerChainLightning(g, wx, wy, arcDmg, chains, null, false, arcRange + 24);
-              w.arcTimer = (wCfg.arcInterval || 0.85) * lvCfg.cdMult;
-            }
-          }
-        }
-      }
-    }
-
-    processRing(p.innerWeapons, p.innerR * p.ringScale, p.innerAngle);
-    processRing(p.outerWeapons, p.outerR * p.ringScale, p.outerAngle);
   }
 
   function updateMiniSaws(g, dt) {
@@ -19042,7 +18509,7 @@ body button:disabled:not(.is-locked) {
       AudioBus.setBgmMode('fever');
       VFXBus.mergeEvo(g.vfxState, g.player.x, g.player.y, 3, '#f59e0b');
       VFXBus.popup(g.vfxState, g.player.x, g.player.y - 44, '狂暴解放！', '#f59e0b', 1.35, true);
-      showBanner(g, '狂暴 · 转速 +75% · 伤害 +35%', 2.5, 'stat_fever');
+      showBanner(g, '狂暴 · 攻速 +38% · 伤害 +35%', 2.5, 'stat_fever');
       g.shake = Math.max(g.shake, 7);
     }
   }
@@ -19170,6 +18637,30 @@ body button:disabled:not(.is-locked) {
     return true;
   }
 
+  function rushTechnique(g, perfect) {
+    const p=g.player, rank=g.blessings[g.heroId+'_rush']||0;
+    if(!perfect&&!rank)return;
+    const a=attackProfile(g);
+    const dmg=computeHeroLoadout(g).atkDmg*(1+.35*a.power)*(perfect?2.5:1.3);
+    const n=perfect?8:rank*2;
+    if(g.heroId==='gale'){
+      if(perfect){
+        for(let i=0;i<8;i++) launchBladeWave(g,Math.PI*i/4,420,20,dmg,'#c2ffec','#12b797');
+      }else{
+        const aim=Math.atan2(p.dashDirY,p.dashDirX);
+        for(let i=0;i<n;i++)fireShard(g,'sword',p.x,p.y,aim+(i-(n-1)/2)*.27,520,242,12,dmg,GD.WEAPONS.saw,{back:a.back});
+      }
+    }else if(g.heroId==='magma'){
+      // Schedule impact after collisions to avoid nested on-kill callbacks.
+      for(let i=0;i<(perfect?1:rank);i++)g.heroZones.push({kind:'rock',x:p.x,y:p.y,
+        r:(perfect?134:84)*(1+.2*a.wide),elapsed:0,delay:.05+i*.18,wCfg:GD.WEAPONS.drill,heavy:true,dmg});
+    }else if(g.heroId==='astral'){
+      g.heroZones.push({kind:'storm',x:p.x,y:p.y,elapsed:0,delay:.06,count:perfect?5:rank,dmg});
+    }else{
+      for(let i=0;i<n;i++)fireShard(g,'ice_shard',p.x,p.y,i*2*Math.PI/n,446,288,12,dmg,GD.WEAPONS.frost,{split:2*a.special});
+    }
+  }
+
   function checkPerfectRush(g) {
     const p = g.player;
     if (p.perfectRush || !p.dashing || !((p.rushEnemies?.size || 0) >= 3 || p.rushParries >= 2)) return;
@@ -19182,7 +18673,7 @@ body button:disabled:not(.is-locked) {
     g.hitStopTimer = Math.max(g.hitStopTimer, 0.055);
     g.shake = Math.max(g.shake, 7);
     gainBurstEnergy(g, 20);
-    for (let i=0; i<8; i++) launchBladeWave(g, Math.PI*i/4, 420, 20, 46+g.waveNum*9);
+    rushTechnique(g,true);
     VFXBus.mergeEvo(g.vfxState, p.x, p.y, 3, '#ffdb73');
     VFXBus.popup(g.vfxState, p.x, p.y-60, '完美冲刺！', '#fff099', 1.32, true);
     AudioBus.play('bladeWave');
@@ -19226,8 +18717,10 @@ body button:disabled:not(.is-locked) {
       bestWood = Math.max(bestWood, wCfg.woodMult || 1.0);
     }
     if (all.length === 0) totalPower = 20;
+    const favored=GD.WEAPONS[meta.favoredWeapon];
+    if(favored)totalPower+=favored.baseDmg*.2*getWeaponForgeMults(favored).dmgMult;
     // Balanced sub-linear scaling so wave 1 stays crisp while late game scales explosively
-    const effectiveBase = totalPower > 48 ? 48 + (totalPower - 48) * 0.62 : totalPower;
+    const effectiveBase = 13 + Math.min(42,totalPower)*.78+Math.max(0,totalPower-42)*.26;
     const feverMult = p.feverActive ? 1.35 : 1.0;
     const giantMult = 1 + g.blessings.giant_blade * 0.2;
     const overclock = (meta && meta.upgrades && meta.upgrades.overclock) || 0;
@@ -19410,8 +18903,71 @@ body button:disabled:not(.is-locked) {
     for (let i = g.enemies.length - 1; i >= 0; i--) {
       const t = g.enemies[i];
       if (!isAlive(t) || Math.hypot(t.x - e.x, t.y - e.y) > 92 + t.r) continue;
-      t.frozen = Math.max(t.frozen || 0, 1.2);
-      damageEnemy(g, t, burstDmg, { weaponCfg: GD.WEAPONS.thunder, isTruePierce: true, isCrit: true, slotKey: 'lotus' });
+      damageEnemy(g, t, burstDmg, { weaponCfg: GD.WEAPONS.thunder, skipLightning:true, isTruePierce: true, isCrit: true, slotKey: 'lotus' });
+    }
+  }
+
+  function fireShard(g,kind,x,y,angle,speed,range,r,dmg,wCfg,extra={}) {
+    if(g.heroProjectiles.length>=150)return;
+    const life=range/speed;
+    g.heroProjectiles.push({kind,x,y,angle,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+      life,maxLife:life,r,dmg,wCfg,hitIds:new Set(),...extra});
+  }
+
+  function earthStrike(g,z) {
+    const {x,y,r,dmg,heavy,wCfg,hits}=z;
+    g.heroSlashes.push({kind:'crag',x,y,radius:r,life:.31,maxLife:.31,heavy});
+    // All delayed rock columns from one punch share a hit list.
+    function near(e){
+      if(hits?.has(e.uid) || Math.hypot(e.x-x,e.y-y)>r+e.r)return false;
+      hits?.add(e.uid);
+      return true;
+    }
+    for(const e of g.enemies){
+      if(!isAlive(e))continue;
+      if(e.shieldOrbs)for(let i=e.shieldOrbs.length-1;i>=0;i--){
+        const orb=e.shieldOrbs[i];
+        if(isAlive(orb)&&near(orb))damageBossShieldOrb(g,e,i,dmg,wCfg,true);
+      }
+      if(!near(e))continue;
+      if(heavy&&!e.isBoss)e.stunTimer=Math.max(e.stunTimer||0,.48);
+      damageEnemy(g,e,dmg,{weaponCfg:wCfg,isCrit:heavy,slotKey:'slam'});
+    }
+    for(const prop of g.props)if(isAlive(prop)&&near(prop))damageProp(g,prop,dmg,{fromWeapon:wCfg,isCrit:heavy});
+  }
+
+  function strikeThunder(g,target,a,dmg,wCfg) {
+    // Reserve the initial targets before finding conductors, so arcs cannot
+    // use up the extra bolts before the second column lands.
+    const starts=[target], spent=new Set([target.uid]);
+    while(starts.length<a.count) {
+      const e=nearestTarget(g,g.player,true,a.range,spent);
+      if(!e)break;
+      spent.add(e.uid);
+      starts.push({kind:'enemy',ref:e,x:e.x,y:e.y});
+    }
+    AudioBus.play('shatterCrystal');
+    for(const t of starts){
+      const pts=[[t.x-24,t.y-290],[t.x+15,t.y-130],[t.x-11,t.y-114],[t.x,t.y]];
+      g.heroSlashes.push({kind:'star_burst',x:t.x,y:t.y,radius:45,life:.23,maxLife:.23});
+      if(t.kind==='prop')damageProp(g,t.ref,dmg,{fromWeapon:wCfg});
+      if(t.kind==='orb')damageBossShieldOrb(g,t.boss,t.orbIndex,dmg,wCfg,true);
+      let e=t.kind==='enemy'?t.ref:null;
+      for(let i=0;i<=a.jumps;i++){
+        if(i){
+          e=nearestTarget(g,e||t,true,125+a.wide*40,spent);
+          if(!e)break;
+          spent.add(e.uid);
+          pts.push([e.x,e.y]);
+        }
+        if(!isAlive(e))continue;
+        damageEnemy(g,e,dmg*(i ? .68:1),{weaponCfg:wCfg,isTruePierce:true,slotKey:'spark',skipLightning:true});
+        if(!isAlive(e))continue;
+        e.lotusMarks=(e.lotusMarks||0)+1;
+        e.shocked=1.35;
+        if(e.lotusMarks>=4-a.burst)triggerLotusBurst(g,e);
+      }
+      VFXBus.lightning(g.vfxState,pts,'#d59cff');
     }
   }
 
@@ -19449,204 +19005,75 @@ body button:disabled:not(.is-locked) {
       }
     }
 
-    // 雪兔 passive periodic skill: 寒冰刺 (frost_prison)
-    if (g.heroId === 'frost_maiden') {
-      g.heroSpecialTimer -= dt;
-      if (g.heroSpecialTimer <= 0) {
-        const tgt = findHeroAimTarget(g, 290, true);
-        if (tgt) {
-          g.heroSpecialTimer = 2.8 / Math.sqrt(loadout.atkSpd);
-          g.heroZones.push({
-            kind: 'frost_prison',
-            x: tgt.x,
-            y: tgt.y,
-            r: Math.round(68 * loadout.rangeMult),
-            elapsed: 0,
-            delay: 0.55,
-            progress: 0,
-            dmg: Math.round(loadout.atkDmg * 1.9)
-          });
-        } else {
-          g.heroSpecialTimer = 0.25;
-        }
+    const a=attackProfile(g);
+    if(g.heroId==='frost_maiden' && (g.heroSpecialTimer-=dt)<=0){
+      const used=new Set();
+      for(let i=0;i<=a.burst;i++){
+        const e=nearestTarget(g,p,true,298,used);
+        if(!e)break;
+        used.add(e.uid);
+        g.heroZones.push({kind:'frost_prison',x:e.x,y:e.y,r:68*(1+.25*a.wide),
+          elapsed:0,delay:.38,progress:0,dmg:loadout.atkDmg*3.5});
       }
+      g.heroSpecialTimer=used.size?2.65/Math.sqrt(loadout.atkSpd):.2;
     }
-
-    if (p.dashing) return;
-    g.heroAttackTimer -= dt;
-    if (g.heroAttackTimer > 0) return;
-
-    const rangeCheck = g.heroId === 'gale' ? 140 : g.heroId === 'magma' ? 158 : g.heroId === 'astral' ? 260 : 285;
-    const target = findHeroAimTarget(g, rangeCheck * loadout.rangeMult);
-    if (!target) {
-      g.heroAttackTimer = 0.08;
-      return;
-    }
-
-    const aim = Math.atan2(target.y - p.y, target.x - p.x);
-    p.facingAngle = aim;
-    p.attackPose = 0.16;
-    p.attackAngle = aim;
-    const wCfg = pickEnchantWeapon(g, loadout);
-    const crit = loadout.critChance > 0 && Math.random() < loadout.critChance;
-    const baseDmg = crit ? Math.round(loadout.atkDmg * 1.75) : loadout.atkDmg;
-
-    if (g.heroId === 'gale') {
-      // 疾风: 3-stage semi-lunar sword arc + 4-mark piercing flying swords
-      const step = g.heroComboStep % 3;
-      g.heroComboStep = (step + 1) % 3;
-      const radius = Math.round((step === 2 ? 118 : step === 1 ? 102 : 96) * loadout.rangeMult);
-      const dmg = Math.round(baseDmg * (step === 2 ? 1.35 : 0.96));
-      g.heroSlashes.push({
-        kind: 'sword_slash',
-        x: p.x,
-        y: p.y,
-        angle: aim,
-        radius,
-        step,
-        life: 0.24,
-        maxLife: 0.24
-      });
-      AudioBus.play('chopWood', step === 2 ? 1.25 : 1.05);
-      const res = applyHeroDamageToArc(g, aim, step === 2 ? 1.45 : 1.15, radius, dmg, wCfg, { isCrit: crit || step === 2, slotKey: 'libai' });
-      if (res.enemyHits > 0) {
-        g.swordMarks = Math.min(4, (g.swordMarks || 0) + 1);
-        if (g.swordMarks >= 4) {
-          g.swordMarks = 0;
-          const swordCount = 4 + Math.floor(loadout.weapons.length / 2);
-          AudioBus.play('bladeWave');
-          VFXBus.popup(g.vfxState, p.x, p.y - 44, '飞剑齐射!', '#67e8f9', 1.18, true);
-          const enemies = g.enemies.filter(isAlive).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y));
-          for (let k = 0; k < swordCount; k++) {
-            const tgt = enemies[k % Math.max(1, enemies.length)];
-            const sa = tgt ? Math.atan2(tgt.y - p.y, tgt.x - p.x) : aim + (k - swordCount / 2) * 0.25;
-            g.heroProjectiles.push({
-              kind: 'sword',
-              x: p.x + Math.cos(sa) * 18,
-              y: p.y + Math.sin(sa) * 18,
-              vx: Math.cos(sa) * 520,
-              vy: Math.sin(sa) * 520,
-              r: 10,
-              angle: sa,
-              dmg: Math.round(loadout.atkDmg * 1.15),
-              life: 0.85,
-              maxLife: 0.85,
-              pierce: true,
-              hitIds: new Set()
-            });
-          }
-        }
-      }
-      g.heroAttackTimer = 0.36 / loadout.atkSpd;
-    } else if (g.heroId === 'magma') {
-      // 铁拳: 2x sweeping rock staff + 3rd strike guaranteed-crit Heavy Slam!
-      const step = g.heroComboStep % 3;
-      g.heroComboStep = (step + 1) % 3;
-      if (step < 2) {
-        const radius = Math.round(116 * loadout.rangeMult);
-        g.heroSlashes.push({
-          kind: 'staff_sweep',
-          x: p.x,
-          y: p.y,
-          angle: aim,
-          radius,
-          step,
-          life: 0.26,
-          maxLife: 0.26
-        });
-        AudioBus.play('chopWood', 0.9);
-        applyHeroDamageToArc(g, aim, 1.25, radius, baseDmg, wCfg, { isCrit: crit, slotKey: 'wukong' });
-      } else {
-        // 暴击重砸!
-        const reach = Math.round(148 * loadout.rangeMult);
-        const sx = clamp(p.x + Math.cos(aim) * (reach * 0.72), -WORLD_HALF + 28, WORLD_HALF - 28);
-        const sy = clamp(p.y + Math.sin(aim) * (reach * 0.72), -WORLD_HALF + 28, WORLD_HALF - 28);
-        const slamR = Math.round(74 * loadout.rangeMult);
-        const slamDmg = Math.round(loadout.atkDmg * 1.78);
-        g.heroSlashes.push({
-          kind: 'staff_slam',
-          x: p.x,
-          y: p.y,
-          sx,
-          sy,
-          angle: aim,
-          radius: reach,
-          slamR,
-          life: 0.34,
-          maxLife: 0.34
-        });
-        AudioBus.play('boomShroom');
-        VFXBus.explosion(g.vfxState, sx, sy, slamR, '#fbbf24');
-        VFXBus.popup(g.vfxState, sx, sy - 24, '暴击重砸!', '#fde047', 1.15, true);
-        g.shake = Math.max(g.shake, 5.5);
-        for (let i = g.enemies.length - 1; i >= 0; i--) {
-          const e = g.enemies[i];
-          if (!isAlive(e)) continue;
-          if (e.shieldOrbs) {
-            for (let oi = e.shieldOrbs.length - 1; oi >= 0; oi--) {
-              if (isAlive(e.shieldOrbs[oi]) && Math.hypot(e.shieldOrbs[oi].x - sx, e.shieldOrbs[oi].y - sy) <= slamR + e.shieldOrbs[oi].r) {
-                damageBossShieldOrb(g, e, oi, slamDmg, GD.WEAPONS.drill, false);
-              }
-            }
-          }
-          if (Math.hypot(e.x - sx, e.y - sy) <= slamR + e.r) {
-            if (!e.isBoss) e.stunTimer = Math.max(e.stunTimer || 0, 0.45);
-            damageEnemy(g, e, slamDmg, { weaponCfg: GD.WEAPONS.drill, isCrit: true, slotKey: 'slam' });
-          }
-        }
-        for (let i = g.props.length - 1; i >= 0; i--) {
-          const pr = g.props[i];
-          if (isAlive(pr) && Math.hypot(pr.x - sx, pr.y - sy) <= slamR + pr.r) {
-            damageProp(g, pr, slamDmg, { fromWeapon: GD.WEAPONS.drill, isCrit: true });
-          }
-        }
-      }
-      g.heroAttackTimer = (step === 2 ? 0.62 : 0.50) / loadout.atkSpd;
-    } else if (g.heroId === 'astral') {
-      // 雷魔女: Returning astral orb + 4-mark true damage bloom
-      const orbCount = loadout.weapons.length >= 3 ? 2 : 1;
-      AudioBus.play('boomerangThrow');
-      for (let i = 0; i < orbCount; i++) {
-        const off = orbCount === 2 ? (i === 0 ? -0.18 : 0.18) : 0;
-        const a = aim + off;
-        g.heroProjectiles.push({
-          kind: 'lotus_orb',
-          x: p.x,
-          y: p.y,
-          vx: Math.cos(a) * 390,
-          vy: Math.sin(a) * 390,
-          r: 14,
-          angle: a,
-          dmg: Math.round(baseDmg * 1.18),
-          life: 0,
-          maxLife: 1.25,
-          returning: false,
-          hitIds: new Set()
-        });
-      }
-      g.heroAttackTimer = 0.62 / loadout.atkSpd;
-    } else {
-      // 雪兔: Piercing Ice Shard fan volley
-      const shardCount = loadout.weapons.length >= 3 ? 4 : 3;
+    if(p.dashing || (g.heroAttackTimer-=dt)>0)return;
+    const target=findHeroAimTarget(g,a.range);
+    if(!target){g.heroAttackTimer=.07;return;}
+    const aim=Math.atan2(target.y-p.y,target.x-p.x);
+    p.facingAngle=p.attackAngle=aim;
+    p.attackPose=.16;
+    const wCfg=pickEnchantWeapon(g,loadout);
+    const crit=Math.random()<loadout.critChance;
+    const base=loadout.atkDmg*(crit?1.75:1)*(1+.35*a.power);
+    const rate=loadout.atkSpd*(1+.22*a.haste);
+    const step=++g.heroComboStep;
+    if(g.heroId==='gale'){
+      const storm=a.burst && step%3===0;
+      const used=new Set([target.uid]);
+      g.heroSlashes.push({kind:'sword_slash',x:p.x,y:p.y,angle:aim,radius:59,step:step%3,life:.18,maxLife:.18});
       AudioBus.play('bladeWave');
-      for (let i = 0; i < shardCount; i++) {
-        const a = aim + (i - (shardCount - 1) / 2) * 0.18;
-        g.heroProjectiles.push({
-          kind: 'ice_shard',
-          x: p.x + Math.cos(a) * 14,
-          y: p.y + Math.sin(a) * 14,
-          vx: Math.cos(a) * 440,
-          vy: Math.sin(a) * 440,
-          r: 9,
-          angle: a,
-          dmg: Math.round(baseDmg * 0.78),
-          life: 0.72,
-          maxLife: 0.72,
-          pierce: true,
-          hitIds: new Set()
-        });
+      for(let i=0;i<a.count;i++){
+        const enemy=i?nearestTarget(g,p,true,a.range,used):null;
+        if(enemy)used.add(enemy.uid);
+        const angle=enemy?Math.atan2(enemy.y-p.y,enemy.x-p.x):aim;
+        const off=i?(i%2?1:-1)*Math.ceil(i/2)*10:0;
+        const x=p.x-Math.sin(angle)*off,y=p.y+Math.cos(angle)*off;
+        const d=enemy?Math.hypot(enemy.x-p.x,enemy.y-p.y):Math.hypot(target.x-p.x,target.y-p.y);
+        const dir=angle-Math.atan2(off,Math.max(34,d));
+        const hit=base*(i&&!enemy?1.02:3.35);
+        fireShard(g,'sword',x,y,dir,550,a.range+40,10+a.wide*4,hit,wCfg,{back:a.back});
+        if(storm) fireShard(g,'sword',x-Math.cos(dir)*48,y-Math.sin(dir)*48,dir,550,a.range+88,12+a.wide*4,hit*.8,wCfg);
       }
-      g.heroAttackTimer = 0.54 / loadout.atkSpd;
+      g.heroAttackTimer=.33/rate;
+    } else if(g.heroId==='magma'){
+      const heavy=step%(a.burst?2:3)===0;
+      const reach=Math.min(a.range,Math.max(46,Math.hypot(target.x-p.x,target.y-p.y)));
+      const x=p.x+Math.cos(aim)*reach,y=p.y+Math.sin(aim)*reach;
+      const r=(heavy?87:61)*(1+.2*a.wide);
+      g.heroSlashes.push({kind:heavy?'staff_slam':'staff_sweep',x:p.x,y:p.y,sx:x,sy:y,
+        angle:aim,step:step%2,radius:reach,slamR:r,life:.23,maxLife:.23});
+      AudioBus.play(heavy?'boomShroom':'chopWood');
+      if(heavy)g.shake=Math.max(g.shake,4);
+      earthStrike(g,{x,y,r,dmg:base*(heavy?5.7:3.15),wCfg,heavy});
+      const hits=new Set();
+      for(let k=0;k<a.count;k++){
+        const dir=aim+(k-(a.count-1)/2)*.68;
+        for(let i=1;i<=3;i++)g.heroZones.push({kind:'rock',x:p.x+Math.cos(dir)*i*58,y:p.y+Math.sin(dir)*i*58,
+          r:r*.61,dmg:base*1.12,hits,wCfg,elapsed:0,delay:i*.065});
+      }
+      if(heavy)for(let i=1;i<=a.echoes;i++)g.heroZones.push({kind:'rock',x,y,r,dmg:base*2.6,wCfg,heavy,elapsed:0,delay:i*.23});
+      g.heroAttackTimer=(heavy ? .58:.43)/rate;
+    } else if(g.heroId==='astral'){
+      strikeThunder(g,target,a,base*5.3,wCfg);
+      g.heroAttackTimer=.49/rate;
+    } else {
+      AudioBus.play('bladeWave');
+      for(let i=0;i<a.count;i++){
+        const offset=i-(a.count-1)/2,angle=aim+offset*Math.min(.22,3.6/a.count);
+        fireShard(g,'ice_shard',p.x,p.y,angle,446,325,10,base*(offset ? .94:2.75),wCfg,{split:a.special*2});
+      }
+      g.heroAttackTimer=.41/rate;
     }
   }
 
@@ -19654,7 +19081,14 @@ body button:disabled:not(.is-locked) {
     const p = g.player;
     for (let i = g.heroProjectiles.length - 1; i >= 0; i--) {
       const pr = g.heroProjectiles[i];
-      if (pr.kind === 'lotus_orb') {
+      if(pr.kind==='sword' && pr.back && (pr.life<=dt||pr.returning)){
+        if(!pr.returning){pr.returning=true;pr.hitIds.clear();pr.life=1.25;}
+        const d=Math.hypot(p.x-pr.x,p.y-pr.y);
+        if(d<22||(pr.life-=dt)<=0){g.heroProjectiles.splice(i,1);continue;}
+        pr.angle=Math.atan2(p.y-pr.y,p.x-pr.x);
+        pr.x+=Math.cos(pr.angle)*620*dt;
+        pr.y+=Math.sin(pr.angle)*620*dt;
+      } else if (pr.kind === 'lotus_orb') {
         pr.life += dt;
         if (!pr.returning && pr.life >= 0.44) {
           pr.returning = true;
@@ -19694,7 +19128,7 @@ body button:disabled:not(.is-locked) {
         pr.y += pr.vy * dt;
       }
 
-      const wCfg = pr.kind === 'ice_shard' ? GD.WEAPONS.frost : pr.kind === 'sword' ? GD.WEAPONS.saw : GD.WEAPONS.thunder;
+      const wCfg = pr.wCfg || (pr.kind === 'ice_shard' ? GD.WEAPONS.frost : pr.kind === 'sword' ? GD.WEAPONS.saw : GD.WEAPONS.thunder);
       let consumed = false;
       for (let ei = g.enemies.length - 1; ei >= 0; ei--) {
         const e = g.enemies[ei];
@@ -19711,12 +19145,19 @@ body button:disabled:not(.is-locked) {
         if (Math.hypot(e.x - pr.x, e.y - pr.y) <= e.r + pr.r) {
           pr.hitIds.add(e.uid);
           let hitDmg = pr.dmg;
+          if(pr.split){
+            for(let k=0;k<pr.split;k++){
+              const angle=pr.angle+(k%2?-1:1)*(.66+.72*Math.floor(k/2));
+              fireShard(g,'ice_shard',e.x,e.y,angle,386,156,7,hitDmg*.62,wCfg,{hitIds:new Set([e.uid]),fragment:true});
+            }
+            pr.split=0;
+          }
           if (pr.kind === 'ice_shard' && e.frozen > 0) hitDmg = Math.round(hitDmg * 1.45);
           if (pr.kind === 'ice_shard') e.frozen = Math.max(e.frozen || 0, 1.4);
           damageEnemy(g, e, hitDmg, { weaponCfg: wCfg, isTruePierce: pr.kind === 'sword', slotKey: pr.kind });
           if ((pr.kind === 'lotus_orb' || pr.kind === 'lotus_petal') && isAlive(e)) {
             e.lotusMarks = (e.lotusMarks || 0) + 1;
-            if (e.lotusMarks >= 4) triggerLotusBurst(g, e);
+            if (e.lotusMarks >= 4-(g.blessings.astral_burst||0)) triggerLotusBurst(g, e);
           }
           if (pr.kind === 'lotus_petal') { consumed = true; break; }
         }
@@ -19742,6 +19183,12 @@ body button:disabled:not(.is-locked) {
       z.progress = clamp(z.elapsed / z.delay, 0, 1);
       if (z.progress >= 1) {
         g.heroZones.splice(i, 1);
+        if(z.kind==='rock'){earthStrike(g,z);continue;}
+        if(z.kind==='storm'){
+          const target=findHeroAimTarget(g,280,true);
+          if(target)strikeThunder(g,target,{...attackProfile(g),count:z.count},z.dmg,GD.WEAPONS.thunder);
+          continue;
+        }
         AudioBus.play('shatterCrystal');
         VFXBus.explosion(g.vfxState, z.x, z.y, z.r, '#67e8f9');
         VFXBus.popup(g.vfxState, z.x, z.y - 22, '寒冰刺!', '#bae6fd', 1.18, true);
@@ -19920,9 +19367,9 @@ body button:disabled:not(.is-locked) {
         life: 1.0,
         maxLife: 1.0
       });
-      p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + 3);
+      p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + 2);
       VFXBus.explosion(g.vfxState, p.x, p.y, 195, '#fbbf24');
-      VFXBus.popup(g.vfxState, p.x, p.y - 46, '震地锤 · 岩盾+3!', '#fde047', 1.35, true);
+      VFXBus.popup(g.vfxState, p.x, p.y - 46, '震地锤 · 岩盾+2!', '#fde047', 1.35, true);
       for (let i = g.props.length - 1; i >= 0; i--) {
         const pr = g.props[i];
         if (isAlive(pr) && pr.type === 'crystal' && Math.hypot(pr.x - p.x, pr.y - p.y) <= 210) {
@@ -19940,7 +19387,7 @@ body button:disabled:not(.is-locked) {
           }
         }
         if (Math.hypot(e.x - p.x, e.y - p.y) <= 195 + e.r) {
-          e.stunTimer = Math.max(e.stunTimer, 2.6);
+          e.stunTimer = Math.max(e.stunTimer, e.isBoss ? .4 : 1.8);
           applyElementalHit(g, e, 'geo', Math.round(180 * dmgMult));
           damageEnemy(g, e, Math.round(280 * dmgMult), { isTruePierce: true, isCrit: true, skipReaction: true });
         }
@@ -20902,6 +20349,27 @@ body button:disabled:not(.is-locked) {
     const isPierce = Boolean((opts && opts.isTruePierce) || g.player.dashing || g.player.feverActive);
 
     let dmg = rawDmg * (e.shocked > 0 ? 1.25 : 1);
+    const primary=['sword','slam','spark','ice_shard','prison'].includes(opts?.slotKey);
+    if(primary){
+      const key=g.heroId+'_', b=g.blessings, heal=b[key+'heal']||0;
+      const finisher=e.hp<=e.maxHp*.5 ? .60*(b[key+'finish']||0):0;
+      const hunter=e.isElite||e.isBoss ? .55*(b[key+'hunt']||0):0;
+      dmg*=1+finisher+hunter;
+      if(heal && ++g.recoveryHits>=7-heal && g.waveElapsed>=g.nextRecovery){
+        const p=g.player;
+        const gain=Math.min(p.maxHp-p.hp,Math.ceil(p.maxHp*.04));
+        if(gain>0){
+          p.hp+=gain;
+          VFXBus.popup(g.vfxState,p.x,p.y-38,'+'+compact(gain),'#4ade80',1.04,false);
+        }else if(p.shieldBlocks<p.maxShieldBlocks && g.waveElapsed-g.lastShieldProc>=1.6){
+          g.lastShieldProc=g.waveElapsed;
+          p.shieldBlocks++;
+          VFXBus.popup(g.vfxState,p.x,p.y-38,'护盾 +1','#4ade80',1,false);
+        }
+        g.nextRecovery=g.waveElapsed+(gain ? .72:2.6);
+        g.recoveryHits=0;
+      }
+    }
     if (e.frozen > 0 && hasLv3Perk(g, 'frost')) dmg *= 1.2;
     if (wCfg?.id === 'saw' && lvCfg.lv >= 3) dmg *= 1.15;
     if (wCfg?.id === 'drill' && (opts?.lunging || e.isElite || e.isArmored || e.type === 'boar')) drillShock(g, e);
@@ -20984,7 +20452,7 @@ body button:disabled:not(.is-locked) {
       const dy = e.y - g.player.y;
       const d = Math.hypot(dx, dy) || 1;
       const baseKb = g.player.dashing ? 28 : (wCfg?.knockback ?? 11);
-      const kb = opts?.slotKey==='tether' || e.hook ? 0 : opts?.lunging ? baseKb * 2 : baseKb;
+      const kb = opts?.slotKey==='spark' ? 0 : opts?.lunging ? baseKb * 2 : baseKb;
       e.x = clamp(e.x + (dx / d) * kb, -WORLD_HALF + 28, WORLD_HALF - 28);
       e.y = clamp(e.y + (dy / d) * kb, -WORLD_HALF + 28, WORLD_HALF - 28);
     }
@@ -21012,9 +20480,8 @@ body button:disabled:not(.is-locked) {
     }
     AudioBus.play('hitMonster', isCrit || killed);
 
-    // Faster cascading popups with slight jitter so tether/chain bursts feel punchy.
     const loud = isCrit || e.isBoss || e.isElite;
-    const linked = opts?.slotKey==='tether' || opts?.slotKey==='tether_chain';
+    const linked = primary;
     if (g.waveElapsed >= (e.nextNumber || 0) && (linked ? g.numberQuota>=1 : g.waveElapsed >= g.nextNumber || (loud && g.waveElapsed >= g.nextCritText))) {
       if(linked)g.numberQuota--;
       e.nextNumber = g.waveElapsed + (e.isBoss ? 0.07 : 0.095);
@@ -21152,312 +20619,6 @@ body button:disabled:not(.is-locked) {
     }
   }
 
-  // V10 High-Dopamine Spirit Tether Engine
-  const HERO_TETHER_COLORS = {
-    gale: { color: '#2dd4bf', glow: '#10b981' },
-    magma: { color: '#fbbf24', glow: '#ea580c' },
-    astral: { color: '#c084fc', glow: '#9333ea' },
-    frost_maiden: { color: '#67e8f9', glow: '#0284c7' }
-  };
-
-  function ensureTetherState(g) {
-    if (!Array.isArray(g.spiritTethers)) g.spiritTethers = [];
-    if (!Array.isArray(g.tetherChains)) g.tetherChains = [];
-    if (typeof g.tetherTimer !== 'number') g.tetherTimer = 0.25;
-    if (typeof g.tetherSeq !== 'number') g.tetherSeq = 0;
-    if (typeof g.tetherHealCounter !== 'number') g.tetherHealCounter = 0;
-    if (typeof g.tetherLatchCounter !== 'number') g.tetherLatchCounter = 0;
-    if (typeof g.player.tetherRange !== 'number') g.player.tetherRange = 178;
-    if (typeof g.player.tetherActiveCount !== 'number') g.player.tetherActiveCount = 0;
-  }
-
-  function updateTetherCurve(t) {
-    const dx = t.tx - t.sx;
-    const dy = t.ty - t.sy;
-    const dist = Math.hypot(dx, dy) || 1;
-    const nx = -dy / dist;
-    const ny = dx / dist;
-    const curve = t.sideSign * Math.min(44, 14 + dist * 0.22);
-    t.ctrlX = (t.sx + t.tx) * 0.5 + nx * curve;
-    t.ctrlY = (t.sy + t.ty) * 0.5 + ny * curve;
-  }
-
-  function createSpiritTether(g, sx, sy, target, isFork, color, glow, originUid) {
-    g.tetherSeq++;
-    const sideSign = (g.tetherSeq % 2 === 0 ? 1 : -1) * (isFork ? 0.85 : 1);
-    const t = {
-      sx,
-      sy,
-      tx: target.x,
-      ty: target.y,
-      ctrlX: (sx + target.x) * 0.5,
-      ctrlY: (sy + target.y) * 0.5,
-      progress: 0,
-      phase: 'extend',
-      color,
-      glow,
-      isFork: Boolean(isFork),
-      width: isFork ? 0.75 : 1.0,
-      targetR: target.r || 14,
-      targetUid: target.uid,
-      originUid: originUid || null,
-      sideSign,
-      age: 0,
-      dur: isFork ? 0.095 : 0.11
-    };
-    updateTetherCurve(t);
-    return t;
-  }
-
-  function findEnemyByUid(g, uid) {
-    if (!uid) return null;
-    for (let i = 0; i < g.enemies.length; i++) {
-      const e = g.enemies[i];
-      if (isAlive(e) && e.uid === uid) return e;
-    }
-    return null;
-  }
-
-  // Level milestones work on both a fresh chapter and a restored run.
-  function formation(g) {
-    const p=g.player, b=g.blessings, lv=p.level;
-    const main=1 + [3,6,9,11].filter(n=>lv>=n).length;
-    return {
-      main: Math.min(7,main+(b.tether_add||0)),
-      split: Math.min(3,Number(lv>=4)+(b.tether_split||0)),
-      chain: Math.min(4,Number(lv>=7)+(b.tether_chain||0)),
-      radius: Math.min(325,Math.round(178*1.22**(b.tether_range||0)*(1+(b.giant_blade||0)*.15)))
-    };
-  }
-
-  function availableBlessings(g) {
-    const f=formation(g), b=g.blessings;
-    const full = {tether_add:f.main>=7, tether_split:f.split>=3, tether_chain:f.chain>=4,
-      tether_range:f.radius>=325, tether_heal:b.tether_heal>=4, tether_pull:b.tether_pull>=5,
-      tether_bowl:b.tether_bowl>=3, thorn_armor:g.player.maxShieldBlocks>=10,
-      crit_wind:b.crit_wind>=5};
-    return BLESSINGS.filter(o=>!full[o.id]).map(o=>({...o,kind:'blessing'}));
-  }
-
-  // Keep chained hits distinct from targets already receiving a fork in this volley.
-  function propagateArc(g, source, hops, damage, enchant, color, visited, delay=0) {
-    if (!hops || g.arcQueue.length>=36) return;
-    let next, distance=148;
-    for(const e of g.enemies) {
-      if(!isAlive(e) || visited.has(e.uid) || e===source) continue;
-      const d=Math.hypot(e.x-source.x,e.y-source.y);
-      if(d<distance) { distance=d; next=e; }
-    }
-    if(!next) return;
-    visited.add(next.uid);
-    g.arcQueue.push({source,next,delay:delay+.055,hops,damage,enchant,color,visited});
-  }
-
-  function updateArcs(g,dt) {
-    for(let i=g.arcQueue.length-1;i>=0;i--) {
-      const a=g.arcQueue[i];
-      a.delay-=dt;
-      if(a.delay>0)continue;
-      g.arcQueue.splice(i,1);
-      const {source,next,hops,damage,enchant,color,visited}=a;
-      if(!isAlive(next)) {
-        propagateArc(g,source,hops,damage,enchant,color,visited);
-        continue;
-      }
-      if(g.tetherChains.length>=36)g.tetherChains.shift();
-      g.tetherChains.push({x1:source.x,y1:source.y,x2:next.x,y2:next.y,life:.29,maxLife:.29,color});
-      damageEnemy(g,next,damage,{weaponCfg:enchant,isTruePierce:true,slotKey:'tether_chain',skipLightning:true});
-      propagateArc(g,next,hops-1,damage,enchant,color,visited);
-    }
-  }
-
-  // Pull the target along a curved path, then use its momentum to break the next pack.
-  function moveHookedEnemy(g,e,dt) {
-    const h=e.hook, p=g.player;
-    h.time+=dt;
-    const t=Math.min(1,h.time/h.duration), u=1-(1-t)**2;
-    const dx=p.x-h.x,dy=p.y-h.y,d=Math.hypot(dx,dy)||1;
-    const shift=Math.min(Math.max(0,d-h.stop),h.distance)*u;
-    const turn=Math.sin(t*Math.PI)*h.curve;
-    e.x=clamp(h.x+(dx*shift-dy*turn)/d,-WORLD_HALF+28,WORLD_HALF-28);
-    e.y=clamp(h.y+(dy*shift+dx*turn)/d,-WORLD_HALF+28,WORLD_HALF-28);
-    if(t<1)return;
-    e.hook=null;
-    if(!h.launch)return;
-    let vx=e.x-p.x,vy=e.y-p.y,best=330;
-    for(const other of g.enemies) {
-      if(!isAlive(other)||other===e) continue;
-      const dist=Math.hypot(other.x-e.x,other.y-e.y);
-      if(dist>1 && dist<best) {best=dist;vx=other.x-e.x;vy=other.y-e.y;}
-    }
-    const speed=630/(Math.hypot(vx,vy)||1);
-    Object.assign(e,{bowlingTimer:.48,bowlingVx:vx*speed,bowlingVy:vy*speed,bowlingHitIds:new Set([e.uid])});
-    VFXBus.rushTrack(g.vfxState,e.x,e.y,Math.atan2(vy,vx),26,'#ffb44c','impact_crater');
-  }
-
-  function updateSpiritTethers(g, dt) {
-    ensureTetherState(g);
-    const p = g.player;
-    const bl = g.blessings || {};
-    const giantLv = bl.giant_blade || 0;
-    const {main:mainCount,split:splitCount,chain:chainCount,radius}=formation(g);
-    updateArcs(g,dt);
-    g.siphonDelay=Math.max(0,g.siphonDelay-dt);
-    const pullLv = bl.tether_pull || 0;
-    const bowlLv = bl.tether_bowl || 0;
-    const healLv = bl.tether_heal || 0;
-    const clawLv = bl.tether_claw || 0;
-
-    p.tetherRange = radius;
-
-    // Decay glowing chain conduction links
-    for (let i = g.tetherChains.length - 1; i >= 0; i--) {
-      const ln = g.tetherChains[i];
-      ln.life -= dt;
-      if (ln.life <= 0) g.tetherChains.splice(i, 1);
-    }
-
-    const atkSpd = 1 + pullLv * 0.28 + (p.feverActive ? 0.35 : 0) + (g.burstBuffTimer > 0 ? 0.25 : 0);
-    const hc = HERO_TETHER_COLORS[g.heroId] || HERO_TETHER_COLORS.gale;
-    const loadout = computeHeroLoadout(g);
-
-    // Firing cycle: lock up to mainCount alive enemies inside p.tetherRange
-    g.tetherTimer -= dt;
-    if (g.tetherTimer <= 0) {
-      const activeTargets = new Set();
-      for (let i = 0; i < g.spiritTethers.length; i++) {
-        if (!g.spiritTethers[i].isFork) activeTargets.add(g.spiritTethers[i].targetUid);
-      }
-      const candidates = [];
-      for (let i = 0; i < g.enemies.length; i++) {
-        const e = g.enemies[i];
-        if (!isAlive(e)) continue;
-        const dist = Math.hypot(e.x - p.x, e.y - p.y);
-        if (dist <= p.tetherRange + (e.r || 0) * 0.6) {
-          candidates.push({ e, dist, score: dist - (e.isBoss ? 120 : activeTargets.has(e.uid) ? -90 : 0) });
-        }
-      }
-      if (candidates.length > 0) {
-        candidates.sort((a, b) => a.score - b.score);
-        let fired = 0;
-        const picked = new Set();
-        for (let i = 0; i < candidates.length && fired < mainCount; i++) {
-          const target = candidates[i].e;
-          if (picked.has(target.uid)) continue;
-          picked.add(target.uid);
-          if (g.spiritTethers.length >= 28) break;
-          const line=createSpiritTether(g,p.x,p.y,target,false,hc.color,hc.glow,null);
-          line.visited=picked;
-          g.spiritTethers.push(line);
-          fired++;
-        }
-        g.tetherTimer = Math.max(0.22, 0.56 / atkSpd);
-      } else {
-        g.tetherTimer = 0.08;
-      }
-    }
-
-    // Advance active tethers
-    for (let i = g.spiritTethers.length - 1; i >= 0; i--) {
-      const t = g.spiritTethers[i];
-      if (!t.isFork) {
-        t.sx = p.x;
-        t.sy = p.y;
-      } else if (t.originUid) {
-        const orig = findEnemyByUid(g, t.originUid);
-        if (orig) {
-          t.sx = orig.x;
-          t.sy = orig.y;
-        }
-      }
-      const target = findEnemyByUid(g, t.targetUid);
-      if (target) {
-        t.tx = target.x;
-        t.ty = target.y;
-        t.targetR = target.r || t.targetR;
-      }
-      updateTetherCurve(t);
-
-      t.age += dt;
-      if (t.phase === 'extend') {
-        t.progress = clamp(t.age / t.dur, 0, 1);
-        if (t.progress >= 1) {
-          t.phase = 'latch';
-          t.age = 0;
-          t.dur = 0.185;
-          t.progress = 1;
-
-          if (target && isAlive(target)) {
-            const baseDmg = Math.round((24 + p.level * 5.2) * (1 + clawLv * 0.55) * (1 + giantLv * 0.20) * (p.feverActive ? 1.3 : 1));
-            const hitDmg = t.isFork ? Math.max(1, Math.round(baseDmg * 0.78)) : baseDmg;
-            const isCrit = clawLv > 0 && target.hp / target.maxHp < 0.45;
-            const enchant = pickEnchantWeapon(g, loadout);
-            damageEnemy(g, target, hitDmg, { weaponCfg: enchant, isCrit, isTruePierce: true, slotKey: 'tether' });
-
-            if (!target.isBoss && isAlive(target) && !target.hook && !(target.bowlingTimer>0)) {
-              const launch=!t.isFork && bowlLv>0 && ++g.tetherLatchCounter%2===0;
-              target.hook={x:target.x,y:target.y,time:0,launch,
-                stop:launch?64:Math.max(54,p.innerR*.8), distance:launch?250:38+pullLv*12,
-                duration:launch ? .24 : .135,curve:t.sideSign*(launch?28:7)};
-              if(launch)t.dur=.25;
-            }
-
-            // Lifesteal / Shield sustain
-            if (healLv > 0) {
-              g.tetherHealCounter++;
-              if (g.tetherHealCounter >= Math.max(2, 6 - healLv) && !g.siphonDelay) {
-                g.siphonDelay=p.hp<p.maxHp ? .70 : 2.6;
-                g.tetherHealCounter = 0;
-                if (p.hp < p.maxHp) {
-                  const gain = Math.min(p.maxHp-p.hp, Math.max(1, Math.round(p.maxHp * 0.04)));
-                  p.hp = Math.min(p.maxHp, p.hp + gain);
-                  VFXBus.popup(g.vfxState, p.x + randRange(-8, 8), p.y - 38, '+' + compact(gain), '#4ade80', 1.04, false);
-                } else if (p.shieldBlocks < p.maxShieldBlocks && g.waveElapsed-g.lastShieldProc>=1.6) {
-                  g.lastShieldProc=g.waveElapsed;
-                  p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + 1);
-                  VFXBus.popup(g.vfxState, p.x + randRange(-8, 8), p.y - 38, '+1', '#4ade80', 1.0, false);
-                }
-              }
-            }
-
-            // On-hit Split Fork
-            if (!t.isFork && splitCount > 0 && g.spiritTethers.length < 28) {
-              const skipIds = t.visited;
-              let forked = 0;
-              for (let k = 0; k < g.enemies.length && forked < splitCount && g.spiritTethers.length < 28; k++) {
-                const nb = g.enemies[k];
-                if (!isAlive(nb) || skipIds.has(nb.uid)) continue;
-                if (Math.hypot(nb.x - target.x, nb.y - target.y) <= 145) {
-                  skipIds.add(nb.uid);
-                  const fork=createSpiritTether(g,target.x,target.y,nb,true,hc.color,hc.glow,target.uid);
-                  fork.visited=t.visited;
-                  g.spiritTethers.push(fork);
-                  forked++;
-                }
-              }
-            }
-
-            if(chainCount) propagateArc(g,target,chainCount,Math.round(baseDmg*.68),enchant,hc.color,t.visited);
-          }
-        }
-      } else if (t.phase === 'latch') {
-        t.progress = 1;
-        if (t.age >= t.dur) {
-          t.phase = 'retract';
-          t.age = 0;
-          t.dur = 0.10;
-        }
-      } else {
-        t.progress = clamp(1 - t.age / t.dur, 0, 1);
-        if (t.age >= t.dur) {
-          g.spiritTethers.splice(i, 1);
-        }
-      }
-    }
-
-    p.tetherActiveCount = g.spiritTethers.length;
-  }
-
   // Main Simulation Step
   function updateGame(g, dt) {
     if (g.state === 'paused' || g.state === 'blessing') return;
@@ -21472,7 +20633,7 @@ body button:disabled:not(.is-locked) {
     if (g.state === 'start') updatePlayerSpinOnly(g, dt * 0.3);
     if (g.state === 'playing' || g.state === 'wave_clearing' || g.state === 'workshop') {
       const bossPresent = Boolean(getActiveBoss(g) || g.bossArrivalTimer > 0);
-      const targetZoom = Math.min(bossPresent ? .78 : .88, Math.max(.64,viewW*.455/Math.max(178,g.player.tetherRange)));
+      const targetZoom = Math.min(bossPresent ? .78 : .88, Math.max(.64,viewW*.455/(g.heroId==='magma'?192:236)));
       g.cam.zoom += (targetZoom - g.cam.zoom) * (1 - Math.exp(-dt * 4.5));
     }
     VFXBus.update(g.vfxState, dt);
@@ -21640,6 +20801,7 @@ body button:disabled:not(.is-locked) {
         p.ringScale = getBaseRingScale(g);
         p.vx *= 0.35;
         p.vy *= 0.35;
+        rushTechnique(g,false);
         if (g.heroId === 'gale' && g.heroAfterimage) {
           const ax = g.heroAfterimage.x;
           const ay = g.heroAfterimage.y;
@@ -21657,7 +20819,7 @@ body button:disabled:not(.is-locked) {
           VFXBus.popup(g.vfxState, p.x, p.y - 40, '疾风闪 · 回斩!', '#38d9c0', 1.15, true);
           g.heroAfterimage = null;
         } else if (g.heroId === 'magma') {
-          g.heroComboStep = 2;
+          g.heroComboStep = g.blessings.magma_burst?1:2;
           g.heroAttackTimer = 0.02;
         }
       }
@@ -21715,30 +20877,27 @@ body button:disabled:not(.is-locked) {
     g.cam.x += (p.x - g.cam.x) * Math.min(1, dt * 10);
     g.cam.y += (p.y - g.cam.y) * Math.min(1, dt * 10);
 
-    // Spin Dual Counter-Rotating Rings & Differentiated Weapon Passes
+    // Keep the dash hit cooldown tied to attack speed.
     const rpmUpgradeMult = (1 + g.upgrades.rpm * 0.22) * (p.heroId === 'gale' ? 1.15 : 1);
     const feverRpmMult = p.feverActive ? 1.75 : 1.0;
     const dashRpmMult = p.dashing ? 2.2 : 1.0;
     const burstRpmMult = g.burstBuffTimer > 0 ? 1.45 : 1.0;
     const totalRpmMult = rpmUpgradeMult * (1 + meta.upgrades.overclock * 0.07) * feverRpmMult * dashRpmMult * burstRpmMult * (p.synergies.crimson ? 1.2 : 1);
 
-    p.innerAngle = (p.innerAngle + 5.3 * totalRpmMult * dt) % (Math.PI * 2);
-    p.outerAngle = (p.outerAngle - 3.85 * totalRpmMult * dt) % (Math.PI * 2);
 
     updateEncounters(g, dt);
     updateAwakenings(g, dt);
     updateBurstEffects(g, dt);
     updateGlacialPatches(g, dt);
-    updateWeaponMechanics(g, dt);
+
     updateBladeWaves(g, dt);
     updateMiniSaws(g, dt);
+
     updateBoomerangs(g, dt);
     updateLaser(g, dt);
     updateSoulWisps(g, dt);
     updateHeroCombat(g, dt);
-    updateSpiritTethers(g, dt);
-    // V9: Restore continuous rotating blade-ring combat EVERY frame
-    evaluateWeaponCollisions(g, totalRpmMult);
+    if (p.dashing) evaluateWeaponCollisions(g, totalRpmMult);
 
     // V9: Auto-trigger Elemental Burst when energy reaches 100 and Boss or enemy within 300px
     if (!meta.manualBurst && (g.burstEnergy || 0) >= 100 && g.state === 'playing') {
@@ -21821,6 +20980,12 @@ body button:disabled:not(.is-locked) {
     }
 
     // Chapter Director Spawners (V9: no twin gates, boss every chapter)
+    g.ecoTimer -= dt;
+    if (g.ecoTimer <= 0) {
+      g.ecoTimer = 3.5;
+      populatePropsToTargets(g, false);
+    }
+
     g.chestTimer -= dt;
     if (g.chestTimer <= 0) {
       g.chestTimer = 24.0;
@@ -21934,43 +21099,8 @@ body button:disabled:not(.is-locked) {
       }
     }
 
-    function collectRingBlades(weapons, radius, baseAngle, prefix) {
-      const n = weapons.length;
-      for (let i = 0; i < n; i++) {
-        const w = weapons[i];
-        // Detached boomerang leaves an empty rune socket (no melee hitbox on ring!)
-        if (w.id === 'boomerang' && w.inFlight) continue;
-
-        const wCfg = GD.WEAPONS[w.id] || GD.WEAPONS.saw;
-        const lvCfg = GD.LEVEL_CONFIG[w.level || 1];
-        const fm = getWeaponForgeMults(wCfg);
-        const lunging = w.id === 'drill' && (w.lungeOffset || 0) > 2;
-        const effRadius = radius + (wCfg.orbitOffset || 0) + (w.id === 'drill' ? (w.lungeOffset || 0) : 0);
-        const swingAdd = w.id === 'flame' ? (w.swingOffset || 0) * 0.55 : 0;
-        const ang = baseAngle + (i / n) * Math.PI * 2 + swingAdd;
-        const wx = p.x + Math.cos(ang) * effRadius;
-        const wy = p.y + Math.sin(ang) * effRadius;
-        const flameExpand = w.id === 'flame' && lvCfg.lv >= 3 ? 1.18 : 1.0;
-        const hitR = wCfg.radiusSize * lvCfg.sizeMult * giantSizeMult * flameExpand * (p.dashing ? 1.48 : 1.12);
-        const dmg = wCfg.baseDmg * lvCfg.dmgMult * fm.dmgMult * feverDmgMult * dashDmgMult * giantDmgMult * (lunging ? 1.25 : 1.0);
-        bladeInstances.push({
-          slotKey: prefix + i,
-          wx,
-          wy,
-          hitR,
-          dmg,
-          wCfg,
-          lvCfg,
-          lunging
-        });
-      }
-    }
-
     const rInner = p.innerR * p.ringScale;
     const rOuter = p.outerR * p.ringScale;
-    collectRingBlades(p.innerWeapons, rInner, p.innerAngle, 'in');
-    collectRingBlades(p.outerWeapons, rOuter, p.outerAngle, 'out');
-
     if (p.dashing) {
       const leadW = p.innerWeapons[0] || p.outerWeapons[0] || startingWeapon({ id: 'saw' });
       const wCfg = GD.WEAPONS[leadW.id] || GD.WEAPONS.saw;
@@ -22219,10 +21349,10 @@ body button:disabled:not(.is-locked) {
 
   function rewardGoblin(g, e) {
     for (let i = 0; i < 23; i++) spawnDrop(g, e.x, e.y, 'xp', 1);
-    const options = weaponOptions(g).filter(option => option.kind === 'weapon_upgrade' || option.ring);
+    const options = availableBlessings(g);
     const loot = weightedPick(g, options);
     if (loot) {
-      acquireOrUpgradeWeapon(g, loot.id);
+      applyDraftOption(g,loot,0,true);
       VFXBus.popup(g.vfxState, e.x, e.y - 28, '缴获 ' + loot.name, '#fde047', 1.2, true);
     } else {
       showBanner(g, '缴获 23 颗经验珠', 2.6, 'ui_goblin');
@@ -22287,40 +21417,6 @@ body button:disabled:not(.is-locked) {
 
       if (e.type === 'loot_goblin') {
         updateGoblin(g, e, dt);
-        continue;
-      }
-
-      if(e.hook) {
-        moveHookedEnemy(g,e,dt);
-        continue;
-      }
-      // V10 Pull-and-Bowl high-speed projectile monster
-      if (e.bowlingTimer > 0) {
-        e.bowlingTimer = Math.max(0, e.bowlingTimer - dt);
-        const bvx = e.bowlingVx || 0;
-        const bvy = e.bowlingVy || 0;
-        e.x = clamp(e.x + bvx * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
-        e.y = clamp(e.y + bvy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
-        if (!e.bowlingHitIds) e.bowlingHitIds = new Set([e.uid]);
-        const bSpd = Math.hypot(bvx, bvy) || 1;
-        const bDmg = Math.round((48 + p.level * 9) * (1 + ((g.blessings && g.blessings.tether_bowl) || 0) * 0.35));
-        for (let k = g.enemies.length - 1; k >= 0; k--) {
-          const other = g.enemies[k];
-          if (!isAlive(other) || other.uid === e.uid || e.bowlingHitIds.has(other.uid)) continue;
-          if (Math.hypot(other.x - e.x, other.y - e.y) <= e.r + other.r + 14) {
-            e.bowlingHitIds.add(other.uid);
-            if (!other.isBoss) {
-              other.x = clamp(other.x + (bvx / bSpd) * 32, -WORLD_HALF + 28, WORLD_HALF - 28);
-              other.y = clamp(other.y + (bvy / bSpd) * 32, -WORLD_HALF + 28, WORLD_HALF - 28);
-            }
-            VFXBus.explosion(g.vfxState, other.x, other.y, 44, '#f97316');
-            damageEnemy(g, other, bDmg, { isTruePierce: true, isCrit: true, skipLightning: true, skipSplash: true });
-          }
-        }
-        if (e.bowlingTimer <= 0) {
-          e.bowlingVx = 0;
-          e.bowlingVy = 0;
-        }
         continue;
       }
 
@@ -23105,9 +22201,6 @@ body button:disabled:not(.is-locked) {
     g.heroZones.length = 0;
     g.heroAfterimage = null;
     g.heroDomains.length = 0;
-    g.spiritTethers = [];
-    g.tetherChains = [];
-    g.player.tetherActiveCount = 0;
     g.skill2Cd = 0;
     g.harvestZone = null;
     g.weaponShrine = null;
@@ -23164,7 +22257,7 @@ body button:disabled:not(.is-locked) {
     } else if (unlockedHeroName) {
       showBanner(g, `新角色解锁：【${unlockedHeroName}】已可在星环圣殿切换出战！`, 2.8, GD.HEROES[rewardHeroId].iconKey);
     } else if (unlockedWeaponName) {
-      showBanner(g, `武器解锁：【${unlockedWeaponName}】已加入星环圣殿与升级卡池！`, 2.8, GD.WEAPONS[rewardWeaponId].iconKey);
+      showBanner(g, `武器解锁：【${unlockedWeaponName}】已加入圣殿，可设为本命！`, 2.8, GD.WEAPONS[rewardWeaponId].iconKey);
     } else {
       showBanner(g, `${chLabel}肃清！星核 +${bonusCores} · 恢复生命`, 2.4, 'ui_trophy');
     }
@@ -23177,21 +22270,111 @@ body button:disabled:not(.is-locked) {
     g.blessingQueue = g.draftReasons.length;
   }
 
-  function weaponOptions(g) {
-    const ring = freeRing(g);
-    const options = [];
-    for (const config of Object.values(GD.WEAPONS)) {
-      const equipped = findEquippedWeapon(g, config.id);
-      if (equipped?.weapon.level >= 5) continue;
-      if (!equipped && !config.starterUnlocked && !meta.unlockedWeapons[config.id] && !g.sandbox) continue;
-      options.push({
-        ...config,
-        kind: equipped ? 'weapon_upgrade' : 'weapon_new',
-        level: equipped?.weapon.level || 0,
-        ring: equipped?.ringName || ring
-      });
+  // Each rank lives in the existing checkpoint's blessings dictionary.
+  const techniques = {
+    gale: [
+      ['count','分光剑阵','齐射多一把飞剑',4],
+      ['special','回风归剑','飞剑折返再斩一次',1],
+      ['burst','剑影追击','每三轮追加一轮剑雨',1],
+      ['wide','剑锋扩张','剑刃加宽，射程更远',3],
+      ['haste','疾风连斩','飞剑出手加快 22%',5],
+      ['heal','剑心汲取','飞剑穿敌积攒回血',3],
+      ['power','剑意淬炼','飞剑伤害加 35%'],
+      ['finish','斩魂剑诀','半血以下剑伤加 60%'],
+      ['hunt','猎魔剑诀','飞剑打精英首领加 55%'],
+      ['rush','御风拔剑','冲刺后多射两把飞剑',3]
+    ],
+    magma: [
+      ['count','地脉奔涌','拳锋多震出一排岩柱',3],
+      ['special','震地回响','重拳落点多炸一次',2],
+      ['burst','撼山连拳','每两拳就有一次重砸',1],
+      ['wide','断岳巨拳','砸地范围扩大 20%',3],
+      ['haste','熔岩拳速','挥拳加快 22%',5],
+      ['heal','岩甲重铸','拳击命中积攒回血',3],
+      ['power','千钧之力','拳与岩柱增伤 35%'],
+      ['finish','碎岩终结','半血以下拳伤加 60%'],
+      ['hunt','巨兽猎手','重拳打精英首领加 55%'],
+      ['rush','落地崩拳','冲刺落点多一次重砸',3]
+    ],
+    astral: [
+      ['count','双生霹雳','同时多劈一个目标',3],
+      ['special','雷弧传导','每道雷多跳两个目标',3],
+      ['burst','雷印过载','雷印少叠一层就爆炸',2],
+      ['wide','电场延伸','雷弧跳跃距离加 40',3],
+      ['haste','雷云加速','落雷加快 22%',5],
+      ['heal','雷能回流','雷击命中积攒回血',3],
+      ['power','万钧天雷','落雷伤害加 35%'],
+      ['finish','残血雷罚','半血以下雷伤加 60%'],
+      ['hunt','天劫降临','雷击打精英首领加 55%'],
+      ['rush','惊雷闪步','冲刺后多劈一个目标',3]
+    ],
+    frost_maiden: [
+      ['count','霜羽齐射','每轮多射两枚冰锥',4],
+      ['special','碎冰飞溅','冰锥首击多裂出两片',2],
+      ['burst','连环冰牢','同时多放一座冰牢',2],
+      ['wide','极寒领域','冰牢半径扩大 25%',3],
+      ['haste','暴雪急射','冰锥出手加快 22%',5],
+      ['heal','霜雪复苏','冰锥穿敌积攒回血',3],
+      ['power','玄冰淬刺','冰锥伤害加 35%'],
+      ['finish','寒霜处决','半血以下冰伤加 60%'],
+      ['hunt','猎王冰矢','冰锥打精英首领加 55%'],
+      ['rush','雪花绽放','冲刺后多射两枚冰锥',3]
+    ]
+  };
+  const ranks = g => Object.fromEntries(techniques[g.heroId].map(([key])=>[key,g.blessings[g.heroId+'_'+key]||0]));
+  const glyphs = {
+    rush:'M2 12H21M12 4L21 12L12 20M3 5H8M3 19H8',
+    count:'M12 21L4 6M12 21V3M12 21L20 6M3 10L3 5L8 6M9 6L12 2L15 6M16 6L21 5L21 10',
+    special:'M12 22V13L4 5M12 13L20 5M4 10V4H10M20 10V4H14',
+    burst:'M14 2L4 14H11L9 22L21 9H14Z',
+    wide:'M12 1V7M12 17V23M1 12H7M17 12H23M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0',
+    haste:'M3 5L10 12L3 19M12 5L19 12L12 19',
+    heal:'M12 5C3-4 -3 10 12 21C27 10 21-4 12 5M8 12H16M12 8V16',
+    power:'M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z',
+    finish:'M3 3L21 21M21 3L3 21M3 3L4 8M3 3L8 4M21 3L20 8M21 3L16 4',
+    hunt:'M3 6L8 11L12 4L16 11L21 6L19 18H5ZM6 21H18'
+  };
+  const tiers=['rare','epic','legendary','rare','common','rare','common','rare','epic','epic'];
+  function availableBlessings(g) {
+    const hero=g.heroId;
+    return techniques[hero].map(([key,name,desc,max=Infinity],i)=>{
+      const id=hero+'_'+key;
+      return {hero,id,key,name,desc,max,kind:'technique',rarity:tiers[i],iconKey:GD.WEAPONS[GD.HEROES[hero].signatureWeaponId].iconKey};
+    }).filter(o=>(g.blessings[o.id]||0)<o.max);
+  }
+
+  function attackProfile(g) {
+    const r=ranks(g), lv=g.player.level;
+    const step=Number(lv>=3)+Number(lv>=7)+Number(lv>=11);
+    const n=r.count, a=r.special;
+    if(g.heroId==='gale'){
+      const count=1+n+step, back=!!a;
+      return {...r,count,back,range:235+20*r.wide,label:count+' 把飞剑'+(back?' · 回旋':' · 穿透')+(r.burst?' · 剑雨':'')};
     }
-    return options;
+    if(g.heroId==='magma'){
+      const count=1+n+Number(lv>=3)+Number(lv>=11), echoes=a+Number(lv>=7);
+      return {...r,count,echoes,range:160+12*r.wide,label:count+' 排岩柱 · '+(r.burst?2:3)+' 拳重砸 · '+echoes+' 余震'};
+    }
+    if(g.heroId==='astral'){
+      const count=1+n+Number(lv>=7), jumps=1+2*a+Number(lv>=3)+Number(lv>=11);
+      return {...r,count,jumps,range:244,label:count+' 道落雷 · '+jumps+' 跳 · '+(4-r.burst)+' 层引爆'};
+    }
+    const count=3+n*2+step*2;
+    return {...r,count,range:252,label:count+' 枚冰锥 · '+(1+r.burst)+' 冰牢 · '+a*2+' 碎片'};
+  }
+
+  function migrateTechniques(g) {
+    const keys=['add','split','chain','range','pull','heal','claw','bowl'];
+    for(const [i,[key,,,max=Infinity]] of techniques[g.heroId].entries()){
+      const card={id:g.heroId+'_'+key,max};
+      if(i>=keys.length)break;
+      const old='tether_'+keys[i], n=g.blessings[old];
+      if(isCount(n)&&n){
+        g.blessings[card.id]=Math.min(card.max,n+(g.blessings[card.id]||0));
+        if(n>card.max)g.blessings[g.heroId+'_power']=(g.blessings[g.heroId+'_power']||0)+n-card.max;
+      }
+      delete g.blessings[old];
+    }
   }
 
   const highRarity = option => option.rarity === 'epic' || option.rarity === 'legendary';
@@ -23209,8 +22392,6 @@ body button:disabled:not(.is-locked) {
       roll -= weight(rarity);
       if (roll < 0) {
         const pool = options.filter(option => option.rarity === rarity);
-        const favorite = pool.find(o=>o.id === meta.favoredWeapon);
-        if (favorite) pool.push(favorite);
         return pickRandom(pool);
       }
     }
@@ -23218,15 +22399,12 @@ body button:disabled:not(.is-locked) {
   }
 
   function rollRewards(g,boss) {
-    const pool=[...weaponOptions(g).filter(o=>o.ring),...availableBlessings(g)];
+    const pool=availableBlessings(g);
     const slots=[null,null,null], amount=boss?(Math.random()<.5?2:3):(Math.random()<.55?2:1);
-    let room=['inner','outer'].reduce((n,k)=>n+Math.max(0,getSlotCaps(g)[k+'Unlocked']-g.player[k+'Weapons'].length),0);
     for(let i=0;i<amount;i++){
-      const valid=pool.filter(o=>room>0 || o.kind!=='weapon_new');
-      const rare=boss&&i===0?valid.filter(highRarity):[];
-      const pick=weightedPick(g,rare.length?rare:valid);
+      const rare=boss&&i===0?pool.filter(highRarity):[];
+      const pick=weightedPick(g,rare.length?rare:pool);
       if(!pick)break;
-      if(pick.kind==='weapon_new')room--;
       pool.splice(pool.indexOf(pick),1);
       const free=[0,1,2].filter(k=>!slots[k]);
       slots[pickRandom(free)]=pick;
@@ -23236,8 +22414,7 @@ body button:disabled:not(.is-locked) {
 
   // Non-blocking loot reels. Apply now, even if a boss or a level choice follows.
   function quickReward(g,chest=false) {
-    const item=chest && weightedPick(g,weaponOptions(g).filter(o=>o.ring));
-    const slots=chest?[item || weightedPick(g,availableBlessings(g))]:rollRewards(g,false);
+    const slots=chest?[weightedPick(g,availableBlessings(g))]:rollRewards(g,false);
     for(const opt of slots) if(opt)applyDraftOption(g,opt,0,true);
     g.autoRewardTime=2.1;
     g.stats.autoRewards=(g.stats.autoRewards||0)+slots.filter(Boolean).length;
@@ -23247,63 +22424,20 @@ body button:disabled:not(.is-locked) {
       '<span style="--slot:'+i+'">'+(o?artIcon(o.iconKey,22)+o.name:'<i>—</i>')+'</span>').join('');
   }
 
-  const skillText={
-    crit_wind:'暴击率提高 18%',fire_splash:'击杀引爆火环',mag_storm:'拾取 5 次劈一道雷',
-    thorn_armor:'护盾上限 +2 并回满',rapid_charge:'回满冲刺，充能更快',giant_blade:'刀环扩大 15%',
-    tether_pull:'出手提速 28%，拉得更近',tether_claw:'灵链伤害增加 55%',
-    saw:'旋转切割，持续流血',drill:'穿甲突刺，震晕敌人',flame:'斩出燃烧火环',frost:'减速并斩杀残血怪',
-    thunder:'雷电在怪群中弹跳',vamp:'收集月魂恢复生命',boomerang:'飞出去再折返切割',laser:'射出贯穿光束'
-  };
   function draftContent(g,option) {
-    const {id,name,kind}=option, b=g.blessings, f=formation(g);
-    const next=(option.level||0)+1;
-    const lines={
-      tether_add:'同时锁定 '+(f.main+1)+' 只怪',
-      tether_split:'每条主链分出 '+(f.split+1)+' 刃',
-      tether_chain:'每条链再跳 '+(f.chain+1)+' 次',
-      tether_range:'索敌半径 '+f.radius+' → '+Math.min(325,Math.round(f.radius*1.22)),
-      tether_bowl:b.tether_bowl?'撞飞伤害再加 35%':'拉回怪物，甩进敌群',
-      tether_heal:'命中 '+Math.max(2,5-(b.tether_heal||0))+' 次回血或回盾',
-      blade:'冲刺射出 '+(2+Math.min(5,g.paths.blade+1))+' 道飞刃',
-      storm:'每杀 5 怪释放连锁雷',
-      ward:'回满盾，大招再回 '+Math.ceil((g.paths.ward+1)/2)+' 格'
-    };
-    let desc=lines[id]||skillText[id]||option.desc;
-    const title=name;
-    if(kind==='weapon_upgrade'){
-      const mult=GD.LEVEL_CONFIG[next].dmgMult/GD.LEVEL_CONFIG[next-1].dmgMult;
-      desc=next===3?option.lv3Perk:next===5?option.awakening:'武器伤害提高 '+Math.round((mult-1)*100)+'%';
-    }
-    const icon=kind==='route'?(id==='ward'?'bls_thorn_armor':'wpn_'+option.icon):option.iconKey;
-    const glyphs={tether_add:'M12 21Q8 11 3 7M12 21V3M12 21Q16 11 21 7M1 10L3 6L7 7M9 6L12 2L15 6M17 7L21 6L23 10',
-      tether_split:'M12 22V13L4 5M12 13L20 5M4 10V4H10M20 10V4H14',tether_chain:'M3 18L9 6L15 17L21 5M1 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
-      tether_bowl:'M12 19A8 8 0 1 1 20 11M16 7L20 11L23 7M8 13L12 9M5 10L9 6M13 17L17 13',
-      tether_heal:'M12 5C3-4 -3 10 12 21C27 10 21-4 12 5M8 12H16M12 8V16',
-      tether_range:'M12 1V7M12 17V23M1 12H7M17 12H23M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M11 12h2'};
-    const art=glyphs[id]?'<svg viewBox="0 0 24 24" width="30" height="30" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[id]+'"/></svg>':artIcon(icon,32);
-    return '<span class="draft-v-icon">'+art+'</span><b class="draft-v-title">'+title+'</b><span class="draft-v-desc">'+desc+'</span>';
+    const {key,name,desc}=option;
+    const art='<svg viewBox="0 0 24 24" width="30" height="30" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[key]+'"/></svg>';
+    return '<span class="draft-v-icon">'+art+'</span><b class="draft-v-title">'+name+'</b><span class="draft-v-desc">'+desc+'</span>';
   }
 
-  const routes = [
-    { id: 'blade', name: '追风刃', icon: 'saw', effect: (n,m) => '冲刺发射 ' + (2+Math.min(5,n)) + ' 道飞刃，每道造成 ' + compact((24+13*n)*m) + ' 点伤害' },
-    { id: 'storm', name: '连锁雷击', icon: 'thunder', effect: (n,m) => '每击败 5 只魔物，引雷弹射至多 ' + Math.min(8,3+n) + ' 次，初始伤害 ' + compact((42+24*n)*m) },
-    { id: 'ward', name: '星岩护体', icon: 'thorn_armor', effect: n => '立即补满护盾，大招回盾 ' + Math.ceil(n/2) + ' 格，额外无敌 ' + (0.18*Math.min(5,n)).toFixed(2) + ' 秒' }
-  ];
-
   function applyDraftOption(g, option, popupOffsetY = 0, quiet=false) {
-    if (!option) return;
-    if (option.kind === 'route') {
-      g.paths[option.id]++;
-      if (option.id === 'ward') g.player.shieldBlocks = g.player.maxShieldBlocks;
-      AudioBus.play('metaUpgrade');
-      VFXBus.mergeEvo(g.vfxState, g.player.x, g.player.y, 3, '#fece56');
-    } else if (option.kind === 'blessing') {
-      applyBlessing(g, option);
-    } else {
-      acquireOrUpgradeWeapon(g, option.id, option.ring, quiet);
+    if(!option || option.hero!==g.heroId || (g.blessings[option.id]||0)>=option.max)return;
+    g.blessings[option.id]=(g.blessings[option.id]||0)+1;
+    g.heroAttackTimer=0;
+    if(!quiet){
+      AudioBus.play('shopBuy');
+      VFXBus.popup(g.vfxState,g.player.x,g.player.y-56-popupOffsetY,'进化 · '+option.name,'#fde047',1.24,true);
     }
-    if(option.id.startsWith('tether_'))g.tetherTimer=0;
-    if(!quiet)VFXBus.popup(g.vfxState, g.player.x, g.player.y - 56 - popupOffsetY, '进化 · ' + option.name, '#fde047', 1.24, true);
   }
 
   function claimRoulette(g) {
@@ -23342,7 +22476,6 @@ body button:disabled:not(.is-locked) {
 
     dom.blessingOverlay.classList.toggle('is-roulette', isRoulette);
 
-    const weaponPool = weaponOptions(g).filter(option => option.ring);
     const blessingPool = availableBlessings(g);
 
     if (isRoulette) {
@@ -23391,79 +22524,36 @@ body button:disabled:not(.is-locked) {
       dom.blessingSub.textContent = '结算 +'+compact(effectiveCores(g,g.contract.bonus))+' 星核';
     } else if (isShrine) {
       dom.blessingTitle.innerHTML = `${artIcon('ui_shrine', 18)}<span>神兵剑冢</span>`;
-      dom.blessingSub.textContent = '免费选择一件神兵，优先出现本命与新神兵';
+      dom.blessingSub.textContent = '领悟一项专属战技';
     } else if (isBoss) {
       dom.blessingTitle.innerHTML = `${artIcon('ui_crown', 18)}<span>首领秘匣</span>`;
       dom.blessingSub.textContent = '必出史诗或传说 · 三选一';
     } else if (isChest) {
       dom.blessingTitle.innerHTML = `${artIcon('ui_chest', 18)}<span>黄金秘宝箱</span>`;
-      dom.blessingSub.textContent = '三选一';
+      dom.blessingSub.textContent = GD.HEROES[g.heroId].name+'专属 · 三选一';
     } else {
       dom.blessingTitle.innerHTML = `${artIcon('ui_star', 18)}<span>进化 Lv.${g.player.level}</span>`;
-      dom.blessingSub.textContent = '三选一';
+      dom.blessingSub.textContent = GD.HEROES[g.heroId].name+'专属 · 三选一';
     }
 
     if (dom.rerollLabel) dom.rerollLabel.textContent = `换一组 · ${g.draftRerollsLeft}`;
     dom.btnRerollDraft.disabled = !g.draftRerollsLeft;
 
-    const chosen = [];
-
-    if (isContract) {
-      chosen.push(...routes.map(r => ({...r, kind:'route', rarity:'legendary'})));
-    } else if (isShrine) {
-      const pool = [...weaponPool];
-      if (meta.favoredWeapon) {
-        const favIdx = pool.findIndex(o => o.id === meta.favoredWeapon);
-        if (favIdx >= 0) chosen.push(pool.splice(favIdx, 1)[0]);
-      }
-      if (chosen.length < 3) {
-        const unowned = pool.filter(o => o.kind === 'weapon_new');
-        if (unowned.length) {
-          const synUnowned = unowned.filter(o => {
-            const proj = activeSynergies(g.player, o.id);
-            return GD.SYNERGIES.some(({ key }) => proj[key] && !g.player.synergies[key]);
-          });
-          const pick = weightedPick(g, synUnowned.length ? synUnowned : unowned);
-          if (pick) {
-            pool.splice(pool.indexOf(pick), 1);
-            chosen.push(pick);
-          }
-        }
-      }
-      while (chosen.length < 3 && pool.length) {
-        const pick = weightedPick(g, pool);
-        if (!pick) break;
-        pool.splice(pool.indexOf(pick), 1);
-        chosen.push(pick);
-      }
-      const padPool = [...blessingPool];
-      while (chosen.length < 3 && padPool.length) {
-        const pick = weightedPick(g, padPool);
-        if (!pick) break;
-        padPool.splice(padPool.indexOf(pick), 1);
-        chosen.push(pick);
-      }
-    } else {
-      const pool = [...weaponPool, ...blessingPool];
-      if(g.blessingReason==='level') {
-        const order=['tether_add','tether_split','tether_chain','tether_range','tether_bowl','tether_heal'];
-        const first=order.map(id=>pool.find(o=>o.id===id&&!g.blessings[id])).find(Boolean);
-        if(first&&!reroll)chosen.push(pool.splice(pool.indexOf(first),1)[0]);
-        const shape=pool.filter(o=>order.includes(o.id));
-        if(shape.length)chosen.push(pool.splice(pool.indexOf(pickRandom(shape)),1)[0]);
-        if(weaponPool.length){
-          const weapon=weightedPick(g,weaponPool);
-          chosen.push(pool.splice(pool.indexOf(weapon),1)[0]);
-        }
-      }
-      for (let index=chosen.length; index<3; index++) {
-        const candidates = isBoss && !index ? pool.filter(highRarity) : pool;
-        const option = weightedPick(g, candidates.length ? candidates : pool);
-        if (!option) break;
-        pool.splice(pool.indexOf(option), 1);
-        chosen.push(option);
-      }
+    const chosen=[];
+    const previous=reroll?g.lastChoiceIds||[]:[];
+    const pool=blessingPool.slice();
+    while(chosen.length<3){
+      const fresh=pool.filter(o=>!previous.includes(o.id));
+      const candidates=fresh.length?fresh:pool;
+      const shapes=candidates.filter(o=>['count','special','burst','rush'].includes(o.key)).sort((a,b)=>(g.blessings[a.id]||0)-(g.blessings[b.id]||0));
+      const rare=candidates.filter(highRarity);
+      const pick=!chosen.length && (isBoss || isContract) && rare.length ? weightedPick(g,rare)
+        : !chosen.length && shapes.length ? shapes[0] : weightedPick(g,candidates);
+      if(!pick)break;
+      chosen.push(pick);
+      pool.splice(pool.indexOf(pick),1);
     }
+    g.lastChoiceIds=chosen.map(o=>o.id);
 
     const rarities = Object.keys(GD.RARITIES);
     let best = 0;
@@ -23491,22 +22581,6 @@ body button:disabled:not(.is-locked) {
     }
     AudioBus.play('cardReveal', rarities[best]);
     dom.blessingOverlay.classList.remove('hidden');
-  }
-
-  function applyBlessing(g, b) {
-    g.blessings[b.id] = (g.blessings[b.id] || 0) + 1;
-    recalcDerivedStats(g);
-
-    if (b.id === 'thorn_armor') {
-      g.player.shieldBlocks = g.player.maxShieldBlocks;
-    } else if (b.id === 'rapid_charge') {
-      g.dashCharges = g.maxDashCharges;
-    } else if (b.id === 'giant_blade') {
-      g.player.ringScale = getBaseRingScale(g);
-    }
-
-    AudioBus.play('shopBuy');
-
   }
 
   // Victory / Game Over Modal
@@ -23635,8 +22709,7 @@ body button:disabled:not(.is-locked) {
       if (g.combo >= 2) dom.hudCombo.innerHTML = `<b>${g.combo}</b> 连斩`;
     }
     if(dom.hudFormation){
-      const f=formation(g);
-      const value=f.main+' 主链 · '+f.split+' 分叉 · '+f.chain+' 连跳';
+      const value=attackProfile(g).label;
       if(dom.hudFormation.textContent!==value){
         dom.hudFormation.textContent=value;
         if(g.state==='playing' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
@@ -23781,13 +22854,14 @@ body button:disabled:not(.is-locked) {
     ctx.scale(activeCam.zoom, activeCam.zoom);
     ctx.translate(-activeCam.x, -activeCam.y);
 
-    if (window.GameArt && GameArt.drawHuntingGround) {
-      GameArt.drawHuntingGround(ctx, activeCam, viewW, viewH, g.waveCfg.skyTint || 'day', time);
+    if (window.GameArt && GameArt.drawWorldBackground) {
+      GameArt.drawWorldBackground(ctx, activeCam, viewW, viewH, g.waveCfg.skyTint || 'day', time);
     } else {
       ctx.fillStyle = '#1e3a29';
       ctx.fillRect(activeCam.x - viewW / 2, activeCam.y - viewH / 2, viewW, viewH);
     }
 
+    window.GameVFX?.drawBehind?.(ctx, g.vfxState, activeCam, viewW, viewH);
     window.GameArt?.drawGroundZones?.(ctx, g, time);
     window.GameArt?.drawHeroZones?.(ctx, g, time);
 
@@ -23918,7 +22992,6 @@ body button:disabled:not(.is-locked) {
     }
 
     window.GameArt?.drawHeroAttacks?.(ctx, g, time);
-    window.GameArt?.drawSpiritTethers?.(ctx,g,time);
 
     if (g.boomerangs.length && window.GameArt?.drawBoomerangs) GameArt.drawBoomerangs(ctx, g.boomerangs, time);
     for (const wave of g.bladeWaves) window.GameArt?.drawBladeWave?.(ctx, wave, time);
@@ -24374,8 +23447,8 @@ body button:disabled:not(.is-locked) {
       const mark = (isHero ? heroRanks.slice(0,5) : costs).map((_,i)=>'<i class="'+(i<(isHero ? rank%5 || (rank?5:0) : rank)?'lit':'')+'"></i>').join('');
       const heroStat = (name,fn) => `<div><span>${name}</span><b>${factor(fn(rank))}</b>${full?'':'<strong> → '+factor(fn(rank+1))+'</strong>'}</div>`;
       const info = isHero ?
-        `<p><b>战技</b>${item.skill1Name} · ${item.skill2Name}</p><p><b>大招</b>${item.burstName} · ${item.burstDesc}</p>` :
-        `<p><b>Lv.3</b>${item.lv3Perk}</p><p><b>Lv.5</b>${item.awakening}</p>`;
+        `<p><b>主攻</b>${item.desc}</p><p><b>大招</b>${item.burstName} · ${item.burstDesc}</p>` :
+        `<p><b>附魔</b>${({saw:'叠加流血，持续削减生命',drill:'对护甲和晶体造成重击',flame:'点燃目标，击杀时触发火环',frost:'冰冻目标，击碎残血小怪',thunder:'雷元素附着，引发元素反应',vamp:'命中积攒月魂，补充护盾',boomerang:'飞轮折返穿透，牵引经验珠',laser:'瞄准强敌，射出贯穿光束'})[id]}</p><p><b>本命</b>主攻基础威力 +${(item.baseDmg*.2*(1+rank*.12)).toFixed(1)}</p>`;
       panel.innerHTML = `
         <div class="forge-scene">
           ${isHero ? '' : '<div class="forge-orbit"></div>'+relicIcon(id)}
@@ -24385,7 +23458,7 @@ body button:disabled:not(.is-locked) {
         <div class="forge-info">${info}</div>
         <div class="forge-compare">${isHero ? heroStat('全伤害',heroDamage)+heroStat('生命上限',heroHealth) : stat('武器伤害',12)+stat('特效强度',8)}</div>
         <div class="forge-hint">${!unlocked ? item.unlockHint.split(' 或')[0] : full ? '永久加成已满' :
-          isHero ? '战力 '+compact(permanentPower(id))+' → '+compact(permanentPower(id,meta.engine,rank+1)) : '本命武器在同品质候选中权重翻倍'}${cost>meta.starCores ? ' · 还差 '+compact(cost-meta.starCores)+' 星核' : ''}</div>`;
+          isHero ? '战力 '+compact(permanentPower(id))+' → '+compact(permanentPower(id,meta.engine,rank+1)) : '本命提供额外攻击，后续章节优先装配'}${cost>meta.starCores ? ' · 还差 '+compact(cost-meta.starCores)+' 星核' : ''}</div>`;
       const actions = document.createElement('div');
       actions.className = 'forge-actions';
       if (!isHero && unlocked) {
@@ -24448,7 +23521,7 @@ body button:disabled:not(.is-locked) {
         !isCount(c.waveNum) || c.waveNum < 1 || typeof c.endless !== 'boolean' ||
         !hasCounts(c, runCounters) || !hasCounts(c.forestryCredit, ['wood', 'crystal']) ||
         !hasCounts(c.stats, statCounters) || !hasCounts(c.stats.synergyProcs, GD.SYNERGIES.map(({ key }) => key)) ||
-        !(c.blessings && typeof c.blessings === 'object' && BLESSINGS.slice(0, 6).every(b => isCount(c.blessings[b.id])) && BLESSINGS.every(b => c.blessings[b.id] === undefined || isCount(c.blessings[b.id]))) ||
+        !(c.blessings && typeof c.blessings === 'object' && BLESSINGS.slice(0, 6).every(b => isCount(c.blessings[b.id])) && Object.values(c.blessings).every(isCount)) ||
         !GD.CHASSIS_UPGRADES.every(u => isCount(c.upgrades?.[u.id]) && c.upgrades[u.id] <= u.maxLv)) return false;
     if (!validHero(c.heroId) || c.earnedCores !== c.creditedCores || !hasCounts(c.bountyCredit, ['wood', 'crystal']) ||
         !Array.isArray(c.draftReasons) || c.draftReasons.length !== c.blessingQueue ||
@@ -24556,7 +23629,7 @@ body button:disabled:not(.is-locked) {
     }
     for (const key of [...runCounters, 'endless', 'upgrades', 'blessings', 'stats', 'forestryCredit']) g[key] = c[key];
     for (const b of BLESSINGS) if (!isCount(g.blessings[b.id])) g.blessings[b.id] = 0;
-    ensureTetherState(g);
+    migrateTechniques(g);
     for (const key of ['hp', 'maxHp', 'shieldBlocks', 'level', 'xp', 'nextXp']) {
       g.player[key] = c.player[key];
     }
@@ -24658,19 +23731,19 @@ body button:disabled:not(.is-locked) {
     AudioBus.play('setPaused', true);
     if (dom.pauseGoal) {
       const c = game.contract;
-      const buffs = routes.filter(r=>game.paths[r.id]).map(r=>r.name+' '+game.paths[r.id]).join(' · ');
+      const buffs=techniques[game.heroId].map(([key,name])=>{
+        const count=game.blessings[game.heroId+'_'+key];
+        return count?name+' ×'+count:'';
+      }).filter(Boolean).join(' · ');
       const target = GD.WAVES.find(w => (w.unlockHeroReward && !meta.unlockedHeroes[w.unlockHeroReward]) ||
         (w.unlockWeaponReward && !meta.unlockedWeapons[w.unlockWeaponReward]));
       const rewards = target ? [GD.HEROES[target.unlockHeroReward],GD.WEAPONS[target.unlockWeaponReward]]
         .filter(x=>x && !meta.unlockedHeroes[x.id] && !meta.unlockedWeapons[x.id]).map(x=>x.name) : [];
-      const f=formation(game);
-      const next=[[3,'主链 +1'],[4,'分叉 +1'],[6,'主链 +1'],[7,'连跳 +1'],[9,'主链 +1'],[11,'主链 +1']]
-        .find(([level,name])=>level>game.player.level && (name.startsWith('主链')?f.main<7:name.startsWith('分叉')?f.split<3:f.chain<4));
       dom.pauseGoal.innerHTML = `<b>契约 · ${c.label} ${c.count}/${c.target}</b>
-        <p>${f.main} 主链 · ${f.split} 分叉 · ${f.chain} 连跳${next?' · Lv.'+next[0]+' '+next[1]:''}</p>
+        <p>${GD.HEROES[game.heroId].name} · ${attackProfile(game).label}</p>
         <p>本局星核 +${compact(game.earnedCores)} · 拾取 +${compact(game.stats.lootCores||0)}<br>引擎 Lv.${meta.engine} · 星阶 ${game.realm} · 伤害 ${factor(game.power)}<br>第 ${game.tide.stage+1} 潮 · 新怪生命 ${factor(game.tide.hp)}<br>普攻 ${compact(game.waveCfg.enemyAttack)} · 重击 ${compact(game.waveCfg.enemyAttack*1.65)}</p>
         <p>${buffs || '完成契约，获得本局能力与额外星核'}</p>
-        <p>一次冲刺命中 3 敌或斩 2 弹，触发八向飞刃和 2.5 秒首领破防。</p>
+        <p>一次冲刺命中 3 敌或斩 2 弹，触发角色追击和 2.5 秒首领破防。</p>
         ${rewards.length ? '<strong>通关第 '+(GD.WAVES.indexOf(target)+1)+' 章解锁 '+rewards.join('、')+'</strong>' : ''}`;
     }
     dom.pauseOverlay.classList.remove('hidden');
@@ -24812,7 +23885,8 @@ body button:disabled:not(.is-locked) {
     p.xp=0;
     p.nextXp=Math.round(16+(p.level-1)*8+(p.level-1)**1.28*2.5);
     const favorite=meta.favoredWeapon;
-    const ids=[...new Set([GD.HEROES[g.heroId].signatureWeaponId,favorite,'saw','drill','flame','frost','thunder','vamp','boomerang'])].filter(id=>meta.unlockedWeapons[id]);
+    const signature=GD.HEROES[g.heroId].signatureWeaponId;
+    const ids=[...new Set([signature,favorite,'saw','drill','flame','frost','thunder','vamp','boomerang','laser'])].filter(id=>id===signature||meta.unlockedWeapons[id]);
     const caps=getSlotCaps(g);
     p.innerWeapons=[];p.outerWeapons=[];
     const count=Math.min(n+1,caps.innerUnlocked+caps.outerUnlocked,ids.length);
