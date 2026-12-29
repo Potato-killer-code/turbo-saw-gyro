@@ -2091,6 +2091,340 @@ body button:disabled:not(.is-locked) {
   box-shadow: 0 0 7px #ff8438;
 }
 
+/* Persistent power and difficulty */
+#startCoreCount {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 5;
+  white-space: nowrap;
+  padding: 3px 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+#startCoreCount strong {
+  background: #146072;
+  color: #e5fffc;
+  border-radius: 20px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+#startCoreCount.upgrade-ready strong {
+  background: linear-gradient(#fff1ae, #ffbc48);
+  color: #663300;
+  text-shadow: none;
+}
+#hudHearts {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    #da234e var(--life),
+    #092f3fcc var(--life)
+  );
+  border: 1px solid #fff2bf;
+  border-radius: 14px;
+  min-width: 128px;
+  height: 20px;
+  justify-content: center;
+  box-shadow:
+    0 2px 3px #00132452,
+    inset 0 3px 0 #ffffff33;
+  color: #fff;
+  font-size: 13px;
+  padding-inline: 8px;
+  line-height: 1;
+  text-shadow: 0 1px 2px #380411;
+}
+#hudHearts.danger {
+  border-color: #ff8b65;
+  box-shadow: 0 0 8px #ff3333;
+}
+#hudPower {
+  font-size: 12px;
+  white-space: pre;
+  color: #fff4c4;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #002d39b8;
+  font-weight: 800;
+}
+#hudVitalsOverlay {
+  gap: 4px;
+  top: 9px;
+}
+#bossNameText {
+  font-size: clamp(12px, 3.6vw, 16px);
+}
+#bossShieldText {
+  white-space: nowrap;
+}
+#realmPicker {
+  border-radius: 14px;
+  border: 1px solid #6198a0;
+  background: #031f30a6;
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+}
+#realmPicker > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffdb81;
+}
+#realmPicker button {
+  width: 37px;
+  height: 35px;
+  line-height: 1;
+  font-size: 22px;
+  color: #ffedbd;
+  border: 1px solid #ffc75b;
+  border-radius: 11px;
+  background: #127279;
+  font-weight: 900;
+}
+#realmPicker button:disabled {
+  opacity: 0.42;
+}
+#realmPicker small {
+  color: #c7f1ee;
+  font-size: 12px;
+  line-height: 1.25;
+}
+#realmPicker small + small {
+  color: #ffe5a8;
+}
+#modeDialog[open] {
+  gap: 10px;
+  padding: 17px 15px;
+  max-height: 94dvh;
+}
+#enginePanel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(120deg, #144e62, #072d40 85%);
+  border: 1px solid #deb972;
+  border-radius: 20px;
+  color: #fff8d6;
+  box-shadow: 0 8px 18px #0021336b;
+  margin: 0 auto 16px;
+  max-width: 510px;
+}
+.engine-art {
+  position: relative;
+  height: clamp(135px, 22dvh, 208px);
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(
+      circle at 74% 50%,
+      #ffef8a82,
+      #3ecebc49 27%,
+      transparent 55%
+    ),
+    linear-gradient(95deg, #0a233e, #10495a 75%, #062b49);
+  border-bottom: 1px solid #7dc2be55;
+}
+.engine-orb {
+  mix-blend-mode: screen;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  left: 74%;
+  height: 88%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 36px #22fbe633,
+    inset 0 0 18px #95ffe42c;
+  border: 1px solid #fae0a599;
+}
+.engine-orb i:not(.relic) {
+  position: absolute;
+  inset: 5%;
+  border: 2px dashed #ffedaf80;
+  border-radius: 50%;
+  animation: orbit-core 40s linear infinite;
+}
+.engine-orb i:nth-child(2) {
+  inset: 16%;
+  border: 1px solid #ffe7aa99;
+  border-radius: 8px;
+  animation-duration: 30s;
+  animation-direction: reverse;
+}
+.engine-orb .relic {
+  border-radius: 50%;
+  mask-image: radial-gradient(circle,#000 55%, transparent 72%);
+  width: 87%;
+  z-index: 1;
+  filter: drop-shadow(0 0 13px #ffef7d88);
+}
+@keyframes orbit-core {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.engine-heading {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  margin-left: 5%;
+  text-shadow: 0 2px 3px #003044;
+}
+.engine-heading small {
+  font-size: 13px;
+  color: #88fbe2;
+  font-weight: 800;
+}
+.engine-heading h3 {
+  font-size: clamp(22px, 6.8vw, 31px);
+  font-weight: 1000;
+  letter-spacing: 1px;
+}
+.engine-heading b {
+  color: #ffda76;
+  font-size: 25px;
+  line-height: 1.25;
+}
+.engine-lines {
+  padding: 12px 16px 9px;
+}
+.engine-stat {
+  display: grid;
+  grid-template-columns: 1fr 1fr 18px 1.1fr;
+  gap: 5px;
+  align-items: center;
+  text-align: center;
+  font-size: clamp(14px, 4.4vw, 20px);
+  font-weight: 800;
+  min-height: 32px;
+}
+.engine-stat span {
+  text-align: left;
+  color: #d9f4f3;
+  font-size: 14px;
+}
+.engine-stat i {
+  color: #77b9b7;
+  font-style: normal;
+}
+.engine-stat strong {
+  color: #8dffda;
+}
+.engine-caption,
+.engine-caption span,
+.engine-caption strong {
+  color: #a5cdd4;
+  font-size: 13px;
+  min-height: 22px;
+}
+.engine-target {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  margin: 0 4.5%;
+  padding: 10px 0;
+  color: #ffe097;
+  border-top: 1px solid #9bddda38;
+  font-size: 13px;
+  font-weight: 800;
+}
+.engine-target div {
+  display: flex;
+  width: 34%;
+  gap: 4px;
+}
+.engine-target i {
+  flex: 1;
+  background: #042133;
+  height: 8px;
+  transform: skewX(-18deg);
+  border-radius: 2px;
+  border: 1px solid #4a8694;
+}
+.engine-target i.lit {
+  background: #ffd973;
+  border-color: #fee299;
+  box-shadow: 0 0 5px #ffbe4f69;
+}
+.engine-actions {
+  margin: 6px 4% 8px;
+  display: flex;
+  gap: 8px;
+}
+.engine-actions button {
+  min-height: 46px;
+  padding: 0 8px;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.engine-actions .btn-cta-gold {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+}
+#enginePanel > p {
+  padding: 6px 4px 14px;
+  line-height: 1.4;
+  font-size: 13px;
+  color: #c0e7ec;
+  text-align: center;
+}
+@media (max-width: 360px) {
+  #startCoreCount,
+  #startCoreCount strong {
+    font-size: 12px;
+  }
+  #startCoreCount strong {
+    padding-inline: 5px;
+  }
+  #startCoreCount img {
+    height: 18px;
+    width: 18px;
+  }
+  .engine-actions button {
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+  .engine-stat {
+    column-gap: 2px;
+  }
+  .engine-lines {
+    padding-inline: 9px;
+  }
+  #enginePanel > p,
+  .engine-target {
+    font-size: 12px;
+  }
+  #realmPicker b {
+    font-size: 14px;
+  }
+}
+@media (max-height: 700px) {
+  #modeDialog[open] {
+    padding: 10px;
+    gap: 6px;
+  }
+  #chapterRoad > div {
+    padding-block: 3px;
+  }
+  #realmPicker {
+    padding: 4px 7px;
+    gap: 2px;
+  }
+  #modeDialog .action {
+    min-height: 39px;
+  }
+}
+
     @media (prefers-reduced-motion: reduce) {
       *:not(#onboardingToast, #onboardingStepText > span), *::before, *::after {
         animation: none !important; transition: none !important;
@@ -2212,6 +2546,7 @@ body button:disabled:not(.is-locked) {
         <div id="hudHearts" aria-label="生命"></div>
         <div id="hudShieldPips" aria-label="岩晶护盾"></div>
         <div id="hudDashPips" aria-label="冲刺充能"></div>
+        <div id="hudPower"></div>
       </div>
       <div id="onboardingToast" class="hidden" role="status">
         <span id="onboardingStepText">
@@ -2238,7 +2573,7 @@ body button:disabled:not(.is-locked) {
         <div class="start-stage">
           <div id="heroScene" aria-hidden="true"></div>
           <h1 class="game-mark" aria-label="万刃魔偶 · 星环秘境"></h1>
-          <span id="startCoreCount" class="core-pill" aria-label="星核"></span>
+          <button id="startCoreCount" class="core-pill" type="button" aria-label="星核与永久强化"></button>
           <div class="hero-picker">
             <div class="hero-info">
               <h2 id="heroName"></h2>
@@ -2254,6 +2589,7 @@ body button:disabled:not(.is-locked) {
           </nav>
           <dialog id="modeDialog" aria-labelledby="modesTitle">
             <h2 id="modesTitle">模式选择</h2>
+            <div id="realmPicker"></div>
             <div id="chapterRoad"></div>
             <div id="bestScore" class="hidden"></div>
             <button type="button" id="modeStory" class="action btn-cta-gold">星环秘境 · 从第一章出发</button>
@@ -2336,7 +2672,7 @@ body button:disabled:not(.is-locked) {
           <div class="end-actions">
             <button id="btnContinueEndless" type="button" class="action btn-cta-emerald hidden">继续无尽挑战</button>
             <button id="btnPlayAgain" type="button" class="action primary btn-cta-gold">再来一局</button>
-            <button id="btnEndToSanctuary" type="button" class="action">回圣殿</button>
+            <button id="btnEndToSanctuary" type="button" class="action">永久强化</button>
             <button id="btnChangeHero" type="button" class="action">更换角色</button>
           </div>
         </div>
@@ -2365,7 +2701,7 @@ body button:disabled:not(.is-locked) {
           </button>
           <button data-sanctuary-tab="talents" class="sanctuary-tab-btn" aria-pressed="false" type="button">
             <svg class="ui-svg ui-svg-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9 7 3h10l5 6-10 12ZM2 9h20M12 21 8 9l4-6 4 6Z"/></svg>
-            天赋
+            成长
           </button>
         </nav>
         <div class="sanctuary-body">
@@ -2384,6 +2720,7 @@ body button:disabled:not(.is-locked) {
             <div id="armoryGrid"></div>
           </section>
           <section class="sanctuary-section" data-section="talents" aria-label="天赋">
+            <section id="enginePanel" aria-label="星核引擎"></section>
             <div class="sanctuary-section-head"><h3 class="sanctuary-section-title">刀环扩展</h3></div>
             <div id="metaSlotCards"></div>
             <div class="sanctuary-section-head"><h3 class="sanctuary-section-title">永久天赋</h3></div>
@@ -2943,7 +3280,7 @@ body button:disabled:not(.is-locked) {
       iconKey: 'meta_furnace',
       category: 'talent',
       name: '初始生命',
-      desc: '1/3/5级各加1点生命上限',
+      desc: '1/3/5级各加100基础生命',
       costs: [12, 22, 36, 52, 75],
       maxLv: 5
     },
@@ -10370,7 +10707,7 @@ body button:disabled:not(.is-locked) {
     }
   }
 
-  function drawEnemy(ctx, enemy, time) {
+  function drawEnemy(ctx, enemy, time, hpLabel = '') {
     if (!enemy) return resetTrialPaint(ctx);
     const t = safeNum(time, performance.now() * 0.001);
     const ex = safeNum(enemy.x, 0);
@@ -10772,7 +11109,7 @@ body button:disabled:not(.is-locked) {
       }
       // Hand-drawn golden royal crown crest centered above Boss HP bar
       drawVectorGlyph(ctx, 'crown', ex, by - 9, 8.5, '#facc15');
-    } else if (hasAura || enemy.isElite || (hpRatio < 0.99 && (special || type === 'boar' || type === 'beetle' || type === 'loot_goblin' || maxHp >= 45))) {
+    } else if (hpLabel || hasAura || enemy.isElite || (hpRatio < 0.99 && (special || type === 'boar' || type === 'beetle' || type === 'loot_goblin' || maxHp >= 45))) {
       const bw = Math.max(26, er * 1.7);
       const bx = ex - bw * 0.5;
       const by = headTop - (enemy.isElite ? 24 : 10);
@@ -10783,6 +11120,18 @@ body button:disabled:not(.is-locked) {
       roundRectPath(ctx, bx + 1, by + 1, Math.max(0, (bw - 2) * hpRatio), 3, 1.5);
       ctx.fillStyle = type === 'loot_goblin' ? '#facc15' : '#fb7185';
       ctx.fill();
+      if (hpLabel) {
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.lineWidth = 2.5;
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#121824';
+        ctx.fillStyle = enemy.isElite ? '#ffe69b' : '#ffe9e6';
+        ctx.strokeText(hpLabel,ex,by-2);
+        ctx.fillText(hpLabel,ex,by-2);
+        ctx.restore();
+      }
       if (type === 'loot_goblin') {
         drawVectorGlyph(ctx, 'goblin', bx - 7, by + 2.5, 6.2, '#facc15');
       }
@@ -16394,12 +16743,66 @@ body button:disabled:not(.is-locked) {
   let meta;
   let selectedHeroId = 'gale';
 
+  // Persistent ranks and temporary level bonuses multiply independently.
+  const ENGINE_MAX = 240, REALM_MAX = 60;
+  const engineCost = rank => rank >= ENGINE_MAX ? 0 : 6 + rank * 2;
+  const attackMult = (rank, lv = 1) => 1.12 ** rank * 1.055 ** Math.min(lv - 1, 300);
+  const hpValue = (rank, lv = 1) => {
+    const n = meta.upgrades.furnace;
+    const base = 600 + (n >= 5 ? 300 : n >= 3 ? 200 : n >= 1 ? 100 : 0);
+    return Math.round(base * 1.08 ** rank * 1.03 ** Math.min(lv - 1, 300));
+  };
+  const realmHp = n => 1.12 ** (n*4);
+  const realmAttack = n => 1.08 ** (n*4);
+  const realmYield = n => 1 + n * 0.35;
+  function compact(n) {
+    const v = Math.round(n);
+    if (v < 10000) return String(v);
+    if (v >= 1e16) return v.toExponential(2);
+    const unit = v >= 1e12 ? 3 : v >= 1e8 ? 2 : 1;
+    return +(v / (10000 ** unit)).toFixed(2) + ['','万','亿','兆'][unit];
+  }
+  function factor(n) {
+    return '×' + (n < 1000 ? +n.toFixed(2) : compact(n));
+  }
+  function refreshPower(g) {
+    const p = g.player;
+    const max = hpValue(meta.engine, p.level);
+    p.hp = Math.max(1, Math.round(p.hp / p.maxHp * max));
+    p.maxHp = max;
+    g.power = attackMult(meta.engine,p.level);
+  }
+  function heal(g, fraction) {
+    const p = g.player;
+    const amount = Math.min(p.maxHp - p.hp, Math.round(p.maxHp * fraction));
+    if (amount <= 0 || p.hp <= 0) return;
+    p.hp += amount;
+    VFXBus.popup(g.vfxState,p.x,p.y-40,'+'+compact(amount),'#6affe0',1.1,false);
+  }
+  function chapterDifficulty(wave, realm) {
+    const cfg = getWaveConfig(wave);
+    const step = Math.min(4,wave-1);
+    const extra = Math.max(0,wave-5);
+    const health = realmHp(realm);
+    return {
+      ...cfg,
+      hpScale: 0.92 * 1.68 ** step * (extra ? cfg.hpScale / 3.45 : 1) * health,
+      bossHp: Math.round(19500 * 2.54 ** step * (extra ? cfg.bossHp / 18500 : 1) * health),
+      enemyAttack: Math.round(78 * 1.23 ** step * 1.13 ** extra * realmAttack(realm)),
+      projSpeedMult: cfg.projSpeedMult * (1.08 + step * 0.026),
+    };
+  }
+  function effectiveCores(g, base) {
+    return Math.round(base * realmYield(g.realm) * (1 + meta.upgrades.bounty * 0.15));
+  }
+
   function createFreshGame(heroId = 'gale') {
     const hero = GD.HEROES[validHero(heroId) ? heroId : 'gale'];
-    const furnace = meta.upgrades.furnace;
-    const maxHp = 5 + (furnace >= 5 ? 3 : furnace >= 3 ? 2 : furnace >= 1 ? 1 : 0);
+    const maxHp = hpValue(meta.engine);
     const g = {
       heroId: hero.id,
+      realm: meta.realm,
+      power: attackMult(meta.engine),
       earnedCores: 0,
       creditedCores: 0,
       bountyCredit: { wood: 0, crystal: 0 },
@@ -16424,7 +16827,7 @@ body button:disabled:not(.is-locked) {
       blessingQueue: 0,
       blessingReason: 'level',
 
-      wood: 12 + furnace * 12,
+      wood: 0,
       crystal: 0,
       woodCraftCounter: 0,
       forestryCredit: { wood: 0, crystal: 0 },
@@ -16737,7 +17140,12 @@ body button:disabled:not(.is-locked) {
     g.paths ||= { blade: 0, storm: 0, ward: 0 };
     g.contract = { ...contracts[(waveNum - 1) % contracts.length], count: 0,
       bonus: Math.min(12, 4 + waveNum), done: false, paid: false };
-    g.waveCfg = getWaveConfig(waveNum);
+    g.waveCfg = chapterDifficulty(waveNum,g.realm);
+    g.nextNumber = 0;
+    g.vitalFocus = null;
+    g.focusTime = 0;
+    g.volleyClock = 9;
+    g.salvo = null;
     g.waveTimer = g.waveCfg.duration;
     g.waveElapsed = 0;
     g.bossSpawnedThisWave = false;
@@ -16815,7 +17223,7 @@ body button:disabled:not(.is-locked) {
         const s = spawnEnemy(g, 'slime');
         s.x = clamp(g.player.x + Math.cos(a) * dist, -WORLD_HALF + 45, WORLD_HALF - 45);
         s.y = clamp(g.player.y + Math.sin(a) * dist, -WORLD_HALF + 45, WORLD_HALF - 45);
-        s.hp = s.maxHp = 16;
+        s.hp = s.maxHp = Math.round(16 * realmHp(g.realm));
       }
     }
   }
@@ -17030,8 +17438,8 @@ body button:disabled:not(.is-locked) {
           uid: nextUid(),
           angle: oa,
           dist: 58,
-          hp: 110,
-          maxHp: 110,
+          hp: Math.round(110 * g.waveCfg.hpScale),
+          maxHp: Math.round(110 * g.waveCfg.hpScale),
           r: 13,
           x: x + Math.cos(oa) * 58,
           y: y + Math.sin(oa) * 58,
@@ -17050,8 +17458,8 @@ body button:disabled:not(.is-locked) {
           uid: nextUid(),
           angle: oa,
           dist: 58,
-          hp: 110,
-          maxHp: 110,
+          hp: Math.round(110 * g.waveCfg.hpScale),
+          maxHp: Math.round(110 * g.waveCfg.hpScale),
           r: 13,
           x: x + Math.cos(oa) * 58,
           y: y + Math.sin(oa) * 58,
@@ -17074,7 +17482,6 @@ body button:disabled:not(.is-locked) {
       type,
       isBoss,
       isElite: Boolean(isElite && !isBoss),
-      impactHeat: 0,
       isArmored,
       x,
       y,
@@ -17108,7 +17515,7 @@ body button:disabled:not(.is-locked) {
       spitCooldown: type === 'beetle' ? randRange(1.5, 2.8) : 0,
       spitTelegraph: 0,
       spitAngle: 0,
-      aimTimer: type === 'archer' ? randRange(0.8, 1.5) : 0,
+      aimTimer: type === 'archer' ? randRange(0.42, 0.88) : 0,
       aimTelegraph: 0,
       aimAngle: 0,
       detonating: false,
@@ -17126,7 +17533,7 @@ body button:disabled:not(.is-locked) {
       mortarCd: randRange(2.0, 3.2),
       bossVariant: isBoss ? (g.waveCfg.bossVariant || (type === 'crystal_king' ? 'void_archon' : 'ancient_treant')) : '',
       chainChargesLeft: 0,
-      phase2Cd: 2.6,
+      phase2Cd: 1.85,
       phase2Announced: false,
       mageToggle: 0,
       shamanToggle: 0,
@@ -17754,9 +18161,9 @@ body button:disabled:not(.is-locked) {
         pool.tickTimer += 0.2;
         for (const e of g.enemies) {
           if (!isAlive(e) || Math.hypot(e.x - pool.x, e.y - pool.y) > pool.r + e.r) continue;
-          if (e.hp <= 8.4) damageEnemy(g, e, 9, { isTruePierce: true });
+          if (e.hp <= 8.4 * g.power) damageEnemy(g, e, 9, { isTruePierce: true });
           else {
-            e.hp -= 8.4;
+            e.hp -= 8.4 * g.power;
             e.flash = Math.max(e.flash, 0.07);
           }
         }
@@ -17914,7 +18321,6 @@ body button:disabled:not(.is-locked) {
     const boss = getActiveBoss(g);
     if (boss) {
       g.shatterTimer = 2.5;
-      boss.impactHeat *= 0.55;
     }
     g.hitStopTimer = Math.max(g.hitStopTimer, 0.055);
     g.shake = Math.max(g.shake, 7);
@@ -18597,7 +19003,7 @@ body button:disabled:not(.is-locked) {
     const star = (meta && meta.heroConstellation && meta.heroConstellation[g.heroId]) || 0;
     const overclock = (meta && meta.upgrades && meta.upgrades.overclock) || 0;
     const mult = (1 + overclock * 0.09) * (1 + star * 0.08);
-    const charge = g.player.burstPose > 0 ? amount * 0.25 : amount;
+    const charge = (g.player.burstPose > 0 ? amount * 0.25 : amount) / (1 + Math.max(0,Math.min(g.waveNum,5)-2)*0.15);
     g.burstEnergy = Math.min(100, prev + charge * mult);
     if (prev < 100 && g.burstEnergy >= 100) {
       VFXBus.popup(g.vfxState, g.player.x, g.player.y - 52, '爆发就绪!', '#fde047', 1.22, true);
@@ -18615,11 +19021,11 @@ body button:disabled:not(.is-locked) {
     p.burstPose = 0.56;
     trackContract(g, 'cast');
     if (g.paths.ward) {
-      p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + g.paths.ward);
-      p.invuln = Math.max(p.invuln, 0.85 + 0.18 * Math.min(5, g.paths.ward));
+      p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + Math.ceil(g.paths.ward / 2));
+      p.invuln = Math.max(p.invuln, 0.65 + 0.18 * Math.min(5, g.paths.ward));
     }
     g.stats.bursts = (g.stats.bursts || 0) + 1;
-    p.invuln = Math.max(p.invuln, 0.85);
+    p.invuln = Math.max(p.invuln, 0.65);
     g.hitStopTimer = Math.max(g.hitStopTimer, 0.04);
     g.shake = Math.max(g.shake, 10);
     AudioBus.play('feverStart');
@@ -18721,7 +19127,7 @@ body button:disabled:not(.is-locked) {
         e.frozen = Math.max(e.frozen, 3.2);
         e.stunTimer = Math.max(e.stunTimer, 2.0);
         if (!e.isBoss && e.hp / e.maxHp < 0.40) {
-          damageEnemy(g, e, e.hp + 50, { isTruePierce: true, isCrit: true, skipReaction: true });
+          damageEnemy(g, e, e.hp / g.power + 50, { isTruePierce: true, isCrit: true, skipReaction: true });
         } else {
           damageEnemy(g, e, Math.round(190 * dmgMult), { isTruePierce: true, isCrit: true, skipReaction: true });
         }
@@ -18789,7 +19195,7 @@ body button:disabled:not(.is-locked) {
   };
 
   function spawnEnemyProjectile(g, x, y, vx, vy, r, kind, isHeavy = false, opts = null) {
-    if (g.enemyProjectiles.length >= 52) return null;
+    if (g.enemyProjectiles.length >= 72) return null;
     const o = opts || {};
     const pKind = kind || 'orb';
     const behavior = o.behavior || 'straight';
@@ -18854,9 +19260,41 @@ body button:disabled:not(.is-locked) {
     });
   }
 
+  // A projected firing lane is locked to the player's old position, never homing.
+  function updateSalvo(g, dt) {
+    g.volleyClock -= dt;
+    if (g.volleyClock > 0) return;
+    const p = g.player;
+    const boss = getActiveBoss(g);
+    const step = Math.min(g.waveNum,5);
+    if (!g.salvo) {
+      const source = boss || g.enemies.find(e => e.isElite && isAlive(e)) ||
+        g.enemies.find(e => isAlive(e) && (e.type === 'archer' || e.type === 'mage' || e.type === 'beetle'));
+      if (!source || g.enemyProjectiles.length > 45) { g.volleyClock = 0.5; return; }
+      const angle = Math.atan2(p.y-source.y,p.x-source.x);
+      const spread = boss ? 0.31 : 0.24;
+      const half = boss ? 2 + Math.floor(step/2) : (step >= 3 ? 2 : 1);
+      g.salvo = {source, angle, half, spread, heavy: !!boss || source.isElite || step>=3};
+      g.volleyClock = 0.64;
+      return;
+    }
+    const {source,angle,half,spread,heavy} = g.salvo;
+    g.salvo = null;
+    if (!isAlive(source)) { g.volleyClock = 0.85; return; }
+    const speed = 217 * g.waveCfg.projSpeedMult;
+    for(let k=-half;k<=half;k++) {
+      const a = angle + k*spread;
+      const siege = k===0 && heavy;
+      spawnEnemyProjectile(g,source.x,source.y,Math.cos(a)*speed,Math.sin(a)*speed,
+        siege?10:7,siege?'shock_crescent':'crystal_bolt',siege);
+    }
+    source.attackAnim = 1;
+    g.volleyClock = boss ? 2.65-step*0.19 : 5.3-step*0.48;
+  }
+
   function updateEnemyProjectiles(g, dt) {
     const p = g.player;
-    const parryR = p.outerR * p.ringScale * 0.92;
+    const parryR = Math.min(100, p.outerR * p.ringScale * 0.78);
     const projMult = (g.waveCfg && g.waveCfg.projSpeedMult) || 1.0;
 
     for (let i = g.enemyProjectiles.length - 1; i >= 0; i--) {
@@ -18991,13 +19429,13 @@ body button:disabled:not(.is-locked) {
         trackContract(g, 'parry');
         checkPerfectRush(g);
         g.enemyProjectiles.splice(i, 1);
-        gainBurstEnergy(g, 6);
+        gainBurstEnergy(g, p.rushParries <= 3 ? 5 : 1);
         const xpDrop = spawnDrop(g, pr.x, pr.y, 'xp', 2);
         if (xpDrop) {
           xpDrop.magnetized = true;
           xpDrop.cometWake = true;
         }
-        if (g.heroId === 'magma' && p.shieldBlocks < p.maxShieldBlocks) {
+        if (g.heroId === 'magma' && p.rushParries === 1 && p.shieldBlocks < p.maxShieldBlocks) {
           p.shieldBlocks++;
           VFXBus.popup(g.vfxState, pr.x, pr.y - 26, '岩甲 +1!', '#fbbf24', 1.08, false);
         }
@@ -19252,9 +19690,8 @@ body button:disabled:not(.is-locked) {
     if (level >= 5 && ++g.vampHealsProgress >= 20) {
       g.vampHealsProgress = 0;
       if (p.hp < p.maxHp) {
-        p.hp++;
+        heal(g, 0.14);
         AudioBus.play('pickup', 'heart');
-        VFXBus.popup(g.vfxState, p.x, p.y - 54, '猩红觉醒 生命+1', '#fb7185', 1.15, true);
       }
     }
     const threshold = (level >= 3 ? 10 : 15) - (p.synergies.crimson ? 3 : 0);
@@ -19432,7 +19869,7 @@ body button:disabled:not(.is-locked) {
       dmg *= wCfg ? Math.max(0.6, wCfg.armorMult) : 0.75;
     }
 
-    orb.hp -= Math.round(dmg);
+    orb.hp -= Math.round(dmg * g.power);
     orb.flash = 0.12;
     registerDashHitTarget(g, orb.uid);
     addComboAndFever(g, 2.5);
@@ -19443,7 +19880,7 @@ body button:disabled:not(.is-locked) {
       orb.dead = true;
       g.hitStopTimer = Math.max(g.hitStopTimer, 0.03);
 
-      boss.stunTimer = 1.2;
+      boss.stunTimer = 0.55;
       boss.chargeState = 'none';
       boss.chargeTelegraph = 0;
       boss.chargeTarget = null;
@@ -19633,6 +20070,9 @@ body button:disabled:not(.is-locked) {
       if (reactRes.reacted) isCrit = true;
     }
 
+    const chainBase = dmg;
+    dmg *= g.power;
+    if (e.isBoss && g.shatterTimer > 0) dmg *= 1.7;
     // V6 Mage Elemental Barrier (45% damage reduction against non-pierce/non-reaction hits)
     if (e.barrierHp > 0 && !isPierce && !reacted) {
       const absorbed = Math.round(dmg * 0.45);
@@ -19644,16 +20084,12 @@ body button:disabled:not(.is-locked) {
       }
     }
 
-    // Remove legacy buff damage modifier
-    void 0;
-
     dmg = Math.max(1, Math.round(dmg));
-    if (e.isBoss) {
-      const heat = e.impactHeat / (e.maxHp * (g.shatterTimer > 0 ? 0.035 : 0.017));
-      dmg = Math.max(1, Math.round(dmg / (1 + heat * heat)));
-      e.impactHeat += dmg;
-    }
     e.hp -= dmg;
+    if (!e.isBoss && e.hp>0 && (g.waveElapsed>=g.focusTime || !isAlive(g.vitalFocus))) {
+      g.vitalFocus = e;
+      g.focusTime = g.waveElapsed + 0.68;
+    }
     e.flash = 0.1;
     e.hitSquash = 1;
 
@@ -19695,10 +20131,15 @@ body button:disabled:not(.is-locked) {
     }
     AudioBus.play('hitMonster', isCrit || killed);
 
-    if (isCrit && g.waveElapsed >= (g.nextCritText || 0)) {
-      g.nextCritText = g.waveElapsed + 0.09;
-      VFXBus.popup(g.vfxState, e.x, e.y - e.r - 6, `${dmg}!`, '#facc15', 1.12, true);
+    // Throttle per enemy and globally, so crits remain legible in a crowd.
+    const loud = isCrit || e.isBoss || e.isElite;
+    if (g.waveElapsed >= (e.nextNumber || 0) && (g.waveElapsed >= g.nextNumber || (loud && g.waveElapsed >= g.nextCritText))) {
+      e.nextNumber = g.waveElapsed + (e.isBoss ? 0.105 : 0.16);
+      g.nextNumber = g.waveElapsed + 0.075;
+      if (loud) g.nextCritText = g.waveElapsed + 0.105;
+      VFXBus.popup(g.vfxState,e.x,e.y-e.r-8,compact(dmg)+(isCrit?'!':''),isCrit?'#ffcf40':e.isBoss?'#a1f7ff':'#fff8dc',isCrit?1.2:loud?1:0.82,isCrit);
     }
+    g.stats.peakHit = Math.max(g.stats.peakHit || 0,dmg);
 
     if (!opts?.skipLightning && wCfg && wCfg.id === 'thunder') {
       if ((g.player.synergies.conduct || lvCfg.lv >= 3) && !killed) e.shocked = 2.5;
@@ -19706,7 +20147,7 @@ body button:disabled:not(.is-locked) {
       if (!g.hitCooldowns.has(cdKey)) {
         g.hitCooldowns.set(cdKey, 0.24 * lvCfg.cdMult);
         const chains = (wCfg.chainCount || 4) + (lvCfg.lv >= 3 ? 2 : 0);
-        triggerChainLightning(g, e.x, e.y, Math.round(dmg * 0.7 * (lvCfg.lv >= 3 ? 1.35 : 1)), chains, e.uid);
+        triggerChainLightning(g, e.x, e.y, Math.round(chainBase * 0.7 * (lvCfg.lv >= 3 ? 1.35 : 1)), chains, e.uid);
       }
     }
 
@@ -19762,13 +20203,15 @@ body button:disabled:not(.is-locked) {
     const p = g.player;
     if (p.invuln > 0 || p.dashing || g.state !== 'playing') return;
 
-    if (p.shieldBlocks > 0) {
+    const pierce = isHeavy && p.shieldBlocks === 1;
+    const shieldChip = isHeavy && g.waveNum >= 3 && p.shieldBlocks >= 2;
+    if (p.shieldBlocks > 0 && !pierce) {
       const breakAmt = isHeavy ? 2 : 1;
       p.shieldBlocks = Math.max(0, p.shieldBlocks - breakAmt);
-      p.invuln = 0.85;
+      p.invuln = 0.65;
       AudioBus.play('shieldBlock');
       VFXBus.woodHit(g.vfxState, p.x, p.y, false, true);
-      VFXBus.popup(g.vfxState, p.x, p.y - 32, isHeavy ? '重击破盾 ×2!' : '护盾抵挡！', isHeavy ? '#f87171' : '#fbbf24', 1.15, isHeavy);
+      if (!shieldChip) VFXBus.popup(g.vfxState, p.x, p.y - 32, isHeavy ? '重击破盾 ×2!' : '护盾抵挡！', isHeavy ? '#f87171' : '#fbbf24', 1.15, isHeavy);
       g.shake = Math.max(g.shake, isHeavy ? 7 : 5);
 
       const thornLv = g.blessings.thorn_armor;
@@ -19797,13 +20240,15 @@ body button:disabled:not(.is-locked) {
           }
         }
       }
-      return;
+      if (!shieldChip) return;
     }
 
-    p.hp = Math.max(0, p.hp - 1);
-    p.invuln = 1.15;
+    if (pierce) p.shieldBlocks = 0;
+    const loss = Math.round(g.waveCfg.enemyAttack * (shieldChip ? 0.4 : pierce ? 0.65 : isHeavy ? 1.65 : 1));
+    p.hp = Math.max(0, p.hp - loss);
+    p.invuln = isHeavy ? 1.02 : 0.91;
     AudioBus.play('playerHurt');
-    VFXBus.popup(g.vfxState, p.x, p.y - 34, '核心生命 -1!', '#ef4444', 1.25, true);
+    VFXBus.popup(g.vfxState, p.x, p.y - 40, (shieldChip || pierce ? '穿盾 -' : '-') + compact(loss), '#ff6e61', 1.45, true);
     g.shake = Math.max(g.shake, 11);
 
     if (fromX !== undefined && fromY !== undefined) {
@@ -20189,13 +20634,14 @@ body button:disabled:not(.is-locked) {
     }
 
     // Telegraph a short volley at the last known position, leaving room for movement.
+    updateSalvo(g, dt);
     if (g.waveNum >= 3 && !g.bossSpawnedThisWave) {
       g.markDelay -= dt;
       if (g.markDelay <= 0) {
         const tier = Math.min(3, g.waveNum - 2);
         if (!g.markShots) {
           g.markShots = tier;
-          showBanner(g, '落星锁定 · 移出红圈或冲刺躲避', 1.4, 'stat_dash');
+          showBanner(g, '落星穿盾 · 移出红圈或冲刺躲避', 1.4, 'stat_dash');
         }
         spawnEnemyHazard(g, p.x, p.y, 64 + tier * 6, 1.18 - tier*0.08, true);
         g.markDelay = --g.markShots > 0 ? 1.1 : 18 - tier * 2;
@@ -20521,7 +20967,7 @@ body button:disabled:not(.is-locked) {
       const angle = i * Math.PI * 0.4 - Math.PI / 2;
       const sprout = makeProp(g, i % 2 ? 'goldtree' : 'crystal',
         zone.x + Math.cos(angle) * 78, zone.y + Math.sin(angle) * 78);
-      sprout.hp = sprout.maxHp = 18;
+      sprout.hp = sprout.maxHp = Math.round(18 * g.waveCfg.hpScale);
       g.props.push(sprout);
     }
     VFXBus.explosion(g.vfxState, zone.x, zone.y, zone.r, '#67e8f9');
@@ -20606,8 +21052,6 @@ body button:disabled:not(.is-locked) {
         e.auraTimer = Math.max(0, e.auraTimer - dt);
         if (e.auraTimer === 0) e.aura = '';
       }
-      if (e.isBoss) e.impactHeat = Math.max(0, e.impactHeat - e.maxHp * ((g.shatterTimer > 0 ? 0.075 : 0.05) - Math.min(5,g.waveNum)*0.005) * dt);
-
       // Saw Bleed DoT (shielded bosses reduce DoT until orbs are shattered)
       const dotShieldMult = e.isBoss && e.shieldOrbs?.some(isAlive) && !(e.armorShred > 0) ? 0.45 : e.isBoss ? 0.7 : 1.0;
       if (e.bleedTimer > 0) {
@@ -20615,7 +21059,7 @@ body button:disabled:not(.is-locked) {
         const stackMult = 1 + Math.max(0, (e.bleedStacks || 1) - 1) * 0.25;
         const bleedDmg = (e.bleedDps || 16) * stackMult * dotShieldMult * dt *
           (e.shocked > 0 ? 1.25 : 1) * (e.frozen > 0 && hasLv3Perk(g, 'frost') ? 1.2 : 1);
-        e.hp -= bleedDmg;
+        e.hp -= bleedDmg * g.power;
         if (e.bleedTimer <= 0) e.bleedStacks = 0;
         if (e.hp <= 0) {
           e.hp = 1;
@@ -20627,7 +21071,7 @@ body button:disabled:not(.is-locked) {
       // Burn DoT
       if (e.burning > 0) {
         e.burning -= dt;
-        e.hp -= (e.burnDps || 18) * dotShieldMult * dt * (e.shocked > 0 ? 1.25 : 1) * (e.frozen > 0 && hasLv3Perk(g, 'frost') ? 1.2 : 1);
+        e.hp -= (e.burnDps || 18) * g.power * dotShieldMult * dt * (e.shocked > 0 ? 1.25 : 1) * (e.frozen > 0 && hasLv3Perk(g, 'frost') ? 1.2 : 1);
         if (e.hp <= 0) {
           e.hp = 1;
           damageEnemy(g, e, 5, { isTruePierce: true });
@@ -20666,8 +21110,8 @@ body button:disabled:not(.is-locked) {
                 uid: nextUid(),
                 angle: oa,
                 dist: 58,
-                hp: 110,
-                maxHp: 110,
+                hp: Math.round(110 * g.waveCfg.hpScale),
+                maxHp: Math.round(110 * g.waveCfg.hpScale),
                 r: 13,
                 x: e.x + Math.cos(oa) * 58,
                 y: e.y + Math.sin(oa) * 58,
@@ -20679,16 +21123,18 @@ body button:disabled:not(.is-locked) {
         }
       }
 
+      // Bosses still pause movement under crowd control, but can finish a volley.
       e.stunned = e.stunTimer > 0;
       if (e.stunTimer > 0) {
-        e.stunTimer -= dt;
+        e.stunTimer -= dt * (e.isBoss ? 1.8 : 1);
         e.vx = 0;
         e.vy = 0;
-        continue;
+        if (!e.isBoss) continue;
       }
 
       const chillMult = e.frozen > 0 ? 0.5 : 1.0;
       const hasteMult = e.hasteTimer > 0 ? 1.3 : 1.0;
+      const fireRate = hasteMult * (1.10 + 0.075 * Math.min(5,g.waveNum));
       const projMult = g.waveCfg.projSpeedMult || 1.0;
       const dx = p.x - e.x;
       const dy = p.y - e.y;
@@ -20698,7 +21144,7 @@ body button:disabled:not(.is-locked) {
       if (e.isBoss) {
         const isPhase2 = e.hp / e.maxHp < 0.5;
         const variant = e.bossVariant || (e.type === 'crystal_king' ? 'void_archon' : 'ancient_treant');
-        e.phase2Cd -= dt;
+        e.phase2Cd -= dt * (1.18 + Math.min(5,g.waveNum)*0.055);
         if (e.phase2Cd <= 0) {
           const baseAng = Math.atan2(dy, dx);
           e.attackAnim = 1;
@@ -20827,6 +21273,7 @@ body button:disabled:not(.is-locked) {
       }
 
       // 7 Distinct Monster AI Archetypes
+      if (e.isBoss && e.stunned) continue;
       if (e.type === 'slime') {
         if (e.leapState === 'none') {
           e.leapCooldown -= dt;
@@ -20901,7 +21348,7 @@ body button:disabled:not(.is-locked) {
             e.beetleToggle = (e.beetleToggle || 0) + 1;
             if (useBoomerang) {
               const spd = 212 * projMult;
-              const offsets = e.isElite ? [-0.22, 0.22] : [0];
+              const offsets = e.isElite || g.waveNum >= 3 ? [-0.18, 0.18] : [0];
               for (const off of offsets) {
                 const a = e.spitAngle + off;
                 spawnEnemyProjectile(g, e.x, e.y, Math.cos(a) * spd, Math.sin(a) * spd, 8.2, 'boomerang_fang', false, {
@@ -20929,7 +21376,7 @@ body button:disabled:not(.is-locked) {
             e.spitCooldown = e.isElite ? 2.4 : randRange(2.8, 3.8);
           }
         } else {
-          e.spitCooldown -= dt * hasteMult;
+          e.spitCooldown -= dt * fireRate;
           if (e.spitCooldown <= 0 && distToPlayer < 245) {
             e.spitTelegraph = 0.48;
             e.spitAngle = Math.atan2(dy, dx);
@@ -20945,7 +21392,7 @@ body button:disabled:not(.is-locked) {
         }
       } else if (e.type === 'archer') {
         if (e.aimTelegraph > 0) {
-          e.aimAngle = Math.atan2(dy, dx);
+          if (e.aimTelegraph > 0.22) e.aimAngle = Math.atan2(dy, dx);
           e.aimTelegraph -= dt;
           e.vx = 0;
           e.vy = 0;
@@ -20955,7 +21402,7 @@ body button:disabled:not(.is-locked) {
             e.archerToggle = (e.archerToggle || 0) + 1;
             if (useFanVolley) {
               const spd = 208 * projMult;
-              for (const off of [-0.28, 0, 0.28]) {
+              for (const off of (g.waveNum >= 3 ? [-0.48,-0.24,0,0.24,0.48] : [-0.28,0,0.28])) {
                 spawnEnemyProjectile(g, e.x, e.y, Math.cos(e.aimAngle + off) * spd, Math.sin(e.aimAngle + off) * spd, 6, 'arrow', false);
               }
               // Crisp tactical back-hop away from player
@@ -20963,15 +21410,15 @@ body button:disabled:not(.is-locked) {
               e.y = clamp(e.y - Math.sin(e.aimAngle) * 32, -WORLD_HALF + 28, WORLD_HALF - 28);
             } else {
               const spd = 252 * projMult;
-              const offsets = (g.waveNum >= 3 || e.isElite) ? [-0.12, 0.12] : [0];
+              const offsets = (g.waveNum >= 3 || e.isElite) ? [-0.20, 0, 0.20] : [0];
               for (const off of offsets) {
                 spawnEnemyProjectile(g, e.x, e.y, Math.cos(e.aimAngle + off) * spd, Math.sin(e.aimAngle + off) * spd, 6.2, 'arrow', false);
               }
             }
-            e.aimTimer = 2.2;
+            e.aimTimer = 1.78;
           }
         } else {
-          e.aimTimer -= dt * hasteMult;
+          e.aimTimer -= dt * fireRate;
           if (e.aimTimer <= 0 && distToPlayer < 320) {
             e.aimTelegraph = 0.58;
             e.aimAngle = Math.atan2(dy, dx);
@@ -21041,7 +21488,7 @@ body button:disabled:not(.is-locked) {
           e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
         }
       } else if (e.type === 'mage') {
-        e.castCooldown -= dt * hasteMult;
+        e.castCooldown -= dt * fireRate;
         if (e.castCooldown <= 0 && distToPlayer < 330) {
           e.castCooldown = 3.0;
           e.castPulse = 0.6;
@@ -21079,7 +21526,7 @@ body button:disabled:not(.is-locked) {
         e.x = clamp(e.x + e.vx * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
         e.y = clamp(e.y + e.vy * dt, -WORLD_HALF + 28, WORLD_HALF - 28);
       } else if (e.type === 'shaman') {
-        e.castCooldown -= dt * hasteMult;
+        e.castCooldown -= dt * fireRate;
         if (e.castCooldown <= 0 && distToPlayer < 350) {
           e.castCooldown = 3.0;
           e.castPulse = 0.65;
@@ -21343,13 +21790,13 @@ body button:disabled:not(.is-locked) {
     accelerateDashCharge(g, 0.024);
 
     if (d.kind === 'heart') {
-      p.hp = Math.min(p.maxHp, p.hp + d.val);
-      VFXBus.popup(g.vfxState, p.x, p.y - 30, '生命 +1!', '#4ade80', 1.15, false);
+      heal(g, 0.16 * d.val);
     } else {
       p.xp += d.val;
       if (p.xp >= p.nextXp && g.state === 'playing') {
         p.xp -= p.nextXp;
         p.level++;
+        refreshPower(g);
         p.nextXp = Math.round(16 + (p.level - 1) * 8 + Math.pow(p.level - 1, 1.28) * 2.5);
         g.xpFlashTimer = 0.62;
         if (dom.xpFooter) dom.xpFooter.classList.add('is-flash');
@@ -21420,14 +21867,15 @@ body button:disabled:not(.is-locked) {
 
     triggerFullMapVacuum(g);
 
-    const baseCores = (g.waveCfg.coreReward || 20) + settleContract(g);
+    const contractCores = settleContract(g);
     g.pendingWaveReward = null;
 
-    if (g.player.hp < g.player.maxHp) g.player.hp++;
+    heal(g, 0.20);
     g.player.shieldBlocks = Math.min(g.player.maxShieldBlocks, g.player.shieldBlocks + 2);
     g.dashCharges = Math.min(g.maxDashCharges, g.dashCharges + 1);
 
     // Chapter Milestone Weapon & Hero Unlocks
+    if (g.waveNum === 5) meta.realmMax = Math.min(REALM_MAX, Math.max(meta.realmMax, g.realm + 1));
     meta.highestWaveCleared = Math.max(meta.highestWaveCleared || 0, g.waveNum);
     const rewardWeaponId = g.waveCfg.unlockWeaponReward;
     let unlockedWeaponName = '';
@@ -21442,7 +21890,7 @@ body button:disabled:not(.is-locked) {
       unlockedHeroName = GD.HEROES[rewardHeroId].name;
     }
 
-    const bonusCores = creditCores(g, baseCores);
+    const bonusCores = creditCores(g, g.waveCfg.coreReward || 20, contractCores);
     saveProgress(g);
     AudioBus.play('waveClear');
     const chLabel = g.waveCfg.chapter || `第 ${g.waveNum} 章`;
@@ -21454,7 +21902,7 @@ body button:disabled:not(.is-locked) {
     } else if (unlockedWeaponName) {
       showBanner(g, `武器解锁：【${unlockedWeaponName}】已加入星环圣殿与升级卡池！`, 2.8, GD.WEAPONS[rewardWeaponId].iconKey);
     } else {
-      showBanner(g, `${chLabel}肃清！星核 +${bonusCores} · 生命 +1`, 2.4, 'ui_trophy');
+      showBanner(g, `${chLabel}肃清！星核 +${bonusCores} · 恢复生命`, 2.4, 'ui_trophy');
     }
   }
 
@@ -21525,7 +21973,7 @@ body button:disabled:not(.is-locked) {
     let hint = '';
     if (!passive) {
       const fm = getWeaponForgeMults(option);
-      const power = rank => Math.round(option.baseDmg * GD.LEVEL_CONFIG[rank].dmgMult * fm.dmgMult);
+      const power = rank => compact(option.baseDmg * GD.LEVEL_CONFIG[rank].dmgMult * fm.dmgMult * g.power);
       stat = level ? `威力 ${power(level)} → ${power(next)}` : '威力 ' + power(next);
       if (meta.favoredWeapon === id) {
         hint += `<span class="acquire-badge is-favored">${artIcon('ui_favored', 12)}<span>本命</span></span>`;
@@ -21552,9 +22000,9 @@ body button:disabled:not(.is-locked) {
   }
 
   const routes = [
-    { id: 'blade', name: '追风刃', icon: 'saw', effect: n => '冲刺发射 ' + (2+Math.min(5,n)) + ' 道飞刃，每道造成 ' + (24+13*n) + ' 点伤害' },
-    { id: 'storm', name: '连锁雷击', icon: 'thunder', effect: n => '每击败 5 只魔物，引雷弹射至多 ' + Math.min(8,3+n) + ' 次，初始伤害 ' + (42+24*n) },
-    { id: 'ward', name: '星岩护体', icon: 'thorn_armor', effect: n => '立即补满护盾，大招回盾 ' + n + ' 格，额外无敌 ' + (0.18*Math.min(5,n)).toFixed(2) + ' 秒' }
+    { id: 'blade', name: '追风刃', icon: 'saw', effect: (n,m) => '冲刺发射 ' + (2+Math.min(5,n)) + ' 道飞刃，每道造成 ' + compact((24+13*n)*m) + ' 点伤害' },
+    { id: 'storm', name: '连锁雷击', icon: 'thunder', effect: (n,m) => '每击败 5 只魔物，引雷弹射至多 ' + Math.min(8,3+n) + ' 次，初始伤害 ' + compact((42+24*n)*m) },
+    { id: 'ward', name: '星岩护体', icon: 'thorn_armor', effect: n => '立即补满护盾，大招回盾 ' + Math.ceil(n/2) + ' 格，额外无敌 ' + (0.18*Math.min(5,n)).toFixed(2) + ' 秒' }
   ];
 
   function openBlessingModal(g, reroll = false) {
@@ -21574,7 +22022,7 @@ body button:disabled:not(.is-locked) {
 
     if (isContract) {
       dom.blessingTitle.innerHTML = artIcon('ui_trophy', 20) + '<span>契约达成</span>';
-      dom.blessingSub.textContent = '选择本局能力，可叠加 · 本章结算 +' + g.contract.bonus + ' 星核';
+      dom.blessingSub.textContent = '选择本局能力，可叠加 · 本章结算 +' + effectiveCores(g,g.contract.bonus) + ' 星核';
     } else if (isShrine) {
       dom.blessingTitle.innerHTML = `${artIcon('ui_shrine', 18)}<span>神兵剑冢</span>`;
       dom.blessingSub.textContent = '免费选择一件神兵，优先出现本命与新神兵';
@@ -21586,7 +22034,7 @@ body button:disabled:not(.is-locked) {
       dom.blessingSub.textContent = '选择一项强化';
     } else {
       dom.blessingTitle.innerHTML = `${artIcon('ui_star', 18)}<span>魔偶升级 Lv.${g.player.level}</span>`;
-      dom.blessingSub.textContent = '选择一项强化';
+      dom.blessingSub.textContent = '伤害 '+factor(g.power)+' · 生命上限 '+compact(g.player.maxHp)+' · 再选一项强化';
     }
 
     if (dom.rerollLabel) dom.rerollLabel.textContent = `重新发牌 (${g.draftRerollsLeft})`;
@@ -21660,7 +22108,7 @@ body button:disabled:not(.is-locked) {
         button.innerHTML = `<span class="draft-card-inner">${relicIcon(option.icon)}
           <span class="draft-card-body"><span class="card-tag-row"><b>${option.name}</b></span>
           <span class="draft-stat">${rank === 1 ? '新能力' : '强化'} · Lv.${rank}</span>
-          <span class="draft-detail">${option.effect(rank)}</span></span></span>`;
+          <span class="draft-detail">${option.effect(rank,g.power)}</span></span></span>`;
       } else button.innerHTML = draftContent(g, option);
       button.addEventListener('click', () => {
         if (g.state !== 'blessing') return;
@@ -21702,7 +22150,7 @@ body button:disabled:not(.is-locked) {
   function openEndModal(g, isVictory) {
     if (g.state === 'gameover') return;
     g.state = isVictory ? 'victory' : 'gameover';
-    if (!isVictory) creditCores(g, Math.max(4, g.waveNum * 3 + Math.floor(g.stats.monstersSlain / 12)) + settleContract(g));
+    if (!isVictory) creditCores(g, Math.max(6, g.waveNum * 3 + Math.floor(g.stats.monstersSlain / 12)), settleContract(g));
     else saveMeta();
     saveProgress(g);
     input.pointerDown = false;
@@ -21719,8 +22167,8 @@ body button:disabled:not(.is-locked) {
     }
     if (dom.endSub) {
       dom.endSub.textContent = isVictory
-        ? '五章首领全部击破 · 可进无尽或回圣殿强化'
-        : `止步于 第 ${g.waveNum} 章 · 下次试试升级武器与冲刺斩弹`;
+        ? (g.realm < REALM_MAX ? '已解锁星阶 '+(g.realm+1)+' · 模式选择中挑战更强敌人' : '最高星阶通关 · 可进入无尽挑战')
+        : `第 ${g.waveNum} 章 · 引擎 Lv.${meta.engine} · 本局伤害 ${factor(g.power)}`;
     }
 
     if (dom.endStats) {
@@ -21728,12 +22176,15 @@ body button:disabled:not(.is-locked) {
         <div class="end-stat-medal">${artIcon('ui_boss', 22)}<div><small>讨伐魔物</small><b>${g.stats.monstersSlain}</b></div></div>
         <div class="end-stat-medal">${artIcon('stat_fever', 22)}<div><small>最高连斩</small><b>${g.stats.maxCombo}</b></div></div>
         <div class="end-stat-medal">${artIcon('ui_trophy', 22)}<div><small>抵达章节</small><b>第 ${g.waveNum} 章</b></div></div>
-        <div class="end-stat-medal">${artIcon('ui_star', 22)}<div><small>武器进阶</small><b>${g.stats.merges} 次</b></div></div>
+        <div class="end-stat-medal">${artIcon('ui_star', 22)}<div><small>单击最高伤害</small><b>${compact(g.stats.peakHit || 0)}</b></div></div>
         <div class="end-stat-medal">${artIcon('ui_swords', 22)}<div><small>完成契约</small><b>${g.stats.contracts || 0} 次</b></div></div>
         <div class="end-stat-medal">${artIcon('stat_dash', 22)}<div><small>完美冲刺</small><b>${g.stats.perfectRushes || 0}</b></div></div>
       `;
     }
 
+    if (dom.btnPlayAgain) {
+      dom.btnPlayAgain.textContent = isVictory && g.realm < meta.realmMax ? '挑战星阶 '+(g.realm+1) : '再来一局';
+    }
     if (dom.btnContinueEndless) {
       dom.btnContinueEndless.classList.toggle('hidden', !isVictory);
     }
@@ -21767,9 +22218,13 @@ body button:disabled:not(.is-locked) {
       }
     }
 
+    if (dom.hudPower) {
+      const readout = '伤害 ' + factor(g.power) + '  ·  敌攻 ' + compact(g.waveCfg.enemyAttack);
+      if (dom.hudPower.textContent !== readout) dom.hudPower.textContent = readout;
+    }
     const c = g.contract;
     if (dom.hudContract && c) {
-      const label = c.done ? '契约达成  +' + c.bonus + ' 星核' : '契约 · ' + c.label + '  ' + c.count + '/' + c.target;
+      const label = c.done ? '契约达成  +' + effectiveCores(g,c.bonus) + ' 星核' : '契约 · ' + c.label + '  ' + c.count + '/' + c.target;
       if (dom.hudContract.textContent !== label) {
         dom.hudContract.textContent = label;
         dom.hudContract.classList.toggle('met',c.done);
@@ -21806,18 +22261,13 @@ body button:disabled:not(.is-locked) {
       dom.hudXpBar.style.width = `${clamp((p.xp / Math.max(1, p.nextXp)) * 100, 0, 100).toFixed(1)}%`;
     }
 
-    // Floating heart pips
     if (dom.hudHearts) {
-      const sig = p.hp + '/' + p.maxHp;
+      const sig = compact(p.hp) + ' / ' + compact(p.maxHp);
       if (dom.hudHearts._sig !== sig) {
         dom.hudHearts._sig = sig;
-        let html = '';
-        for (let i = 0; i < p.maxHp; i++) {
-          const empty = i >= p.hp;
-          const uid = 'hr' + i;
-          html += `<span class="heart-icon${empty ? ' is-empty' : ''}" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${empty ? '#475569' : '#fda4af'}"/><stop offset="48%" stop-color="${empty ? '#334155' : '#e11d48'}"/><stop offset="100%" stop-color="${empty ? '#1e293b' : '#881337'}"/></linearGradient></defs><path d="M12 21.1L10.6 19.8C5.4 15.2 2 12.1 2 8.4 2 5.3 4.4 3 7.4 3c1.8 0 3.5.9 4.6 2.2C13.1 3.9 14.8 3 16.6 3 19.6 3 22 5.3 22 8.4c0 3.7-3.4 6.8-8.6 11.4L12 21.1z" fill="url(#${uid})" stroke="${empty ? '#0f172a' : '#4c0519'}" stroke-width="1.3"/><path d="M7.4 5.2c1.4 0 2.7.7 3.6 1.8l1 1.2-4.6 4.1C4.9 10.1 4 8.9 4 7.7c0-1.5 1.5-2.5 3.4-2.5z" fill="${empty ? 'rgba(148,163,184,0.18)' : 'rgba(255,241,242,0.52)'}"/><path d="M12 8.2l1-1.2c.9-1.1 2.2-1.8 3.6-1.8 1.9 0 3.4 1 3.4 2.5 0 1.2-.9 2.4-3.4 4.6L12 18.6V8.2z" fill="${empty ? 'rgba(15,23,42,0.22)' : 'rgba(136,19,55,0.28)'}"/></svg></span>`;
-        }
-        dom.hudHearts.innerHTML = html;
+        dom.hudHearts.innerHTML = '<b>' + sig + '</b>';
+        dom.hudHearts.style.setProperty('--life', (p.hp/p.maxHp*100)+'%');
+        dom.hudHearts.classList.toggle('danger',p.hp < p.maxHp*0.3);
       }
     }
 
@@ -21857,7 +22307,7 @@ body button:disabled:not(.is-locked) {
     if (boss && dom.bossHud) {
       dom.bossHud.classList.remove('hidden');
       if (dom.bossNameText) {
-        dom.bossNameText.textContent = g.waveCfg.bossName || (boss.type === 'crystal_king' ? '紫晶领主' : '大树王');
+        dom.bossNameText.textContent = (g.waveCfg.bossName || '首领') + '  ' + compact(boss.hp)+' / '+compact(boss.maxHp);
       }
       if (dom.bossShieldText) {
         const orbCount = boss.shieldOrbs ? boss.shieldOrbs.length : 0;
@@ -22034,7 +22484,10 @@ body button:disabled:not(.is-locked) {
         if (item.kind === 'prop' && GameArt.drawProp) {
           GameArt.drawProp(ctx, item.ref, time);
         } else if (item.kind === 'enemy' && GameArt.drawEnemy) {
-          GameArt.drawEnemy(ctx, item.ref, time);
+          const enemy = item.ref;
+          const targeted = enemy === g.vitalFocus && g.waveElapsed < g.focusTime;
+          const label = (enemy.isElite || targeted) && !enemy.isBoss ? compact(Math.max(1,enemy.hp)) : '';
+          GameArt.drawEnemy(ctx,enemy,time,label);
         } else if (item.kind === 'player' && GameArt.drawPlayerAndRings) {
           GameArt.drawPlayerAndRings(ctx, item.ref, time, g);
         }
@@ -22064,6 +22517,21 @@ body button:disabled:not(.is-locked) {
         ctx.lineWidth = 2.5;
         ctx.strokeStyle = '#fff3ad';
         ctx.stroke();
+      }
+      ctx.restore();
+    }
+    if (g.state === 'playing' && g.salvo && isAlive(g.salvo.source)) {
+      const {source,angle,half,spread} = g.salvo;
+      ctx.save();
+      ctx.translate(source.x,source.y);
+      ctx.globalAlpha = 0.76 - g.volleyClock*0.45;
+      for(let k=-half;k<=half;k++) {
+        const a = angle+k*spread;
+        ctx.lineWidth = k===0 ? 2.6 : 1.4;
+        ctx.setLineDash(k===0 ? [9,4] : [5,7]);
+        ctx.strokeStyle = k===0 ? '#ff5447' : '#ffcf88';
+        ctx.beginPath(); ctx.moveTo(0,0);
+        ctx.lineTo(410*Math.cos(a),410*Math.sin(a)); ctx.stroke();
       }
       ctx.restore();
     }
@@ -22182,6 +22650,9 @@ body button:disabled:not(.is-locked) {
     let saved;
     try { saved = JSON.parse(window.localStorage.getItem(META_SAVE_KEY)); } catch (_) {}
     data.manualBurst = saved?.manualBurst === true;
+    data.engine = isCount(saved?.engine) ? Math.min(ENGINE_MAX, saved.engine) : 0;
+    data.realmMax = isCount(saved?.realmMax) ? Math.min(REALM_MAX, saved.realmMax) : (saved?.highestWaveCleared >= 5 ? 1 : 0);
+    data.realm = isCount(saved?.realm) ? Math.min(data.realmMax,saved.realm) : 0;
     if (saved?.tutorialDone === true) data.tutorialDone = true;
     for (const key of ['starCores', 'totalRuns', 'highestWaveCleared']) {
       if (isCount(saved?.[key])) data[key] = saved[key];
@@ -22214,19 +22685,24 @@ body button:disabled:not(.is-locked) {
 
   function saveMeta() {
     if (dom.startCoreCount) {
-      dom.startCoreCount.innerHTML = `${artIcon('res_core', 16)}<span>星核 ${meta.starCores}</span>`;
+      const canBuy = meta.engine < ENGINE_MAX && meta.starCores>=engineCost(meta.engine);
+      dom.startCoreCount.innerHTML = `${artIcon('res_core', 16)}<span>星核 ${compact(meta.starCores)}</span><strong>强化 Lv.${meta.engine}${canBuy?' ↑':''}</strong>`;
+      dom.startCoreCount.classList.toggle('upgrade-ready',canBuy);
+      if (dom.btnModes?.lastChild) dom.btnModes.lastChild.textContent = meta.realm ? '星阶 '+meta.realm : '模式选择';
     }
     if (dom.metaCoreCount) {
       dom.metaCoreCount.innerHTML = `${artIcon('res_core', 16)}<span>星核 ${meta.starCores}</span>`;
     }
     if (game && ['gameover', 'victory'].includes(game.state) && dom.endCoreReward) {
+      const cost = engineCost(meta.engine);
+      if (dom.btnEndToSanctuary) dom.btnEndToSanctuary.textContent = (cost && cost<=meta.starCores) ? '强化至 Lv.'+(meta.engine+1) : '永久强化';
       dom.endCoreReward.innerHTML = `${artIcon('res_core', 16)}<span>获得星核 +${game.earnedCores} · 当前 ${meta.starCores}</span>`;
     }
     try { window.localStorage.setItem(META_SAVE_KEY, JSON.stringify(meta)); } catch (_) {}
   }
 
-  function creditCores(g, amount) {
-    const reward = Math.round(amount * (1 + meta.upgrades.bounty * 0.15));
+  function creditCores(g, amount, bonus = 0) {
+    const reward = effectiveCores(g, amount) + effectiveCores(g, bonus);
     g.earnedCores += reward;
     meta.starCores += g.earnedCores - g.creditedCores;
     g.creditedCores = g.earnedCores;
@@ -22235,7 +22711,84 @@ body button:disabled:not(.is-locked) {
   }
 
   let inspectHero = '', inspectWeapon = '', forgeNotice = null;
+  function renderEngine() {
+    const root = dom.enginePanel;
+    if (!root) return;
+    const rank = meta.engine;
+    const cost = engineCost(rank);
+    const next = Math.min(rank+1,ENGINE_MAX);
+    let count=0, sum=0;
+    while (rank+count<ENGINE_MAX && sum+engineCost(rank+count)<=meta.starCores) {
+      sum+=engineCost(rank+count);
+      count++;
+    }
+    const milestone = Math.min(ENGINE_MAX, rank+5-rank%5);
+    const statRow = (label, a, b) => `<div class="engine-stat"><span>${label}</span><b>${a}</b><i>→</i><strong>${b}</strong></div>`;
+    root.innerHTML = `
+      <div class="engine-art">
+        <div class="engine-orb"><i></i><i></i>${relicIcon('laser')}</div>
+        <div class="engine-heading"><small>全角色永久加成</small><h3>星核引擎</h3><b>Lv.${rank}</b></div>
+      </div>
+      <div class="engine-lines">
+        <div class="engine-stat engine-caption"><span>基础属性</span><b>当前</b><i></i><strong>${cost?'升一级':'满级'}</strong></div>
+        ${statRow('伤害倍率',factor(attackMult(rank)),factor(attackMult(next)))}
+        ${statRow('初始生命',compact(hpValue(rank)),compact(hpValue(next)))}
+      </div>
+      <div class="engine-target">
+        <span>${cost?'升至 Lv.'+milestone+' · 伤害 '+factor(attackMult(milestone)):'引擎已满级'}</span>
+        <div>${[1,2,3,4,5].map(i=>'<i class="'+(rank>=milestone-5+i?'lit':'')+'"></i>').join('')}</div>
+      </div>
+      <div class="engine-actions">
+        <button class="btn-cta-gold" type="button" id="engineOne" ${count?'':'disabled'}>${cost?'强化一级 '+costChip(cost):'已满级'}</button>
+        ${count>1?`<button id="engineMany" class="forge-favorite" type="button">升 ${count} 级 · ${sum} 星核</button>`:''}
+      </div>
+      <p>${cost>meta.starCores?'还差 '+(cost-meta.starCores)+' 星核 · 闯关或战败结算均可获得':'每级在上一级基础上，伤害 +12% · 生命 +8%'}</p>`;
+    const buy = (levels,price) => {
+      if (!price || price>meta.starCores || meta.engine!==rank || rank+levels>ENGINE_MAX) return;
+      meta.starCores-=price;
+      meta.engine+=levels;
+      saveMeta();
+      AudioBus.init();
+      AudioBus.play('metaUpgrade');
+      renderSanctuary();
+      const fx = document.createElement('div');
+      fx.className = 'forge-notice';
+      fx.textContent = 'Lv.'+meta.engine+' · 伤害 '+factor(attackMult(meta.engine));
+      root.appendChild(fx);
+    };
+    root.querySelector('#engineOne')?.addEventListener('click',()=>buy(1,cost));
+    root.querySelector('#engineMany')?.addEventListener('click',()=>buy(count,sum));
+  }
+
+  function renderRoad() {
+    const n = meta.realm;
+    if (dom.realmPicker) {
+      dom.realmPicker.innerHTML = `
+        <div><button type="button" aria-label="降低难度" ${n?'':'disabled'}>−</button>
+          <b>${n?'星阶 '+ n:'初始难度'} · 星核 ${factor(realmYield(n))}</b>
+          <button type="button" aria-label="提高难度" ${n<meta.realmMax?'':'disabled'}>+</button></div>
+        <small>敌血 ${factor(realmHp(n))} · 敌攻 ${factor(realmAttack(n))} · 建议引擎 Lv.${4*n+3}</small>
+        ${n===meta.realmMax && n<REALM_MAX ? '<small>通关当前五章开启星阶 '+(n+1)+'</small>':''}`;
+      dom.realmPicker.querySelectorAll('button').forEach((button,i)=>button.addEventListener('click',()=>{
+        meta.realm=clamp(n+(i?1:-1),0,meta.realmMax);
+        saveMeta();
+        renderRoad();
+      }));
+    }
+    if(dom.modeStory) dom.modeStory.textContent = (n?'星阶 '+n:'星环秘境')+' · 从第一章出发';
+    if (dom.chapterRoad) dom.chapterRoad.innerHTML = GD.WAVES.map((w,i) => {
+      const clear = n < meta.realmMax || (n===0 && meta.highestWaveCleared>=w.wave);
+      const goal = [GD.HEROES[w.unlockHeroReward], GD.WEAPONS[w.unlockWeaponReward]]
+        .filter(x => x && !meta.unlockedHeroes[x.id] && !meta.unlockedWeapons[x.id]).map(x=>x.name);
+      const reward = goal.length ? '解锁'+goal.join('、') : '+'+effectiveCores({realm:n},w.coreReward)+' 星核';
+      return `<div class="${clear?'cleared':i===(n?0:meta.highestWaveCleared)?'next':''}">
+        <i>${w.wave}</i><span>${w.chapterName}<small>契约 · ${contracts[i].label} ${contracts[i].target}</small></span>
+        <b>${reward}</b></div>`;
+    }).join('');
+  }
+
   function renderSanctuary() {
+    renderEngine();
     for (const container of [dom.metaSlotCards, dom.metaTalentCards, dom.armoryGrid, dom.heroSanctuaryGrid]) {
       if (container) container.innerHTML = '';
     }
@@ -22434,7 +22987,7 @@ body button:disabled:not(.is-locked) {
       const { advanceOnExit, targetRing, shopOffers, locked } = g.workshop;
       data.checkpoint = state === 'gameover' ? null : {
         state, waveNum, endless, upgrades, blessings, stats, forestryCredit, pendingWaveReward,
-        paths: g.paths, bountyCredit: g.bountyCredit, draftReasons: g.draftReasons, sandbox: !!g.sandbox,
+        realm: g.realm, paths: g.paths, bountyCredit: g.bountyCredit, draftReasons: g.draftReasons, sandbox: !!g.sandbox,
         heroId: g.heroId, vampHealsProgress: g.vampHealsProgress, thunderProcs: g.thunderProcs,
         player: { hp, maxHp, shieldBlocks, level, xp, nextXp, innerWeapons, outerWeapons },
         workshop: state === 'workshop' || locked ? { advanceOnExit, targetRing, shopOffers, locked } : undefined
@@ -22472,6 +23025,7 @@ body button:disabled:not(.is-locked) {
     if (!c) return showProgress();
     const g = createFreshGame(c.heroId);
     g.sandbox = c.sandbox === true;
+    g.realm = isCount(c.realm) ? Math.min(meta.realmMax,c.realm) : 0;
     g.bountyCredit = c.bountyCredit;
     g.draftReasons = c.draftReasons;
     if (hasCounts(c.paths, ['blade','storm','ward'])) g.paths = {...c.paths};
@@ -22487,6 +23041,8 @@ body button:disabled:not(.is-locked) {
     for (const key of ['hp', 'maxHp', 'shieldBlocks', 'level', 'xp', 'nextXp']) {
       g.player[key] = c.player[key];
     }
+    // Preserve health ratio when resuming legacy heart saves or after upgrading.
+    refreshPower(g);
     g.player.innerWeapons = c.player.innerWeapons.map(w => normalizeWeaponRuntime({ ...w }));
     g.player.outerWeapons = c.player.outerWeapons.map(w => normalizeWeaponRuntime({ ...w }));
     g.usedDashEver = g.stats.dashesLaunched > 0;
@@ -22583,6 +23139,7 @@ body button:disabled:not(.is-locked) {
       const rewards = target ? [GD.HEROES[target.unlockHeroReward],GD.WEAPONS[target.unlockWeaponReward]]
         .filter(x=>x && !meta.unlockedHeroes[x.id] && !meta.unlockedWeapons[x.id]).map(x=>x.name) : [];
       dom.pauseGoal.innerHTML = `<b>契约 · ${c.label} ${c.count}/${c.target}</b>
+        <p>引擎 Lv.${meta.engine} · 星阶 ${game.realm} · 伤害 ${factor(game.power)}<br>魔物生命 ${factor(game.waveCfg.hpScale)} · 普攻 ${compact(game.waveCfg.enemyAttack)} · 重击 ${compact(game.waveCfg.enemyAttack*1.65)}</p>
         <p>${buffs || '完成契约，获得本局能力与额外星核'}</p>
         <p>一次冲刺命中 3 敌或斩 2 弹，触发八向飞刃和 2.5 秒首领破防。</p>
         ${rewards.length ? '<strong>通关第 '+(GD.WAVES.indexOf(target)+1)+' 章解锁 '+rewards.join('、')+'</strong>' : ''}`;
@@ -22680,15 +23237,7 @@ body button:disabled:not(.is-locked) {
       if (!tryLaunchElementalBurst(game)) showBanner(game, '击败魔物或斩弹，为大招充能', 1.6, 'ui_star');
     });
     dom.btnModes?.addEventListener('click', () => {
-      if (dom.chapterRoad) dom.chapterRoad.innerHTML = GD.WAVES.map((w,i) => {
-        const clear = meta.highestWaveCleared >= w.wave;
-        const goal = [GD.HEROES[w.unlockHeroReward], GD.WEAPONS[w.unlockWeaponReward]]
-          .filter(x => x && !meta.unlockedHeroes[x.id] && !meta.unlockedWeapons[x.id]).map(x=>x.name);
-        const reward = goal.length ? '解锁'+goal.join('、') : '+'+Math.round(w.coreReward*(1+meta.upgrades.bounty*0.15))+' 星核';
-        return `<div class="${clear?'cleared':i===meta.highestWaveCleared?'next':''}">
-          <i>${w.wave}</i><span>${w.chapterName}<small>契约 · ${contracts[i].label} ${contracts[i].target}</small></span>
-          <b>${reward}</b></div>`;
-      }).join('');
+      renderRoad();
       dom.modeDialog.showModal();
     });
     dom.modeStory?.addEventListener('click', () => {
@@ -22700,11 +23249,12 @@ body button:disabled:not(.is-locked) {
       resumeSave();
       if (game?.state === 'victory') dom.btnContinueEndless.click();
     });
-    for (const entry of [dom.btnOpenSanctuary, dom.btnEndToSanctuary]) {
+    for (const entry of [dom.btnOpenSanctuary, dom.btnEndToSanctuary, dom.startCoreCount]) {
       if (!entry) continue;
       entry.addEventListener('click', () => {
         inspectHero = selectedHeroId;
         renderSanctuary();
+        dom.sanctuaryTabs?.querySelector?.(entry===dom.btnOpenSanctuary ? '[data-sanctuary-tab="heroes"]' : '[data-sanctuary-tab="talents"]')?.click();
         dom.sanctuaryOverlay?.classList.remove('hidden');
         if (dom.sanctuaryOverlay) dom.sanctuaryOverlay.scrollTop = 0;
       });
@@ -22835,7 +23385,11 @@ body button:disabled:not(.is-locked) {
 
     dom.btnStart?.addEventListener('click', startNewRun);
     dom.btnRestart?.addEventListener('click', startNewRun);
-    dom.btnPlayAgain?.addEventListener('click', startNewRun);
+    dom.btnPlayAgain?.addEventListener('click', () => {
+      if (game?.state === 'victory' && game.realm < meta.realmMax) meta.realm = game.realm+1;
+      else if (game) meta.realm = game.realm;
+      startNewRun();
+    });
     dom.btnChangeHero?.addEventListener('click', () => {
       clearControls();
       dom.endOverlay?.classList.add('hidden');
@@ -22851,6 +23405,7 @@ body button:disabled:not(.is-locked) {
       if (!game) return;
       AudioBus.init();
       game.endless = true;
+      refreshPower(game);
       dom.endOverlay?.classList.add('hidden');
       setupWaveField(game, game.waveNum + 1, false);
       game.pendingWaveReward = null;
@@ -22927,7 +23482,7 @@ body button:disabled:not(.is-locked) {
       'topBar', 'chapterProgressWrap', 'hudWaveBadge', 'hudWaveName', 'hudChapterBar', 'hudTimer',
       'bossHud', 'bossNameText', 'bossShieldText', 'bossHpBar',
       'btnBgm', 'btnSfx', 'btnFullscreen', 'btnPause',
-      'arenaPanel', 'hudContract', 'castBurst', 'burstMode', 'pauseGoal', 'hudCombo', 'hudVitalsOverlay', 'hudHearts', 'hudShieldPips', 'hudDashPips',
+      'arenaPanel', 'enginePanel', 'realmPicker', 'hudPower', 'hudContract', 'castBurst', 'burstMode', 'pauseGoal', 'hudCombo', 'hudVitalsOverlay', 'hudHearts', 'hudShieldPips', 'hudDashPips',
       'onboardingToast', 'onboardingStepText',
       'bossArrivalBanner', 'bossArrivalTitle', 'bossArrivalSub',
       'eventBanner', 'eventBannerInner', 'xpFooter', 'hudLevel', 'hudXpBar',
