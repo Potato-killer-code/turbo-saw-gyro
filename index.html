@@ -2531,7 +2531,7 @@ body button:disabled:not(.is-locked) {
 }
 @container title-screen (max-height:540px){#chapterSummary p{display:none}#chapterSummary h2{font-size:26px}#chapterView{bottom:136px}#mapStage{--footer-h:74px;--card-h:55px}}
 
-    /* V10 Non-Blocking Bottom-Docked 3-Column Draft Tray & Lucky Jackpot Roulette (Carved Walnut & Brass) */
+    /* Preserve the battle view while choosing an upgrade. */
     #gameShell:has(#blessingOverlay:not(.hidden)):not(:has(#endOverlay:not(.hidden))) #topBar {
       visibility: visible;
     }
@@ -2588,502 +2588,106 @@ body button:disabled:not(.is-locked) {
       from { opacity: 0; transform: translateY(28px) scale(.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes roulette-pop {
-      0% { transform: scale(.94); }
-      55% { transform: scale(1.03); }
-      100% { transform: scale(1); }
+    /* Thumb-height draft tray, matched to the chapter selection screen. */
+    #hudFormation {font-weight:800;color:#86ffdc;white-space:nowrap;font-size:12px}
+    #autoReward {
+      position:absolute;bottom:24%;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;
+      display:flex;gap:6px;align-items:center;z-index:11;color:#ffdf8a;background:#052632e8;
+      font-size:12px;font-weight:800;border:1px solid #edce8170;border-radius:14px;
+      padding:7px 9px;pointer-events:none;box-shadow:0 3px 15px #0012224a;
     }
-    @keyframes card-sheen {
-      0% { transform: translateX(-135%) skewX(-20deg); opacity: 0; }
-      18% { opacity: .85; }
-      52%, 100% { transform: translateX(180%) skewX(-20deg); opacity: 0; }
+    #autoReward small {font-size:12px;line-height:1.25;width:26px}
+    #autoReward span {
+      padding:5px 6px;display:flex;align-items:center;justify-content:center;gap:3px;min-width:38px;
+      border-radius:7px;background:#24606c;line-height:1.2;color:#fff6df;
+      animation:slot-in .35s calc(var(--slot)*.12s) backwards;
     }
-
+    #autoReward i {color:#91b3c1}
+    #autoReward[hidden],#arenaPanel:has(#blessingOverlay:not(.hidden),#startOverlay:not(.hidden),#endOverlay:not(.hidden)) #autoReward {display:none}
+    @keyframes slot-in {from{opacity:0;transform:translateY(-10px) rotateX(88deg)}70%{transform:translateY(2px)}to{opacity:1;transform:none}}
     #blessingOverlay {
-      --ink: #18100a;
-      --cream: #fff6e1;
-      --muted-foreground: #d8c7a7;
-      --gold: #ffe6a8;
-      --brass: #c98a38;
-      --mint: #7ef2e2;
-      --wood: linear-gradient(168deg, #3a2b20, #291e16 52%, #1e1610);
-      --grain: repeating-radial-gradient(ellipse 130% 34% at 9% -8%, transparent 0 11px,
-        #160b0426 12px 13px, #ffcf7c0a 14px, transparent 15px 22px);
-      --well: linear-gradient(#130e0b, #17110d);
-      --bevel: inset 0 1px 0 rgba(255, 232, 175, .32), inset 0 -2px 0 rgba(12, 7, 4, .65);
-      --rim: inset 0 0 0 1px #bc8746;
-      justify-content: flex-end;
-      align-items: center;
-      padding: 8px 8px calc(10px + var(--safe-bottom));
-      overflow-x: hidden;
-      overflow-y: auto;
-      background: linear-gradient(180deg, rgba(12, 18, 12, 0.06) 0%, rgba(12, 18, 12, 0.14) 44%, rgba(18, 12, 8, 0.68) 72%, rgba(14, 9, 6, 0.86) 100%);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      color: var(--cream);
-      text-shadow: 0 1px 0 var(--ink);
+      justify-content:flex-end;align-items:center;padding:0 8px calc(8px + var(--safe-bottom));
+      background:linear-gradient(transparent 0 61%,#01151e22 72%,#01151eaa);
+      backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff8e5;text-shadow:none;
     }
     #blessingOverlay .dialog-panel {
-      width: 100%;
-      max-width: 468px;
-      margin: 0;
-      padding: 11px 9px 11px;
-      gap: 8px;
-      border-radius: 20px 20px 14px 14px;
-      border: 3px solid #18100a;
-      background: var(--grain), var(--wood);
-      box-shadow: var(--bevel), inset 0 0 0 2.5px #a97537, inset 0 0 0 4.5px #18100a,
-        inset 0 0 0 5.5px #8e6035, 0 6px 0 #140d08, 0 12px 28px rgba(8, 5, 2, .72);
-      animation: tray-rise .24s cubic-bezier(.22, 1, .36, 1);
-    }
-    #blessingOverlay .corner-rivets {
-      display: grid;
-      inset: 7px;
-    }
-    #blessingOverlay .corner-rivets i {
-      width: 8px;
-      height: 8px;
-      border: 1px solid #18100a;
-      background: radial-gradient(circle at 34% 24%, #fff4ba 0 12%, #edbd62 24%, #ac6d2a 60%, #623818 84%);
-      box-shadow: 0 1px 0 #18100a, inset 0 1px #fff2bb9c;
+      position:relative;width:100%;max-width:468px;border-radius:20px;
+      padding:9px 9px 10px;margin:0;gap:8px;overflow:visible;
+      background:linear-gradient(135deg,#0a4451,#062636);border:1px solid #e6d394;
+      box-shadow:0 6px 22px #001a2988,inset 0 1px #fffbce38;animation:tray-rise .16s ease-out;
     }
     #blessingOverlay header {
-      display: grid;
-      grid-template-columns: auto auto;
-      justify-content: center;
-      align-items: center;
-      column-gap: 6px;
-      row-gap: 2px;
-      width: 100%;
-      padding-inline: 14px;
+      display:flex;align-items:center;justify-content:flex-start;gap:9px;
+      padding:0 4px;min-height:36px;
     }
-    #blessingOverlay .star-crown {
-      grid-column: 1;
-      grid-row: 1;
-      width: 24px;
-      height: 24px;
-      margin: 0;
-      color: var(--gold);
-      filter: drop-shadow(0 1px 4px rgba(255, 224, 118, .55));
-    }
-    #blessingOverlay header:has(#blessingTitle > :is(img, svg)) .star-crown {
-      display: none;
-    }
+    #blessingOverlay .star-crown,#blessingOverlay .reliquary-divider {display:none}
     #blessingOverlay #blessingTitle {
-      grid-column: 1 / -1;
-      grid-row: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font: 900 17px/1.2 var(--display);
-      font-style: normal;
-      color: #fff2c4;
-      text-shadow: 0 1.5px 0 #18100a, 0 2px 6px rgba(10, 6, 3, .7);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-    #blessingOverlay .reliquary-divider {
-      display: none;
+      font-style:normal;display:flex;align-items:center;gap:5px;color:#ffe5a2;text-shadow:none;
+      font-size:clamp(15px,4.4vw,20px);line-height:1.2;margin:0;white-space:nowrap;
     }
     #blessingOverlay #blessingSub {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      font-size: 12px;
-      line-height: 1.25;
-      letter-spacing: 0.02em;
-      color: var(--muted-foreground);
-      text-shadow: 0 1px 0 #18100a;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      color:#cfefe9;font-size:12px;font-weight:650;line-height:1.1;margin:0;
     }
-
-    #blessingCards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      align-items: stretch;
-      width: 100%;
+    #blessingOverlay #btnRerollDraft {
+      position:absolute;right:10px;top:8px;display:flex;align-items:center;justify-content:center;
+      gap:4px;font-size:13px;line-height:1;min-height:36px;min-width:0;width:auto;margin:0;padding:4px 10px;
+      background:#19606d;color:#edfdf4;border-radius:12px;border:1px solid #84d6c29c;
     }
-    #blessingOverlay .rarity-common { --tint: #a3eab6; --wash: #32543a; }
-    #blessingOverlay .rarity-rare { --tint: #7ad8ff; --wash: #1f4f63; }
-    #blessingOverlay .rarity-epic { --tint: #dfb2ff; --wash: #522e66; }
-    #blessingOverlay .rarity-legendary { --tint: #ffda72; --wash: #7c4018; }
-
+    #blessingOverlay #btnRerollDraft[hidden] {display:none}
+    #blessingOverlay #btnRerollDraft:disabled {opacity:.5}
+    #blessingOverlay.is-roulette #btnRerollDraft {background:#ffda82;color:#422609;text-shadow:none;font-weight:900}
+    #blessingOverlay.is-roulette #btnRerollDraft svg {display:none}
+    #blessingOverlay .draft-card .draft-v-title {font-style:normal}
+    #blessingOverlay #blessingSub:empty {display:none}
+    #arenaPanel:has(#blessingOverlay:not(.hidden)) #eventBanner {visibility:hidden}
+    #blessingOverlay .draft-card .draft-v-desc {line-break:strict}
+    #arenaPanel:has(#blessingOverlay:not(.hidden)) .flying-core {visibility:hidden}
+    #hudTide{font-size:12px;top:90px}
+    #bossArrivalBanner{inset:126px 0 auto;background:none}
+    #bossArrivalBanner .arrival-band {display:flex;gap:10px;justify-content:center;align-items:center;width:max-content;padding:8px 16px}
+    #bossArrivalBanner #bossArrivalSub{font-size:17px}
+    #arenaPanel:has(#bossArrivalBanner:not(.hidden)) #eventBanner {visibility:hidden}
+    #blessingOverlay #blessingCards {
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:7px;width:100%;
+    }
     #blessingOverlay .draft-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      text-align: center;
-      width: 100%;
-      min-width: 0;
-      min-height: 158px;
-      padding: 8px 6px 8px;
-      gap: 4px;
-      border-radius: 14px;
-      border: 2.5px solid #18100a;
-      background:
-        radial-gradient(ellipse 96% 42% at 50% 0%, color-mix(in srgb, var(--tint, #d2a45a) 26%, transparent), transparent 72%),
-        var(--grain),
-        linear-gradient(180deg, var(--wash, #4c3725) 0%, #34251a 52%, #241912 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 232, 175, .36), inset 0 -2px 0 rgba(12, 7, 4, .65),
-        inset 0 0 0 1.5px var(--tint, #a97537), 0 4px 0 #140b06, 0 6px 12px rgba(0, 0, 0, .35);
-      overflow: hidden;
-      animation: card-enter .26s cubic-bezier(.22, 1, .36, 1) backwards;
+      position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+      text-align:center;border-radius:13px;border:1px solid #97eee1a6;min-width:0;width:100%;height:auto;
+      padding:10px 4px;min-height:clamp(114px,17dvh,154px);gap:6px;
+      background:radial-gradient(ellipse 80% 55% at 50% 0%,#51dbca45,transparent),linear-gradient(#135665,#0b3848);
+      color:#efffff;text-shadow:none;box-shadow:inset 0 1px 0 #a9fff330,0 3px 0 #021e2c;
+      animation:slot-in .2s ease-out backwards;
     }
-    #blessingOverlay .draft-card:is(.rarity-epic, .rarity-legendary) {
-      box-shadow: inset 0 1px 0 rgba(255, 240, 198, .44), inset 0 -2px 0 rgba(12, 7, 4, .62),
-        inset 0 0 0 1.5px var(--tint), 0 0 12px color-mix(in srgb, var(--tint) 36%, transparent),
-        0 4px 0 #140b06;
+    #blessingOverlay .draft-card:active {transform:scale(.96)}
+    #blessingOverlay .draft-card[data-kind^="weapon"] {border-color:#efce81aa;background:linear-gradient(#465255,#253540)}
+    #blessingOverlay .draft-card .draft-v-icon {
+      display:grid;place-items:center;border-radius:50%;width:42px;height:42px;flex:none;
+      background:#021d2e99;color:#8dffe7;box-shadow:inset 0 0 0 1px #c0fff243;
     }
-    #blessingOverlay .draft-card:nth-child(2) { animation-delay: 45ms; }
-    #blessingOverlay .draft-card:nth-child(3) { animation-delay: 90ms; }
-    #blessingOverlay .draft-card:enabled:active {
-      transform: translateY(3px);
-      box-shadow: inset 0 1px 0 rgba(255, 232, 175, .3), inset 0 0 0 1.5px var(--tint, #a97537), 0 1px 0 #140b06;
+    #blessingOverlay .draft-card .draft-v-title {
+      display:block;font-size:clamp(15px,4.3vw,20px);font-weight:900;line-height:1.12;
+      color:#fff5cd;white-space:nowrap;
     }
-
-    #blessingOverlay .draft-v-top {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      width: 100%;
-      min-width: 0;
+    #blessingOverlay .draft-card .draft-v-desc {
+      display:block;white-space:normal;font-size:clamp(12px,3.4vw,15px);
+      font-weight:650;color:#ecfffb;line-height:1.36;text-wrap:balance;
     }
-    #blessingOverlay .draft-v-tag {
-      font-size: 12px;
-      line-height: 1.2;
-      font-weight: 800;
-      color: var(--gold);
-      text-shadow: 0 1px 0 #18100a;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    #blessingOverlay .is-jackpot-hit {background:linear-gradient(#725935,#34323a);border-color:#ffdd88}
+    #blessingOverlay.is-roulette .draft-card {animation-duration:.38s}
+    #blessingOverlay.is-roulette .draft-card:nth-child(2) {animation-delay:.12s}
+    #blessingOverlay.is-roulette .draft-card:nth-child(3) {animation-delay:.24s}
+    #blessingOverlay .is-jackpot-miss {background:#092d38;opacity:.66;border-color:#478590}
+    @media (max-width:380px),(max-height:675px) {
+      #blessingOverlay .dialog-panel{padding:5px 6px 7px;gap:5px}
+      #blessingOverlay .draft-card{gap:4px;padding:6px 3px;min-height:105px}
+      #blessingOverlay .draft-card .draft-v-icon{width:32px;height:32px}
+      #blessingOverlay #btnRerollDraft{right:7px;top:5px;padding-inline:7px}
+      #blessingOverlay #blessingSub{display:none}
+      #autoReward span{padding:4px 3px;flex-direction:column;min-width:50px}
     }
-    #blessingOverlay .draft-v-icon,
-    #blessingOverlay .draft-card .weapon-icon-box {
-      width: 46px;
-      height: 46px;
-      flex: none;
-      display: inline-grid;
-      place-items: center;
-      padding: 2px;
-      border-radius: 12px;
-      border: 2px solid #18100a;
-      background: radial-gradient(ellipse at 50% 60%, var(--wash, #5c3d20), #140e0a 82%);
-      box-shadow: inset 0 1px 0 rgba(255, 238, 194, .32), inset 0 0 0 1px var(--tint, #c98a38), 0 1px 0 rgba(255, 221, 156, .28);
-    }
-    #blessingOverlay .draft-v-icon :is(.relic, img, svg),
-    #blessingOverlay .draft-card .weapon-icon-box :is(.relic, img, svg) {
-      display: block;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      object-fit: contain;
-    }
-    #blessingOverlay .draft-v-title,
-    #blessingOverlay .draft-card b {
-      display: block;
-      font-size: 13px;
-      line-height: 1.22;
-      font-weight: 900;
-      color: #fff7e2;
-      text-shadow: 0 1.5px 0 #18100a;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-    #blessingOverlay .draft-v-stat,
-    #blessingOverlay .draft-stat {
-      display: block;
-      font-size: 12px;
-      line-height: 1.2;
-      font-weight: 800;
-      color: #7ef2e2;
-      text-shadow: 0 1px 0 #18100a;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    #blessingOverlay .draft-v-desc,
-    #blessingOverlay .draft-detail {
-      font-size: 12px;
-      line-height: 1.28;
-      font-weight: 600;
-      color: #e8dcc4;
-      text-shadow: 0 1px 0 #18100a;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      width: 100%;
-      border-top: 0;
-      padding-top: 0;
-      word-break: break-word;
-    }
-
-    #blessingOverlay .draft-card .rarity-badge,
-    #blessingCards .card-tag-row .rarity-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 1px 5px;
-      border-radius: 6px;
-      border: 1px solid color-mix(in srgb, var(--tint, #c98a38) 68%, transparent);
-      background: #140e0ad9;
-      box-shadow: 0 1px 0 rgba(255, 224, 152, .2);
-      color: var(--tint);
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1.2;
-      max-width: 100%;
-      white-space: nowrap;
-    }
-    #blessingOverlay .draft-card .acquire-badge {
-      padding: 1px 4px;
-      border-radius: 6px;
-      background: #140e0ad9;
-      font-size: 12px;
-      line-height: 1.2;
-      max-width: 100%;
-      white-space: nowrap;
-    }
-    #blessingOverlay .card-lv-gems {
-      gap: 4px;
-      padding: 2px 5px;
-      border-radius: 5px;
-      background: #130e0b;
-      box-shadow: inset 0 1px 2px #080402, 0 1px 0 rgba(228, 172, 96, .28);
-    }
-    #blessingOverlay .lv-gem {
-      width: 6px;
-      height: 6px;
-    }
-
-    /* Fallback vertical alignment for cards using older .draft-card-inner markup */
-    #blessingOverlay .draft-card-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      width: 100%;
-      min-width: 0;
-      text-align: center;
-    }
-    #blessingOverlay .draft-card-inner > .relic {
-      width: 46px;
-      height: 46px;
-      flex: none;
-      padding: 2px;
-      border-radius: 12px;
-      border: 2px solid #18100a;
-      background: radial-gradient(ellipse at 50% 60%, var(--wash, #5c3d20), #140e0a 82%);
-      box-shadow: inset 0 1px 0 rgba(255, 238, 194, .32), inset 0 0 0 1px var(--tint, #c98a38);
-    }
-    #blessingOverlay .draft-card-body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      width: 100%;
-      min-width: 0;
-      flex: 1;
-    }
-    #blessingOverlay .draft-card .card-tag-row {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      width: 100%;
-      min-width: 0;
-    }
-
-    /* Chunky 3D Walnut & Brass Reroll Button */
-    body #blessingOverlay #btnRerollDraft {
-      justify-self: center;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-width: 54%;
-      min-height: 40px;
-      padding: 6px 18px;
-      border-radius: 14px;
-      border: 2.5px solid #18100a;
-      font-size: 14px;
-      font-weight: 900;
-      line-height: 1.2;
-      color: #ffe6a8;
-      text-shadow: 0 1.5px 0 #18100a;
-      background:
-        linear-gradient(176deg, #fffce136 0 23%, #fff5cd13 24% 40%, transparent 41%),
-        linear-gradient(#5c432e, #503723 49%, #3e2c1e);
-      box-shadow: inset 0 2px #fff5bd55, inset 0 -2px #36150247,
-        0 4px 0 #1c120b, 0 6px 0 #100a06, 0 8px 12px rgba(10, 6, 3, .45);
-    }
-    body #blessingOverlay #btnRerollDraft:enabled:active {
-      transform: translateY(3px);
-      box-shadow: inset 0 2px #fff5bd40, inset 0 -1px #36150247,
-        0 1px 0 #1c120b, 0 3px 0 #100a06;
-    }
-    body #blessingOverlay #btnRerollDraft:disabled {
-      color: #a89a86;
-      text-shadow: 0 1px 0 #18100a;
-      border-color: #18100a;
-      background: linear-gradient(#4a423d, #342e2a);
-      box-shadow: inset 0 1px rgba(255, 240, 210, .14), 0 3px 0 #1d1916, 0 5px 0 #100a06;
-    }
-    #blessingOverlay #btnRerollDraft svg {
-      width: 17px;
-      height: 17px;
-      flex: none;
-    }
-
-    /* Lucky Jackpot Roulette Mode */
-    #blessingOverlay.is-roulette .dialog-panel {
-      box-shadow: var(--bevel), inset 0 0 0 2.5px #e6b44c, inset 0 0 0 4.5px #18100a,
-        inset 0 0 0 5.5px #a86c22, 0 0 22px rgba(255, 198, 66, .3),
-        0 6px 0 #140d08, 0 12px 28px rgba(8, 5, 2, .76);
-    }
-    #blessingOverlay.is-roulette #blessingTitle {
-      color: #ffe478;
-      text-shadow: 0 1.5px 0 #3a1905, 0 0 12px rgba(255, 214, 96, .62);
-    }
-    #blessingOverlay.is-roulette .star-crown {
-      filter: drop-shadow(0 0 7px rgba(255, 212, 86, .85));
-    }
-    #blessingOverlay .draft-card.is-jackpot-hit {
-      border-color: #18100a;
-      background:
-        radial-gradient(ellipse 100% 56% at 50% 0%, rgba(255, 232, 132, .45), transparent 72%),
-        var(--grain),
-        linear-gradient(180deg, #7e4716 0%, #4b2a12 56%, #2c1a0f 100%);
-      box-shadow: inset 0 0 0 2px #ffe46e, 0 0 16px rgba(255, 200, 72, 0.55), 0 4px 0 #6e3508;
-      animation: roulette-pop .32s cubic-bezier(.22, 1.35, .36, 1) backwards;
-    }
-    #blessingOverlay .draft-card.is-jackpot-hit::after {
-      content: "";
-      position: absolute;
-      inset: -10% -30%;
-      pointer-events: none;
-      opacity: 0;
-      background: linear-gradient(105deg, transparent 32%, rgba(255, 246, 196, .42) 50%, transparent 68%);
-      animation: card-sheen 2.4s ease-in-out infinite;
-    }
-    #blessingOverlay .draft-card.is-jackpot-hit :is(.draft-v-icon, .weapon-icon-box, .draft-card-inner > .relic) {
-      box-shadow: inset 0 0 0 1.5px #ffe98a, 0 0 10px rgba(255, 206, 86, .55);
-    }
-    #blessingOverlay .draft-card.is-jackpot-miss {
-      justify-content: center;
-      filter: saturate(0.25) brightness(0.72);
-      border-color: #18100a;
-      color: #c2b299;
-      background: var(--grain), linear-gradient(180deg, #28211c, #1a1512);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .55), 0 2px 0 #140d09;
-      cursor: default;
-    }
-    #blessingOverlay .draft-card.is-jackpot-miss:hover {
-      filter: saturate(0.25) brightness(0.72);
-    }
-    #blessingOverlay .draft-card.is-jackpot-miss:active {
-      transform: none;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .55), 0 2px 0 #140d09;
-    }
-    #blessingOverlay .draft-card.is-jackpot-miss .draft-v-title,
-    #blessingOverlay .draft-card.is-jackpot-miss b {
-      color: #c2b299;
-      font-weight: 800;
-    }
-    body #blessingOverlay.is-roulette #btnRerollDraft svg {
-      display: none;
-    }
-    body #blessingOverlay.is-roulette #btnRerollDraft {
-      min-width: 62%;
-      color: #2b1204;
-      text-shadow: 0 1px 0 #ffec97;
-      border: 2.5px solid #18100a;
-      background:
-        linear-gradient(176deg, rgba(255, 252, 225, .42) 0 24%, rgba(255, 245, 205, .14) 25% 42%, transparent 43%),
-        linear-gradient(#ffea7a, #f5a623 56%, #d97706);
-      box-shadow: inset 0 2px #fff5bd, inset 0 -2px rgba(122, 46, 8, .28),
-        0 4px 0 #7a2e08, 0 6px 0 #100a06, 0 0 16px rgba(255, 198, 66, .35);
-    }
-    body #blessingOverlay.is-roulette #btnRerollDraft:enabled:active {
-      transform: translateY(3px);
-      box-shadow: inset 0 2px #fff5bd99, inset 0 -1px rgba(122, 46, 8, .28),
-        0 1px 0 #7a2e08, 0 3px 0 #100a06;
-    }
-
-    /* Compact Phone Safeguards (360px wide / <= 700px tall) — ALL fonts stay >= 12px */
-    @media (max-height: 700px), (max-width: 374px) {
-      #blessingOverlay {
-        padding: 6px 6px calc(8px + var(--safe-bottom));
-      }
-      #blessingOverlay .dialog-panel {
-        padding: 9px 7px 9px;
-        gap: 6px;
-        border-radius: 18px 18px 12px 12px;
-      }
-      #blessingOverlay .star-crown {
-        width: 20px;
-        height: 20px;
-      }
-      #blessingOverlay #blessingTitle {
-        font-size: 16px;
-      }
-      #blessingOverlay #blessingSub {
-        font-size: 12px;
-      }
-      #blessingCards {
-        gap: 5px;
-      }
-      #blessingOverlay .draft-card {
-        min-height: 142px;
-        padding: 6px 4px;
-        gap: 3px;
-        border-radius: 12px;
-      }
-      #blessingOverlay .draft-v-icon,
-      #blessingOverlay .draft-card .weapon-icon-box,
-      #blessingOverlay .draft-card-inner > .relic {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-      }
-      #blessingOverlay .draft-v-title,
-      #blessingOverlay .draft-card b {
-        font-size: 12px;
-      }
-      #blessingOverlay .draft-v-stat,
-      #blessingOverlay .draft-stat,
-      #blessingOverlay .draft-v-desc,
-      #blessingOverlay .draft-detail,
-      #blessingOverlay .draft-v-tag,
-      #blessingOverlay .draft-card .rarity-badge,
-      #blessingCards .card-tag-row .rarity-badge {
-        font-size: 12px;
-      }
-      #blessingOverlay .draft-v-desc,
-      #blessingOverlay .draft-detail {
-        line-height: 1.24;
-      }
-      body #blessingOverlay #btnRerollDraft {
-        min-height: 36px;
-        padding: 5px 14px;
-        font-size: 13px;
-      }
+    @media (max-height:490px) and (orientation:landscape) {
+      #blessingOverlay .draft-card .draft-v-icon{display:none}
+      #blessingOverlay .draft-card {min-height:62px}
     }
     @media (prefers-reduced-motion: reduce) {
       *:not(#onboardingToast, #onboardingStepText > span), *::before, *::after {
@@ -3225,9 +2829,11 @@ body button:disabled:not(.is-locked) {
         </div>
       </div>
       <div id="eventBanner" class="hidden" role="status"><div id="eventBannerInner"></div></div>
+      <div id="autoReward" hidden role="status"></div>
       <div id="xpFooter">
         <span id="hudLevel">Lv.1</span>
         <div class="meter"><div id="hudXpBar"></div></div>
+        <span id="hudFormation"></span>
       </div>
 
       <!-- Start Overlay -->
@@ -4059,7 +3665,7 @@ body button:disabled:not(.is-locked) {
       chapterName: '晨曦草原',
       skyTint: 'day',
       duration: 90,
-      bossSpawnAt: 40,
+      bossSpawnAt: 33,
       eliteAt: 19,
       bossType: 'treant_boss',
       bossVariant: 'ancient_treant',
@@ -4083,7 +3689,7 @@ body button:disabled:not(.is-locked) {
       chapterName: '金色林地',
       skyTint: 'golden',
       duration: 96,
-      bossSpawnAt: 47,
+      bossSpawnAt: 36,
       eliteAt: 22,
       bossType: 'crystal_king',
       bossVariant: 'amber_behemoth',
@@ -4108,7 +3714,7 @@ body button:disabled:not(.is-locked) {
       chapterName: '黄昏沼泽',
       skyTint: 'dusk',
       duration: 102,
-      bossSpawnAt: 54,
+      bossSpawnAt: 39,
       eliteAt: 25,
       bossType: 'treant_boss',
       bossVariant: 'swamp_treant',
@@ -4134,7 +3740,7 @@ body button:disabled:not(.is-locked) {
       chapterName: '幽影晶窟',
       skyTint: 'crystal_night',
       duration: 108,
-      bossSpawnAt: 61,
+      bossSpawnAt: 42,
       eliteAt: 28,
       bossType: 'crystal_king',
       bossVariant: 'void_archon',
@@ -4158,7 +3764,7 @@ body button:disabled:not(.is-locked) {
       chapterName: '血月荒原',
       skyTint: 'bloodmoon',
       duration: 115,
-      bossSpawnAt: 68,
+      bossSpawnAt: 45,
       eliteAt: 31,
       bossType: 'crystal_king',
       bossVariant: 'bloodmoon_colossus',
@@ -8662,6 +8268,43 @@ body button:disabled:not(.is-locked) {
     }
   };
 
+  // A world-anchored field keeps movement legible without hiding any projectiles.
+  const fieldColors={
+    day:['#20565c','#123949','#95fce7'],
+    golden:['#775232','#442c32','#ffdb90'],
+    dusk:['#185165','#142e48','#78dcff'],
+    crystal_night:['#483976','#211d45','#ceaeff'],
+    bloodmoon:['#663046','#301830','#ffa072']
+  };
+  function drawHuntingGround(ctx,cam,w,h,sky) {
+    const [center,edge,mark]=fieldColors[sky]||fieldColors.day;
+    const r=Math.hypot(w,h)*.55/cam.zoom;
+    const half=window.GameData.WORLD_HALF || 760;
+    const x0=Math.max(-half,cam.x-r), y0=Math.max(-half,cam.y-r);
+    const x1=Math.min(half,cam.x+r), y1=Math.min(half,cam.y+r);
+    ctx.save();
+    ctx.fillStyle='#091524';
+    ctx.fillRect(cam.x-r,cam.y-r,r*2,r*2);
+    const bg=ctx.createRadialGradient(cam.x,cam.y,0,cam.x,cam.y,r);
+    bg.addColorStop(0,center);bg.addColorStop(1,edge);
+    ctx.fillStyle=bg;
+    ctx.fillRect(x0,y0,x1-x0,y1-y0);
+    ctx.beginPath();
+    const cell=56;
+    for(let x=Math.ceil(x0/cell)*cell;x<x1;x+=cell){ctx.moveTo(x,y0);ctx.lineTo(x,y1);}
+    for(let y=Math.ceil(y0/cell)*cell;y<y1;y+=cell){ctx.moveTo(x0,y);ctx.lineTo(x1,y);}
+    ctx.strokeStyle=mark+'14'; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle=mark+'55';
+    for(let x=Math.ceil(x0/cell)*cell;x<x1;x+=cell)for(let y=Math.ceil(y0/cell)*cell;y<y1;y+=cell) {
+      const s=(x%(cell*3)===0 && y%(cell*3)===0)?3:1;
+      ctx.beginPath();ctx.moveTo(x,y-s*1.5);ctx.lineTo(x+s,y);ctx.lineTo(x,y+s*1.5);ctx.lineTo(x-s,y);ctx.fill();
+    }
+    ctx.strokeStyle=mark;ctx.lineWidth=3;ctx.strokeRect(-half,-half,half*2,half*2);
+    ctx.strokeStyle=mark+'70';ctx.setLineDash([4,6]);ctx.lineWidth=1.5;
+    ctx.strokeRect(-half+8,-half+8,half*2-16,half*2-16);
+    ctx.restore();
+  }
+
   // ---------- 1. drawWorldBackground ----------
   function drawWorldBackground(ctx, cam, viewW, viewH, skyTint, time) {
     initArt();
@@ -11462,6 +11105,18 @@ body button:disabled:not(.is-locked) {
 
     ctx.save();
 
+    if(enemy.bowlingTimer>0 || enemy.hook?.launch) {
+      const a=Math.atan2(enemy.bowlingVy||0,enemy.bowlingVx||1);
+      ctx.save();ctx.translate(ex,ey);ctx.rotate(a);
+      if(enemy.bowlingTimer>0) {
+        for(const n of [-1,0,1]) {
+          ctx.fillStyle=n?'#ffb342bd':'#ffed95dd';
+          ctx.beginPath();ctx.moveTo(0,er*n*.8-5);ctx.lineTo(-er*(n?2.8:4.2),er*n*.6);ctx.lineTo(0,er*n*.8+5);ctx.fill();
+        }
+      }
+      ctx.strokeStyle='#ffe484';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,er*1.5,0,TAU);ctx.stroke();
+      ctx.restore();
+    }
     if (enemy.affinity) {
       ctx.save();
       ctx.translate(ex,ey+er*.56);
@@ -11926,10 +11581,10 @@ body button:disabled:not(.is-locked) {
       }
       // Hand-drawn golden royal crown crest centered above Boss HP bar
       drawVectorGlyph(ctx, 'crown', ex, by - 9, 8.5, '#facc15');
-    } else if (hpLabel || hasAura || enemy.isElite || hpRatio < 0.995) {
+    } else if (type!=='loot_goblin' || hpLabel || hpRatio<.995) {
       const isCommonMini = !hpLabel && !enemy.isElite && !hasAura && !special && type !== 'boar' && type !== 'beetle' && type !== 'loot_goblin' && maxHp < 45;
       const bw = isCommonMini ? 30 : Math.max(30, er * 1.7);
-      const bh = isCommonMini ? 4 : 5;
+      const bh = enemy.isElite?6.8:5.4;
       const bx = ex - bw * 0.5;
       const by = headTop - (enemy.isElite ? 24 : 10);
       if (hasAura) drawAuraBadge(ctx, enemy.aura, bx + bw + 9, by + bh * 0.5);
@@ -11942,7 +11597,7 @@ body button:disabled:not(.is-locked) {
       const fillW = Math.max(0, (bw - 1.6) * hpRatio);
       if (fillW > 0.3) {
         roundRectPath(ctx, bx + 0.8, by + 0.8, fillW, bh - 1.6, Math.max(0.8, (bh - 1.6) * 0.5));
-        ctx.fillStyle = type === 'loot_goblin' ? '#facc15' : '#fb7185';
+        ctx.fillStyle = type === 'loot_goblin' ? '#facc15' : '#ff515f';
         ctx.fill();
       }
       if (hpLabel) {
@@ -14772,8 +14427,7 @@ body button:disabled:not(.is-locked) {
       ctx.restore();
     }
 
-    // 1b. Living Curved Spirit Tethers & Chain Conduction Links
-    drawSpiritTethers(ctx, g, t);
+
 
     // 2. Hero Slashes (wind arcs, stone sweeps/slams, dash recall lines, star bursts)
     const slashes = g.heroSlashes || [];
@@ -14961,9 +14615,9 @@ body button:disabled:not(.is-locked) {
       ctx.fill();
 
       // Rotating dashed outer circle
-      ctx.setLineDash([7, 9]);
-      ctx.lineDashOffset = -t * 16;
-      ctx.strokeStyle = rgba(lockRim, hasLock ? 0.62 : 0.38);
+      ctx.setLineDash([8, 7]);
+      ctx.lineDashOffset = -t * 12;
+      ctx.strokeStyle = rgba(lockRim, hasLock ? 0.95 : 0.76);
       ctx.lineWidth = hasLock ? 2.1 : 1.7;
       ctx.stroke();
       ctx.setLineDash([]);
@@ -16652,8 +16306,9 @@ body button:disabled:not(.is-locked) {
       const popups = vfxState.popups;
       if (popups.length > 0) {
         ctx.save();
-        for (let i = 0; i < popups.length; i++) {
-          const pp = popups[i];
+        const placed=[];
+        for (let i=popups.length-1;i>=0;i--) {
+          const pp=popups[i];
           if (pp.x < minX - 40 || pp.x > maxX + 40 || pp.y < minY - 30 || pp.y > maxY + 30) continue;
 
           // Spring pop-in easing during first 0.15s, smooth hold, crisp tail fade
@@ -16668,7 +16323,11 @@ body button:disabled:not(.is-locked) {
           }
 
           const fade = clamp((pp.life / pp.maxLife) * 2.4, 0, 1);
-          const size = Math.max(12, Math.round(pp.baseSize * pp.scale));
+          const size = Math.max(13, Math.round(pp.baseSize * pp.scale));
+          if(!pp.label && !pp.text.startsWith('+')) {
+            if(placed.some(a=>Math.abs(pp.x-a.x)<32 && Math.abs(pp.y-a.y)<16))continue;
+            placed.push(pp);
+          }
           ctx.globalAlpha = fade;
           blitCentered(ctx, popupSprite(ctx, pp, size), pp.x, pp.y, Math.max(12 / size, popMult));
         }
@@ -17529,7 +17188,16 @@ body button:disabled:not(.is-locked) {
     if (!vfxState || text === undefined || text === null) return;
     const cleanText = stripSymbols(text);
     if (!cleanText) return;
-    const sc = clamp(safeNum(scale, 1), 0.75, 2.6);
+    // A burst of reactions should still read as damage, not a pile of skill names.
+    const number=/^[+−-]?\d/.test(cleanText);
+    const evolution=/^(进化|新纪录|第.*通关|穿盾|完美冲刺|护罩碎裂|首领狂暴|二连折返|震地蓄力)/.test(cleanText);
+    if(!number && !evolution)return;
+    if(!number) {
+      const labels=vfxState.popups.filter(pp=>pp.label);
+      if(labels.length>=1 && !cleanText.startsWith('进化'))return;
+      if(labels.length>=2) vfxState.popups.splice(vfxState.popups.indexOf(labels[0]),1);
+    }
+    const sc = clamp(safeNum(scale, 1), 0.75, number?1.12:1.04);
     const crit = Boolean(isCrit);
     const jitterX = (Math.random() - 0.5) * 18;
     const jitterY = (Math.random() - 0.5) * 10;
@@ -17542,13 +17210,14 @@ body button:disabled:not(.is-locked) {
         vx: jitterX * 1.4,
         vy: crit ? -62 : -46,
         text: cleanText,
+        label: !number,
         color: color || (crit ? '#fde047' : '#ffffff'),
         baseSize: crit ? 16 : 13,
         scale: sc,
         isCrit: crit,
         age: 0,
-        life: crit ? 0.92 : 0.72,
-        maxLife: crit ? 0.92 : 0.72
+        life: number ? .53 : .75,
+        maxLife: number ? .53 : .75
       },
       MAX_POPUPS
     );
@@ -17562,6 +17231,7 @@ body button:disabled:not(.is-locked) {
     getWeaponIconURL: getWeaponIconURL,
     getIconURL: getIconURL,
     iconHTML: iconHTML,
+    drawHuntingGround,
     drawWorldBackground: drawWorldBackground,
     drawGroundZones: drawGroundZones,
     drawBladeWave: drawBladeWave,
@@ -17573,6 +17243,7 @@ body button:disabled:not(.is-locked) {
     drawEnemy: drawEnemy,
     drawEnemyProjectiles: drawEnemyProjectiles,
     drawHeroZones: drawHeroZones,
+    drawSpiritTethers,
     drawHeroAttacks: drawHeroAttacks,
     drawPlayerAndRings: drawPlayerAndRings,
     drawScreenOverlay: drawScreenOverlay,
@@ -17838,11 +17509,11 @@ body button:disabled:not(.is-locked) {
     const stage = Math.min(limit, Math.floor(g.waveElapsed / TIDE_SECONDS));
     if (g.tide?.stage === stage) return;
     const chapter = Math.min(4, g.waveNum - 1);
-    const hp = 1.5 ** stage;
+    const hp = (1.5+chapter*.14) ** stage;
     const attack = 1.10 ** stage;
     const speed = 1 + 0.045 * stage;
     const openingRate = (1 + chapter*0.2) / cfg.spawnInterval;
-    const rate = Math.min(22, openingRate + stage * (1.1 + chapter * 0.11) + 0.15 * stage ** 2);
+    const rate = Math.min(22, openingRate + stage * (1.1 + chapter * 0.32) + 0.15 * stage ** 2);
     g.tide = {
       stage, limit, hp, attack, speed, rate,
       cap: Math.min(84, 26 + stage*8 + chapter*4),
@@ -18275,7 +17946,7 @@ body button:disabled:not(.is-locked) {
       g.player[name + 'Weapons'].length < caps[name + 'Unlocked']);
   }
 
-  function acquireOrUpgradeWeapon(g, id, preferredRing = 'inner') {
+  function acquireOrUpgradeWeapon(g, id, preferredRing = 'inner', quiet=false) {
     const player = g.player;
     const config = GD.WEAPONS[id];
     const equipped = findEquippedWeapon(g, id);
@@ -18291,13 +17962,12 @@ body button:disabled:not(.is-locked) {
     weapon.level++;
     weapon.tier = GD.LEVEL_CONFIG[weapon.level].visualTier;
     g.stats.merges++;
-    g.cam.zoom = 1.045;
     refreshSynergies(g);
     AudioBus.play('mergeStar', weapon.tier);
     VFXBus.mergeEvo(g.vfxState, player.x, player.y, weapon.tier, config.trailColor);
     const milestone = weapon.level === 5 ? 'Lv.5 终极觉醒' : weapon.level === 3 ? 'Lv.3 进阶' : 'Lv.' + weapon.level;
     VFXBus.popup(g.vfxState, player.x, player.y - 40, milestone, config.trailColor, 1.2, true);
-    showBanner(g, config.name + ' · ' + milestone, 2.4, weapon.level === 5 ? 'ui_crown' : 'ui_star');
+    if(!quiet) showBanner(g, config.name + ' · ' + milestone, 1.2, weapon.level === 5 ? 'ui_crown' : 'ui_star');
     return 'upgraded';
   }
 
@@ -18372,6 +18042,14 @@ body button:disabled:not(.is-locked) {
     g.tetherChains = [];
     g.tetherTimer = 0.25;
     g.tetherSeq = 0;
+    g.arcQueue = [];
+    g.autoRewardTime = 0;
+    g.levelReady = false;
+    g.draftCooldown = waveNum>1 ? 6 : 0;
+    g.lastShieldProc = -3;
+    g.burstRecovery = 0;
+    g.numberQuota = 14;
+    g.siphonDelay = 0;
     g.tetherHealCounter = 0;
     g.tetherLatchCounter = 0;
     g.rouletteActive = false;
@@ -18409,7 +18087,7 @@ body button:disabled:not(.is-locked) {
     }
 
     if (isInitial) {
-      g.props = [makeProp(g, 'oak', 86, 18), makeProp(g, 'oak', -86, -18)];
+      g.props = [];
       g.drops = [];
     } else {
       g.props = g.props.filter((pr) => isAlive(pr) && (pr.type !== 'boomshroom' || !pr.fuseLit));
@@ -18499,47 +18177,11 @@ body button:disabled:not(.is-locked) {
   }
 
   function populatePropsToTargets(g, initialSpread) {
-    const forestryMult = 1 + g.upgrades.forestry * 0.16;
-    const treeTarget = Math.min(11, Math.max(4, Math.round((g.waveCfg.treeTarget || 22) * 0.32 * forestryMult)));
-    const crystalTarget = Math.min(5, Math.max(2, Math.round((g.waveCfg.crystalTarget || 10) * 0.32 * forestryMult)));
-    const shroomTarget = Math.min(4, Math.max(2, Math.round((g.waveCfg.shroomTarget || 6) * 0.40 * forestryMult)));
-
-    let trees = 0;
-    let crystals = 0;
-    let shrooms = 0;
-    for (let i = 0; i < g.props.length; i++) {
-      if (!isAlive(g.props[i])) continue;
-      const t = g.props[i].type;
-      if (t === 'oak' || t === 'goldtree') trees++;
-      else if (t === 'crystal') crystals++;
-      else if (t === 'boomshroom') shrooms++;
-    }
-
-    const goldChance = 0.18 + g.upgrades.forestry * 0.065;
-    const maxPerStep = initialSpread ? 120 : g.waveNum === 1 ? 1 : 4;
-    let spawned = 0;
-
-    while (trees < treeTarget && spawned < maxPerStep) {
-      const spot = findFreePropSpot(g, !initialSpread);
-      if (!spot) break;
-      const tType = Math.random() < goldChance ? 'goldtree' : 'oak';
-      g.props.push(makeProp(g, tType, spot.x, spot.y));
-      trees++;
-      spawned++;
-    }
-    while (crystals < crystalTarget && spawned < maxPerStep) {
-      const spot = findFreePropSpot(g, !initialSpread);
-      if (!spot) break;
-      g.props.push(makeProp(g, 'crystal', spot.x, spot.y));
-      crystals++;
-      spawned++;
-    }
-    while (shrooms < shroomTarget && spawned < maxPerStep) {
-      const spot = findFreePropSpot(g, !initialSpread);
-      if (!spot) break;
-      g.props.push(makeProp(g, 'boomshroom', spot.x, spot.y));
-      shrooms++;
-      spawned++;
+    // Keep weapon interactions on the perimeter. The central field stays clear.
+    if(!initialSpread)return;
+    for(const side of [-1,1]) {
+      g.props.push(makeProp(g,'crystal',side*(WORLD_HALF-75),side*230));
+      g.props.push(makeProp(g,'goldtree',-side*220,side*(WORLD_HALF-75)));
     }
   }
 
@@ -18781,7 +18423,7 @@ body button:disabled:not(.is-locked) {
 
     if (isBoss) {
       g.bossSpawnedThisWave = true;
-      g.bossArrivalTimer = 2.4;
+      g.bossArrivalTimer = 0.85;
       const bossName = g.waveCfg.bossName || (type === 'crystal_king' ? '紫晶领主' : '大树王');
       if (dom.bossArrivalTitle) dom.bossArrivalTitle.textContent = '首领降临';
       if (dom.bossArrivalSub) dom.bossArrivalSub.textContent = bossName;
@@ -20219,7 +19861,7 @@ body button:disabled:not(.is-locked) {
     const overclock = (meta && meta.upgrades && meta.upgrades.overclock) || 0;
     const mult = (1 + overclock * 0.09) * (1 + star * 0.08);
     const charge = (g.player.burstPose > 0 ? amount * 0.25 : amount) / (1 + Math.max(0,Math.min(g.waveNum,5)-2)*0.15);
-    g.burstEnergy = Math.min(100, prev + charge * mult);
+    g.burstEnergy = Math.min(100, prev + charge * mult * (g.burstRecovery>0 ? .2 :1));
     if (prev < 100 && g.burstEnergy >= 100) {
       VFXBus.popup(g.vfxState, g.player.x, g.player.y - 52, '爆发就绪!', '#fde047', 1.22, true);
     }
@@ -20234,6 +19876,7 @@ body button:disabled:not(.is-locked) {
 
     g.burstEnergy = 0;
     p.burstPose = 0.56;
+    g.burstRecovery=2.5;
     trackContract(g, 'cast');
     if (g.paths.ward) {
       p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + Math.ceil(g.paths.ward / 2));
@@ -20253,7 +19896,7 @@ body button:disabled:not(.is-locked) {
       }
     }
 
-    showBanner(g, `${hero.name} · 爆发【${hero.burstName}】!`, 2.4, hero.iconKey);
+    if (g.stats.bursts===1) showBanner(g,hero.burstName,1.0,hero.iconKey);
 
     if (g.heroId === 'gale') {
       g.burstEffects.push({
@@ -20929,7 +20572,8 @@ body button:disabled:not(.is-locked) {
     if (g.vampHarvestCount >= threshold) {
       g.vampHarvestCount -= threshold;
       if (p.synergies.crimson) synergyProc(g, 'crimson');
-      if (p.shieldBlocks < p.maxShieldBlocks + (p.synergies.crimson || level >= 3 ? 1 : 0)) {
+      if (p.shieldBlocks < p.maxShieldBlocks + (p.synergies.crimson || level >= 3 ? 1 : 0) && g.waveElapsed-g.lastShieldProc>=1.6) {
+        g.lastShieldProc=g.waveElapsed;
         p.shieldBlocks++;
         const label = p.shieldBlocks > p.maxShieldBlocks ? '临时金甲 +1!' : '夺魂回甲 +1!';
         VFXBus.popup(g.vfxState, p.x, p.y - 34, label, '#fb7185', 1.1, false);
@@ -21055,7 +20699,7 @@ body button:disabled:not(.is-locked) {
         AudioBus.play('shatterCrystal');
         for (let k = 0; k < 4; k++) spawnDrop(g, pr.x, pr.y, 'xp', 2);
         if (g.player.hp < g.player.maxHp) spawnDrop(g, pr.x, pr.y, 'heart', 1);
-        queueDraft(g, 'chest');
+        quickReward(g,true);
         VFXBus.popup(g.vfxState, pr.x, pr.y - 28, '秘宝开启!', '#facc15', 1.3, true);
       } else {
         AudioBus.play('chopWood', 1.15);
@@ -21233,7 +20877,8 @@ body button:disabled:not(.is-locked) {
       gainBurstEnergy(g, 3.5);
       if (g.crystallizeCount >= 2) {
         g.crystallizeCount = 0;
-        if (g.player.shieldBlocks < g.player.maxShieldBlocks) {
+        if (g.player.shieldBlocks < g.player.maxShieldBlocks && g.waveElapsed-g.lastShieldProc>=1.6) {
+          g.lastShieldProc=g.waveElapsed;
           g.player.shieldBlocks++;
           VFXBus.popup(g.vfxState, e.x, e.y - e.r - 14, '结晶护盾 +1!', '#fbbf24', 1.2, true);
         } else {
@@ -21339,7 +20984,7 @@ body button:disabled:not(.is-locked) {
       const dy = e.y - g.player.y;
       const d = Math.hypot(dx, dy) || 1;
       const baseKb = g.player.dashing ? 28 : (wCfg?.knockback ?? 11);
-      const kb = opts?.lunging ? baseKb * 2 : baseKb;
+      const kb = opts?.slotKey==='tether' || e.hook ? 0 : opts?.lunging ? baseKb * 2 : baseKb;
       e.x = clamp(e.x + (dx / d) * kb, -WORLD_HALF + 28, WORLD_HALF - 28);
       e.y = clamp(e.y + (dy / d) * kb, -WORLD_HALF + 28, WORLD_HALF - 28);
     }
@@ -21369,13 +21014,15 @@ body button:disabled:not(.is-locked) {
 
     // Faster cascading popups with slight jitter so tether/chain bursts feel punchy.
     const loud = isCrit || e.isBoss || e.isElite;
-    if (g.waveElapsed >= (e.nextNumber || 0) && (g.waveElapsed >= g.nextNumber || (loud && g.waveElapsed >= g.nextCritText))) {
+    const linked = opts?.slotKey==='tether' || opts?.slotKey==='tether_chain';
+    if (g.waveElapsed >= (e.nextNumber || 0) && (linked ? g.numberQuota>=1 : g.waveElapsed >= g.nextNumber || (loud && g.waveElapsed >= g.nextCritText))) {
+      if(linked)g.numberQuota--;
       e.nextNumber = g.waveElapsed + (e.isBoss ? 0.07 : 0.095);
       g.nextNumber = g.waveElapsed + 0.045;
       if (loud) g.nextCritText = g.waveElapsed + 0.08;
       const jx = randRange(-12, 12);
       const jy = randRange(-6, 6);
-      VFXBus.popup(g.vfxState, e.x + jx, e.y - e.r - 8 + jy, '-' + compact(dmg) + (isCrit ? '!' : ''), isCrit ? '#ffcf40' : e.isBoss ? '#a1f7ff' : '#fff8dc', isCrit ? 1.2 : loud ? 1 : 0.84, isCrit);
+      VFXBus.popup(g.vfxState, e.x + jx, e.y - e.r - 8 + jy, '-' + compact(dmg) + (isCrit ? '!' : ''), isCrit ? '#ffcf40' : linked ? '#ff8680' : e.isBoss ? '#a1f7ff' : '#fff8dc', isCrit ? 1.2 : loud ? 1 : 0.84, isCrit);
     }
     g.stats.peakHit = Math.max(g.stats.peakHit || 0,dmg);
 
@@ -21411,7 +21058,7 @@ body button:disabled:not(.is-locked) {
 
       if (e.isBoss) {
         g.bossDefeatedThisWave = true;
-        queueDraft(g, g.waveNum <= 4 ? 'boss_roulette' : 'boss');
+        queueDraft(g,'boss_roulette');
         g.slowMoTimer = 0.28;
         if (!g.waveCfg.bossType) AudioBus.play('waveClear');
         VFXBus.explosion(g.vfxState, e.x, e.y, 135, '#facc15');
@@ -21433,7 +21080,7 @@ body button:disabled:not(.is-locked) {
         if (e.isElite) {
           if (g.player.hp < g.player.maxHp) spawnDrop(g, e.x, e.y, 'heart', 1);
           for (let k = 0; k < 3; k++) spawnDrop(g, e.x, e.y, 'xp', 3);
-          queueDraft(g, 'roulette');
+          quickReward(g);
         } else if (e.type === 'boar' && g.player.hp < g.player.maxHp && Math.random() < 0.16) {
           spawnDrop(g, e.x, e.y, 'heart', 1);
         }
@@ -21571,21 +21218,97 @@ body button:disabled:not(.is-locked) {
     return null;
   }
 
+  // Level milestones work on both a fresh chapter and a restored run.
+  function formation(g) {
+    const p=g.player, b=g.blessings, lv=p.level;
+    const main=1 + [3,6,9,11].filter(n=>lv>=n).length;
+    return {
+      main: Math.min(7,main+(b.tether_add||0)),
+      split: Math.min(3,Number(lv>=4)+(b.tether_split||0)),
+      chain: Math.min(4,Number(lv>=7)+(b.tether_chain||0)),
+      radius: Math.min(325,Math.round(178*1.22**(b.tether_range||0)*(1+(b.giant_blade||0)*.15)))
+    };
+  }
+
+  function availableBlessings(g) {
+    const f=formation(g), b=g.blessings;
+    const full = {tether_add:f.main>=7, tether_split:f.split>=3, tether_chain:f.chain>=4,
+      tether_range:f.radius>=325, tether_heal:b.tether_heal>=4, tether_pull:b.tether_pull>=5,
+      tether_bowl:b.tether_bowl>=3, thorn_armor:g.player.maxShieldBlocks>=10,
+      crit_wind:b.crit_wind>=5};
+    return BLESSINGS.filter(o=>!full[o.id]).map(o=>({...o,kind:'blessing'}));
+  }
+
+  // Keep chained hits distinct from targets already receiving a fork in this volley.
+  function propagateArc(g, source, hops, damage, enchant, color, visited, delay=0) {
+    if (!hops || g.arcQueue.length>=36) return;
+    let next, distance=148;
+    for(const e of g.enemies) {
+      if(!isAlive(e) || visited.has(e.uid) || e===source) continue;
+      const d=Math.hypot(e.x-source.x,e.y-source.y);
+      if(d<distance) { distance=d; next=e; }
+    }
+    if(!next) return;
+    visited.add(next.uid);
+    g.arcQueue.push({source,next,delay:delay+.055,hops,damage,enchant,color,visited});
+  }
+
+  function updateArcs(g,dt) {
+    for(let i=g.arcQueue.length-1;i>=0;i--) {
+      const a=g.arcQueue[i];
+      a.delay-=dt;
+      if(a.delay>0)continue;
+      g.arcQueue.splice(i,1);
+      const {source,next,hops,damage,enchant,color,visited}=a;
+      if(!isAlive(next)) {
+        propagateArc(g,source,hops,damage,enchant,color,visited);
+        continue;
+      }
+      if(g.tetherChains.length>=36)g.tetherChains.shift();
+      g.tetherChains.push({x1:source.x,y1:source.y,x2:next.x,y2:next.y,life:.29,maxLife:.29,color});
+      damageEnemy(g,next,damage,{weaponCfg:enchant,isTruePierce:true,slotKey:'tether_chain',skipLightning:true});
+      propagateArc(g,next,hops-1,damage,enchant,color,visited);
+    }
+  }
+
+  // Pull the target along a curved path, then use its momentum to break the next pack.
+  function moveHookedEnemy(g,e,dt) {
+    const h=e.hook, p=g.player;
+    h.time+=dt;
+    const t=Math.min(1,h.time/h.duration), u=1-(1-t)**2;
+    const dx=p.x-h.x,dy=p.y-h.y,d=Math.hypot(dx,dy)||1;
+    const shift=Math.min(Math.max(0,d-h.stop),h.distance)*u;
+    const turn=Math.sin(t*Math.PI)*h.curve;
+    e.x=clamp(h.x+(dx*shift-dy*turn)/d,-WORLD_HALF+28,WORLD_HALF-28);
+    e.y=clamp(h.y+(dy*shift+dx*turn)/d,-WORLD_HALF+28,WORLD_HALF-28);
+    if(t<1)return;
+    e.hook=null;
+    if(!h.launch)return;
+    let vx=e.x-p.x,vy=e.y-p.y,best=330;
+    for(const other of g.enemies) {
+      if(!isAlive(other)||other===e) continue;
+      const dist=Math.hypot(other.x-e.x,other.y-e.y);
+      if(dist>1 && dist<best) {best=dist;vx=other.x-e.x;vy=other.y-e.y;}
+    }
+    const speed=630/(Math.hypot(vx,vy)||1);
+    Object.assign(e,{bowlingTimer:.48,bowlingVx:vx*speed,bowlingVy:vy*speed,bowlingHitIds:new Set([e.uid])});
+    VFXBus.rushTrack(g.vfxState,e.x,e.y,Math.atan2(vy,vx),26,'#ffb44c','impact_crater');
+  }
+
   function updateSpiritTethers(g, dt) {
     ensureTetherState(g);
     const p = g.player;
     const bl = g.blessings || {};
-    const rangeLv = bl.tether_range || 0;
     const giantLv = bl.giant_blade || 0;
-    const addLv = bl.tether_add || 0;
-    const splitCount = Math.min(3, bl.tether_split || 0);
-    const chainCount = Math.min(4, bl.tether_chain || 0);
+    const {main:mainCount,split:splitCount,chain:chainCount,radius}=formation(g);
+    updateArcs(g,dt);
+    g.siphonDelay=Math.max(0,g.siphonDelay-dt);
     const pullLv = bl.tether_pull || 0;
     const bowlLv = bl.tether_bowl || 0;
     const healLv = bl.tether_heal || 0;
     const clawLv = bl.tether_claw || 0;
 
-    p.tetherRange = Math.min(325, Math.round(178 * Math.pow(1.22, rangeLv) * (1 + giantLv * 0.15)));
+    p.tetherRange = radius;
 
     // Decay glowing chain conduction links
     for (let i = g.tetherChains.length - 1; i >= 0; i--) {
@@ -21594,11 +21317,6 @@ body button:disabled:not(.is-locked) {
       if (ln.life <= 0) g.tetherChains.splice(i, 1);
     }
 
-    let totalEquippedLv = 0;
-    for (const w of p.innerWeapons) totalEquippedLv += w.level || 1;
-    for (const w of p.outerWeapons) totalEquippedLv += w.level || 1;
-
-    const mainCount = Math.min(7, 1 + addLv + Math.floor(totalEquippedLv / 4));
     const atkSpd = 1 + pullLv * 0.28 + (p.feverActive ? 0.35 : 0) + (g.burstBuffTimer > 0 ? 0.25 : 0);
     const hc = HERO_TETHER_COLORS[g.heroId] || HERO_TETHER_COLORS.gale;
     const loadout = computeHeroLoadout(g);
@@ -21628,7 +21346,9 @@ body button:disabled:not(.is-locked) {
           if (picked.has(target.uid)) continue;
           picked.add(target.uid);
           if (g.spiritTethers.length >= 28) break;
-          g.spiritTethers.push(createSpiritTether(g, p.x, p.y, target, false, hc.color, hc.glow, null));
+          const line=createSpiritTether(g,p.x,p.y,target,false,hc.color,hc.glow,null);
+          line.visited=picked;
+          g.spiritTethers.push(line);
           fired++;
         }
         g.tetherTimer = Math.max(0.22, 0.56 / atkSpd);
@@ -21664,7 +21384,7 @@ body button:disabled:not(.is-locked) {
         if (t.progress >= 1) {
           t.phase = 'latch';
           t.age = 0;
-          t.dur = 0.12;
+          t.dur = 0.185;
           t.progress = 1;
 
           if (target && isAlive(target)) {
@@ -21674,31 +21394,26 @@ body button:disabled:not(.is-locked) {
             const enchant = pickEnchantWeapon(g, loadout);
             damageEnemy(g, target, hitDmg, { weaponCfg: enchant, isCrit, isTruePierce: true, slotKey: 'tether' });
 
-            // Physical Pull / Yank toward player
-            if (!target.isBoss && isAlive(target) && !(target.bowlingTimer > 0)) {
-              const pdx = p.x - target.x;
-              const pdy = p.y - target.y;
-              const pdist = Math.hypot(pdx, pdy) || 1;
-              const minStop = Math.max(44, p.innerR * 0.72);
-              if (pdist > minStop) {
-                const pullAmt = Math.min(pdist - minStop, 26 + 10 * pullLv);
-                target.x = clamp(target.x + (pdx / pdist) * pullAmt, -WORLD_HALF + 28, WORLD_HALF - 28);
-                target.y = clamp(target.y + (pdy / pdist) * pullAmt, -WORLD_HALF + 28, WORLD_HALF - 28);
-                t.tx = target.x;
-                t.ty = target.y;
-              }
+            if (!target.isBoss && isAlive(target) && !target.hook && !(target.bowlingTimer>0)) {
+              const launch=!t.isFork && bowlLv>0 && ++g.tetherLatchCounter%2===0;
+              target.hook={x:target.x,y:target.y,time:0,launch,
+                stop:launch?64:Math.max(54,p.innerR*.8), distance:launch?250:38+pullLv*12,
+                duration:launch ? .24 : .135,curve:t.sideSign*(launch?28:7)};
+              if(launch)t.dur=.25;
             }
 
             // Lifesteal / Shield sustain
             if (healLv > 0) {
               g.tetherHealCounter++;
-              if (g.tetherHealCounter >= Math.max(2, 6 - healLv)) {
+              if (g.tetherHealCounter >= Math.max(2, 6 - healLv) && !g.siphonDelay) {
+                g.siphonDelay=p.hp<p.maxHp ? .70 : 2.6;
                 g.tetherHealCounter = 0;
                 if (p.hp < p.maxHp) {
-                  const gain = Math.max(1, Math.round(p.maxHp * 0.04));
+                  const gain = Math.min(p.maxHp-p.hp, Math.max(1, Math.round(p.maxHp * 0.04)));
                   p.hp = Math.min(p.maxHp, p.hp + gain);
                   VFXBus.popup(g.vfxState, p.x + randRange(-8, 8), p.y - 38, '+' + compact(gain), '#4ade80', 1.04, false);
-                } else if (p.shieldBlocks < p.maxShieldBlocks) {
+                } else if (p.shieldBlocks < p.maxShieldBlocks && g.waveElapsed-g.lastShieldProc>=1.6) {
+                  g.lastShieldProc=g.waveElapsed;
                   p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + 1);
                   VFXBus.popup(g.vfxState, p.x + randRange(-8, 8), p.y - 38, '+1', '#4ade80', 1.0, false);
                 }
@@ -21707,84 +21422,22 @@ body button:disabled:not(.is-locked) {
 
             // On-hit Split Fork
             if (!t.isFork && splitCount > 0 && g.spiritTethers.length < 28) {
-              const skipIds = new Set([target.uid]);
-              for (let s = 0; s < g.spiritTethers.length; s++) skipIds.add(g.spiritTethers[s].targetUid);
+              const skipIds = t.visited;
               let forked = 0;
               for (let k = 0; k < g.enemies.length && forked < splitCount && g.spiritTethers.length < 28; k++) {
                 const nb = g.enemies[k];
                 if (!isAlive(nb) || skipIds.has(nb.uid)) continue;
                 if (Math.hypot(nb.x - target.x, nb.y - target.y) <= 145) {
                   skipIds.add(nb.uid);
-                  g.spiritTethers.push(createSpiritTether(g, target.x, target.y, nb, true, hc.color, hc.glow, target.uid));
+                  const fork=createSpiritTether(g,target.x,target.y,nb,true,hc.color,hc.glow,target.uid);
+                  fork.visited=t.visited;
+                  g.spiritTethers.push(fork);
                   forked++;
                 }
               }
             }
 
-            // Sequential Chain Conduction
-            if (chainCount > 0) {
-              const visited = new Set([target.uid]);
-              let prev = target;
-              const chainDmg = Math.max(1, Math.round(baseDmg * 0.68));
-              for (let hop = 0; hop < chainCount; hop++) {
-                let bestNb = null;
-                let bestD = 135;
-                for (let k = 0; k < g.enemies.length; k++) {
-                  const nb = g.enemies[k];
-                  if (!isAlive(nb) || visited.has(nb.uid)) continue;
-                  const dd = Math.hypot(nb.x - prev.x, nb.y - prev.y);
-                  if (dd <= bestD) {
-                    bestD = dd;
-                    bestNb = nb;
-                  }
-                }
-                if (!bestNb) break;
-                visited.add(bestNb.uid);
-                if (g.tetherChains.length >= 36) g.tetherChains.shift();
-                g.tetherChains.push({
-                  x1: prev.x,
-                  y1: prev.y,
-                  x2: bestNb.x,
-                  y2: bestNb.y,
-                  life: 0.24,
-                  maxLife: 0.24,
-                  color: hc.color
-                });
-                damageEnemy(g, bestNb, chainDmg, { weaponCfg: enchant, isCrit: false, isTruePierce: true, slotKey: 'tether_chain', skipLightning: true });
-                prev = bestNb;
-              }
-            }
-
-            // Pull-and-Bowl launch every 2nd main latch
-            if (!t.isFork && bowlLv > 0 && !target.isBoss && isAlive(target) && !(target.bowlingTimer > 0)) {
-              g.tetherLatchCounter++;
-              if (g.tetherLatchCounter % 2 === 0) {
-                let bdx = target.x - p.x;
-                let bdy = target.y - p.y;
-                let nearestPack = null;
-                let packDist = 260;
-                for (let k = 0; k < g.enemies.length; k++) {
-                  const other = g.enemies[k];
-                  if (!isAlive(other) || other.uid === target.uid) continue;
-                  const dd = Math.hypot(other.x - target.x, other.y - target.y);
-                  if (dd < packDist) {
-                    packDist = dd;
-                    nearestPack = other;
-                  }
-                }
-                if (nearestPack) {
-                  bdx = nearestPack.x - target.x;
-                  bdy = nearestPack.y - target.y;
-                }
-                const blen = Math.hypot(bdx, bdy) || 1;
-                target.bowlingTimer = 0.46;
-                target.bowlingColor = '#f97316';
-                target.bowlingVx = (bdx / blen) * 540;
-                target.bowlingVy = (bdy / blen) * 540;
-                target.bowlingHitIds = new Set([target.uid]);
-                VFXBus.popup(g.vfxState, target.x, target.y - target.r - 12, '撞飞!', '#f97316', 1.15, true);
-              }
-            }
+            if(chainCount) propagateArc(g,target,chainCount,Math.round(baseDmg*.68),enchant,hc.color,t.visited);
           }
         }
       } else if (t.phase === 'latch') {
@@ -21807,7 +21460,7 @@ body button:disabled:not(.is-locked) {
 
   // Main Simulation Step
   function updateGame(g, dt) {
-    if (g.state === 'paused') return;
+    if (g.state === 'paused' || g.state === 'blessing') return;
     const stopped = Math.min(g.hitStopTimer, dt);
     g.hitStopTimer -= stopped;
     dt -= stopped;
@@ -21819,7 +21472,7 @@ body button:disabled:not(.is-locked) {
     if (g.state === 'start') updatePlayerSpinOnly(g, dt * 0.3);
     if (g.state === 'playing' || g.state === 'wave_clearing' || g.state === 'workshop') {
       const bossPresent = Boolean(getActiveBoss(g) || g.bossArrivalTimer > 0);
-      const targetZoom = g.state === 'playing' && bossPresent ? 0.86 : g.state === 'playing' && g.player.feverActive ? 0.93 : 1;
+      const targetZoom = Math.min(bossPresent ? .78 : .88, Math.max(.64,viewW*.455/Math.max(178,g.player.tetherRange)));
       g.cam.zoom += (targetZoom - g.cam.zoom) * (1 - Math.exp(-dt * 4.5));
     }
     VFXBus.update(g.vfxState, dt);
@@ -21875,7 +21528,13 @@ body button:disabled:not(.is-locked) {
       return;
     }
 
-    if (g.blessingQueue > 0 && !g.player.dashing) {
+    g.autoRewardTime=Math.max(0,g.autoRewardTime-dt);
+    g.draftCooldown=Math.max(0,g.draftCooldown-dt);
+    if(g.levelReady && !g.draftCooldown && !g.blessingQueue && !g.autoRewardTime && g.waveElapsed<g.waveCfg.bossSpawnAt-3) {
+      g.levelReady=false;
+      queueDraft(g,'level');
+    }
+    if (g.blessingQueue > 0 && !g.player.dashing && (!g.autoRewardTime || g.bossDefeatedThisWave)) {
       openBlessingModal(g);
       return;
     }
@@ -21886,6 +21545,8 @@ body button:disabled:not(.is-locked) {
 
     const p = g.player;
     g.waveElapsed += dt;
+    g.burstRecovery=Math.max(0,(g.burstRecovery||0)-dt);
+    g.numberQuota=Math.min(14,g.numberQuota+dt*32);
     refreshTide(g);
     p.attackPose = Math.max(0, (p.attackPose || 0) - dt);
     p.burstPose = Math.max(0, (p.burstPose || 0) - dt);
@@ -22160,12 +21821,6 @@ body button:disabled:not(.is-locked) {
     }
 
     // Chapter Director Spawners (V9: no twin gates, boss every chapter)
-    g.ecoTimer -= dt;
-    if (g.ecoTimer <= 0) {
-      g.ecoTimer = 3.5;
-      populatePropsToTargets(g, false);
-    }
-
     g.chestTimer -= dt;
     if (g.chestTimer <= 0) {
       g.chestTimer = 24.0;
@@ -22635,6 +22290,10 @@ body button:disabled:not(.is-locked) {
         continue;
       }
 
+      if(e.hook) {
+        moveHookedEnemy(g,e,dt);
+        continue;
+      }
       // V10 Pull-and-Bowl high-speed projectile monster
       if (e.bowlingTimer > 0) {
         e.bowlingTimer = Math.max(0, e.bowlingTimer - dt);
@@ -22720,13 +22379,19 @@ body button:disabled:not(.is-locked) {
         const isPhase2 = e.hp / e.maxHp < 0.5;
         const variant = e.bossVariant || (e.type === 'crystal_king' ? 'void_archon' : 'ancient_treant');
         e.phase2Cd -= dt * (1.18 + Math.min(5,g.waveNum)*0.055);
+        if (e.phase2Cd <= .88 && e.castAngle==null) {
+          e.castAngle=Math.atan2(dy,dx);
+          e.castRotation=globalTime;
+        }
         if (e.phase2Cd <= 0) {
-          const baseAng = Math.atan2(dy, dx);
+          const baseAng = e.castAngle ?? Math.atan2(dy, dx);
+          const rotation=e.castRotation ?? globalTime;
+          e.castAngle=null;
           e.attackAnim = 1;
           if (variant === 'ancient_treant') {
             e.phase2Cd = isPhase2 ? 2.8 : 4.0;
             const count = isPhase2 ? 10 : 6;
-            const spinOff = isPhase2 ? globalTime * 0.45 : 0;
+            const spinOff = isPhase2 ? rotation * 0.45 : 0;
             for (let k = 0; k < count; k++) {
               const a = baseAng + spinOff + (k / count) * Math.PI * 2;
               spawnEnemyProjectile(g, e.x, e.y, Math.cos(a) * (isPhase2 ? 195 : 172) * projMult, Math.sin(a) * (isPhase2 ? 195 : 172) * projMult, 7, 'thorn', false);
@@ -22794,7 +22459,7 @@ body button:disabled:not(.is-locked) {
           } else if (variant === 'void_archon') {
             e.phase2Cd = isPhase2 ? 2.6 : 3.6;
             const stream = isPhase2 ? 3 : 2;
-            const rot = globalTime * 0.9;
+            const rot = rotation * 0.9;
             for (let arm = 0; arm < 4; arm++) {
               for (let s = 0; s < stream; s++) {
                 const a = rot + arm * (Math.PI * 0.5) + s * 0.14;
@@ -23344,7 +23009,7 @@ body button:disabled:not(.is-locked) {
       if (p.dashing && dist <= 125) {
         d.magnetized = true;
         d.cometWake = true;
-      } else if (dist <= autoMagR) {
+      } else if (dist <= autoMagR || (d.kind==='xp' && d.age>=.2)) {
         d.magnetized = true;
       }
 
@@ -23386,7 +23051,8 @@ body button:disabled:not(.is-locked) {
         AudioBus.play('levelUp');
         VFXBus.mergeEvo(g.vfxState, p.x, p.y, 2, '#38bdf8');
         VFXBus.popup(g.vfxState, p.x, p.y - 42, `升级 Lv.${p.level}!`, '#facc15', 1.3, true);
-        queueDraft(g, 'level');
+        // Level stats and formation changes are immediate. Batch rapid level-ups into one choice.
+        g.levelReady=true;
       }
     }
 
@@ -23551,56 +23217,71 @@ body button:disabled:not(.is-locked) {
     return options[0];
   }
 
-  function renderLvGems(currentLv, nextLv, maxLv = 5) {
-    let gems = '<span class="card-lv-gems" aria-hidden="true">';
-    for (let i = 1; i <= maxLv; i++) {
-      const cls = i <= currentLv ? ' is-owned' : i === nextLv ? ' is-next' : '';
-      gems += `<span class="lv-gem${cls}"></span>`;
+  function rollRewards(g,boss) {
+    const pool=[...weaponOptions(g).filter(o=>o.ring),...availableBlessings(g)];
+    const slots=[null,null,null], amount=boss?(Math.random()<.5?2:3):(Math.random()<.55?2:1);
+    let room=['inner','outer'].reduce((n,k)=>n+Math.max(0,getSlotCaps(g)[k+'Unlocked']-g.player[k+'Weapons'].length),0);
+    for(let i=0;i<amount;i++){
+      const valid=pool.filter(o=>room>0 || o.kind!=='weapon_new');
+      const rare=boss&&i===0?valid.filter(highRarity):[];
+      const pick=weightedPick(g,rare.length?rare:valid);
+      if(!pick)break;
+      if(pick.kind==='weapon_new')room--;
+      pool.splice(pool.indexOf(pick),1);
+      const free=[0,1,2].filter(k=>!slots[k]);
+      slots[pickRandom(free)]=pick;
     }
-    return gems + '</span>';
+    return slots;
   }
 
-  function draftContent(g, option) {
-    const { id, rarity, name, kind } = option;
-    const isRoute = kind === 'route';
-    const passive = kind === 'blessing';
-    let tagText = '';
-    let statLine = '';
-    let shortDesc = option.desc || '';
-    let iconHtml = '';
+  // Non-blocking loot reels. Apply now, even if a boss or a level choice follows.
+  function quickReward(g,chest=false) {
+    const item=chest && weightedPick(g,weaponOptions(g).filter(o=>o.ring));
+    const slots=chest?[item || weightedPick(g,availableBlessings(g))]:rollRewards(g,false);
+    for(const opt of slots) if(opt)applyDraftOption(g,opt,0,true);
+    g.autoRewardTime=2.1;
+    g.stats.autoRewards=(g.stats.autoRewards||0)+slots.filter(Boolean).length;
+    AudioBus.play('cardReveal','epic');
+    if(!dom.autoReward)return;
+    dom.autoReward.innerHTML='<small>'+(chest?'宝箱强化':'精英掉落')+'</small>'+slots.map((o,i)=>
+      '<span style="--slot:'+i+'">'+(o?artIcon(o.iconKey,22)+o.name:'<i>—</i>')+'</span>').join('');
+  }
 
-    if (isRoute) {
-      const rank = (g.paths[id] || 0) + 1;
-      tagText = rank === 1 ? '新能力' : 'Lv.' + rank;
-      statLine = '契约 · Lv.' + rank;
-      shortDesc = option.effect(rank, g.power);
-      iconHtml = artIcon(option.icon === 'thorn_armor' ? 'bls_thorn_armor' : 'wpn_' + option.icon, 36);
-    } else if (passive) {
-      const level = g.blessings[id] || 0;
-      tagText = 'Lv.' + (level + 1);
-      statLine = level ? `已拥有 Lv.${level}` : '';
-      iconHtml = artIcon(option.iconKey || ('bls_' + id), 36);
-    } else {
-      const level = option.level || 0;
-      const next = level + 1;
-      const fm = getWeaponForgeMults(option);
-      const power = rank => compact(option.baseDmg * GD.LEVEL_CONFIG[rank].dmgMult * fm.dmgMult * g.power);
-      statLine = level ? `${power(level)}->${power(next)}` : `威力 ${power(next)}`;
-      if (level) {
-        tagText = next === 5 ? '觉醒' : `Lv.${next}`;
-        if (next === 3) shortDesc = option.lv3Perk;
-        if (next === 5) shortDesc = option.awakening;
-      } else {
-        tagText = option.ring === 'inner' ? '内环' : '外环';
-      }
-      iconHtml = artIcon(option.iconKey || ('wpn_' + id), 36);
+  const skillText={
+    crit_wind:'暴击率提高 18%',fire_splash:'击杀引爆火环',mag_storm:'拾取 5 次劈一道雷',
+    thorn_armor:'护盾上限 +2 并回满',rapid_charge:'回满冲刺，充能更快',giant_blade:'刀环扩大 15%',
+    tether_pull:'出手提速 28%，拉得更近',tether_claw:'灵链伤害增加 55%',
+    saw:'旋转切割，持续流血',drill:'穿甲突刺，震晕敌人',flame:'斩出燃烧火环',frost:'减速并斩杀残血怪',
+    thunder:'雷电在怪群中弹跳',vamp:'收集月魂恢复生命',boomerang:'飞出去再折返切割',laser:'射出贯穿光束'
+  };
+  function draftContent(g,option) {
+    const {id,name,kind}=option, b=g.blessings, f=formation(g);
+    const next=(option.level||0)+1;
+    const lines={
+      tether_add:'同时锁定 '+(f.main+1)+' 只怪',
+      tether_split:'每条主链分出 '+(f.split+1)+' 刃',
+      tether_chain:'每条链再跳 '+(f.chain+1)+' 次',
+      tether_range:'索敌半径 '+f.radius+' → '+Math.min(325,Math.round(f.radius*1.22)),
+      tether_bowl:b.tether_bowl?'撞飞伤害再加 35%':'拉回怪物，甩进敌群',
+      tether_heal:'命中 '+Math.max(2,5-(b.tether_heal||0))+' 次回血或回盾',
+      blade:'冲刺射出 '+(2+Math.min(5,g.paths.blade+1))+' 道飞刃',
+      storm:'每杀 5 怪释放连锁雷',
+      ward:'回满盾，大招再回 '+Math.ceil((g.paths.ward+1)/2)+' 格'
+    };
+    let desc=lines[id]||skillText[id]||option.desc;
+    const title=name;
+    if(kind==='weapon_upgrade'){
+      const mult=GD.LEVEL_CONFIG[next].dmgMult/GD.LEVEL_CONFIG[next-1].dmgMult;
+      desc=next===3?option.lv3Perk:next===5?option.awakening:'武器伤害提高 '+Math.round((mult-1)*100)+'%';
     }
-
-    return `<span class="draft-v-top">${rarityBadge(rarity)}<span class="draft-v-tag">${tagText}</span></span>
-      <span class="draft-v-icon">${iconHtml}</span>
-      <b class="draft-v-title">${name}</b>
-      ${statLine ? `<span class="draft-v-stat">${statLine}</span>` : ''}
-      <span class="draft-v-desc">${shortDesc}</span>`;
+    const icon=kind==='route'?(id==='ward'?'bls_thorn_armor':'wpn_'+option.icon):option.iconKey;
+    const glyphs={tether_add:'M12 21Q8 11 3 7M12 21V3M12 21Q16 11 21 7M1 10L3 6L7 7M9 6L12 2L15 6M17 7L21 6L23 10',
+      tether_split:'M12 22V13L4 5M12 13L20 5M4 10V4H10M20 10V4H14',tether_chain:'M3 18L9 6L15 17L21 5M1 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M19 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+      tether_bowl:'M12 19A8 8 0 1 1 20 11M16 7L20 11L23 7M8 13L12 9M5 10L9 6M13 17L17 13',
+      tether_heal:'M12 5C3-4 -3 10 12 21C27 10 21-4 12 5M8 12H16M12 8V16',
+      tether_range:'M12 1V7M12 17V23M1 12H7M17 12H23M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M11 12h2'};
+    const art=glyphs[id]?'<svg viewBox="0 0 24 24" width="30" height="30" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[id]+'"/></svg>':artIcon(icon,32);
+    return '<span class="draft-v-icon">'+art+'</span><b class="draft-v-title">'+title+'</b><span class="draft-v-desc">'+desc+'</span>';
   }
 
   const routes = [
@@ -23609,7 +23290,7 @@ body button:disabled:not(.is-locked) {
     { id: 'ward', name: '星岩护体', icon: 'thorn_armor', effect: n => '立即补满护盾，大招回盾 ' + Math.ceil(n/2) + ' 格，额外无敌 ' + (0.18*Math.min(5,n)).toFixed(2) + ' 秒' }
   ];
 
-  function applyDraftOption(g, option, popupOffsetY = 0) {
+  function applyDraftOption(g, option, popupOffsetY = 0, quiet=false) {
     if (!option) return;
     if (option.kind === 'route') {
       g.paths[option.id]++;
@@ -23619,9 +23300,10 @@ body button:disabled:not(.is-locked) {
     } else if (option.kind === 'blessing') {
       applyBlessing(g, option);
     } else {
-      acquireOrUpgradeWeapon(g, option.id, option.ring);
+      acquireOrUpgradeWeapon(g, option.id, option.ring, quiet);
     }
-    VFXBus.popup(g.vfxState, g.player.x, g.player.y - 46 - popupOffsetY, '进化 · ' + option.name, '#fde047', 1.24, true);
+    if(option.id.startsWith('tether_'))g.tetherTimer=0;
+    if(!quiet)VFXBus.popup(g.vfxState, g.player.x, g.player.y - 56 - popupOffsetY, '进化 · ' + option.name, '#fde047', 1.24, true);
   }
 
   function claimRoulette(g) {
@@ -23630,8 +23312,9 @@ body button:disabled:not(.is-locked) {
     g.rouletteActive = false;
     g.rouletteHits = [];
     for (let i = 0; i < hits.length; i++) {
-      applyDraftOption(g, hits[i], i * 20);
+      applyDraftOption(g,hits[i],0,true);
     }
+    VFXBus.popup(g.vfxState,g.player.x,g.player.y-55,'进化 ×'+hits.length,'#ffdb77',1.05,true);
     dom.blessingOverlay.classList.remove('is-roulette');
     dom.blessingOverlay.classList.add('hidden');
     g.state = 'playing';
@@ -23660,36 +23343,19 @@ body button:disabled:not(.is-locked) {
     dom.blessingOverlay.classList.toggle('is-roulette', isRoulette);
 
     const weaponPool = weaponOptions(g).filter(option => option.ring);
-    const blessingPool = BLESSINGS.map(blessing => ({ ...blessing, kind: 'blessing' }));
+    const blessingPool = availableBlessings(g);
 
     if (isRoulette) {
-      const hitCount = isBossRoulette ? (Math.random() < 0.5 ? 2 : 3) : (Math.random() < 0.55 ? 2 : 1);
-      const pool = [...weaponPool, ...blessingPool];
-      const rolled = [];
-      for (let i = 0; i < hitCount && pool.length; i++) {
-        const candidates = isBossRoulette && i === 0 ? pool.filter(highRarity) : pool;
-        const pick = weightedPick(g, candidates.length ? candidates : pool);
-        if (!pick) break;
-        pool.splice(pool.indexOf(pick), 1);
-        rolled.push(pick);
-      }
-      g.rouletteActive = true;
-      g.rouletteHits = rolled;
-
-      const slotOrder = [0, 1, 2];
-      for (let i = slotOrder.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = slotOrder[i]; slotOrder[i] = slotOrder[j]; slotOrder[j] = tmp;
-      }
-      const slotMap = [null, null, null];
-      for (let i = 0; i < rolled.length; i++) slotMap[slotOrder[i]] = rolled[i];
-
-      dom.blessingTitle.innerHTML = `${artIcon(isBossRoulette ? 'ui_crown' : 'ui_chest', 18)}<span>${isBossRoulette ? 'BOSS 幸运转盘' : '幸运转盘'}</span>`;
-      dom.blessingSub.textContent = `随机中奖 ${rolled.length} 项强化 · 点击收下`;
+      const slotMap=rollRewards(g,isBossRoulette);
+      const rolled=slotMap.filter(Boolean);
+      g.rouletteActive=true;
+      g.rouletteHits=rolled;
+      dom.blessingTitle.innerHTML = `${artIcon(isBossRoulette ? 'ui_crown' : 'ui_chest', 18)}<span>${isBossRoulette ? '首领星盘' : '幸运星盘'}</span>`;
+      dom.blessingSub.textContent = `获得 ${rolled.length} 项强化`;
       dom.btnRerollDraft.hidden = false;
       dom.btnRerollDraft.disabled = false;
-      if (dom.rerollLabel) dom.rerollLabel.textContent = '收下奖励';
-      else dom.btnRerollDraft.textContent = '收下奖励';
+      if (dom.rerollLabel) dom.rerollLabel.textContent = '全部收下';
+      else dom.btnRerollDraft.textContent = '全部收下';
 
       dom.blessingCards.innerHTML = '';
       for (let i = 0; i < 3; i++) {
@@ -23722,7 +23388,7 @@ body button:disabled:not(.is-locked) {
 
     if (isContract) {
       dom.blessingTitle.innerHTML = artIcon('ui_trophy', 20) + '<span>契约达成</span>';
-      dom.blessingSub.textContent = '选择本局能力，可叠加 · 本章结算 +' + effectiveCores(g,g.contract.bonus) + ' 星核';
+      dom.blessingSub.textContent = '结算 +'+compact(effectiveCores(g,g.contract.bonus))+' 星核';
     } else if (isShrine) {
       dom.blessingTitle.innerHTML = `${artIcon('ui_shrine', 18)}<span>神兵剑冢</span>`;
       dom.blessingSub.textContent = '免费选择一件神兵，优先出现本命与新神兵';
@@ -23731,13 +23397,13 @@ body button:disabled:not(.is-locked) {
       dom.blessingSub.textContent = '必出史诗或传说 · 三选一';
     } else if (isChest) {
       dom.blessingTitle.innerHTML = `${artIcon('ui_chest', 18)}<span>黄金秘宝箱</span>`;
-      dom.blessingSub.textContent = '选择一项强化';
+      dom.blessingSub.textContent = '三选一';
     } else {
-      dom.blessingTitle.innerHTML = `${artIcon('ui_star', 18)}<span>魔偶升级 Lv.${g.player.level}</span>`;
-      dom.blessingSub.textContent = '第 '+(g.tide.stage+1)+' 潮 · 敌血 '+factor(g.tide.hp)+' · 你的伤害 '+factor(g.power);
+      dom.blessingTitle.innerHTML = `${artIcon('ui_star', 18)}<span>进化 Lv.${g.player.level}</span>`;
+      dom.blessingSub.textContent = '三选一';
     }
 
-    if (dom.rerollLabel) dom.rerollLabel.textContent = `重新发牌 (${g.draftRerollsLeft})`;
+    if (dom.rerollLabel) dom.rerollLabel.textContent = `换一组 · ${g.draftRerollsLeft}`;
     dom.btnRerollDraft.disabled = !g.draftRerollsLeft;
 
     const chosen = [];
@@ -23779,7 +23445,18 @@ body button:disabled:not(.is-locked) {
       }
     } else {
       const pool = [...weaponPool, ...blessingPool];
-      for (let index = 0; index < 3; index++) {
+      if(g.blessingReason==='level') {
+        const order=['tether_add','tether_split','tether_chain','tether_range','tether_bowl','tether_heal'];
+        const first=order.map(id=>pool.find(o=>o.id===id&&!g.blessings[id])).find(Boolean);
+        if(first&&!reroll)chosen.push(pool.splice(pool.indexOf(first),1)[0]);
+        const shape=pool.filter(o=>order.includes(o.id));
+        if(shape.length)chosen.push(pool.splice(pool.indexOf(pickRandom(shape)),1)[0]);
+        if(weaponPool.length){
+          const weapon=weightedPick(g,weaponPool);
+          chosen.push(pool.splice(pool.indexOf(weapon),1)[0]);
+        }
+      }
+      for (let index=chosen.length; index<3; index++) {
         const candidates = isBoss && !index ? pool.filter(highRarity) : pool;
         const option = weightedPick(g, candidates.length ? candidates : pool);
         if (!option) break;
@@ -23803,6 +23480,7 @@ body button:disabled:not(.is-locked) {
       button.addEventListener('click', () => {
         if (g.state !== 'blessing') return;
         applyDraftOption(g, option, 0);
+        g.draftCooldown=g.blessingReason==='level'?14:11;
         dom.blessingOverlay.classList.remove('is-roulette');
         dom.blessingOverlay.classList.add('hidden');
         g.state = 'playing';
@@ -23828,7 +23506,7 @@ body button:disabled:not(.is-locked) {
     }
 
     AudioBus.play('shopBuy');
-    VFXBus.popup(g.vfxState, g.player.x, g.player.y - 36, `${b.name}!`, b.color, 1.25, true);
+
   }
 
   // Victory / Game Over Modal
@@ -23891,7 +23569,7 @@ body button:disabled:not(.is-locked) {
     if (dom.hudWaveName) {
       const chName = g.waveCfg.chapterName || (g.waveCfg.name.includes('·') ? g.waveCfg.name.split('·')[1].trim() : g.waveCfg.name);
       const bossAt = Math.max(1, g.waveCfg.bossSpawnAt || dur);
-      const subWave = getActiveBoss(g) ? 10 : Math.min(9, 1 + Math.floor((g.waveElapsed / bossAt) * 9));
+      const subWave = (g.bossDefeatedThisWave || getActiveBoss(g)) ? 10 : Math.min(9, 1 + Math.floor((g.waveElapsed / bossAt) * 9));
       dom.hudWaveName.textContent = `${chName} · ${subWave}/10波`;
     }
     if (dom.hudChapterBar) {
@@ -23956,6 +23634,16 @@ body button:disabled:not(.is-locked) {
       dom.hudCombo.hidden = !g.combo || g.combo < 2;
       if (g.combo >= 2) dom.hudCombo.innerHTML = `<b>${g.combo}</b> 连斩`;
     }
+    if(dom.hudFormation){
+      const f=formation(g);
+      const value=f.main+' 主链 · '+f.split+' 分叉 · '+f.chain+' 连跳';
+      if(dom.hudFormation.textContent!==value){
+        dom.hudFormation.textContent=value;
+        if(g.state==='playing' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+          dom.hudFormation.animate?.([{color:'#fff',transform:'scale(1.1)'},{color:'#ffde7a'},{color:'#86ffdc',transform:'none'}],580);
+      }
+    }
+    if(dom.autoReward)dom.autoReward.hidden=!g.autoRewardTime || g.state!=='playing';
     if (dom.hudLevel) dom.hudLevel.textContent = `Lv.${p.level}`;
     if (dom.hudXpBar) {
       dom.hudXpBar.style.width = `${clamp((p.xp / Math.max(1, p.nextXp)) * 100, 0, 100).toFixed(1)}%`;
@@ -24010,8 +23698,9 @@ body button:disabled:not(.is-locked) {
         dom.bossNameText.textContent = (g.waveCfg.bossName || '首领') + '  ' + compact(boss.hp)+' / '+compact(boss.maxHp);
       }
       if (dom.bossShieldText) {
+        dom.bossShieldText.style.color=boss.castAngle!=null?'#ff9380':'';
         const orbCount = boss.shieldOrbs ? boss.shieldOrbs.length : 0;
-        dom.bossShieldText.textContent = g.shatterTimer > 0 ? '破防 ' + g.shatterTimer.toFixed(1) + '秒' : boss.armorShred > 0 ? '破甲' : orbCount > 0 ? `护盾 ×${orbCount}` : '';
+        dom.bossShieldText.textContent = boss.castAngle!=null ? '蓄力中' : g.shatterTimer > 0 ? '破防 ' + g.shatterTimer.toFixed(1) + '秒' : boss.armorShred > 0 ? '破甲' : orbCount > 0 ? `护盾 ×${orbCount}` : '';
       }
       if (dom.bossHpBar) {
         dom.bossHpBar.style.width = `${clamp((boss.hp / boss.maxHp) * 100, 0, 100).toFixed(1)}%`;
@@ -24019,6 +23708,35 @@ body button:disabled:not(.is-locked) {
     } else if (dom.bossHud) {
       dom.bossHud.classList.add('hidden');
     }
+  }
+
+  function drawCastWarning(ctx,e) {
+    const phase=e.hp/e.maxHp<.5;
+    const progress=clamp(1-e.phase2Cd/.88,0,1);
+    const variant=e.bossVariant || (e.type==='crystal_king'?'void_archon':'ancient_treant');
+    const arcs=[];
+    if(variant==='amber_behemoth')arcs.push([e.castAngle,.5]);
+    else if(variant==='swamp_treant')arcs.push([e.castAngle-.28,.12],[e.castAngle+.28,.12]);
+    else if(variant==='void_archon') {
+      const width=phase ? .14 : .07;
+      for(let k=0;k<4;k++)arcs.push([e.castRotation*.9+k*Math.PI/2+width,width+.04]);
+    } else {
+      const oak=variant==='ancient_treant';
+      const count=phase?10:oak?6:8;
+      const start=e.castAngle+(oak&&phase?e.castRotation*.45:0);
+      for(let k=0;k<count;k++)arcs.push([start+k*Math.PI*2/count,.055]);
+    }
+    ctx.save();
+    ctx.translate(e.x,e.y);
+    for(const [a,w] of arcs) {
+      const len=225;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,len,a-w,a+w);ctx.closePath();
+      ctx.fillStyle='rgba(255,52,53,'+(.12+progress*.16)+')';ctx.fill();
+      ctx.lineWidth=1.4;ctx.strokeStyle='rgba(255,115,86,'+(.42+progress*.42)+')';ctx.stroke();
+    }
+    ctx.beginPath();ctx.arc(0,0,e.r+13,-Math.PI/2,-Math.PI/2+Math.PI*2*progress);
+    ctx.strokeStyle='#ff8066';ctx.lineWidth=4;ctx.stroke();
+    ctx.restore();
   }
 
   // Rendering Pipeline (Dynamic aspect-preserving viewport)
@@ -24063,22 +23781,18 @@ body button:disabled:not(.is-locked) {
     ctx.scale(activeCam.zoom, activeCam.zoom);
     ctx.translate(-activeCam.x, -activeCam.y);
 
-    if (window.GameArt && GameArt.drawWorldBackground) {
-      GameArt.drawWorldBackground(ctx, activeCam, viewW, viewH, g.waveCfg.skyTint || 'day', time);
+    if (window.GameArt && GameArt.drawHuntingGround) {
+      GameArt.drawHuntingGround(ctx, activeCam, viewW, viewH, g.waveCfg.skyTint || 'day', time);
     } else {
       ctx.fillStyle = '#1e3a29';
       ctx.fillRect(activeCam.x - viewW / 2, activeCam.y - viewH / 2, viewW, viewH);
     }
 
-    if (window.GameVFX && GameVFX.drawBehind) {
-      GameVFX.drawBehind(ctx, g.vfxState, activeCam, viewW, viewH);
-    } else if (window.GameArt && GameArt.drawDecals) {
-      GameArt.drawDecals(ctx, g.vfxState, activeCam, viewW, viewH);
-    }
-
     window.GameArt?.drawGroundZones?.(ctx, g, time);
     window.GameArt?.drawHeroZones?.(ctx, g, time);
 
+    const casting=getActiveBoss(g);
+    if(casting?.castAngle!=null)drawCastWarning(ctx,casting);
     // V6 Enemy Hazard Warning Rings
     if (g.enemyHazards && g.enemyHazards.length) {
       for (let i = 0; i < g.enemyHazards.length; i++) {
@@ -24086,10 +23800,10 @@ body button:disabled:not(.is-locked) {
         ctx.save();
         ctx.beginPath();
         ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
-        ctx.fillStyle = h.poison ? '#4ff84430' : 'rgba(192, 132, 252, 0.14)';
+        ctx.fillStyle = h.poison ? '#4ff84430' : '#ff3b482c';
         ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = h.poison ? '#ccff45' : 'rgba(216, 180, 254, 0.85)';
+        ctx.strokeStyle = h.poison ? '#ccff45' : '#ff665d';
         ctx.setLineDash([6, 5]);
         ctx.stroke();
         ctx.setLineDash([]);
@@ -24124,7 +23838,7 @@ body button:disabled:not(.is-locked) {
         ctx.lineWidth = fx.type === 'electro_slash' ? 6 : 4;
         ctx.stroke();
         ctx.fillStyle = col;
-        ctx.globalAlpha = ratio * 0.16;
+        ctx.globalAlpha = ratio * 0.055;
         ctx.fill();
         ctx.restore();
       }
@@ -24204,6 +23918,7 @@ body button:disabled:not(.is-locked) {
     }
 
     window.GameArt?.drawHeroAttacks?.(ctx, g, time);
+    window.GameArt?.drawSpiritTethers?.(ctx,g,time);
 
     if (g.boomerangs.length && window.GameArt?.drawBoomerangs) GameArt.drawBoomerangs(ctx, g.boomerangs, time);
     for (const wave of g.bladeWaves) window.GameArt?.drawBladeWave?.(ctx, wave, time);
@@ -24446,7 +24161,7 @@ body button:disabled:not(.is-locked) {
       const node=document.createElement('span');
       node.className='flying-core';
       node.setAttribute('aria-hidden','true');
-      node.innerHTML=artIcon('res_core',26)+(i?'':'<span class="core-plus">+'+compact(amount)+'</span>');
+      node.innerHTML=artIcon('res_core',e.isElite||e.isBoss?26:20)+(i?'':'<span class="core-plus">+'+compact(amount)+'</span>');
       arena.appendChild(node);
       const dx=(i-(count-1)/2)*19;
       const flight=node.animate([
@@ -24454,8 +24169,8 @@ body button:disabled:not(.is-locked) {
         {transform:at(x+dx,y-33-Math.abs(dx)*.35,1.27),opacity:1,offset:.23},
         {transform:at(x+dx,y-25,1),opacity:1,offset:.41},
         {transform:at(x*.54+tx*.46+35+dx,y*.54+ty*.46-53,.86),opacity:1,offset:.72},
-        {transform:at(tx,ty,.65),opacity:.9}
-      ],{duration:720+i*40,easing:'ease-in'});
+        {transform:at(tx,ty,.4),opacity:0}
+      ],{duration:660+i*38,easing:'ease-out'});
       flight.onfinish=()=>{
         node.remove();
         if(i===0 && game===g) badge.animate([{transform:'scale(1)'},{transform:'scale(1.14)',color:'#ffffa4',background:'#825714'},{transform:'scale(1)'}],260);
@@ -24948,7 +24663,11 @@ body button:disabled:not(.is-locked) {
         (w.unlockWeaponReward && !meta.unlockedWeapons[w.unlockWeaponReward]));
       const rewards = target ? [GD.HEROES[target.unlockHeroReward],GD.WEAPONS[target.unlockWeaponReward]]
         .filter(x=>x && !meta.unlockedHeroes[x.id] && !meta.unlockedWeapons[x.id]).map(x=>x.name) : [];
+      const f=formation(game);
+      const next=[[3,'主链 +1'],[4,'分叉 +1'],[6,'主链 +1'],[7,'连跳 +1'],[9,'主链 +1'],[11,'主链 +1']]
+        .find(([level,name])=>level>game.player.level && (name.startsWith('主链')?f.main<7:name.startsWith('分叉')?f.split<3:f.chain<4));
       dom.pauseGoal.innerHTML = `<b>契约 · ${c.label} ${c.count}/${c.target}</b>
+        <p>${f.main} 主链 · ${f.split} 分叉 · ${f.chain} 连跳${next?' · Lv.'+next[0]+' '+next[1]:''}</p>
         <p>本局星核 +${compact(game.earnedCores)} · 拾取 +${compact(game.stats.lootCores||0)}<br>引擎 Lv.${meta.engine} · 星阶 ${game.realm} · 伤害 ${factor(game.power)}<br>第 ${game.tide.stage+1} 潮 · 新怪生命 ${factor(game.tide.hp)}<br>普攻 ${compact(game.waveCfg.enemyAttack)} · 重击 ${compact(game.waveCfg.enemyAttack*1.65)}</p>
         <p>${buffs || '完成契约，获得本局能力与额外星核'}</p>
         <p>一次冲刺命中 3 敌或斩 2 弹，触发八向飞刃和 2.5 秒首领破防。</p>
@@ -25404,7 +25123,7 @@ body button:disabled:not(.is-locked) {
   function mainLoop(now) {
     const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
     lastTs = now;
-    if (game && game.state !== 'paused' && game.state !== 'start') {
+    if (game && game.state !== 'paused' && game.state !== 'start' && game.state !== 'blessing') {
       updateGame(game, dt);
       renderGame(game, globalTime);
     }
@@ -25437,7 +25156,7 @@ body button:disabled:not(.is-locked) {
       'arenaPanel', 'enginePanel', 'realmPicker', 'hudPower', 'hudTide', 'hudLoot', 'hudContract', 'castBurst', 'burstMode', 'pauseGoal', 'hudCombo', 'hudVitalsOverlay', 'hudHearts', 'hudShieldPips', 'hudDashPips',
       'onboardingToast', 'onboardingStepText',
       'bossArrivalBanner', 'bossArrivalTitle', 'bossArrivalSub',
-      'eventBanner', 'eventBannerInner', 'xpFooter', 'hudLevel', 'hudXpBar',
+      'eventBanner', 'eventBannerInner', 'xpFooter', 'hudLevel', 'hudFormation', 'autoReward', 'hudXpBar',
       'mapStage','landscapes','chapterView','chapterSummary','prevChapter','nextChapter','chapterDots','closePicker','partyCard','startOverlay', 'heroScene', 'heroName', 'modeDialog', 'chapterRoad', 'modeStory', 'modeEndless', 'btnModes', 'bestScore', 'heroSelectRow', 'heroDescription', 'btnStart', 'btnResumeSave', 'btnOpenSanctuary', 'startCoreCount',
       'pauseOverlay', 'btnResume', 'btnRestart', 'btnPauseHome',
       'blessingOverlay', 'blessingTitle', 'blessingSub', 'blessingCards', 'btnRerollDraft', 'rerollLabel',
