@@ -1,7 +1,10 @@
 ﻿// Scope cache names so installing a second copy under another folder is safe.
 const prefix = 'turbo-saw-gyro:' + self.registration.scope + ':';
-const cacheName = prefix + 'aabaa1044b0547ac';
-const assets = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']
+const cacheName = prefix + '1a6884ea951b9d4e';
+// Pages redirects index.html to the directory. A redirected response cannot
+// satisfy a browser navigation intercepted by the service worker.
+const indexUrl = new URL('index.html', self.registration.scope).href;
+const assets = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']
   .map(name => new URL(name, self.registration.scope).href);
 
 self.addEventListener('install', event => {
@@ -34,7 +37,7 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   url.search = '';
-  const key = url.href === self.registration.scope ? assets[0] : url.href;
+  const key = url.href === indexUrl ? assets[0] : url.href;
   if (!assets.includes(key)) return;
 
   // Network-first for HTML entry so online visits always load the latest release immediately,
