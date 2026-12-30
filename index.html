@@ -2614,6 +2614,58 @@ body button:disabled:not(.is-locked) {
 
 @media(min-height:760px){#chapterRoad > div{padding-block:3px}}
 
+.weapon-detail .growth-extra [data-assist] { order: -1; min-height: 42px; }
+@media (max-height: 650px) {
+  #heroSanctuaryGrid .hero-detail .forge-scene { height: clamp(110px,21dvh,136px); background-position: 50% 27%; }
+  #heroSanctuaryGrid .collectible .portrait { height: 41px; }
+  #heroSanctuaryGrid .forge-info { padding: 5px 9px 2px; line-height: 1.32; }
+  .sanctuary-body .forge-compare { font-size: 13px; line-height: 1.25; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sanctuary-body .forge-compare span { line-height: 1.4; }
+  .sanctuary-body .forge-hint { padding-block: 4px; }
+  #coreGrid .gem-head { min-height: 36px; margin: 4px 0; }
+  #coreGrid .gem-news, #coreGrid .gem-hint { padding: 4px 0; margin: 4px 0; }
+  #coreGrid .coffers .relic { width: 80%; margin-inline: auto; }
+  #coreGrid .stones { margin-top: 4px; }
+}
+@media (min-height: 761px) and (max-height: 900px) {
+  .sanctuary-body #armoryGrid .weapon-detail .forge-scene { height: 16dvh; }
+  #armoryGrid .forge-compare, #armoryGrid .forge-hint { padding-block: 5px; }
+}
+@media (max-height: 610px) {
+  .sanctuary-body #armoryGrid .forge-info { line-height: 1.3; padding-block: 4px; }
+  #armoryGrid .forge-info p { margin: 0; }
+  .sanctuary-body #armoryGrid .forge-compare { padding: 5px 0; font-size: 12px; }
+  #armoryGrid .forge-compare span { display: inline; margin-right: 3px; font-size: 12px; }
+  .sanctuary-body #armoryGrid .forge-hint { padding-block: 3px; }
+  .sanctuary-body #armoryGrid .forge-actions { padding-bottom: 6px; }
+  #armoryGrid .growth-extra { border-top: 0; padding-top: 0; margin-inline: 9px; }
+}
+
+#hudTide[data-wound]::after {
+  content:attr(data-wound); position:absolute; top:calc(100% + 3px); right:0;
+  padding:3px 7px; border-radius:6px; color:#fff1d0; background:#a12236;
+}
+
+.stars { color:#ffda79; font-style:normal; letter-spacing:1px; white-space:nowrap }
+#chapterRoad>div {padding:0}
+#chapterRoad button {width:100%; background:none; border:0; display:flex; align-items:center; gap:8px;
+  text-align:left; font:inherit; color:inherit; padding:6px; min-height:48px; border-radius:9px;}
+#chapterRoad .sealed {color:#9dbac4}
+#chapterRoad button:enabled {cursor:pointer}
+#chapterRoad button:enabled:is(:hover,:focus-visible,:active){background:#29c39636}
+#chapterRoad i{flex:none}
+#chapterRoad em{font-size:12px}
+#chapterRoad b{font-size:12px; max-width:33%; text-align:right}
+#chapterRoad .sealed b,#chapterRoad .sealed em{color:#92a9b0}
+@media(max-width:360px){#chapterRoad button{gap:4px;padding-inline:2px;font-size:14px}#chapterRoad em{letter-spacing:0}}
+
+.medal-row{display:inline-flex;vertical-align:middle;gap:1px}.medal-row .unearned{filter:grayscale(1);opacity:.55}.medal-row .earned{filter:drop-shadow(0 0 3px #ffa81f85)}
+
+#realmPicker .road-rates{display:flex;justify-content:space-evenly;gap:4px;text-wrap:balance}
+#chapterRoad b{text-wrap:balance}
+@media(min-height:800px){#chapterRoad button{min-height:44px;padding-block:4px}}
+@media(max-width:360px){#chapterRoad b{max-width:35%}}
+
     /* Preserve the battle view while choosing an upgrade. */
     #gameShell:has(#blessingOverlay:not(.hidden)):not(:has(#endOverlay:not(.hidden))) #topBar {
       visibility: visible;
@@ -3094,13 +3146,13 @@ body button:disabled:not(.is-locked) {
           <section class="sanctuary-section" data-section="weapons" aria-label="武器">
             <div class="sanctuary-section-head">
               <h3 class="sanctuary-section-title">专属武器</h3>
-              <span class="sanctuary-section-hint">每个角色独立装备</span>
+              <span class="sanctuary-section-hint">下滑装配助战灵兵</span>
             </div>
             <div id="armoryGrid"></div>
           </section>
           <section class="sanctuary-section" data-section="talents" aria-label="天赋">
             <section id="enginePanel" aria-label="星核引擎"></section>
-            <div class="sanctuary-section-head"><h3 class="sanctuary-section-title">掠金系</h3></div>
+            <div class="sanctuary-section-head"><h3 class="sanctuary-section-title">掠金系</h3><span class="sanctuary-section-hint" id="goldBonus"></span></div>
             <div id="metaSlotCards"></div>
             <div class="sanctuary-section-head"><h3 class="sanctuary-section-title">攻坚系</h3></div>
             <div id="metaTalentCards"></div>
@@ -17349,17 +17401,17 @@ body button:disabled:not(.is-locked) {
     gale:['飞剑 +1','冲刺击杀返还充能','每三轮追加双重剑雨','折返剑阵常驻'],
     magma:['岩柱 +1','重拳恢复岩甲','重砸多一次余震','每两拳触发重砸'],
     astral:['落雷 +1','雷弧多跳两次','雷印少叠一层','落雷追加一次雷暴'],
-    frost_maiden:['冰锥 +2','冰牢半径 +25%','冰锥多裂两片','冰牢追加一座']
+    frost_maiden:['冰锥 +2','冰牢扩大 25% · 清轻弹，命中回盾（4 秒）','冰锥多裂两片','冰牢追加一座']
   };
   const breakpoints=[5,15,30,50];
-  const engineNodes={10:'金芒破甲 · 助战一',20:'处决残血小怪',30:'首次选卡附赠一次强化 · 助战二',50:'紫金暴击'};
+  const engineNodes={10:'金芒破甲 · 助战一',20:'处决残血小怪',30:'首次选卡主攻 +15% · 助战二',50:'紫金暴击'};
   const supportCap=()=>Number(meta.engine>=10)+Number(meta.engine>=30);
   const totalStars=()=>Object.keys(GD.HEROES).reduce((sum,id)=>sum+(meta.unlockedHeroes[id]?meta.heroConstellation[id]:0),0);
   const awakened=(g,n)=>(meta.heroConstellation[g.heroId]||0)>=n;
   const talent=key=>meta.upgrades[key]||0;
   const coreRank=type=>meta.socketed.reduce((s,id)=>id>=0&&id%8===type?s+1+Math.floor(id/8):s,0);
   const forgeResonance=()=>1+Object.values(meta.weaponForge).reduce((a,b)=>a+b,0)*.001;
-  const resonance=()=>1+totalStars()*.003;
+  const resonance=(extra=0)=>1+(totalStars()+extra)*.003;
   const assistants=hero=>(meta.assists[hero]||[]).slice(0,supportCap());
   const chestCount=()=>meta.chests.reduce((a,b)=>a+b,0);
   const tidyAmount=n=>Number.isInteger(n)&&n>=0&&n<1e60;
@@ -17385,16 +17437,16 @@ body button:disabled:not(.is-locked) {
     const main=getWeaponForgeMults(w).dmgMult*({common:1,rare:1.06,epic:1.12,legendary:1.2}[w.rarity]);
     const support=assistants(id).reduce((s,k)=>s+.18*getWeaponForgeMults(GD.WEAPONS[k]).dmgMult,0);
     const collection=forgeResonance();
-    const skills=GD.META_UPGRADES.reduce((s,t)=>s+talent(t.id)*(t.category==='slot'?.004:.018),1);
-    const stones=meta.socketed.reduce((s,k)=>k<0?s:s+(1+Math.floor(k/8))*[.12,.06,.02,.04,.05,0,.04,.02][k%8],1);
-    return Math.round(100*Math.sqrt(engineDamage(engine)*heroDamage(stars)*hp/600*resonance()*(main+support)*collection*skills*stones*(1+.16*breakpoints.filter(n=>stars>=n).length)));
+    const skills=GD.META_UPGRADES.reduce((s,t)=>s+talent(t.id)*(t.category==='slot'?0:.018),1);
+    const stones=meta.socketed.reduce((s,k)=>k<0?s:s+(1+Math.floor(k/8))*[.12,.06,0,.04,.05,0,.04,.02][k%8],1);
+    return Math.round(100*Math.sqrt(engineDamage(engine)*heroDamage(stars)*hp/600*resonance(stars-(meta.heroConstellation[id]||0))*(main+support)*collection*skills*stones*(1+.16*breakpoints.filter(n=>stars>=n).length)));
   }
   // Slow the exponential slope after the engine transitions to overdrive at Lv.240.
-  function realmCurve(n,first,early,mid,late){
-    return first**Math.min(1,n)*early**clamp(n-1,0,8)*mid**clamp(n-9,0,27)*late**Math.max(0,n-36);
+  function realmCurve(n,first,early,mid,late,peak){
+    return first**Math.min(1,n)*early**clamp(n-1,0,8)*mid**clamp(n-9,0,27)*late**clamp(n-36,0,16)*peak**Math.max(0,n-52);
   }
-  const realmHp = n => realmCurve(n,1.12**4.6,3.25,2.63,1.56);
-  const realmAttack = n => realmCurve(n,1.08**4.6,1.83,1.61,1.293);
+  const realmHp = n => realmCurve(n,1.12**4.6,3.25,2.63,1.56,1.21875);
+  const realmAttack = n => realmCurve(n,1.08**4.6,1.83,1.61,1.293,1.14425);
   const realmYield = n => 1.60 ** n;
   const rewardScale = n => 2.5 ** Math.min(4,n-1) * 1.92**clamp(n-5,0,4)*1.36**clamp(n-STORY,0,60);
   const entryLevel = n => 1 + 4*(n-1);
@@ -17439,8 +17491,9 @@ body button:disabled:not(.is-locked) {
       coreReward: Math.round(12*rewardScale(wave)*(extra && cfg.affix?.id==='iron_trial' ? 1.3 : 1)),
     };
   }
+  const goldBonus=()=>(1+.05*talent('bounty'))*(1+totalStars()*.002);
   function effectiveCores(g, base) {
-    return Math.round(base * realmYield(g.realm) * (1+.05*talent('bounty'))*(1+totalStars()*.002));
+    return Math.round(base * realmYield(g.realm) * goldBonus());
   }
 
   function equippedFor(hero){
@@ -17791,6 +17844,9 @@ body button:disabled:not(.is-locked) {
     g.markDelay = 13 - Math.min(6,g.realm*.1);
     g.markShots = 0;
     g.sigilIndex=0;
+    g.sigilHit=false;
+    g.rushStart=g.stats.perfectRushes||0;
+    g.iceWardAt=0;
     g.nextRetaliation=2;
     g.nextSigil=4.8;
     g.sigilGrace=0;
@@ -19547,6 +19603,13 @@ body button:disabled:not(.is-locked) {
           continue;
         }
         AudioBus.play('shatterCrystal');
+        const ward=z.kind==='frost_prison' && g.heroId==='frost_maiden' && awakened(g,15);
+        if(ward){
+          for(let j=g.enemyProjectiles.length-1;j>=0;j--){
+            const shot=g.enemyProjectiles[j];
+            if(!shot.isHeavy && Math.hypot(shot.x-z.x,shot.y-z.y)<=z.r)g.enemyProjectiles.splice(j,1);
+          }
+        }
         const spokes=6*(g.blessings.frost_maiden_frost||0);
         for(let j=0;j<spokes;j++)fireShard(g,'ice_shard',z.x,z.y,j*2*Math.PI/spokes,450,210,9,z.dmg*.5,GD.WEAPONS.frost);
         VFXBus.explosion(g.vfxState, z.x, z.y, z.r, '#67e8f9');
@@ -19554,6 +19617,11 @@ body button:disabled:not(.is-locked) {
         for (let ei = g.enemies.length - 1; ei >= 0; ei--) {
           const e = g.enemies[ei];
           if (!isAlive(e) || Math.hypot(e.x - z.x, e.y - z.y) > z.r + e.r) continue;
+          if(ward && g.waveElapsed>=g.iceWardAt && g.player.shieldBlocks<g.player.maxShieldBlocks){
+            g.player.shieldBlocks++;
+            g.iceWardAt=g.waveElapsed+4;
+            VFXBus.popup(g.vfxState,g.player.x,g.player.y-33,'冰盾 +1','#8cf8ff',1.08,true);
+          }
           e.frozen = Math.max(e.frozen || 0, 2.2);
           if (!e.isBoss) e.stunTimer = Math.max(e.stunTimer || 0, 1.4);
           damageEnemy(g, e, z.dmg, { weaponCfg: GD.WEAPONS.frost, isTruePierce: true, isCrit: true, slotKey: 'prison' });
@@ -20153,7 +20221,15 @@ body button:disabled:not(.is-locked) {
         for(const d of [69,138])mark(Math.cos(a)*d,Math.sin(a)*d,37,wait+.12);
       }
     }
-    if(!g.sigilIndex&&!counter)showBanner(g,'破阵穿盾禁疗 · 移出红圈或冲刺',1.95,'stat_dash');
+    // Telegraph a fixed intercept. Turning after the cast leaves a safe escape route.
+    if(!counter && g.realm>=30 && pattern!==2 && g.sigilIndex%2===1){
+      const speed=Math.hypot(p.vx,p.vy);
+      if(speed>35){
+        const lead=Math.min(220,speed*wait);
+        mark(p.vx/speed*lead,p.vy/speed*lead,53,wait+.1);
+      }
+    }
+    if(!g.sigilIndex&&!counter)showBanner(g,g.realm>=30?'破阵预判走位 · 转向或冲刺':'破阵穿盾禁疗 · 移出红圈或冲刺',1.95,'stat_dash');
     g.sigilIndex++;
     g.nextSigil=g.waveElapsed+Math.max(3.45,6.8-.44*(g.waveNum-6)-.16*g.tide.stage);
   }
@@ -20998,11 +21074,14 @@ body button:disabled:not(.is-locked) {
     if (p.dashing || g.state !== 'playing') return;
     if(sigil){
       if(g.waveElapsed<g.sigilGrace||g.waveElapsed<p.evadeUntil)return;
+      g.sigilHit=true;
       g.woundedUntil=g.waveElapsed+7;
     }else if(p.invuln>0)return;
 
     const pierce = isHeavy && p.shieldBlocks === 1;
-    const shieldChip = (isHeavy&&(g.waveNum>=3||g.realm>=3)||g.realm>=20||g.waveNum>=10)&&p.shieldBlocks>=2;
+    const shieldChip = isHeavy
+      ? (g.waveNum>=3 || g.realm>=3) && p.shieldBlocks>=2
+      : (g.realm>=20 || g.waveNum>=ENDLESS) && p.shieldBlocks>0;
     if (p.shieldBlocks > 0 && !pierce) {
       const breakAmt = isHeavy ? 2 : 1;
       p.shieldBlocks = Math.max(0, p.shieldBlocks - breakAmt);
@@ -21042,11 +21121,12 @@ body button:disabled:not(.is-locked) {
     }
 
     if (pierce) p.shieldBlocks = 0;
-    const impact=g.waveCfg.enemyAttack*(shieldChip ? .4 : pierce ? .65 : isHeavy ? 1.65 : 1);
+    const impact=g.waveCfg.enemyAttack*(shieldChip ? (isHeavy ? .4 : .16) : pierce ? .65 : isHeavy ? 1.65 : 1);
     const floor=sigil?Math.min(.39,.19+.026*(g.waveNum-6))+(shieldChip||pierce?0:.06):
       g.waveNum>=6&&isHeavy?(shieldChip||pierce ? .04 : .08):0;
+    const hitCap = shieldChip ? (isHeavy ? .18 : .08) : isHeavy ? .58 : .35;
     const loss=Math.round(sigil?Math.max(p.maxHp*floor,Math.min(impact,p.maxHp*.52)):
-      g.waveNum>=6?Math.max(p.maxHp*floor,Math.min(impact,p.maxHp*(isHeavy?.76:.55))):impact);
+      g.waveNum>=6?Math.max(p.maxHp*floor,Math.min(impact,p.maxHp*hitCap)):impact);
     g.sigilGrace=g.waveElapsed+(sigil?1.25:.55);
     p.hp = Math.max(0, p.hp - loss);
     p.invuln = isHeavy ? 1.02 : 0.91;
@@ -21141,9 +21221,7 @@ body button:disabled:not(.is-locked) {
     }
     g.draftCooldown=Math.max(0,g.draftCooldown-dt);
     // Bundle nearby sources. Defer the last few seconds to the boss chest.
-    const draftBoss=g.blessingQueue?getActiveBoss(g):null;
-    const nearBoss=g.waveCfg.bossType&&g.waveElapsed>=g.waveCfg.bossSpawnAt-9 &&
-      (g.waveElapsed<g.waveCfg.bossSpawnAt+8 || draftBoss&&draftBoss.hp<draftBoss.maxHp*.55);
+    const nearBoss=g.blessingQueue && holdForBoss(g);
     if(g.blessingQueue && !g.player.dashing && (g.bossDefeatedThisWave || (!g.draftCooldown&&!nearBoss))){
       openBlessingModal(g);
       return;
@@ -22606,6 +22684,33 @@ body button:disabled:not(.is-locked) {
   }
 
   // Wave Clear Celebration, Chapter Milestone Weapon Unlocks & Workshop
+  // Per-realm achievements are banked only on a clear. Bits track clear, contract and skill.
+  const starMask=(realm,n)=>meta.medals[realm+'-'+n] || Number(n<unlockedThrough(realm) || !!meta.records[realm+'-'+n]);
+  const starCount=mask=>(mask&1)+((mask>>1)&1)+((mask>>2)&1);
+  const starText=mask=>'<span class="medal-row" role="img" aria-label="'+starCount(mask)+' 星">'+
+    [1,2,4].map(bit=>artIcon('ui_star',16,mask&bit?'earned':'unearned')).join('')+'</span>';
+  const skillGoal=n=>n<6?'完美冲刺一次':'躲开全部破阵';
+  const medalTier=n=>n<6?2:3;
+  function medalHint(mask,n){
+    if(mask===7)return '三星已达成';
+    const goals=[];
+    if(!(mask&2))goals.push('完成契约');
+    if(!(mask&4))goals.push(skillGoal(n));
+    return goals.join(' · ');
+  }
+  function bankMedals(g,key){
+    const n=g.waveNum, old=starMask(g.realm,n);
+    const skill=n<6 ? (g.stats.perfectRushes||0)>g.rushStart : !g.sigilHit;
+    const mask=old|1|(g.contract.done?2:0)|(skill?4:0);
+    meta.medals[key]=mask;
+    if(mask===7 && old!==7){
+      const tier=medalTier(n);
+      grantChest(g,tier,'首次三星 · ');
+      g.stats.triples=(g.stats.triples||0)+1;
+    }
+    return starCount(mask)+' 星';
+  }
+
   function beginWaveClearSequence(g) {
     if (g.state !== 'playing') return;
     if (g.blessingQueue) {
@@ -22664,9 +22769,11 @@ body button:disabled:not(.is-locked) {
     g.player.shieldBlocks = Math.min(g.player.maxShieldBlocks, g.player.shieldBlocks + 2);
     g.dashCharges = Math.min(g.maxDashCharges, g.dashCharges + 1);
 
+    let earnedStars='';
     // Chapter Milestone Weapon & Hero Unlocks
     if (g.waveNum<=STORY) {
       const recordKey = g.realm+'-'+g.waveNum;
+      earnedStars=bankMedals(g,recordKey);
       const elapsed = Math.max(0.1,Math.round(g.waveElapsed*10)/10);
       g.recordImproved = !meta.records[recordKey] || elapsed < meta.records[recordKey];
       meta.records[recordKey] = Math.min(meta.records[recordKey]||Infinity,elapsed);
@@ -22696,7 +22803,7 @@ body button:disabled:not(.is-locked) {
     saveProgress(g);
     AudioBus.play('waveClear');
     const chLabel = g.waveCfg.chapter || `第 ${g.waveNum} 章`;
-    VFXBus.popup(g.vfxState, g.player.x, g.player.y - 44, g.recordImproved && g.waveNum<=STORY ? `新纪录 ${meta.records[g.realm+'-'+g.waveNum]} 秒!` : `${chLabel}通关!`, '#facc15', 1.4, true);
+    VFXBus.popup(g.vfxState, g.player.x, g.player.y - 44, g.recordImproved && g.waveNum<=STORY ? `${earnedStars} 新纪录 ${meta.records[g.realm+'-'+g.waveNum]} 秒!` : `${earnedStars} ${chLabel}通关!`, '#facc15', 1.4, true);
     if (unlockedHeroName && unlockedWeaponName) {
       showBanner(g, `里程碑解锁：【${unlockedHeroName}】与【${unlockedWeaponName}】已加入星环圣殿！`, 3.0, GD.HEROES[rewardHeroId].iconKey);
     } else if (unlockedHeroName) {
@@ -22706,6 +22813,13 @@ body button:disabled:not(.is-locked) {
     } else {
       showBanner(g, `${chLabel}肃清！星核 +${compact(bonusCores)} · 恢复生命`, 2.4, 'ui_trophy');
     }
+  }
+
+  function holdForBoss(g){
+    const at=g.waveCfg.bossSpawnAt;
+    if(!g.waveCfg.bossType||g.waveElapsed<at-9)return false;
+    const boss=getActiveBoss(g);
+    return g.waveElapsed<at+8 || (boss && boss.hp<boss.maxHp*.55);
   }
 
   function queueDraft(g, reason) {
@@ -22886,9 +23000,9 @@ body button:disabled:not(.is-locked) {
       finish:boost('对半血以下',60),hunt:boost('对精英首领',55),
       heal:compare('回血所需命中',7-lv,6-lv,'次'),
       special:{gale:'飞剑折返<strong>来回各斩一次</strong>',magma:compare('额外余震',a.echoes,a.echoes+1,'次'),
-        astral:compare('雷弧跳跃',a.jumps,a.jumps+2,'次'),frost_maiden:compare('首击碎片',2*lv,2*lv+2,'枚')}[g.heroId],
+        astral:compare('雷弧跳跃',a.jumps,a.jumps+2,'次'),frost_maiden:compare('首击碎片',2*a.special,2*a.special+2,'枚')}[g.heroId],
       burst:{gale:'每三轮齐射<strong>追加一轮剑雨</strong>',magma:compare('重砸间隔',3,2,'拳'),
-        astral:compare('引爆雷印',4-lv,3-lv,'层'),frost_maiden:compare('同时放冰牢',1+lv,2+lv,'座')}[g.heroId],
+        astral:compare('引爆雷印',4-a.burst,3-a.burst,'层'),frost_maiden:compare('同时放冰牢',1+a.burst,2+a.burst,'座')}[g.heroId],
       wide:{gale:compare('刃宽增加 · 射程',a.range,a.range+20),magma:boost('重拳半径',20),
         astral:compare('传导距离',125+lv*40,165+lv*40),frost_maiden:boost('冰牢半径',25)}[g.heroId]
     }[key]||desc;
@@ -23007,6 +23121,7 @@ body button:disabled:not(.is-locked) {
         : `第 ${g.waveNum} 章 · 引擎 Lv.${meta.engine} · 本局伤害 ${factor(g.power)}`;
     }
 
+    if(dom.endSub && g.stats.triples) dom.endSub.textContent+=' · 新增三星 ×'+g.stats.triples;
     if (dom.endStats) {
       dom.endStats.innerHTML = `
         <div class="end-stat-medal">${artIcon('ui_boss', 22)}<div><small>讨伐魔物</small><b>${g.stats.monstersSlain}</b></div></div>
@@ -23060,7 +23175,13 @@ body button:disabled:not(.is-locked) {
     showLoot(g);
     if (dom.hudTide) {
       const t = g.tide;
-      const text = (g.woundedUntil>g.waveElapsed?'禁疗 '+Math.ceil(g.woundedUntil-g.waveElapsed)+'s · ':'魔潮 '+(t.stage+1)+' · ')+'星核 '+factor(tideGold(t.stage));
+      const text = '魔潮 '+(t.stage+1)+' · 星核 '+factor(tideGold(t.stage));
+      const wound=Math.max(0,Math.ceil(g.woundedUntil-g.waveElapsed));
+      const warning=wound?'禁疗 '+wound+' 秒':'';
+      if((dom.hudTide.dataset.wound||'')!==warning){
+        if(warning)dom.hudTide.dataset.wound=warning;
+        else delete dom.hudTide.dataset.wound;
+      }
       if (dom.hudTide.textContent !== text) {
         dom.hudTide.textContent = text;
         dom.hudTide.classList.toggle('surge',t.stage >= 3);
@@ -23116,7 +23237,8 @@ body button:disabled:not(.is-locked) {
       const pending=g.blessingQueue>0 && g.state==='playing';
       dom.autoReward.hidden=!pending;
       if(pending){
-        const text=choiceNames[g.blessingReason]+'待选'+(g.blessingQueue>1?' ×'+g.blessingQueue:'');
+        const wait=holdForBoss(g)?'首领战暂缓':g.draftCooldown>0?Math.ceil(g.draftCooldown)+' 秒后选':'待选';
+        const text=(choiceNames[g.blessingReason]||'强化')+(g.blessingQueue>1?' ×'+g.blessingQueue:'')+' · '+wait;
         if(dom.autoReward.textContent!==text)dom.autoReward.textContent=text;
       }
     }
@@ -23563,8 +23685,14 @@ body button:disabled:not(.is-locked) {
     data.frontier = isCount(saved?.frontier) ? Math.min(STORY,saved.frontier) :
       (data.realmMax ? 0 : isCount(saved?.highestWaveCleared) ? Math.min(5,saved.highestWaveCleared) : 0);
     data.records = {};
+    data.medals = {};
     for (const [key,time] of Object.entries(saved?.records || {})) {
-      if (/^\d{1,2}-[1-9]$/.test(key) && Number.isFinite(time) && time>0) data.records[key]=time;
+      if(!/^(0|[1-9]\d*)-[1-9]\d*$/.test(key))continue;
+      const [realm,wave]=key.split('-').map(Number);
+      if(realm>data.realmMax||wave>STORY||!Number.isFinite(time)||time<=0)continue;
+      data.records[key]=time;
+      const mask=saved?.medals?.[key];
+      data.medals[key]=[1,3,5,7].includes(mask)?mask:1;
     }
     if (saved?.tutorialDone === true) data.tutorialDone = true;
     for (const key of ['starCores', 'totalRuns', 'highestWaveCleared']) {
@@ -23684,6 +23812,15 @@ body button:disabled:not(.is-locked) {
     }
   }
 
+  function grantChest(g,tier,prefix=''){
+    (g.stats.chests??=[0,0,0,0])[tier]++;
+    meta.chests[tier]++;
+    if(dom.boxToast && g===game){
+      dom.boxToast.innerHTML=coreArt(tier)+prefix+boxNames[tier]+'晶匣 +1';
+      dom.boxToast.animate?.([{opacity:0,transform:'translateY(8px)'},{opacity:1,offset:.1},{opacity:1,offset:.8},{opacity:0}],1700);
+    }
+  }
+
   function collectKillCores(g,e,half=false) {
     const goblin=e.type==='loot_goblin', giant=e.isBoss||e.isElite;
     if(e.settled || (half && (!giant||e.paidHalf||e.hp>e.maxHp*.5||e.hp<=0)))return;
@@ -23703,12 +23840,7 @@ body button:disabled:not(.is-locked) {
       if(!half&&(e.isBoss||goblin||Math.random()<.22+g.tide.stage*.085)){
         const luck=Math.random()+Math.min(.50,.042*g.tide.stage+.005*g.realm)+(e.isBoss?.18:0);
         const tier=luck>1.33?3:luck>1.05?2:luck>.66?1:0;
-        (g.stats.chests??=[0,0,0,0])[tier]++;
-        meta.chests[tier]++;
-        if(dom.boxToast&&g===game){
-          dom.boxToast.innerHTML=coreArt(tier)+boxNames[tier]+'晶匣 +1';
-          dom.boxToast.animate?.([{opacity:0,transform:'translateY(8px)'},{opacity:1,offset:.1},{opacity:1,offset:.8},{opacity:0}],1700);
-        }
+        grantChest(g,tier);
       }
     }
     creditCores(g,amount,0,true,true);
@@ -23899,12 +24031,13 @@ body button:disabled:not(.is-locked) {
       dom.modeEndless.textContent=dom.modeEndless.disabled?'无尽挑战 · 通关第九章后进入':'进入无尽星海';
     }
     if (dom.realmPicker) {
+      const stars=GD.WAVES.reduce((sum,w)=>sum+starCount(starMask(n,w.wave)),0);
       dom.realmPicker.innerHTML = `
         <div><button type="button" aria-label="降低难度" ${n?'':'disabled'}>−</button>
-          <b>${n?'星阶 '+ n:'初始难度'} · 星核 ${factor(realmYield(n))}</b>
+          <b>${n?'星阶 '+ n:'初始难度'} · ${stars} / ${STORY*3} 星</b>
           <button type="button" aria-label="提高难度" ${n<meta.realmMax?'':'disabled'}>+</button></div>
-        <small>敌血 ${factor(realmHp(n))} · 星核 ${factor(realmYield(n))} · 敌攻 ${factor(realmAttack(n))}</small>
-        ${n===meta.realmMax && n<REALM_MAX ? '<small>通关当前九章开启星阶 '+(n+1)+'</small>':''}`;
+        <small class="road-rates"><span>敌血 ${factor(realmHp(n))}</span><span>星核 ${factor(realmYield(n))}</span><span>敌攻 ${factor(realmAttack(n))}</span></small>
+        ${n===meta.realmMax && n<REALM_MAX ? '<small>通关九章开启星阶 '+(n+1)+' · 每章首次三星送晶匣</small>':''}`;
       dom.realmPicker.querySelectorAll('button').forEach((button,i)=>button.addEventListener('click',()=>{
         meta.realm=clamp(n+(i?1:-1),0,meta.realmMax);
         chapter=defaultChapter();
@@ -23913,19 +24046,28 @@ body button:disabled:not(.is-locked) {
       }));
     }
     if(dom.modeStory) dom.modeStory.textContent = (n?'星阶 '+n:'星环秘境')+' · 从第一章出发';
-    if (dom.chapterRoad) dom.chapterRoad.innerHTML = GD.WAVES.map((w,i) => {
-      const clear = w.wave < unlockedThrough(n);
-      const goal = [GD.HEROES[w.unlockHeroReward], GD.WEAPONS[w.unlockWeaponReward]]
-        .filter(x => x && !meta.unlockedHeroes[x.id] && !meta.unlockedWeapons[x.id]).map(x=>x.name);
-      const reward = goal.length ? '解锁'+goal.join('、') : '+'+compact(effectiveCores({realm:n},chapterDifficulty(w.wave,n).coreReward))+' 星核';
-      return `<div class="${clear?'cleared':w.wave===unlockedThrough(n)?'next':''}">
-        <i>${w.wave}</i><span>${w.chapterName}<small>契约 · ${contracts[i%contracts.length].label} ${contracts[i%contracts.length].target}</small></span>
-        <b>${reward}</b></div>`;
+    if(!dom.chapterRoad)return;
+    const limit=unlockedThrough(n);
+    dom.chapterRoad.innerHTML=GD.WAVES.map((w,i)=>{
+      const clear=w.wave<limit, locked=w.wave>limit;
+      const stars=starMask(n,w.wave);
+      const contract=contracts[i%contracts.length];
+      const goal=[GD.HEROES[w.unlockHeroReward], GD.WEAPONS[w.unlockWeaponReward]]
+        .filter(x=>x&&!meta.unlockedHeroes[x.id]&&!meta.unlockedWeapons[x.id]).map(x=>x.name);
+      const reward=goal.length?'解锁'+goal.join('、'):'+'+compact(effectiveCores({realm:n},chapterDifficulty(w.wave,n).coreReward))+' 星核';
+      const target=locked?'通关第 '+(w.wave-1)+' 章解锁':stars===7?'三星已达成':
+        [stars&2?'':contract.label+contract.target,stars&4?'':skillGoal(w.wave)].filter(Boolean).join(' · ');
+      return `<div class="${clear?'cleared':locked?'sealed':'next'}">
+        <button type="button" data-chapter="${w.wave}" ${locked?'disabled':''}>
+        <i>${w.wave}</i><span>${w.chapterName} <em class="stars">${starText(stars)}</em><small>${target}</small></span>
+        <b>${reward}</b></button></div>`;
     }).join('');
   }
 
   function renderSanctuary() {
     displayPower();
+    const bonus=document.getElementById('goldBonus');
+    if(bonus)bonus.textContent='悬赏与图鉴 · 星核 '+factor(goldBonus());
     renderCores();
     renderEngine();
     for (const container of [dom.metaSlotCards, dom.metaTalentCards, dom.armoryGrid, dom.heroSanctuaryGrid]) {
@@ -23959,7 +24101,7 @@ body button:disabled:not(.is-locked) {
       const card = document.createElement('div');
       card.className = 'sanctuary-card';
       card.dataset.id = id;
-      const pips = costs.slice(0,6).map((_, index) => `<span class="slot-pip${index*5 < level ? ' is-filled' : ''}"></span>`).join('');
+      const pips = costs.slice(0,6).map((_, index) => `<span class="slot-pip${(index+1)*5 <= level ? ' is-filled' : ''}"></span>`).join('');
       card.innerHTML = `<b class="inline-flex items-center gap-1.5">${artIcon(iconKey, 22)}<span>${name} · ${level}/${maxLv}</span></b><div class="slot-pips-row">${pips}</div><p class="text-[var(--muted-foreground)]">${desc}</p>`;
       const labelHTML = cost
         ? `<span>强化</span>${costChip(cost)}`
@@ -24167,10 +24309,11 @@ body button:disabled:not(.is-locked) {
       if (validHero(raw?.selectedHeroId)) data.selectedHeroId = raw.selectedHeroId;
       if(validCheckpoint(raw?.checkpoint)){
         const c=data.checkpoint=raw.checkpoint;
-        // Preserve the depth of saves made before chapters 6–9 existed.
-        if(!c.storyLength){
-          if(c.endless&&c.waveNum>=6)c.waveNum+=STORY-5;
-          else if(!c.endless&&c.waveNum===5&&c.state==='victory')c.state='wave_clearing';
+        // Keep the same endless depth when the story grows.
+        const oldStory=isCount(c.storyLength)&&c.storyLength?c.storyLength:5;
+        if(oldStory<STORY){
+          if(c.endless&&c.waveNum>oldStory)c.waveNum+=STORY-oldStory;
+          else if(!c.endless&&c.waveNum===oldStory&&c.state==='victory')c.state='wave_clearing';
           c.storyLength=STORY;
         }
       }
@@ -24366,6 +24509,7 @@ body button:disabled:not(.is-locked) {
       const rewards = target ? [GD.HEROES[target.unlockHeroReward],GD.WEAPONS[target.unlockWeaponReward]]
         .filter(x=>x && !meta.unlockedHeroes[x.id] && !meta.unlockedWeapons[x.id]).map(x=>x.name) : [];
       dom.pauseGoal.innerHTML = `<b>契约 · ${c.label} ${c.count}/${c.target}</b>
+        ${game.waveNum<=STORY?'<p class="stars">'+starText(starMask(game.realm,game.waveNum))+' '+medalHint(starMask(game.realm,game.waveNum),game.waveNum)+'<br>通关累积星数 · 首次三星送'+boxNames[medalTier(game.waveNum)]+'晶匣</p>':''}
         <p>${GD.HEROES[game.heroId].name} · ${weapon.name}<br>${attackProfile(game).label}<br>合并强化 · 主攻 +${15*(game.blessings.resonance||0)}%</p>
         <p>本局星核 +${compact(game.earnedCores)} · 拾取 +${compact(game.stats.lootCores||0)}<br>引擎 Lv.${meta.engine} · 星阶 ${game.realm} · 伤害 ${factor(game.power)}<br>第 ${game.tide.stage+1} 潮 · 新怪生命 ${factor(game.tide.hp)}<br>普攻 ${compact(game.waveCfg.enemyAttack)} · 重击 ${compact(game.waveCfg.enemyAttack*1.65)}</p>
         <p>${buffs || '完成契约，获得本局能力与额外星核'}</p>
@@ -24413,12 +24557,12 @@ body button:disabled:not(.is-locked) {
     {name:'无尽星海', cue:'轮换首领与词缀 · 挑战最高纪录', accent:'#ffe39d', shade:'#102651', focus:null}
   ];
   let chapter = 1;
-  const unlockedThrough = (realm=meta.realm) => realm<meta.realmMax ? ENDLESS : Math.min(ENDLESS,meta.frontier+1);
+  function unlockedThrough(realm=meta.realm){
+    if(realm===meta.realmMax)return Math.min(ENDLESS,meta.frontier+1);
+    // Older realms were unlocked by clearing five chapters. Verify later additions in order.
+    return GD.WAVES.slice(5).find(w=>!meta.records[realm+'-'+w.wave])?.wave ?? ENDLESS;
+  }
   function defaultChapter(){
-    if(meta.realm<meta.realmMax){
-      const next=GD.WAVES.slice(5).find(w=>!meta.records[meta.realm+'-'+w.wave]);
-      if(next)return next.wave;
-    }
     return Math.min(STORY,unlockedThrough());
   }
   function setPicking(open) {
@@ -24447,12 +24591,13 @@ body button:disabled:not(.is-locked) {
     stage.style.setProperty('--map-accent',scene.accent);
     stage.style.setProperty('--map-shade',scene.shade);
     stage.classList.toggle('locked-map',locked);
+    const medals=n<=STORY?starMask(meta.realm,n):0;
     dom.chapterSummary.innerHTML = `
-      <div class="land-index">${meta.realm?'星阶 '+meta.realm+' · ':''}${n===ENDLESS?'无尽挑战':'第 '+String(n).padStart(2,'0')+' 章'}</div>
+      <div class="land-index">${meta.realm?'星阶 '+meta.realm+' · ':''}${n===ENDLESS?'无尽挑战':'第 '+String(n).padStart(2,'0')+' 章'}${n<=STORY&&!locked?'<em class="stars">'+starText(medals)+'</em>':''}</div>
       <h2>${scene.name}</h2>
       <p>${scene.cue}</p><div class="realm-rates">敌血 ${factor(realmHp(meta.realm))} · 星核 ${factor(realmYield(meta.realm))}</div>
       <div class="land-stats"><span>${artIcon('res_core',19)}${n===ENDLESS?'首波':'通关'} +${compact(gain)}</span><i></i><span><b class="power-flag ${ready?'pass':''}">${ready?'战力达标':'战力不足'} · ${compact(recommended)}</b></span></div>
-      <div class="land-record">${locked ? '通关第 '+(n-1)+' 章解锁' : record + '  ·  ' + (n===1?'起步 Lv.1':'起步 Lv.'+entryLevel(n))}</div>`;
+      <div class="land-record">${locked ? '通关第 '+(n-1)+' 章解锁' : record + '  ·  ' + (n===ENDLESS?'起步 Lv.'+entryLevel(n):medalHint(medals,n))}</div>`;
     for (let i=0; i<locations.length; i++) {
       const active=i===index;
       const bg=dom.landscapes.children[i];
@@ -24601,6 +24746,15 @@ body button:disabled:not(.is-locked) {
       dom.modeDialog.showModal();
       const row=dom.chapterRoad?.children[chapter-1];
       if(row)dom.chapterRoad.scrollTop=Math.max(0,row.offsetTop-dom.chapterRoad.offsetTop-dom.chapterRoad.clientHeight/2+row.offsetHeight/2);
+    });
+    dom.chapterRoad?.addEventListener('click',event=>{
+      const row=event.target.closest('button[data-chapter]');
+      if(!row||row.disabled)return;
+      const n=Number(row.dataset.chapter);
+      if(n>unlockedThrough())return;
+      dom.modeDialog.close();
+      setPicking(false);
+      goChapter(n);
     });
     dom.modeStory?.addEventListener('click', () => {
       dom.modeDialog.close();
@@ -24882,7 +25036,7 @@ body button:disabled:not(.is-locked) {
   };
 
   window.testHooks = {
-    attackProfile,permanentPower,chapterDifficulty,openEndModal,
+    attackProfile,permanentPower,chapterDifficulty,openEndModal,hurtPlayer,
     evaluateWeaponCollisions,
     tryLaunchCometDash,
     tryLaunchElementalBurst,
