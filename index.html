@@ -2666,6 +2666,58 @@ body button:disabled:not(.is-locked) {
 @media(min-height:800px){#chapterRoad button{min-height:44px;padding-block:4px}}
 @media(max-width:360px){#chapterRoad b{max-width:35%}}
 
+/* Sanctuary material balances double as shortcuts to each resource trial. */
+#sanctuaryOverlay .material-bar {
+  --ore:#c4f5ff;
+  display:flex; align-items:center; gap:5px;
+  width:92%; min-height:38px; margin:0 4% 8px; padding:4px 8px;
+  border:1px solid #92dbe54a; border-radius:10px;
+  background:linear-gradient(100deg,#12243e,#0b3145 60%,#155660);
+  color:var(--ore); font-size:13px; line-height:1.2;
+}
+#sanctuaryOverlay [data-material=hero]{--ore:#edcaff}
+#sanctuaryOverlay [data-material=engine]{--ore:#ffdf97}
+.material-bar small {font-size:12px;color:#ffbe9e}
+.material-bar span:last-child {margin-left:auto;color:#9cfde4;font-weight:800;white-space:nowrap}
+.material-bar:active {filter:brightness(1.4)}
+.weapon-detail .forge-actions:has(.weapon-many) {gap:5px;padding-inline:7px}
+.weapon-detail .forge-actions:has(.weapon-many) button {
+  min-width:0; flex-direction:column; gap:3px; padding:4px; font-size:14px
+}
+.weapon-detail .weapon-many {flex:1}
+.weapon-detail .forge-actions:has(.weapon-many) .cost-chip {font-size:12px;gap:2px}
+@media(max-width:360px) {
+  #sanctuaryOverlay .material-bar {padding-inline:5px;font-size:12px;gap:3px}
+  .forge-actions:has(.weapon-many) .cost-chip svg {display:none}
+}
+@media(max-height:650px) {
+  #sanctuaryOverlay .material-bar {min-height:32px;margin-bottom:4px}
+}
+/* Material expeditions. Reuse the illustrated panoramas at the map's native scale. */
+#btnTrials{position:absolute;top:19%;left:3%;z-index:4;display:flex;align-items:center;gap:3px;background:linear-gradient(#174d59ed,#062436ed);border:1px solid #fff1a1;border-radius:24px;padding:2px 11px 2px 4px;color:#ffe294;box-shadow:0 2px 8px #011a2d80;font-size:13px;font-weight:850;min-height:41px}
+#btnTrials i{width:38px;background-position:100% 0%}
+#mapStage.picking #btnTrials{display:none}
+#trialDialog[open]{box-sizing:border-box;margin:auto;display:grid;gap:clamp(6px,1.3dvh,14px);max-height:94dvh;overflow:auto;width:min(94vw,424px);max-width:94vw;background:radial-gradient(ellipse at 50% 0,#195368,#062339 64%);color:#f5faf3;padding:clamp(10px,3.8vw,18px);border-radius:24px;border:2px solid #e4bf77;box-shadow:inset 0 0 0 4px #043048,0 12px 40px #0008}
+#trialDialog::backdrop{background:#021929bc;backdrop-filter:blur(4px)}
+#trialDialog header,#trialTier{display:flex;align-items:center;justify-content:space-between}
+#trialTitle{font:950 24px/1.2 var(--display);letter-spacing:2px;color:#ffe4a0;text-shadow:0 2px #573912}
+#trialDialog header button,#trialTier button{width:38px;min-height:36px;border-radius:13px;font:bold 22px/1 sans-serif;color:#fff0c2;background:#103648;border:1px solid #82c4cd}
+#trialTier{padding:0 3px;font-size:14px;color:#c5eae7}
+#trialTier button:disabled{opacity:.38}
+#trialCards{display:grid;gap:8px}
+#trialCards button{position:relative;isolation:isolate;overflow:hidden;border-radius:15px;border:2px solid #507582;display:grid;align-content:center;gap:5px;text-align:left;color:white;min-height:clamp(72px,13dvh,116px);padding:9px 13px;background:#07364a;text-shadow:0 2px 4px #041325}
+#trialCards .land-panel{inset:-64% 0 auto 0;opacity:1;transform:none;width:100%;height:240%;z-index:-2;pointer-events:none}
+#trialCards button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#041d34f7 0%,#062038ae 38%,transparent 87%)}
+#trialCards button[aria-pressed=true]{border-color:var(--light);box-shadow:0 0 10px color-mix(in srgb,var(--light) 46%,transparent)}
+#trialCards button[aria-pressed=true] b:after{content:"";display:inline-block;width:12px;height:7px;border:solid var(--light);border-width:0 0 3px 3px;transform:translate(10px,-6px) rotate(-45deg)}
+#trialCards b{font-size:20px;font-weight:950;letter-spacing:1px}
+#trialCards span{font-size:14px;color:var(--light);font-weight:bold}
+#trialCards small{position:absolute;right:9px;top:9px;padding:2px 8px;border-radius:16px;background:#04213ccc;color:white;font-size:12px}
+#trialRule{color:#e6f5f9;font-size:14px;line-height:1.55;min-height:3.1em}
+#trialGo{width:100%;min-height:48px;font-size:17px}
+#endCoreReward span{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+@media(max-height:600px){#trialDialog[open]{gap:6px;padding:10px}#trialCards button{min-height:65px;padding:5px 12px}#trialRule{font-size:13px}}
+
     /* Preserve the battle view while choosing an upgrade. */
     #gameShell:has(#blessingOverlay:not(.hidden)):not(:has(#endOverlay:not(.hidden))) #topBar {
       visibility: visible;
@@ -3008,6 +3060,7 @@ body button:disabled:not(.is-locked) {
             </div>
             <div id="heroSelectRow" role="group" aria-label="选择魔偶"></div>
           </div>
+          <button id="btnTrials" type="button" aria-haspopup="dialog"><i class="relic core-art"></i>材料副本</button>
           <button id="btnResumeSave" type="button" class="hidden">继续冒险</button>
           <button id="partyCard" type="button" aria-label="切换出战角色" aria-expanded="false"></button>
           <nav class="start-actions" aria-label="冒险入口">
@@ -3077,6 +3130,13 @@ body button:disabled:not(.is-locked) {
       </div>
 
       <!-- Settlement Reliquary Modal -->
+      <dialog id="trialDialog" aria-labelledby="trialTitle">
+        <header><h2 id="trialTitle">材料副本</h2><button type="button" aria-label="关闭副本" id="trialClose">×</button></header>
+        <div id="trialTier"><button type="button" aria-label="降低副本难度">−</button><strong></strong><button type="button" aria-label="提高副本难度">+</button></div>
+        <div id="trialCards"></div>
+        <p id="trialRule"></p>
+        <button id="trialGo" type="button" class="action btn-cta-gold"></button>
+      </dialog>
       <div id="endOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="endTitle" aria-describedby="endSub">
         <div class="dialog-panel">
           <div class="corner-rivets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -3249,8 +3309,8 @@ body button:disabled:not(.is-locked) {
       skill1Name: '疾风闪',
       skill2Name: '回风斩',
       desc: '穿透飞剑 · 分光齐射 · 折返再斩',
-      burstName: '旋风斩',
-      burstDesc: '卷入魔物和经验珠，扩散元素',
+      burstName: '风葬斩',
+      burstDesc: '聚怪四连斩，十字终结',
       startInner: [{ id: 'saw', level: 1 }],
       startOuter: [],
       bonusOuterSlot: 0,
@@ -3268,8 +3328,8 @@ body button:disabled:not(.is-locked) {
       skill1Name: '重装冲',
       skill2Name: '裂地拳',
       desc: '裂地重拳 · 岩柱推进 · 连环余震',
-      burstName: '震地锤',
-      burstDesc: '震晕魔物，获得两层岩甲',
+      burstName: '陨星拳',
+      burstDesc: '回甲两层，陨星破盾震晕',
       startInner: [{ id: 'drill', level: 1 }],
       startOuter: [],
       bonusOuterSlot: 0,
@@ -3287,8 +3347,8 @@ body button:disabled:not(.is-locked) {
       skill1Name: '闪电步',
       skill2Name: '雷电圈',
       desc: '锁定落雷 · 电弧跳跃 · 雷印引爆',
-      burstName: '落雷阵',
-      burstDesc: '落雷清弹，攻速提升5秒',
+      burstName: '返雷阵',
+      burstDesc: '收弹反轰，至多八道雷',
       startInner: [{ id: 'thunder', level: 1 }],
       startOuter: [],
       bonusOuterSlot: 1,
@@ -3309,8 +3369,8 @@ body button:disabled:not(.is-locked) {
       skill1Name: '冰滑步',
       skill2Name: '寒冰刺',
       desc: '扇射冰锥 · 碎冰分裂 · 冰牢冻结',
-      burstName: '暴风雪',
-      burstDesc: '冻结魔物，击碎残血目标',
+      burstName: '碎冰莲',
+      burstDesc: '冰封后引爆，处决残血小怪',
       startInner: [{ id: 'frost', level: 1 }],
       startOuter: [],
       bonusOuterSlot: 0,
@@ -17162,8 +17222,27 @@ body button:disabled:not(.is-locked) {
     return `<span class="art-icon-fallback${extraClass ? ' ' + extraClass : ''}" style="width:${sz}px;height:${sz}px"></span>`;
   }
 
-  function costChip(cost) {
-    return `<span class="cost-chip" aria-label="${cost} 星核">${artIcon('res_core', 14)}${compact(cost)} 星核</span>`;
+  // The three upgrade tracks have different price curves. Star cores still buy
+  // unlocks and talents, so upgrading a weapon never spends a hero's budget.
+  const materials = {
+    hero:   {name:'魂晶', icon:'res_crystal', starter:12, base:44, step:1.89, star:1.61},
+    weapon: {name:'锻钢', icon:'wpn_saw', starter:12, base:34, step:1.79, star:1.56},
+    engine: {name:'能芯', icon:'meta_furnace', starter:24, base:110, step:2.39, star:1.55}
+  };
+  function materialName(key) {
+    return materials[key]?.name || '星核';
+  }
+  function materialYield(key, chapter, realm) {
+    const {base,step,star}=materials[key];
+    const story=clamp(chapter,1,STORY);
+    return Math.round(base * step**(story-1) * star**clamp(realm,0,REALM_MAX) * 1.16**clamp(chapter-STORY,0,60));
+  }
+  function balance(key) {
+    return key ? meta.materials[key] : meta.starCores;
+  }
+  function costChip(cost,key) {
+    const name=materialName(key);
+    return `<span class="cost-chip" aria-label="${cost} ${name}">${artIcon(materials[key]?.icon || 'res_core', 14)}${compact(cost)} ${name}</span>`;
   }
 
   const extraIcons=['fan','twins','fist','hammer','orb','scepter','bow','lotus'];
@@ -17319,12 +17398,18 @@ body button:disabled:not(.is-locked) {
     if (g.tide?.stage === stage) return;
     const chapter = Math.min(4, g.waveNum - 1);
     const hp = (1.58+chapter*.15) ** stage;
+    // A fixed opening curve per chapter and realm. The existing tide takes
+    // over gradually, so early packs can fight without bloating the last rush.
+    const base = [2.65, 3.6, 6, 12, 25, 34, 44, 55, 68][Math.min(8,g.waveNum-1)];
+    const growth = 1.30**Math.min(12,g.realm) / 1.23**clamp(g.realm-30,0,22) / 1.12**Math.max(0,g.realm-52);
+    const opening = g.realm===0 && chapter<2 ? Math.max(0,1-stage/4) : 1;
+    const packHp = 1 + (base-1)*growth * (.64-.04*chapter)**stage * opening;
     const attack = 1.135 ** stage;
     const speed = 1 + 0.045 * stage;
     const openingRate = (1.23 + chapter*.24) / cfg.spawnInterval;
     const rate = Math.min(22, openingRate + stage * (1.1 + chapter * 0.32) + 0.15 * stage ** 2);
     g.tide = {
-      stage, limit, hp, attack, speed, rate,
+      stage, limit, hp, attack, speed, rate, packHp,
       cap: Math.min(84, 26 + stage*8 + chapter*4),
       interval: Math.max(0.38, cfg.spawnInterval * 0.89 ** stage)
     };
@@ -17560,7 +17645,6 @@ body button:disabled:not(.is-locked) {
       burstEffects: [],
       burstEnergy: 0,
       burstBuffTimer: 0,
-      burstBoltTimer: 0,
       crystallizeCount: 0,
       eliteSpawned: false,
       endlessAffix: null,
@@ -17886,7 +17970,6 @@ body button:disabled:not(.is-locked) {
     g.enemyHazards.length = 0;
     g.burstEffects.length = 0;
     g.burstBuffTimer = 0;
-    g.burstBoltTimer = 0;
     g.eliteSpawned = false;
     g.eliteSpawnedCount = 0;
     g.lastSubWave = 1;
@@ -17953,7 +18036,7 @@ body button:disabled:not(.is-locked) {
         const s = spawnEnemy(g, 'slime');
         s.x = clamp(g.player.x + Math.cos(a) * dist, -WORLD_HALF + 45, WORLD_HALF - 45);
         s.y = clamp(g.player.y + Math.sin(a) * dist, -WORLD_HALF + 45, WORLD_HALF - 45);
-        s.hp = s.maxHp = Math.round(58 * realmHp(g.realm));
+        s.hp = s.maxHp = Math.max(s.hp, Math.round(82 * realmHp(g.realm)));
       }
     }
   }
@@ -18116,8 +18199,10 @@ body button:disabled:not(.is-locked) {
       if (Math.abs(g.player.y + dy) > edge) y = clamp(g.player.y - dy, -edge, edge);
     }
 
-    const hpScale = g.waveCfg.hpScale * g.tide.hp * (1.18+.07*Math.min(8,g.waveNum-1));
-    const speedScale = g.waveCfg.speedScale * g.tide.speed * 1.09;
+    const ordinary = !isBoss && type!=='loot_goblin';
+    const hpScale = g.waveCfg.hpScale * g.tide.hp * (1.18+.07*Math.min(8,g.waveNum-1)) *
+      (ordinary ? g.tide.packHp : 1);
+    const speedScale = g.waveCfg.speedScale * g.tide.speed * (ordinary ? 1.09+.025*Math.min(3,g.waveNum-1) : 1.09);
     let r = 14;
     let hp = 32 * hpScale;
     let speed = 64 * speedScale;
@@ -18246,10 +18331,10 @@ body button:disabled:not(.is-locked) {
       leapTarget: null,
       leapDirX: 0,
       leapDirY: 0,
-      spitCooldown: type === 'beetle' ? randRange(1.5, 2.8) : 0,
+      spitCooldown: type === 'beetle' ? (g.waveNum===1 ? randRange(1.5,2.8) : randRange(.84,1.62)) : 0,
       spitTelegraph: 0,
       spitAngle: 0,
-      aimTimer: type === 'archer' ? randRange(0.42, 0.88) : 0,
+      aimTimer: type === 'archer' ? randRange(0.28, 0.60) : 0,
       aimTelegraph: 0,
       aimAngle: 0,
       detonating: false,
@@ -18887,7 +18972,11 @@ body button:disabled:not(.is-locked) {
       ang = spd > 12 ? Math.atan2(p.vy, p.vx) : p.facingAngle;
     }
 
-    ang = assistDashAngle(g, ang);
+    const guardian=g.trial?.guard;
+    if(guardian?.plated && Math.hypot(guardian.x-p.x,guardian.y-p.y)<270){
+      const angle=Math.atan2(guardian.y-p.y,guardian.x-p.x);
+      if(Math.cos(ang-angle)>.65)ang=angle;
+    }else ang = assistDashAngle(g, ang);
     g.cam.zoom = 1.045;
     g.dashCharges = Math.max(0, g.dashCharges - 1);
     g.stats.dashesLaunched++;
@@ -19735,182 +19824,177 @@ body button:disabled:not(.is-locked) {
     const overclock = (meta && meta.upgrades && meta.upgrades.overclock) || 0;
     const mult = (1 + overclock * 0.09) * (1 + star * 0.08);
     const charge = (g.player.burstPose > 0 ? amount * 0.25 : amount) / (1 + Math.max(0,Math.min(g.waveNum,5)-2)*0.15);
-    g.burstEnergy = Math.min(100, prev + charge * mult * (g.burstRecovery>0 ? .2 :1));
+    g.burstEnergy = Math.min(g.burstEffects.length ? 99 : 100, prev + charge * mult * (g.burstRecovery>0 ? .2 :1));
     if (prev < 100 && g.burstEnergy >= 100) {
-      VFXBus.popup(g.vfxState, g.player.x, g.player.y - 52, '爆发就绪!', '#fde047', 1.22, true);
+      VFXBus.popup(g.vfxState, g.player.x, g.player.y - 52, GD.HEROES[g.heroId].burstName+'就绪！', '#fde047', 1.22, true);
     }
   }
 
-  function tryLaunchElementalBurst(g) {
-    if (!g || g.state !== 'playing' || (g.burstEnergy || 0) < 100) return false;
-    const p = g.player;
-    const hero = GD.HEROES[g.heroId] || GD.HEROES.gale;
-    const star = Math.min(3, meta.heroConstellation[g.heroId] || 0);
-    const dmgMult = (1 + star * 0.10) * (1 + g.waveNum * 0.08);
+  // One lock per cast, with retargeting only between reflected bolts.
+  function burstTarget(g, range) {
+    let target = null, best = -Infinity;
+    for (const e of g.enemies) {
+      if (!isAlive(e) || e.plated || e.counterUntil > g.waveElapsed) continue;
+      const distance = Math.hypot(e.x - g.player.x, e.y - g.player.y);
+      if (distance > range + e.r) continue;
+      const score = (e.isBoss ? 3 : e.isElite ? 2 : e.isArmored ? 1 : 0) - distance / (range + e.r);
+      if (score > best) { best = score; target = e; }
+    }
+    return target;
+  }
 
+  function burstHit(g, fx, e, factor, finisher = false) {
+    // The bonus against thick targets is capped by the equipped weapon's power.
+    let dmg = fx.dmg * factor;
+    if (finisher && (e.isBoss || e.isElite)) {
+      dmg += Math.min(dmg, e.maxHp * (e.isBoss ? .024 : .09) / g.power);
+    }
+    damageEnemy(g, e, dmg, {isTruePierce:true, isCrit:finisher, skipReaction:true});
+  }
+
+  function tryLaunchElementalBurst(g) {
+    if (!g || g.state !== 'playing' || (g.burstEnergy || 0) < 100 || g.burstEffects.length) return false;
+    const p = g.player;
+    const hero = GD.HEROES[g.heroId];
+    const target = burstTarget(g, 310);
+    const profile = attackProfile(g);
+    const dmg = computeHeroLoadout(g).atkDmg * (1 + .35 * profile.power) *
+      (1 + .15 * (g.blessings.resonance || 0)) * (1 + .1 * Math.min(6, profile.count - 1));
     g.burstEnergy = 0;
     p.burstPose = 0.56;
-    g.burstRecovery=2.5;
+    g.burstRecovery = 2.5;
     trackContract(g, 'cast');
     if (g.paths.ward) {
       p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + Math.ceil(g.paths.ward / 2));
       p.invuln = Math.max(p.invuln, 0.65 + 0.18 * Math.min(5, g.paths.ward));
     }
     g.stats.bursts = (g.stats.bursts || 0) + 1;
-    p.invuln = Math.max(p.invuln, 0.65);
-    g.hitStopTimer = Math.max(g.hitStopTimer, 0.04);
-    g.shake = Math.max(g.shake, 10);
+    p.invuln = Math.max(p.invuln, .65);
+    g.hitStopTimer = Math.max(g.hitStopTimer, .04);
+    g.shake = Math.max(g.shake, 7);
     AudioBus.play('feverStart');
-
-    // Clear enemy projectiles within 140px
+    let absorbed = 0;
     for (let i = g.enemyProjectiles.length - 1; i >= 0; i--) {
       const pr = g.enemyProjectiles[i];
-      if (Math.hypot(pr.x - p.x, pr.y - p.y) <= 140) {
+      if (g.heroId === 'astral' || Math.hypot(pr.x - p.x, pr.y - p.y) <= 150) {
         g.enemyProjectiles.splice(i, 1);
+        absorbed++;
       }
     }
-
-    if (g.stats.bursts===1) showBanner(g,hero.burstName,1.0,hero.iconKey);
-
+    const fx = { x:p.x, y:p.y, dmg, target, step:0, next:0 };
+    let text = hero.burstName;
     if (g.heroId === 'gale') {
-      g.burstEffects.push({
-        type: 'anemo_vortex',
-        x: p.x,
-        y: p.y,
-        r: 195,
-        life: 2.6,
-        maxLife: 2.6,
-        tickTimer: 0,
-        dmg: Math.round(42 * dmgMult)
-      });
+      Object.assign(fx, {type:'anemo_vortex', x:target?.x ?? p.x, y:target?.y ?? p.y, r:172, life:1.34});
       triggerLocalMagneticPull(g, 280);
-      VFXBus.explosion(g.vfxState, p.x, p.y, 175, '#34d399');
     } else if (g.heroId === 'magma') {
-      g.burstEffects.push({
-        type: 'geo_meteor',
-        x: p.x,
-        y: p.y,
-        r: 195,
-        life: 1.0,
-        maxLife: 1.0
-      });
-      p.shieldBlocks = Math.min(p.maxShieldBlocks, p.shieldBlocks + 2);
-      VFXBus.explosion(g.vfxState, p.x, p.y, 195, '#fbbf24');
-      VFXBus.popup(g.vfxState, p.x, p.y - 46, '震地锤 · 岩盾+2!', '#fde047', 1.35, true);
-      for (let i = g.props.length - 1; i >= 0; i--) {
-        const pr = g.props[i];
-        if (isAlive(pr) && pr.type === 'crystal' && Math.hypot(pr.x - p.x, pr.y - p.y) <= 210) {
-          damageProp(g, pr, pr.hp + 20, { isTruePierce: true });
-        }
-      }
-      for (let i = g.enemies.length - 1; i >= 0; i--) {
-        const e = g.enemies[i];
-        if (!isAlive(e)) continue;
-        if (e.shieldOrbs) {
-          for (let oi = e.shieldOrbs.length - 1; oi >= 0; oi--) {
-            if (Math.hypot(e.shieldOrbs[oi].x - p.x, e.shieldOrbs[oi].y - p.y) <= 210) {
-              damageBossShieldOrb(g, e, oi, 120, null, true);
-            }
-          }
-        }
-        if (Math.hypot(e.x - p.x, e.y - p.y) <= 195 + e.r) {
-          e.stunTimer = Math.max(e.stunTimer, e.isBoss ? .4 : 1.8);
-          applyElementalHit(g, e, 'geo', Math.round(180 * dmgMult));
-          damageEnemy(g, e, Math.round(280 * dmgMult), { isTruePierce: true, isCrit: true, skipReaction: true });
-        }
-      }
+      Object.assign(fx, {type:'geo_meteor', x:target?.x ?? p.x, y:target?.y ?? p.y, r:196, life:1.14, next:.21});
+      const gain = Math.max(0, Math.min(2, p.maxShieldBlocks - p.shieldBlocks));
+      p.shieldBlocks += gain;
+      if (gain) text += ' · 护甲 +' + gain;
     } else if (g.heroId === 'astral') {
-      g.burstEffects.push({
-        type: 'electro_slash',
-        x: p.x,
-        y: p.y,
-        r: 300,
-        life: 0.9,
-        maxLife: 0.9
-      });
-      g.enemyProjectiles.length = 0;
-      g.burstBuffTimer = 5.0;
-      g.burstBoltTimer = 0.25;
-      VFXBus.explosion(g.vfxState, p.x, p.y, 260, '#c084fc');
-      VFXBus.popup(g.vfxState, p.x, p.y - 46, '落雷阵 · 加速5s!', '#e9d5ff', 1.35, true);
-      for (let i = g.enemies.length - 1; i >= 0; i--) {
-        const e = g.enemies[i];
-        if (!isAlive(e) || Math.hypot(e.x - p.x, e.y - p.y) > 320 + e.r) continue;
-        e.aura = 'electro';
-        e.auraTimer = 4.5;
-        damageEnemy(g, e, Math.round(210 * dmgMult), { isTruePierce: true, isCrit: true, skipReaction: true });
-      }
-    } else if (g.heroId === 'frost_maiden') {
-      g.burstEffects.push({
-        type: 'cryo_lotus',
-        x: p.x,
-        y: p.y,
-        r: 235,
-        life: 1.8,
-        maxLife: 1.8
-      });
-      VFXBus.explosion(g.vfxState, p.x, p.y, 235, '#67e8f9');
-      VFXBus.popup(g.vfxState, p.x, p.y - 46, '暴风雪!', '#bae6fd', 1.35, true);
-      for (let i = g.enemies.length - 1; i >= 0; i--) {
-        const e = g.enemies[i];
-        if (!isAlive(e) || Math.hypot(e.x - p.x, e.y - p.y) > 240 + e.r) continue;
-        e.aura = 'cryo';
-        e.auraTimer = 4.5;
-        e.frozen = Math.max(e.frozen, 3.2);
-        e.stunTimer = Math.max(e.stunTimer, 2.0);
-        if (!e.isBoss && e.hp / e.maxHp < 0.40) {
-          damageEnemy(g, e, e.hp / g.power + 50, { isTruePierce: true, isCrit: true, skipReaction: true });
-        } else {
-          damageEnemy(g, e, Math.round(190 * dmgMult), { isTruePierce: true, isCrit: true, skipReaction: true });
-        }
+      const bolts = 3 + Math.min(5, absorbed);
+      Object.assign(fx, {type:'electro_slash', r:300, life:.2 * bolts + .14, bolts});
+      text += ' · 反击 ×' + bolts;
+      g.burstBuffTimer = 2;
+    } else {
+      Object.assign(fx, {type:'cryo_lotus', r:310, life:1.56, next:1.08, marked:[]});
+      for (const e of g.enemies) {
+        if (!isAlive(e) || Math.hypot(e.x - p.x, e.y - p.y) > fx.r + e.r) continue;
+        fx.marked.push(e);
+        e.frozen = Math.max(e.frozen, 2.4);
+        e.stunTimer = Math.max(e.stunTimer, e.isBoss ? .76 : e.isElite ? 1.45 : 1.35);
+        burstHit(g, fx, e, 2.8);
       }
     }
+    fx.maxLife = fx.life;
+    g.burstEffects.push(fx);
+    VFXBus.popup(g.vfxState, p.x, p.y - 54, text, hero.palette.rim, 1.28, true);
     updateHUD(g);
     return true;
   }
 
   function updateBurstEffects(g, dt) {
-    if (g.burstBuffTimer > 0) {
-      g.burstBuffTimer = Math.max(0, g.burstBuffTimer - dt);
-      g.burstBoltTimer -= dt;
-      if (g.burstBoltTimer <= 0) {
-        g.burstBoltTimer = 0.45;
-        const target = nearestTarget(g, g.player, true, 280);
-        if (target) {
-          triggerChainLightning(g, g.player.x, g.player.y, 68, 3, null, false, 290);
+    g.burstBuffTimer = Math.max(0, g.burstBuffTimer - dt);
+    const fx = g.burstEffects[0];
+    if (!fx) {
+      // Give single-target fights a slow source of charge while in attack range.
+      if (g.burstEnergy < 100 && g.waveCfg.bossType && g.waveElapsed >= g.waveCfg.bossSpawnAt) {
+        const boss = getActiveBoss(g);
+        if (boss && Math.hypot(boss.x - g.player.x, boss.y - g.player.y) <= 310 + boss.r)
+          gainBurstEnergy(g, 4 * dt);
+      }
+      return;
+    }
+    fx.life -= dt;
+    const age = fx.maxLife - fx.life;
+    if (fx.type === 'anemo_vortex' && fx.step < 5) {
+      if (isAlive(fx.target)) { fx.x = fx.target.x; fx.y = fx.target.y; }
+      const strike = age >= fx.next, finish = fx.step === 4;
+      for (const e of g.enemies) {
+        if (!isAlive(e)) continue;
+        const dx = fx.x - e.x, dy = fx.y - e.y, d = Math.hypot(dx,dy);
+        if (d > fx.r + e.r) continue;
+        if (!e.isBoss && d > 10) {
+          const pull = Math.min(1, 370 * dt / d);
+          e.x += dx * pull;
+          e.y += dy * pull;
+          if (!e.isElite) e.stunTimer = Math.max(e.stunTimer, .12);
         }
+        if (strike) burstHit(g, fx, e, finish ? 10 : 2.1, finish);
+      }
+      if (strike) {
+        fx.step++;
+        fx.next += .245;
+        if (finish) burstImpact(g, fx, '#7affd8', 'bladeWave');
+      }
+    } else if (fx.type === 'geo_meteor' && !fx.step && age >= fx.next) {
+      fx.step++;
+      burstImpact(g, fx, '#ffb83b', 'boomShroom');
+      for (const pr of g.props) {
+        if (isAlive(pr) && pr.type === 'crystal' && Math.hypot(pr.x-fx.x, pr.y-fx.y) <= fx.r)
+          damageProp(g, pr, pr.hp + 20, {isTruePierce:true});
+      }
+      for (const e of g.enemies) {
+        if (!isAlive(e) || Math.hypot(e.x-fx.x, e.y-fx.y) > fx.r + e.r) continue;
+        e.shieldOrbs?.forEach((orb,i) => {
+          if (isAlive(orb)) damageBossShieldOrb(g, e, i, fx.dmg * 5, null, true);
+        });
+        e.armorShred = Math.max(e.armorShred || 0, 3);
+        e.stunTimer = Math.max(e.stunTimer, e.isBoss ? .75 : 1.8);
+        burstHit(g, fx, e, Math.hypot(e.x-fx.x, e.y-fx.y) < 84 + e.r ? 20 : 9, true);
+      }
+    } else if (fx.type === 'electro_slash' && fx.step < fx.bolts && age >= fx.next) {
+      const e = burstTarget(g, 360);
+      if (e) {
+        const a = fx.step * 2.4;
+        const x = g.player.x + Math.cos(a)*70, y = g.player.y + Math.sin(a)*70;
+        VFXBus.lightning(g.vfxState, [[x,y],[(x+e.x)/2+16,(y+e.y)/2-20],[e.x,e.y]], '#e4bbff');
+        fx.step++;
+        fx.next = age + .18;
+        e.shocked = Math.max(e.shocked, .48);
+        burstHit(g, fx, e, fx.step === fx.bolts ? 6 : 2, fx.step === fx.bolts);
+        if (fx.step === fx.bolts) burstImpact(g, e, '#e4bbff', 'shatterCrystal');
+      }
+    } else if (fx.type === 'cryo_lotus' && !fx.step && age >= fx.next) {
+      fx.step++;
+      burstImpact(g, fx, '#97ffff', 'shatterCrystal');
+      for (const e of fx.marked) {
+        if (!isAlive(e)) continue;
+        const execute = !e.isBoss && !e.isElite && e.type !== 'loot_goblin' && e.hp <= e.maxHp * .35;
+        burstHit(g, fx, e, execute ? Math.max(13, (e.hp+1)/(fx.dmg*g.power)) : 13, true);
       }
     }
+    if (fx.life <= 0) {
+      g.burstEffects.length = 0;
+      if (g.burstEnergy === 99) gainBurstEnergy(g, 10);
+    }
+  }
 
-    for (let i = g.burstEffects.length - 1; i >= 0; i--) {
-      const fx = g.burstEffects[i];
-      fx.life -= dt;
-      if (fx.type === 'anemo_vortex') {
-        for (let ei = 0; ei < g.enemies.length; ei++) {
-          const e = g.enemies[ei];
-          if (!isAlive(e) || e.isBoss) continue;
-          const dx = fx.x - e.x;
-          const dy = fx.y - e.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 8 && dist <= fx.r + 30) {
-            const pull = Math.min(dist, 210 * dt);
-            e.x = clamp(e.x + (dx / dist) * pull, -WORLD_HALF + 28, WORLD_HALF - 28);
-            e.y = clamp(e.y + (dy / dist) * pull, -WORLD_HALF + 28, WORLD_HALF - 28);
-          }
-        }
-        fx.tickTimer -= dt;
-        if (fx.tickTimer <= 0) {
-          fx.tickTimer = 0.42;
-          for (let ei = g.enemies.length - 1; ei >= 0; ei--) {
-            const e = g.enemies[ei];
-            if (!isAlive(e) || Math.hypot(e.x - fx.x, e.y - fx.y) > fx.r + e.r) continue;
-            applyElementalHit(g, e, 'anemo', fx.dmg);
-            damageEnemy(g, e, fx.dmg, { isTruePierce: true, skipReaction: true });
-          }
-        }
-      }
-      if (fx.life <= 0) g.burstEffects.splice(i, 1);
-    }
+  function burstImpact(g, spot, color, sound) {
+    VFXBus.explosion(g.vfxState, spot.x, spot.y, Math.min(spot.r + 50, 165), color);
+    AudioBus.play(sound);
+    g.hitStopTimer = Math.max(g.hitStopTimer, .052);
+    g.shake = Math.max(g.shake, 9);
   }
 
   // Enemy Projectiles & Ground Hazards (capped at 52 live projectiles, 7 physics behaviors)
@@ -20000,7 +20084,14 @@ body button:disabled:not(.is-locked) {
     });
   }
 
-  // A projected firing lane is locked to the player's old position, never homing.
+  // Estimate a short intercept before the warning locks. Changing direction
+  // after the lock dodges the lane. Never extrapolate a dash across the map.
+  function interceptAngle(p,e,speed,windup) {
+    const dx=p.x-e.x, dy=p.y-e.y;
+    const lead=p.dashing ? 0 : Math.min(.88,windup+Math.hypot(dx,dy)/speed);
+    return Math.atan2(dy+p.vy*lead,dx+p.vx*lead);
+  }
+
   function updateSalvo(g, dt) {
     g.volleyClock -= dt;
     if (g.volleyClock > 0) return;
@@ -20011,7 +20102,8 @@ body button:disabled:not(.is-locked) {
       const source = boss || g.enemies.find(e => e.isElite && isAlive(e)) ||
         g.enemies.find(e => isAlive(e) && (e.type === 'archer' || e.type === 'mage' || e.type === 'beetle'));
       if (!source || g.enemyProjectiles.length > 45) { g.volleyClock = 0.5; return; }
-      const angle = Math.atan2(p.y-source.y,p.x-source.x);
+      const angle = boss || source.isElite || step===1 ? Math.atan2(p.y-source.y,p.x-source.x)
+        : interceptAngle(p,source,217*g.waveCfg.projSpeedMult,.48);
       const spread = boss ? 0.31 : 0.24;
       const half = boss ? 2 + Math.floor(step/2) : (step >= 3 ? 2 : 1);
       g.salvo = {source, angle, half, spread, heavy: !!boss || source.isElite || step>=3};
@@ -20029,7 +20121,7 @@ body button:disabled:not(.is-locked) {
         siege?10:7,siege?'shock_crescent':'crystal_bolt',siege);
     }
     source.attackAnim = 1;
-    g.volleyClock = boss ? 2.46-step*0.19 : 4.5-step*0.43;
+    g.volleyClock = boss ? 2.46-step*0.19 : 3.35-step*0.27;
   }
 
   function updateEnemyProjectiles(g, dt) {
@@ -20243,6 +20335,7 @@ body button:disabled:not(.is-locked) {
 
   // One counter at half health, including bleed, fire and shield-orb damage.
   function reduceEnemyLife(g,e,amount){
+    if(e.plated)return 0;
     if(e.isBoss&&g.waveNum>=6){
       if(e.counterUntil>g.waveElapsed)return 0;
       const half=Math.floor(e.maxHp/2);
@@ -20835,7 +20928,7 @@ body button:disabled:not(.is-locked) {
   }
 
   function damageEnemy(g, e, rawDmg, opts) {
-    if (!isAlive(e)||e.counterUntil>g.waveElapsed) return;
+    if (!isAlive(e)||e.plated||e.counterUntil>g.waveElapsed) return;
     const wCfg = opts && opts.weaponCfg ? opts.weaponCfg : null;
     const fm = getWeaponForgeMults(wCfg);
     const melt = primesSteam(g, e, wCfg);
@@ -21081,7 +21174,7 @@ body button:disabled:not(.is-locked) {
     const pierce = isHeavy && p.shieldBlocks === 1;
     const shieldChip = isHeavy
       ? (g.waveNum>=3 || g.realm>=3) && p.shieldBlocks>=2
-      : (g.realm>=20 || g.waveNum>=ENDLESS) && p.shieldBlocks>0;
+      : (g.realm>0 || g.waveNum>=3) && p.shieldBlocks>0;
     if (p.shieldBlocks > 0 && !pierce) {
       const breakAmt = isHeavy ? 2 : 1;
       p.shieldBlocks = Math.max(0, p.shieldBlocks - breakAmt);
@@ -21121,15 +21214,18 @@ body button:disabled:not(.is-locked) {
     }
 
     if (pierce) p.shieldBlocks = 0;
-    const impact=g.waveCfg.enemyAttack*(shieldChip ? (isHeavy ? .4 : .16) : pierce ? .65 : isHeavy ? 1.65 : 1);
+    const impact=g.waveCfg.enemyAttack*(shieldChip ? (isHeavy ? .4 : .13) : pierce ? .65 : isHeavy ? 1.65 : 1);
     const floor=sigil?Math.min(.39,.19+.026*(g.waveNum-6))+(shieldChip||pierce?0:.06):
       g.waveNum>=6&&isHeavy?(shieldChip||pierce ? .04 : .08):0;
     const hitCap = shieldChip ? (isHeavy ? .18 : .08) : isHeavy ? .58 : .35;
-    const loss=Math.round(sigil?Math.max(p.maxHp*floor,Math.min(impact,p.maxHp*.52)):
+    // Leave room to recover from the opening chapters' first dense volleys.
+    const intro=g.realm===0 && g.waveNum<=2 && g.tide.stage>0;
+    const loss=Math.round(intro?Math.min(impact,p.maxHp*(isHeavy?.20:.13)):
+      sigil?Math.max(p.maxHp*floor,Math.min(impact,p.maxHp*.52)):
       g.waveNum>=6?Math.max(p.maxHp*floor,Math.min(impact,p.maxHp*hitCap)):impact);
     g.sigilGrace=g.waveElapsed+(sigil?1.25:.55);
     p.hp = Math.max(0, p.hp - loss);
-    p.invuln = isHeavy ? 1.02 : 0.91;
+    p.invuln = g.realm===0 && g.waveNum<3 ? 1.65 : isHeavy ? 1.02 : 0.91;
     AudioBus.play('playerHurt');
     VFXBus.popup(g.vfxState, p.x, p.y - 40, (sigil?'破阵 -':shieldChip || pierce ? '穿盾 -' : '-') + compact(loss), '#ff6e61', 1.45, true);
     g.shake = Math.max(g.shake, 11);
@@ -21309,6 +21405,7 @@ body button:disabled:not(.is-locked) {
     if (p.dashing) {
       p.dashTimer -= dt;
       p.dashProgress = clamp(1 - p.dashTimer / p.dashDuration, 0, 1);
+      if(g.trial?.guard)breakTrialPlate(g);
       const dashSpeed = 245 / 0.34;
       p.vx = p.dashDirX * dashSpeed;
       p.vy = p.dashDirY * dashSpeed;
@@ -21426,19 +21523,9 @@ body button:disabled:not(.is-locked) {
     updateHeroCombat(g, dt);
     if (p.dashing) evaluateWeaponCollisions(g, totalRpmMult);
 
-    // V9: Auto-trigger Elemental Burst when energy reaches 100 and Boss or enemy within 300px
-    if (!meta.manualBurst && (g.burstEnergy || 0) >= 100 && g.state === 'playing') {
-      let hasBurstTarget = Boolean(getActiveBoss(g));
-      if (!hasBurstTarget) {
-        for (let ei = 0; ei < g.enemies.length; ei++) {
-          const e = g.enemies[ei];
-          if (isAlive(e) && Math.hypot(e.x - p.x, e.y - p.y) <= 300) {
-            hasBurstTarget = true;
-            break;
-          }
-        }
-      }
-      if (hasBurstTarget) tryLaunchElementalBurst(g);
+    // Save automatic casts until a vulnerable enemy is in reach.
+    if (!meta.manualBurst && !g.trial?.guard?.plated && g.burstEnergy >= 100 && !g.burstEffects.length && g.state === 'playing' && burstTarget(g, 310)) {
+      tryLaunchElementalBurst(g);
     }
 
     // Twin Multiplier Gate Checks
@@ -21502,6 +21589,12 @@ body button:disabled:not(.is-locked) {
     if (g.state !== 'playing') return;
     if (g.bossDefeatedThisWave && g.waveCfg.bossType) {
       beginWaveClearSequence(g);
+      updateHUD(g);
+      return;
+    }
+
+    if(g.trial){
+      updateTrial(g,dt);
       updateHUD(g);
       return;
     }
@@ -22199,7 +22292,8 @@ body button:disabled:not(.is-locked) {
         }
       } else if (e.type === 'beetle') {
         if (e.spitTelegraph > 0) {
-          e.spitAngle = Math.atan2(dy, dx);
+          if(e.spitTelegraph>.18) e.spitAngle = g.waveNum===1 || e.uid%2===0 ? Math.atan2(dy,dx)
+            : interceptAngle(p,e,165*projMult,.18);
           e.spitTelegraph -= dt;
           e.vx = 0;
           e.vy = 0;
@@ -22238,7 +22332,7 @@ body button:disabled:not(.is-locked) {
           }
         } else {
           e.spitCooldown -= dt * fireRate;
-          if (e.spitCooldown <= 0 && distToPlayer < 245) {
+          if (e.spitCooldown <= 0 && distToPlayer < (g.waveNum===1 ? 245 : 276)) {
             e.spitTelegraph = 0.48;
             e.spitAngle = Math.atan2(dy, dx);
             e.vx = 0;
@@ -22253,7 +22347,8 @@ body button:disabled:not(.is-locked) {
         }
       } else if (e.type === 'archer') {
         if (e.aimTelegraph > 0) {
-          if (e.aimTelegraph > 0.22) e.aimAngle = Math.atan2(dy, dx);
+          if (e.aimTelegraph > 0.25) e.aimAngle = e.archerToggle%2 || e.uid%3===0
+            ? Math.atan2(dy,dx) : interceptAngle(p,e,252*projMult,.25);
           e.aimTelegraph -= dt;
           e.vx = 0;
           e.vy = 0;
@@ -22276,7 +22371,7 @@ body button:disabled:not(.is-locked) {
                 spawnEnemyProjectile(g, e.x, e.y, Math.cos(e.aimAngle + off) * spd, Math.sin(e.aimAngle + off) * spd, 6.2, 'arrow', false);
               }
             }
-            e.aimTimer = 1.78;
+            e.aimTimer = 1.46;
           }
         } else {
           e.aimTimer -= dt * fireRate;
@@ -22712,6 +22807,7 @@ body button:disabled:not(.is-locked) {
   }
 
   function beginWaveClearSequence(g) {
+    if(g.trial)return;
     if (g.state !== 'playing') return;
     if (g.blessingQueue) {
       g.player.dashing = false;
@@ -22799,6 +22895,8 @@ body button:disabled:not(.is-locked) {
       unlockedHeroName = GD.HEROES[rewardHeroId].name;
     }
 
+    const gained=Object.keys(trials).map(k=>materialName(k)+' +'+compact(earnMaterial(g,k,.15)));
+    VFXBus.popup(g.vfxState,g.player.x,g.player.y-80,gained.join(' · '),'#9cfff9',1.05,true);
     const bonusCores = creditCores(g, g.waveCfg.coreReward || 20, contractCores);
     saveProgress(g);
     AudioBus.play('waveClear');
@@ -23095,10 +23193,15 @@ body button:disabled:not(.is-locked) {
 
   // Victory / Game Over Modal
   function openEndModal(g, isVictory) {
+    if(g.trial){
+      if(g.trial.settled || (isVictory && g.trial.progress<1))return;
+      g.trial.settled=true;
+      if(isVictory)earnMaterial(g,g.trial.key,1);
+    }
     if (g.state === 'gameover') return;
     g.state = isVictory ? 'victory' : 'gameover';
     if (!isVictory) {
-      const progress = Math.min(1,g.waveElapsed / Math.max(1,g.waveCfg.bossSpawnAt));
+      const progress = g.trial?.progress ?? Math.min(1,g.waveElapsed / Math.max(1,g.waveCfg.bossSpawnAt));
       creditCores(g, Math.max(3,Math.round(g.waveCfg.coreReward * (0.05 + 0.38*progress))),settleContract(g));
     }
     else saveMeta();
@@ -23121,6 +23224,12 @@ body button:disabled:not(.is-locked) {
         : `第 ${g.waveNum} 章 · 引擎 Lv.${meta.engine} · 本局伤害 ${factor(g.power)}`;
     }
 
+    if(g.trial){
+      dom.eventBanner?.classList.add('hidden');
+      const t=g.trial;
+      dom.endTitle.textContent=trials[t.key].name+' · '+(isVictory?'挑战成功':g.player.hp<=0?'力竭':'时间耗尽');
+      dom.endSub.textContent='完成 '+Math.floor(t.progress*100)+'% · 用时 '+g.waveElapsed.toFixed(1)+' 秒'+(isVictory?'':' · 完成目标可得'+materialName(t.key));
+    }
     if(dom.endSub && g.stats.triples) dom.endSub.textContent+=' · 新增三星 ×'+g.stats.triples;
     if (dom.endStats) {
       dom.endStats.innerHTML = `
@@ -23128,16 +23237,16 @@ body button:disabled:not(.is-locked) {
         <div class="end-stat-medal">${artIcon('stat_fever', 22)}<div><small>最高连斩</small><b>${g.stats.maxCombo}</b></div></div>
         <div class="end-stat-medal">${artIcon('res_core', 22)}<div><small>自动拾取星核</small><b>+${compact(g.stats.lootCores||0)}</b></div></div>
         <div class="end-stat-medal">${artIcon('ui_star', 22)}<div><small>单击最高伤害</small><b>${compact(g.stats.peakHit || 0)}</b></div></div>
-        <div class="end-stat-medal">${artIcon('ui_swords', 22)}<div><small>完成契约</small><b>${g.stats.contracts || 0} 次</b></div></div>
+        <div class="end-stat-medal">${artIcon('ui_swords', 22)}<div><small>${g.trial?'释放大招':'完成契约'}</small><b>${(g.trial?g.stats.bursts:g.stats.contracts)||0} 次</b></div></div>
         <div class="end-stat-medal">${artIcon('stat_dash', 22)}<div><small>完美冲刺</small><b>${g.stats.perfectRushes || 0}</b></div></div>
       `;
     }
 
     if (dom.btnPlayAgain) {
-      dom.btnPlayAgain.textContent = isVictory && g.realm < meta.realmMax ? '挑战星阶 '+(g.realm+1) : '再来一局';
+      dom.btnPlayAgain.textContent = g.trial ? "再战副本" : isVictory && g.realm < meta.realmMax ? '挑战星阶 '+(g.realm+1) : '再来一局';
     }
     if (dom.btnContinueEndless) {
-      dom.btnContinueEndless.classList.toggle('hidden', !isVictory);
+      dom.btnContinueEndless.classList.toggle('hidden', !isVictory||!!g.trial);
     }
     if (dom.endOverlay) dom.endOverlay.classList.remove('hidden');
   }
@@ -23149,16 +23258,16 @@ body button:disabled:not(.is-locked) {
     const dur = Math.max(1, g.waveCfg.duration || 90);
 
     if (dom.hudWaveBadge) {
-      dom.hudWaveBadge.textContent = g.endless || g.waveNum > STORY ? `无尽 ${g.waveNum-STORY} 层` : `第 ${g.waveNum}/${STORY} 章`;
+      dom.hudWaveBadge.textContent = g.trial ? trials[g.trial.key].name : g.endless || g.waveNum > STORY ? `无尽 ${g.waveNum-STORY} 层` : `第 ${g.waveNum}/${STORY} 章`;
     }
     if (dom.hudWaveName) {
       const chName = g.waveCfg.chapterName || (g.waveCfg.name.includes('·') ? g.waveCfg.name.split('·')[1].trim() : g.waveCfg.name);
       const bossAt = Math.max(1, g.waveCfg.bossSpawnAt || dur);
       const subWave = (g.bossDefeatedThisWave || getActiveBoss(g)) ? 10 : Math.min(9, 1 + Math.floor((g.waveElapsed / bossAt) * 9));
-      dom.hudWaveName.textContent = dom.arenaPanel?.clientWidth<355?subWave+'/10波':chName+' '+subWave+'/10';
+      dom.hudWaveName.textContent = g.trial ? g.contract.count+"%" : dom.arenaPanel?.clientWidth<355?subWave+'/10波':chName+' '+subWave+'/10';
     }
     if (dom.hudChapterBar) {
-      const pct = clamp((g.waveElapsed / (g.waveCfg.bossSpawnAt || dur)) * 100, 0, 100);
+      const pct = g.trial ? g.contract.count : clamp((g.waveElapsed / (g.waveCfg.bossSpawnAt || dur)) * 100, 0, 100);
       dom.hudChapterBar.style.width = `${pct.toFixed(1)}%`;
     }
     if (dom.hudTimer) {
@@ -23193,7 +23302,9 @@ body button:disabled:not(.is-locked) {
     }
     const c = g.contract;
     if (dom.hudContract && c) {
-      const label = c.done ? '契约达成  +' + compact(effectiveCores(g,c.bonus)) + ' 星核' : '契约 · ' + c.label + '  ' + c.count + '/' + c.target;
+      const label = g.trial
+        ? g.trial.status+' · '+(g.trial.key==='hero'?c.count+'%':g.trial.count+'/3')
+        : c.done ? '契约达成  +' + compact(effectiveCores(g,c.bonus)) + ' 星核' : '契约 · ' + c.label + '  ' + c.count + '/' + c.target;
       if (dom.hudContract.textContent !== label) {
         dom.hudContract.textContent = label;
         dom.hudContract.classList.toggle('met',c.done);
@@ -23202,11 +23313,15 @@ body button:disabled:not(.is-locked) {
     }
     if (dom.castBurst && dom.burstMode) {
       const value = Math.floor(g.burstEnergy || 0);
-      if (dom.castBurst._energy !== value) {
+      const hero = GD.HEROES[g.heroId];
+      if (dom.castBurst._energy !== value || dom.castBurst._hero !== g.heroId) {
         dom.castBurst._energy = value;
+        dom.castBurst._hero = g.heroId;
         dom.castBurst.style.setProperty('--energy', value*3.6 + 'deg');
         dom.castBurst.classList.toggle('ready',value >= 100);
-        dom.castBurst.innerHTML = value >= 100 ? '爆发' : '<small>大招</small>'+value+'%';
+        dom.castBurst.innerHTML = value >= 100 ? hero.burstName : '<small>'+hero.burstName+'</small>'+value+'%';
+        dom.castBurst.title = hero.burstDesc;
+        dom.castBurst.setAttribute('aria-label', hero.burstName+' · '+hero.burstDesc+' · '+value+'%');
       }
       const mode = meta.manualBurst ? '手动' : '自动';
       if (dom.burstMode.textContent !== mode) dom.burstMode.textContent = mode;
@@ -23338,6 +23453,69 @@ body button:disabled:not(.is-locked) {
   }
 
   // Rendering Pipeline (Dynamic aspect-preserving viewport)
+  // Accent the timed hit over the existing ground art, below enemy warnings.
+  function drawBurstCue(ctx, g, fx) {
+    const age = fx.maxLife - fx.life;
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.globalAlpha = Math.min(1, fx.life * 4);
+    if (fx.type === 'anemo_vortex') {
+      ctx.translate(fx.x,fx.y);
+      const finish = fx.step === 5;
+      ctx.rotate(finish ? .78 : fx.step * 2.1);
+      ctx.globalAlpha *= clamp((fx.next - age) * 5, 0, 1);
+      for (let i = 0; i < (finish ? 2 : 1); i++) {
+        const len = fx.r * (finish ? 1.22 : .8);
+        ctx.beginPath();
+        ctx.moveTo(-len,0); ctx.lineTo(0,-8); ctx.lineTo(len,0); ctx.lineTo(0,8);
+        ctx.closePath();
+        ctx.strokeStyle = '#22d89b'; ctx.lineWidth = 6; ctx.stroke();
+        ctx.fillStyle = '#f2ffff'; ctx.fill();
+        ctx.rotate(Math.PI/2);
+      }
+    } else if (fx.type === 'geo_meteor') {
+      ctx.translate(fx.x,fx.y);
+      ctx.strokeStyle = '#ffde73';
+      ctx.lineWidth = 4;
+      const r = fx.step ? 84 + (age - fx.next) * 110 : 84;
+      ctx.globalAlpha *= clamp(1.35 - age * 2, 0, 1);
+      for (let i=0; i<6; i++) {
+        ctx.rotate(Math.PI/3);
+        ctx.beginPath();
+        ctx.arc(0,0,r,-.38,.38);
+        ctx.lineTo(r-14,0);
+        ctx.stroke();
+      }
+    } else if (fx.type === 'electro_slash') {
+      ctx.translate(g.player.x,g.player.y);
+      ctx.strokeStyle = '#b682ff';
+      ctx.fillStyle = '#fff';
+      ctx.lineWidth = 3;
+      for (let i=fx.step; i<fx.bolts; i++) {
+        const x=Math.cos(i*2.4)*70, y=Math.sin(i*2.4)*70;
+        ctx.beginPath();
+        ctx.arc(x,y,5,0,Math.PI*2);
+        ctx.fill(); ctx.stroke();
+      }
+    } else {
+      const spread = fx.step ? (age - fx.next) * 104 : 0;
+      ctx.strokeStyle = '#defcff';
+      ctx.lineWidth = 2.5;
+      let drawn = 0;
+      for (const e of fx.marked) {
+        if (!isAlive(e)) continue;
+        const r = e.r + 10 + spread;
+        ctx.beginPath();
+        ctx.moveTo(e.x,e.y-r); ctx.lineTo(e.x+r*.78,e.y);
+        ctx.lineTo(e.x,e.y+r); ctx.lineTo(e.x-r*.78,e.y);
+        ctx.closePath(); ctx.stroke();
+        if (++drawn >= 12) break;
+      }
+    }
+    ctx.restore();
+  }
+
   function renderGame(g, time) {
     if (!ctx || !g) return;
 
@@ -23388,8 +23566,10 @@ body button:disabled:not(.is-locked) {
 
     window.GameVFX?.drawBehind?.(ctx, g.vfxState, activeCam, viewW, viewH);
     window.GameArt?.drawGroundZones?.(ctx, g, time);
+    if(g.trial)drawTrial(g);
     window.GameArt?.drawHeroZones?.(ctx, g, time);
 
+    if (g.burstEffects.length) drawBurstCue(ctx, g, g.burstEffects[0]);
     const casting=getActiveBoss(g);
     if(casting?.castAngle!=null)drawCastWarning(ctx,casting);
     // V6 Enemy Hazard Warning Rings
@@ -23425,26 +23605,6 @@ body button:disabled:not(.is-locked) {
             ctx.stroke();
           }
         }
-        ctx.restore();
-      }
-    }
-
-    // V6 Burst Effects (under actors)
-    if (g.burstEffects && g.burstEffects.length) {
-      for (let i = 0; i < g.burstEffects.length; i++) {
-        const fx = g.burstEffects[i];
-        const ratio = clamp(fx.life / fx.maxLife, 0, 1);
-        ctx.save();
-        ctx.globalAlpha = ratio * 0.65;
-        ctx.beginPath();
-        ctx.arc(fx.x, fx.y, fx.r * (fx.type === 'anemo_vortex' ? 1 : 1.08 - ratio * 0.25), 0, Math.PI * 2);
-        const col = fx.type === 'anemo_vortex' ? '#34d399' : fx.type === 'geo_meteor' ? '#fbbf24' : fx.type === 'electro_slash' ? '#c084fc' : '#67e8f9';
-        ctx.strokeStyle = col;
-        ctx.lineWidth = fx.type === 'electro_slash' ? 6 : 4;
-        ctx.stroke();
-        ctx.fillStyle = col;
-        ctx.globalAlpha = ratio * 0.055;
-        ctx.fill();
         ctx.restore();
       }
     }
@@ -23664,7 +23824,7 @@ body button:disabled:not(.is-locked) {
 
   function loadMeta() {
     const data = {
-      starCores: 30,
+      starCores: 30, materials:{},
       totalRuns: 0,
       highestWaveCleared: 0,
       tutorialDone: false,
@@ -23684,6 +23844,12 @@ body button:disabled:not(.is-locked) {
     data.realm = isCount(saved?.realm) ? Math.min(data.realmMax,saved.realm) : 0;
     data.frontier = isCount(saved?.frontier) ? Math.min(STORY,saved.frontier) :
       (data.realmMax ? 0 : isCount(saved?.highestWaveCleared) ? Math.min(5,saved.highestWaveCleared) : 0);
+    for(const [key,{starter}] of Object.entries(materials)){
+      const amount=saved?.materials?.[key];
+      const migrated=!saved?.materials && (data.realmMax || data.frontier);
+      const bonus=migrated?Math.round(.15*materialYield(key,data.frontier+1,data.realmMax)):0;
+      data.materials[key]=tidyAmount(amount)?amount:starter+bonus;
+    }
     data.records = {};
     data.medals = {};
     for (const [key,time] of Object.entries(saved?.records || {})) {
@@ -23744,7 +23910,7 @@ body button:disabled:not(.is-locked) {
 
   function saveMeta() {
     if (dom.startCoreCount) {
-      const canBuy = meta.engine < ENGINE_MAX && meta.starCores>=engineCost(meta.engine);
+      const canBuy = meta.engine < ENGINE_MAX && balance('engine')>=engineCost(meta.engine);
       dom.startCoreCount.innerHTML = `${artIcon('res_core', 16)}<span>星核 ${compact(meta.starCores)}</span><strong>强化 Lv.${meta.engine}${canBuy?' ↑':''}</strong>`;
       dom.startCoreCount.classList.toggle('upgrade-ready',canBuy);
       if (dom.btnModes?.lastChild) dom.btnModes.lastChild.textContent = meta.realm ? '星阶 '+meta.realm : '模式选择';
@@ -23759,6 +23925,8 @@ body button:disabled:not(.is-locked) {
         dom.btnEndToSanctuary.classList.toggle('ready',!!(count+ready.cores));
       }
       const boxes=(game.stats.chests||[]).map((n,i)=>n?boxNames[i]+'晶匣 ×'+n:'').filter(Boolean);
+      const gains=materialSummary(game);
+      if(gains)boxes.push(gains);
       dom.endCoreReward.innerHTML=artIcon('res_core',18)+'<span>获得星核 +'+compact(game.earnedCores)+(boxes.length?'<br>'+boxes.join(' · '):'')+'</span>';
     }
     if (!dom.startOverlay?.classList.contains('hidden')) renderMap();
@@ -23847,7 +24015,7 @@ body button:disabled:not(.is-locked) {
     g.stats.lootCores=(g.stats.lootCores||0)+amount;
     // Only carry the credited currency across a checkpoint reload. Keep battle state at the checkpoint.
     const progress=loadProgress(), c=progress.checkpoint;
-    if(c && c.heroId===g.heroId && (c.waveNum===g.waveNum && c.state==='playing' || c.waveNum+1===g.waveNum && c.state==='wave_clearing')) {
+    if(!g.trial && c && c.heroId===g.heroId && (c.waveNum===g.waveNum && c.state==='playing' || c.waveNum+1===g.waveNum && c.state==='wave_clearing')) {
       c.earnedCores=c.creditedCores=g.earnedCores;
       c.stats.lootCores=g.stats.lootCores; c.stats.chests=g.stats.chests;
       writeProgress(progress);
@@ -23942,12 +24110,13 @@ body button:disabled:not(.is-locked) {
     };
   }
   function availableGrowth(){
-    const ready=n=>Number(n>0&&n<=meta.starCores);
-    const count=(list,owned,levels,costs)=>Object.values(list).reduce((s,o)=>s+ready(owned[o.id]?costs(o)[levels[o.id]]:o.metaUnlockCost),0);
+    const ready=(n,key)=>Number(n>0&&n<=balance(key));
+    const count=(list,owned,levels,costs,key)=>Object.values(list).reduce((s,o)=>s+
+      (owned[o.id]?ready(costs(o)[levels[o.id]],key):ready(o.metaUnlockCost||(key==='hero'?18:14))),0);
     return {
-      talents:ready(engineCost(meta.engine))+GD.META_UPGRADES.reduce((s,t)=>s+ready(t.costs[talent(t.id)]),0),
-      heroes:count(GD.HEROES,meta.unlockedHeroes,meta.heroConstellation,()=>heroRanks),
-      weapons:count(GD.WEAPONS,meta.unlockedWeapons,meta.weaponForge,o=>o.forgeCosts),
+      talents:ready(engineCost(meta.engine),'engine')+GD.META_UPGRADES.reduce((s,t)=>s+ready(t.costs[talent(t.id)]),0),
+      heroes:count(GD.HEROES,meta.unlockedHeroes,meta.heroConstellation,()=>heroRanks,'hero'),
+      weapons:count(GD.WEAPONS,meta.unlockedWeapons,meta.weaponForge,o=>o.forgeCosts,'weapon'),
       cores:chestCount()+Number(canFuse()||meta.socketed.includes(-1)&&meta.stones.some(Boolean))
     };
   }
@@ -23975,6 +24144,17 @@ body button:disabled:not(.is-locked) {
     }
   }
   let inspectHero = '', inspectWeapon = '', weaponHero = '', forgeNotice = null;
+  function addMaterialBar(parent,actions,key,cost) {
+    const button=document.createElement('button');
+    const amount=balance(key), name=materialName(key);
+    button.type='button';
+    button.className='material-bar';
+    button.dataset.material=key;
+    button.innerHTML=`${artIcon(materials[key].icon,20)}<b>${name} ${compact(amount)}</b>
+      <small>${cost>amount?'还差 '+compact(cost-amount):''}</small><span>去副本获取 ›</span>`;
+    button.addEventListener('click',()=>openTrial(key));
+    parent.insertBefore(button,actions);
+  }
   function renderEngine() {
     const root = dom.enginePanel;
     if (!root) return;
@@ -23982,7 +24162,7 @@ body button:disabled:not(.is-locked) {
     const cost = engineCost(rank);
     const next = Math.min(rank+1,ENGINE_MAX);
     let count=0, sum=0;
-    while (rank+count<ENGINE_MAX && sum+engineCost(rank+count)<=meta.starCores) {
+    while (rank+count<ENGINE_MAX && sum+engineCost(rank+count)<=balance('engine')) {
       sum+=engineCost(rank+count);
       count++;
     }
@@ -24003,13 +24183,14 @@ body button:disabled:not(.is-locked) {
         <div>${[1,2,3,4,5].map(i=>'<i class="'+(rank>=milestone-10+2*i?'lit':'')+'"></i>').join('')}</div>
       </div>
       <div class="engine-unlocks">每 10 级额外增伤 ×1.35 · ${Object.entries(engineNodes).filter(([n])=>rank>=n).map(([,v])=>v).join(' · ')||'首次突破解锁助战'}</div><div class="engine-actions">
-        <button class="btn-cta-gold" type="button" id="engineOne" ${count?'':'disabled'}>${cost?'强化一级 '+costChip(cost):'已满级'}</button>
-        ${count>1?`<button id="engineMany" class="forge-favorite" type="button">升 ${count} 级 ${costChip(sum)}</button>`:''}
+        <button class="btn-cta-gold" type="button" id="engineOne" ${count?'':'disabled'}>${cost?'强化一级 '+costChip(cost,'engine'):'已满级'}</button>
+        ${count>1?`<button id="engineMany" class="forge-favorite" type="button">升 ${count} 级 ${costChip(sum,'engine')}</button>`:''}
       </div>
-      <p>${cost>meta.starCores?'还差 '+compact(cost-meta.starCores)+' 星核 · 闯关或战败结算均可获得':(rank<240?'伤害 +12% · 生命 +8% · 上限 360 级':'超限强化 · 伤害 +3.5% · 生命 +2.2%')}</p>`;
+      <p>${rank<240?'伤害 +12% · 生命 +8% · 上限 360 级':'超限强化 · 伤害 +3.5% · 生命 +2.2%'}</p>`;
+    addMaterialBar(root,root.querySelector('.engine-actions'),'engine',cost);
     const buy = (levels,price) => {
-      if (!price || price>meta.starCores || meta.engine!==rank || rank+levels>ENGINE_MAX) return;
-      meta.starCores-=price;
+      if (!price || price>balance('engine') || meta.engine!==rank || rank+levels>ENGINE_MAX) return;
+      meta.materials.engine-=price;
       meta.engine+=levels;
       saveMeta();
       AudioBus.init();
@@ -24074,16 +24255,17 @@ body button:disabled:not(.is-locked) {
       if (container) container.innerHTML = '';
     }
 
-    function purchaseButton(container, cost, labelHTML, apply, cls = 'meta-buy-btn btn-cta-emerald') {
+    function purchaseButton(container, cost, labelHTML, apply, cls = 'meta-buy-btn btn-cta-emerald',key) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = cls;
       button.innerHTML = labelHTML;
-      button.disabled = !cost || cost > meta.starCores;
+      button.disabled = !cost || cost > balance(key);
       button.addEventListener('click', () => {
-        if (button.disabled || cost > meta.starCores) return;
+        if (button.disabled || !button.isConnected || cost > balance(key)) return;
         button.disabled = true;
-        meta.starCores -= cost;
+        if(key)meta.materials[key]-=cost;
+        else meta.starCores-=cost;
         apply();
         saveMeta();
         AudioBus.init();
@@ -24137,6 +24319,8 @@ body button:disabled:not(.is-locked) {
       const costs = isHero ? heroRanks : item.forgeCosts || [8,16,28];
       const full = rank >= costs.length;
       const cost = unlocked ? costs[rank] || 0 : item.metaUnlockCost || (isHero ? 18 : 14);
+      const key=isHero?'hero':'weapon';
+      const currency=unlocked?key:null;
       const choice = isHero ? '升星' : '精研';
       const label = !unlocked ? '提前解锁' : full ? (isHero ? '已满星' : '精研已满') : choice;
       const favorite = !isHero && equippedFor(actor)===id;
@@ -24182,7 +24366,7 @@ body button:disabled:not(.is-locked) {
         <div class="forge-info">${info}</div>
         <div class="forge-compare">${isHero ? heroStat('全伤害',heroDamage)+heroStat('生命上限',heroHealth) : stat('武器伤害',12)+stat('特效强度',8)}</div>
         <div class="forge-hint">${!unlocked ? item.unlockHint.split(' 或')[0] : full ? '永久加成已满' :
-          isHero ? '战力 '+compact(permanentPower(id))+' → '+compact(permanentPower(id,meta.engine,rank+1)) : GD.HEROES[actor].name+'已装备 · '+GD.WEAPONS[equippedFor(actor)].name}${cost>meta.starCores ? ' · 还差 '+compact(cost-meta.starCores)+' 星核' : ''}</div>`;
+          isHero ? '战力 '+compact(permanentPower(id))+' → '+compact(permanentPower(id,meta.engine,rank+1)) : GD.HEROES[actor].name+'已装备 · '+GD.WEAPONS[equippedFor(actor)].name}${!unlocked&&cost>meta.starCores ? ' · 还差 '+compact(cost-meta.starCores)+' 星核' : ''}</div>`;
       const actions = document.createElement('div');
       actions.className = 'forge-actions';
       if (!isHero && unlocked) {
@@ -24204,24 +24388,25 @@ body button:disabled:not(.is-locked) {
         });
         actions.appendChild(fav);
       }
-      if (isHero && unlocked && !full) {
+      if (unlocked && !full) {
         let count=0, total=0;
-        while(count<10 && rank+count<costs.length && total+costs[rank+count]<=meta.starCores) {
+        while(count<10 && rank+count<costs.length && total+costs[rank+count]<=balance(key)) {
           total+=costs[rank+count++];
         }
-        if(count>1) purchaseButton(actions,total,'升 '+count+' 级'+costChip(total),()=>{
+        if(count>1) purchaseButton(actions,total,'升 '+count+(isHero?' 级':' 阶')+costChip(total,key),()=>{
           levels[id]=rank+count;
-          initHeroCards();
-          forgeNotice={id,text:item.name+' Lv.'+(rank+count)+' · 战力 +'+compact(permanentPower(id)-permanentPower(id,meta.engine,rank))};
-        },'forge-favorite hero-many');
+          if(isHero)initHeroCards();
+          forgeNotice={id,text:isHero?item.name+' Lv.'+(rank+count)+' · 战力 +'+compact(permanentPower(id)-permanentPower(id,meta.engine,rank)):item.name+' · 精研至 '+(rank+count)+' 阶'};
+        },'forge-favorite '+key+'-many',key);
       }
-      purchaseButton(actions, cost, label+(cost ? costChip(cost) : ''), () => {
+      purchaseButton(actions, cost, label+(cost ? costChip(cost,currency) : ''), () => {
         if (!unlocked) owned[id] = true;
         else levels[id] = rank+1;
         if (isHero) initHeroCards();
         forgeNotice = { id, text: !unlocked ? '已解锁 '+item.name : isHero ? item.name+' Lv.'+(rank+1)+' · 战力 +'+compact(permanentPower(id)-permanentPower(id,meta.engine,rank)) : choice+'成功 · '+item.name+' '+(rank+1)+' 阶' };
-      }, 'forge-upgrade btn-cta-gold');
+      }, 'forge-upgrade btn-cta-gold',currency);
       panel.appendChild(actions);
+      addMaterialBar(panel,actions,key,unlocked?cost:0);
       const detail=document.createElement('div');
       detail.className='growth-extra';
       if(isHero){
@@ -24322,6 +24507,7 @@ body button:disabled:not(.is-locked) {
   }
 
   function saveProgress(g, scoresOnly = false) {
+    if(g.trial)return;
     const data = loadProgress();
     data.selectedHeroId = selectedHeroId;
     data.bestWave = Math.max(data.bestWave, g.waveNum);
@@ -24479,6 +24665,212 @@ body button:disabled:not(.is-locked) {
     updateHUD(game);
   }
 
+  // Material expeditions share combat and inventory, but never replace a campaign save.
+  const trials = {
+    hero:{name:'灵舟护送',use:'角色',seconds:45,tint:'day',color:'#6dffce',scene:'0% 0%',
+      hint:'跟随灵舟留在绿圈里，清掉拦路的魔物。两只魔物贴近时，灵舟会停下。'},
+    weapon:{name:'熔炉破阵',use:'武器',seconds:45,tint:'eclipse',color:'#ffbb61',scene:'100% 100%',
+      hint:'朝金环拖动再松手，冲刺破甲后击杀守卫。击败 3 名过关，破甲会返还冲刺。'},
+    engine:{name:'星塔充能',use:'引擎',seconds:40,tint:'crystal_night',color:'#90eaff',scene:'0% 100%',
+      hint:'依次进入 3 座蓝色阵地，各充能 5 秒。躲开红圈，离开阵地会暂停充能。'}
+  };
+  function earnMaterial(g,key,ratio) {
+    const amount=Math.max(1,Math.round(materialYield(key,g.waveNum,g.realm)*ratio));
+    meta.materials[key]+=amount;
+    const bag=g.stats.materials??={};
+    bag[key]=(bag[key]||0)+amount;
+    return amount;
+  }
+  function materialSummary(g) {
+    return Object.entries(g.stats.materials||{}).map(([key,n])=>materialName(key)+' +'+compact(n)).join(' · ');
+  }
+  function openTrial(key='hero'){
+    const dialog=document.getElementById('trialDialog'), tier=document.getElementById('trialTier');
+    const choices=tier.querySelectorAll('button'), go=document.getElementById('trialGo');
+    const cards=document.getElementById('trialCards');
+    const highest=defaultChapter();
+    let n=Math.min(chapter,highest);
+    function refresh(){
+      choices[0].disabled=n<=1;
+      choices[1].disabled=n>=highest;
+      tier.querySelector('strong').textContent='星阶 '+meta.realm+' · 第 '+n+' 章难度';
+      cards.innerHTML=Object.entries(trials).map(([k,t])=>
+        '<button type="button" style="--light:'+t.color+'" aria-pressed="'+(k===key)+'"><i class="land-panel '+(k==='weapon'?'outer-map':'')+'" style="background-position:'+t.scene+'"></i><b>'+t.name+'</b><span>'+t.use+' · '+materialName(k)+' +'+compact(materialYield(k,n,meta.realm))+'</span><small>'+t.seconds+' 秒</small></button>').join('');
+      cards.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{key=Object.keys(trials)[i];refresh()});
+      document.getElementById('trialRule').textContent=trials[key].hint;
+      go.textContent=GD.HEROES[selectedHeroId].name+' · 进入'+trials[key].name;
+    }
+    choices.forEach((button,i)=>button.onclick=()=>{n=clamp(n+(i?1:-1),1,highest);refresh()});
+    document.getElementById('trialClose').onclick=()=>dialog.close();
+    go.onclick=()=>{dialog.close();startTrial(key,n)};
+    refresh();
+    dialog.showModal();
+  }
+  function startTrial(key,n){
+    if(!Object.hasOwn(trials,key)||!Number.isInteger(n)||n<1||n>defaultChapter())return;
+    const spec=trials[key];
+    dom.sanctuaryOverlay?.classList.add('hidden');
+    setPicking(false);
+    meta.totalRuns++;
+    saveMeta();
+    const g=createFreshGame(selectedHeroId);
+    prepareChapter(g,n);
+    g.trial={key,progress:0,count:0,status:'',nextPack:0,nextHazard:2,spawnAt:0,x:0,y:0};
+    Object.assign(g.waveCfg,{bossType:null,bossSpawnAt:spec.seconds,duration:spec.seconds,skyTint:spec.tint});
+    g.waveTimer=spec.seconds;
+    g.props=[];
+    g.enemies=[];
+    g.goblinSpawned=true;
+    dom.boxToast?.getAnimations?.().forEach(anim=>anim.cancel());
+    g.contract={key:'trial',label:spec.name,count:0,target:100,done:false,bonus:0};
+    g.burstEnergy=Math.max(g.burstEnergy||0,65);
+    enterBattle(g);
+    dom.onboardingToast?.classList.add('hidden');
+    showBanner(g,spec.name+' · '+spec.hint.split('。')[0],2.6,'ui_swords');
+    updateTrial(g,0);
+    updateHUD(g);
+  }
+  const relays=[[-110,-90],[139,-16],[-18,178]];
+  function escortPoint(f){
+    return {x:222*Math.sin(f*2*Math.PI),y:-470*f+64*Math.sin(f*4*Math.PI)};
+  }
+  function breakTrialPlate(g){
+    const guard=g.trial?.guard,p=g.player;
+    if(!guard?.plated||Math.hypot(guard.x-p.x,guard.y-p.y)>guard.r+34)return;
+    guard.plated=false;
+    guard.isArmored=false;
+    guard.stunTimer=1.5;
+    g.shake=Math.max(g.shake,7);
+    g.dashCharges=Math.min(g.maxDashCharges,g.dashCharges+1);
+    VFXBus.explosion(g.vfxState,guard.x,guard.y,86,'#ffba44');
+    VFXBus.popup(g.vfxState,guard.x,guard.y-46,'碎甲 · 返还冲刺','#ffe079',1.3,true);
+    AudioBus.play('waveClear');
+  }
+  function updateTrial(g,dt){
+    const t=g.trial, p=g.player, spec=trials[t.key], sec=g.waveElapsed;
+    g.waveTimer=Math.max(0,spec.seconds-sec);
+    if(t.key==='hero'){
+      const near=Math.hypot(p.x-t.x,p.y-t.y)<96;
+      let blockers=0;
+      for(const e of g.enemies)if(Math.hypot(e.x-t.x,e.y-t.y)<52)blockers++;
+      t.status=!near?'回到绿圈':blockers>=2?'清理拦路怪':'护送中';
+      if(near&&blockers<2)t.progress=Math.min(1,t.progress+dt/24);
+      Object.assign(t,escortPoint(t.progress));
+    }else if(t.key==='weapon'){
+      if(t.guard&&!isAlive(t.guard)){
+        t.guard=null;
+        t.count++;
+        t.spawnAt=sec+1.25;
+        heal(g,.08);
+      }
+      if(!t.guard&&t.count<3&&sec>=t.spawnAt){
+        const e=t.guard=spawnEnemy(g,['beetle','boar','beetle'][t.count],true,
+          {angle:[-.85,2.8,-1.65][t.count],distance:170});
+        e.plated=true;
+        e.hp=e.maxHp=Math.max(e.maxHp,Math.round(g.waveCfg.bossHp*(.055+.035*t.count)));
+        showBanner(g,'守卫 '+(t.count+1)+'/3 · 冲刺撞碎金甲',1.7,'ui_swords');
+      }
+      if(t.guard){t.x=t.guard.x;t.y=t.guard.y}
+      t.status=t.guard?(t.guard.plated?'拖向金环松手':'击杀守卫'):'破阵成功';
+      t.progress=t.count/3;
+    }else{
+      [t.x,t.y]=relays[t.count];
+      const inside=Math.hypot(p.x-t.x,p.y-t.y)<76;
+      t.status=inside?'充能 '+Math.floor((t.charge||0)*20)+'%':'进入蓝圈';
+      t.charge=(t.charge||0)+(inside?dt:0);
+      if(sec>=t.nextHazard){
+        spawnEnemyHazard(g,p.x,p.y,51,1.1,true);
+        t.nextHazard=sec+2.7;
+      }
+      if(t.charge>=5){
+        t.count++;
+        t.charge=0;
+        g.dashCharges=g.maxDashCharges;
+        VFXBus.explosion(g.vfxState,t.x,t.y,110,spec.color);
+        AudioBus.play('waveClear');
+        if(t.count<3){
+          [t.x,t.y]=relays[t.count];
+          showBanner(g,'星塔点亮 · 前往下一座',1.3,'ui_star');
+        }
+      }
+      t.progress=(t.count+t.charge/5)/3;
+    }
+    g.contract.count=Math.floor(100*t.progress);
+    if(t.progress>=1||g.waveTimer<=0){
+      openEndModal(g,t.progress>=1);
+      return;
+    }
+    if(sec>=t.nextPack){
+      const pack=t.key==='weapon'?2:3+Math.min(3,g.tide.stage);
+      t.nextPack=sec+(t.key==='weapon'?3.5:2.25);
+      for(let j=0;j<pack&&g.enemies.length<20;j++){
+        const a=sec*1.7+j*Math.PI*2/pack;
+        const type=j===0?(t.key==='engine'?'archer':t.key==='hero'?'boar':'slime'):j%2?'slime':undefined;
+        spawnEnemy(g,type,false,{angle:a,distance:235+j*10,escort:j>0});
+      }
+    }
+  }
+  function drawTrial(g){
+    const t=g.trial,spec=trials[t.key];
+    const escort=t.key==='hero',forge=t.key==='weapon';
+    if(forge&&!t.guard)return;
+    const r=escort?96:forge?t.guard.r+34:76, color=spec.color;
+    const a=Math.atan2(t.y-g.player.y,t.x-g.player.x);
+    ctx.save();
+    ctx.translate(t.x,t.y);
+    ctx.strokeStyle=color;
+    if(escort){
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      for(let i=1;i<=32;i++){
+        const point=escortPoint(Math.min(1,t.progress+.012*i));
+        ctx.lineTo(point.x-t.x,point.y-t.y);
+      }
+      ctx.setLineDash([10,8]);ctx.lineWidth=4;ctx.stroke();ctx.setLineDash([]);
+    }
+    ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);
+    ctx.fillStyle=color+'30';ctx.fill();ctx.lineWidth=3;ctx.stroke();
+    ctx.beginPath();ctx.arc(0,0,r-6,-Math.PI/2,-Math.PI/2+Math.PI*2*(t.charge||0)/5);
+    ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.stroke();
+    ctx.rotate(g.waveElapsed*(forge?1.3:.42));
+    for(let i=0;i<8;i++){
+      ctx.rotate(Math.PI/4);ctx.fillStyle=color;ctx.fillRect(r-4,-3,11,6);
+    }
+    ctx.restore();
+    ctx.save();
+    ctx.translate(t.x,t.y);
+    if(escort){
+      const ahead=escortPoint(Math.min(1,t.progress+.01));
+      ctx.rotate(Math.atan2(ahead.y-t.y,ahead.x-t.x)+Math.PI/2);
+      ctx.strokeStyle='#bfffe5';ctx.lineWidth=2;
+      for(const side of [-1,1]){
+        ctx.beginPath();ctx.moveTo(side*10,16);
+        ctx.quadraticCurveTo(side*26,32,side*12,46+4*Math.sin(g.waveElapsed*6));
+        ctx.stroke();
+      }
+      ctx.fillStyle='#0f4654';ctx.strokeStyle='#ffe898';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(0,-36);ctx.quadraticCurveTo(30,-12,14,22);
+      ctx.lineTo(0,17);ctx.lineTo(-14,22);ctx.quadraticCurveTo(-30,-12,0,-36);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.shadowColor=color;ctx.shadowBlur=14;
+      ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,-24);ctx.lineTo(10,0);ctx.lineTo(0,10);ctx.lineTo(-10,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#fff';ctx.fillRect(-2,-13,4,12);
+    }else if(!forge){
+      ctx.translate(0,4*Math.sin(g.waveElapsed*4));
+      ctx.shadowColor=color;ctx.shadowBlur=15;
+      ctx.fillStyle=escort?'#17656b':'#15438c';ctx.strokeStyle=color;ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(-24,0);ctx.lineTo(0,10);ctx.lineTo(24,0);ctx.lineTo(13,17);ctx.lineTo(-13,17);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.rotate(.7854);ctx.fillStyle=color;ctx.fillRect(-16,-16,16,16);
+      ctx.fillStyle='#fff';ctx.fillRect(-13,-13,8,8);
+    }
+    ctx.restore();
+    if(Math.hypot(t.x-g.player.x,t.y-g.player.y)>r){
+      ctx.save();ctx.translate(g.player.x,g.player.y);ctx.rotate(a);
+      ctx.beginPath();ctx.moveTo(68,0);ctx.lineTo(48,-10);ctx.lineTo(53,0);ctx.lineTo(48,10);ctx.closePath();
+      ctx.strokeStyle='#123446';ctx.lineWidth=4;ctx.stroke();ctx.fillStyle=color;ctx.fill();ctx.restore();
+    }
+  }
+
+
   function startNewRun(n=1) {
     if (!Number.isInteger(n) || n<1 || n>unlockedThrough()) n=1;
     chapter=n;
@@ -24516,6 +24908,10 @@ body button:disabled:not(.is-locked) {
         ${game.waveNum>=6?'<p>破阵红圈会穿盾并禁疗 7 秒。移出红圈或冲刺躲避。精英与首领的重击可穿盾。</p>':''}
         <p>一次冲刺命中 3 敌或斩 2 弹，触发角色追击和 2.5 秒首领破防。</p>
         ${rewards.length ? '<strong>通关第 '+(GD.WAVES.indexOf(target)+1)+' 章解锁 '+rewards.join('、')+'</strong>' : ''}`;
+    }
+    if(dom.pauseGoal&&game.trial){
+      const t=game.trial;
+      dom.pauseGoal.textContent=trials[t.key].name+' · '+Math.floor(t.progress*100)+'%　'+trials[t.key].hint;
     }
     dom.pauseOverlay.classList.remove('hidden');
     saveProgress(game, true);
@@ -24731,6 +25127,7 @@ body button:disabled:not(.is-locked) {
   }
 
   function bindEvents() {
+    document.getElementById('btnTrials')?.addEventListener('click',()=>openTrial());
     dom.burstMode?.addEventListener('click', () => {
       if (game?.state !== 'playing') return;
       meta.manualBurst = !meta.manualBurst;
@@ -24776,7 +25173,7 @@ body button:disabled:not(.is-locked) {
         if(dom.powerMeter)dom.powerMeter.valueBefore=null;
         renderSanctuary();
         const ready=availableGrowth();
-        const tab=entry===dom.btnOpenSanctuary?'heroes':entry===dom.startCoreCount?'talents':
+        const tab=entry===dom.btnEndToSanctuary&&game?.trial?({hero:'heroes',weapon:'weapons',engine:'talents'})[game.trial.key]:entry===dom.btnOpenSanctuary?'heroes':entry===dom.startCoreCount?'talents':
           ready.cores?'cores':Object.keys(ready).find(k=>ready[k])||'talents';
         dom.sanctuaryTabs?.querySelector?.('[data-sanctuary-tab="'+tab+'"]')?.click();
         dom.sanctuaryOverlay?.classList.remove('hidden');
@@ -24894,8 +25291,9 @@ body button:disabled:not(.is-locked) {
     dom.btnStart?.addEventListener('click', () => {
       if (chapter<=unlockedThrough()) startNewRun(chapter);
     });
-    dom.btnRestart?.addEventListener('click', () => startNewRun(chapter));
+    dom.btnRestart?.addEventListener('click', () => game?.trial?startTrial(game.trial.key,game.waveNum):startNewRun(chapter));
     dom.btnPlayAgain?.addEventListener('click', () => {
+      if(game?.trial)return startTrial(game.trial.key,game.waveNum);
       if (game?.state === 'victory' && game.realm < meta.realmMax) meta.realm = game.realm+1;
       else if (game) meta.realm = game.realm;
       startNewRun(game?.state==='victory'?1:Math.min(ENDLESS,game?.waveNum||1));
@@ -24917,7 +25315,7 @@ body button:disabled:not(.is-locked) {
     });
 
     dom.btnContinueEndless?.addEventListener('click', () => {
-      if (!game) return;
+      if (!game||game.trial) return;
       AudioBus.init();
       game.endless = true;
       refreshPower(game);
@@ -25036,7 +25434,7 @@ body button:disabled:not(.is-locked) {
   };
 
   window.testHooks = {
-    attackProfile,permanentPower,chapterDifficulty,openEndModal,hurtPlayer,
+    startTrial,materialYield,attackProfile,permanentPower,chapterDifficulty,openEndModal,hurtPlayer,
     evaluateWeaponCollisions,
     tryLaunchCometDash,
     tryLaunchElementalBurst,

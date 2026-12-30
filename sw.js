@@ -1,6 +1,6 @@
 ﻿// Scope cache names so installing a second copy under another folder is safe.
 const prefix = 'turbo-saw-gyro:' + self.registration.scope + ':';
-const cacheName = prefix + '1a6884ea951b9d4e';
+const cacheName = prefix + '92f5c45fb4c25969';
 // Pages redirects index.html to the directory. A redirected response cannot
 // satisfy a browser navigation intercepted by the service worker.
 const indexUrl = new URL('index.html', self.registration.scope).href;
